@@ -172,9 +172,8 @@ export class RainScene {
     this.ground.position.set(sway, tiltY + dream * lift.ground + thresholdShift);
     this.puddle.position.set(this.ground.x + fx.puddle.x, this.ground.y + fx.puddle.y);
     this.far.tint = this.near.tint = this.ground.tint = this.puddle.tint = tint;
-    this.finale.alpha = returnProgress;
     this.finale.visible = returnProgress > 0;
-    this.finale.y = layout.returnDoor.y + (1 - returnProgress) * camera.tiltOffset;
+    this.finale.y = this.ground.y + layout.returnDoor.y;
 
     if (!this.dreamReleased) {
       this.mist.alpha = dream;

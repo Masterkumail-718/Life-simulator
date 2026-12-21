@@ -1,0 +1,677 @@
+[
+  {
+    "id": "science-2-0-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the natural place where an animal or plant lives?",
+    "correctIndex": 0,
+    "options": [
+      "habitat",
+      "predator",
+      "prey",
+      "herbivore"
+    ],
+    "explanation": "Habitat matches the clue “the natural place where an animal or plant lives”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-0-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “habitat” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "an animal that hunts and eats other animals",
+      "the natural place where an animal or plant lives",
+      "an animal hunted by another animal for food",
+      "an animal that feeds mainly on plants"
+    ],
+    "explanation": "Habitat matches the clue “the natural place where an animal or plant lives”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-0-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “the natural place where an animal or plant lives” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "predator — an animal hunted by another animal for food",
+      "prey — an animal that feeds mainly on plants",
+      "habitat — the natural place where an animal or plant lives",
+      "herbivore — an animal that hunts and eats other animals"
+    ],
+    "explanation": "Habitat matches the clue “the natural place where an animal or plant lives”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-1-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an animal that hunts and eats other animals?",
+    "correctIndex": 1,
+    "options": [
+      "habitat",
+      "predator",
+      "prey",
+      "herbivore"
+    ],
+    "explanation": "Predator matches the clue “an animal that hunts and eats other animals”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-1-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “predator” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "the natural place where an animal or plant lives",
+      "an animal hunted by another animal for food",
+      "an animal that hunts and eats other animals",
+      "an animal that feeds mainly on plants"
+    ],
+    "explanation": "Predator matches the clue “an animal that hunts and eats other animals”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-1-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “an animal that hunts and eats other animals” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "habitat — an animal hunted by another animal for food",
+      "prey — an animal that feeds mainly on plants",
+      "herbivore — the natural place where an animal or plant lives",
+      "predator — an animal that hunts and eats other animals"
+    ],
+    "explanation": "Predator matches the clue “an animal that hunts and eats other animals”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-2-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an animal hunted by another animal for food?",
+    "correctIndex": 2,
+    "options": [
+      "habitat",
+      "predator",
+      "prey",
+      "herbivore"
+    ],
+    "explanation": "Prey matches the clue “an animal hunted by another animal for food”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-2-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “prey” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "the natural place where an animal or plant lives",
+      "an animal that hunts and eats other animals",
+      "an animal that feeds mainly on plants",
+      "an animal hunted by another animal for food"
+    ],
+    "explanation": "Prey matches the clue “an animal hunted by another animal for food”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-2-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “an animal hunted by another animal for food” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "prey — an animal hunted by another animal for food",
+      "habitat — an animal that hunts and eats other animals",
+      "predator — an animal that feeds mainly on plants",
+      "herbivore — the natural place where an animal or plant lives"
+    ],
+    "explanation": "Prey matches the clue “an animal hunted by another animal for food”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-3-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an animal that feeds mainly on plants?",
+    "correctIndex": 3,
+    "options": [
+      "habitat",
+      "predator",
+      "prey",
+      "herbivore"
+    ],
+    "explanation": "Herbivore matches the clue “an animal that feeds mainly on plants”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-3-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “herbivore” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "an animal that feeds mainly on plants",
+      "the natural place where an animal or plant lives",
+      "an animal that hunts and eats other animals",
+      "an animal hunted by another animal for food"
+    ],
+    "explanation": "Herbivore matches the clue “an animal that feeds mainly on plants”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-3-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “an animal that feeds mainly on plants” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "habitat — an animal that hunts and eats other animals",
+      "herbivore — an animal that feeds mainly on plants",
+      "predator — an animal hunted by another animal for food",
+      "prey — the natural place where an animal or plant lives"
+    ],
+    "explanation": "Herbivore matches the clue “an animal that feeds mainly on plants”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-4-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an animal that eats both plants and animals?",
+    "correctIndex": 0,
+    "options": [
+      "omnivore",
+      "habitat",
+      "predator",
+      "prey"
+    ],
+    "explanation": "Omnivore matches the clue “an animal that eats both plants and animals”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-4-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “omnivore” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "the natural place where an animal or plant lives",
+      "an animal that eats both plants and animals",
+      "an animal that hunts and eats other animals",
+      "an animal hunted by another animal for food"
+    ],
+    "explanation": "Omnivore matches the clue “an animal that eats both plants and animals”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-4-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “an animal that eats both plants and animals” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "habitat — an animal that hunts and eats other animals",
+      "predator — an animal hunted by another animal for food",
+      "omnivore — an animal that eats both plants and animals",
+      "prey — the natural place where an animal or plant lives"
+    ],
+    "explanation": "Omnivore matches the clue “an animal that eats both plants and animals”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-5-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: liquid water becoming water vapour?",
+    "correctIndex": 1,
+    "options": [
+      "condensation",
+      "evaporation",
+      "freezing",
+      "melting"
+    ],
+    "explanation": "Evaporation matches the clue “liquid water becoming water vapour”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-5-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “evaporation” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "water vapour becoming liquid water",
+      "liquid water becoming solid ice",
+      "liquid water becoming water vapour",
+      "solid ice becoming liquid water"
+    ],
+    "explanation": "Evaporation matches the clue “liquid water becoming water vapour”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-5-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “liquid water becoming water vapour” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "condensation — liquid water becoming solid ice",
+      "freezing — solid ice becoming liquid water",
+      "melting — water vapour becoming liquid water",
+      "evaporation — liquid water becoming water vapour"
+    ],
+    "explanation": "Evaporation matches the clue “liquid water becoming water vapour”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-6-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: water vapour becoming liquid water?",
+    "correctIndex": 2,
+    "options": [
+      "evaporation",
+      "freezing",
+      "condensation",
+      "melting"
+    ],
+    "explanation": "Condensation matches the clue “water vapour becoming liquid water”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-6-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “condensation” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "liquid water becoming water vapour",
+      "liquid water becoming solid ice",
+      "solid ice becoming liquid water",
+      "water vapour becoming liquid water"
+    ],
+    "explanation": "Condensation matches the clue “water vapour becoming liquid water”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-6-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “water vapour becoming liquid water” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "condensation — water vapour becoming liquid water",
+      "evaporation — liquid water becoming solid ice",
+      "freezing — solid ice becoming liquid water",
+      "melting — liquid water becoming water vapour"
+    ],
+    "explanation": "Condensation matches the clue “water vapour becoming liquid water”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-7-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: liquid water becoming solid ice?",
+    "correctIndex": 3,
+    "options": [
+      "evaporation",
+      "condensation",
+      "melting",
+      "freezing"
+    ],
+    "explanation": "Freezing matches the clue “liquid water becoming solid ice”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-7-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “freezing” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "liquid water becoming solid ice",
+      "liquid water becoming water vapour",
+      "water vapour becoming liquid water",
+      "solid ice becoming liquid water"
+    ],
+    "explanation": "Freezing matches the clue “liquid water becoming solid ice”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-7-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “liquid water becoming solid ice” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "evaporation — water vapour becoming liquid water",
+      "freezing — liquid water becoming solid ice",
+      "condensation — solid ice becoming liquid water",
+      "melting — liquid water becoming water vapour"
+    ],
+    "explanation": "Freezing matches the clue “liquid water becoming solid ice”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-8-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: solid ice becoming liquid water?",
+    "correctIndex": 0,
+    "options": [
+      "melting",
+      "evaporation",
+      "condensation",
+      "freezing"
+    ],
+    "explanation": "Melting matches the clue “solid ice becoming liquid water”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-8-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “melting” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "liquid water becoming water vapour",
+      "solid ice becoming liquid water",
+      "water vapour becoming liquid water",
+      "liquid water becoming solid ice"
+    ],
+    "explanation": "Melting matches the clue “solid ice becoming liquid water”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-8-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “solid ice becoming liquid water” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "evaporation — water vapour becoming liquid water",
+      "condensation — liquid water becoming solid ice",
+      "melting — solid ice becoming liquid water",
+      "freezing — liquid water becoming water vapour"
+    ],
+    "explanation": "Melting matches the clue “solid ice becoming liquid water”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-9-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: water falling from clouds as rain, snow or hail?",
+    "correctIndex": 1,
+    "options": [
+      "evaporation",
+      "precipitation",
+      "condensation",
+      "freezing"
+    ],
+    "explanation": "Precipitation matches the clue “water falling from clouds as rain, snow or hail”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-9-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “precipitation” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "liquid water becoming water vapour",
+      "water vapour becoming liquid water",
+      "water falling from clouds as rain, snow or hail",
+      "liquid water becoming solid ice"
+    ],
+    "explanation": "Precipitation matches the clue “water falling from clouds as rain, snow or hail”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-9-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “water falling from clouds as rain, snow or hail” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "evaporation — water vapour becoming liquid water",
+      "condensation — liquid water becoming solid ice",
+      "freezing — liquid water becoming water vapour",
+      "precipitation — water falling from clouds as rain, snow or hail"
+    ],
+    "explanation": "Precipitation matches the clue “water falling from clouds as rain, snow or hail”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-10-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the star nearest Earth?",
+    "correctIndex": 2,
+    "options": [
+      "moon",
+      "planet",
+      "sun",
+      "orbit"
+    ],
+    "explanation": "Sun matches the clue “the star nearest Earth”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-10-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “sun” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "Earth's natural satellite",
+      "a large round world like Earth that orbits a star",
+      "the curved path of one object around another",
+      "the star nearest Earth"
+    ],
+    "explanation": "Sun matches the clue “the star nearest Earth”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-10-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “the star nearest Earth” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "sun — the star nearest Earth",
+      "moon — a large round world like Earth that orbits a star",
+      "planet — the curved path of one object around another",
+      "orbit — Earth's natural satellite"
+    ],
+    "explanation": "Sun matches the clue “the star nearest Earth”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-11-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: Earth's natural satellite?",
+    "correctIndex": 3,
+    "options": [
+      "sun",
+      "planet",
+      "orbit",
+      "moon"
+    ],
+    "explanation": "Moon matches the clue “Earth's natural satellite”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-11-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “moon” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "Earth's natural satellite",
+      "the star nearest Earth",
+      "a large round world like Earth that orbits a star",
+      "the curved path of one object around another"
+    ],
+    "explanation": "Moon matches the clue “Earth's natural satellite”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-11-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “Earth's natural satellite” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "sun — a large round world like Earth that orbits a star",
+      "moon — Earth's natural satellite",
+      "planet — the curved path of one object around another",
+      "orbit — the star nearest Earth"
+    ],
+    "explanation": "Moon matches the clue “Earth's natural satellite”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-12-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a large round world like Earth that orbits a star?",
+    "correctIndex": 0,
+    "options": [
+      "planet",
+      "sun",
+      "moon",
+      "orbit"
+    ],
+    "explanation": "Planet matches the clue “a large round world like Earth that orbits a star”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-12-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “planet” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "the star nearest Earth",
+      "a large round world like Earth that orbits a star",
+      "Earth's natural satellite",
+      "the curved path of one object around another"
+    ],
+    "explanation": "Planet matches the clue “a large round world like Earth that orbits a star”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-12-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “a large round world like Earth that orbits a star” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "sun — Earth's natural satellite",
+      "moon — the curved path of one object around another",
+      "planet — a large round world like Earth that orbits a star",
+      "orbit — the star nearest Earth"
+    ],
+    "explanation": "Planet matches the clue “a large round world like Earth that orbits a star”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-13-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the curved path of one object around another?",
+    "correctIndex": 1,
+    "options": [
+      "sun",
+      "orbit",
+      "moon",
+      "planet"
+    ],
+    "explanation": "Orbit matches the clue “the curved path of one object around another”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-13-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “orbit” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "the star nearest Earth",
+      "Earth's natural satellite",
+      "the curved path of one object around another",
+      "a large round world like Earth that orbits a star"
+    ],
+    "explanation": "Orbit matches the clue “the curved path of one object around another”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-13-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “the curved path of one object around another” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "sun — Earth's natural satellite",
+      "moon — a large round world like Earth that orbits a star",
+      "planet — the star nearest Earth",
+      "orbit — the curved path of one object around another"
+    ],
+    "explanation": "Orbit matches the clue “the curved path of one object around another”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-2-14-term",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the part of a day when your location faces the sun?",
+    "correctIndex": 2,
+    "options": [
+      "sun",
+      "moon",
+      "daytime",
+      "planet"
+    ],
+    "explanation": "Daytime matches the clue “the part of a day when your location faces the sun”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-2-14-clue",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "Which meaning is right for “daytime” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "the star nearest Earth",
+      "Earth's natural satellite",
+      "a large round world like Earth that orbits a star",
+      "the part of a day when your location faces the sun"
+    ],
+    "explanation": "Daytime matches the clue “the part of a day when your location faces the sun”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-2-14-pair",
+    "grade": 2,
+    "subject": "Science",
+    "prompt": "You wrote “the part of a day when your location faces the sun” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "daytime — the part of a day when your location faces the sun",
+      "sun — Earth's natural satellite",
+      "moon — a large round world like Earth that orbits a star",
+      "planet — the star nearest Earth"
+    ],
+    "explanation": "Daytime matches the clue “the part of a day when your location faces the sun”.",
+    "difficulty": "hard"
+  }
+]

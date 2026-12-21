@@ -1,0 +1,737 @@
+[
+  {
+    "id": "math-2-add-0",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 26 + 2?",
+    "options": [
+      "28",
+      "27",
+      "29",
+      "30"
+    ],
+    "correctIndex": 0,
+    "explanation": "Start with 26 and count up 2 to get 28.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-add-1",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 27 + 3?",
+    "options": [
+      "29",
+      "31",
+      "32",
+      "30"
+    ],
+    "correctIndex": 3,
+    "explanation": "Start with 27 and count up 3 to get 30.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-add-2",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 28 + 4?",
+    "options": [
+      "31",
+      "33",
+      "32",
+      "34"
+    ],
+    "correctIndex": 2,
+    "explanation": "Start with 28 and count up 4 to get 32.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-add-3",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 29 + 5?",
+    "options": [
+      "33",
+      "34",
+      "35",
+      "36"
+    ],
+    "correctIndex": 1,
+    "explanation": "Start with 29 and count up 5 to get 34.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-add-4",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 30 + 6?",
+    "options": [
+      "36",
+      "35",
+      "37",
+      "38"
+    ],
+    "correctIndex": 0,
+    "explanation": "Start with 30 and count up 6 to get 36.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-add-5",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 31 + 7?",
+    "options": [
+      "37",
+      "39",
+      "40",
+      "38"
+    ],
+    "correctIndex": 3,
+    "explanation": "Start with 31 and count up 7 to get 38.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-add-6",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 32 + 2?",
+    "options": [
+      "33",
+      "35",
+      "34",
+      "36"
+    ],
+    "correctIndex": 2,
+    "explanation": "Start with 32 and count up 2 to get 34.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-add-7",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 33 + 3?",
+    "options": [
+      "35",
+      "36",
+      "37",
+      "38"
+    ],
+    "correctIndex": 1,
+    "explanation": "Start with 33 and count up 3 to get 36.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-subtract-0",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 28 − 2?",
+    "options": [
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taking 2 away leaves 26.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-subtract-1",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 30 − 3?",
+    "options": [
+      "27",
+      "26",
+      "28",
+      "29"
+    ],
+    "correctIndex": 0,
+    "explanation": "Taking 3 away leaves 27.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-subtract-2",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 32 − 4?",
+    "options": [
+      "27",
+      "29",
+      "30",
+      "28"
+    ],
+    "correctIndex": 3,
+    "explanation": "Taking 4 away leaves 28.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-subtract-3",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 34 − 5?",
+    "options": [
+      "28",
+      "30",
+      "29",
+      "31"
+    ],
+    "correctIndex": 2,
+    "explanation": "Taking 5 away leaves 29.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-subtract-4",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 36 − 6?",
+    "options": [
+      "29",
+      "30",
+      "31",
+      "32"
+    ],
+    "correctIndex": 1,
+    "explanation": "Taking 6 away leaves 30.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-subtract-5",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 38 − 7?",
+    "options": [
+      "31",
+      "30",
+      "32",
+      "33"
+    ],
+    "correctIndex": 0,
+    "explanation": "Taking 7 away leaves 31.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-subtract-6",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 34 − 2?",
+    "options": [
+      "31",
+      "33",
+      "34",
+      "32"
+    ],
+    "correctIndex": 3,
+    "explanation": "Taking 2 away leaves 32.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-subtract-7",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What is 36 − 3?",
+    "options": [
+      "32",
+      "34",
+      "33",
+      "35"
+    ],
+    "correctIndex": 2,
+    "explanation": "Taking 3 away leaves 33.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-2-groups-0",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "There are 2 bags with 26 counters in each. How many counters are there?",
+    "options": [
+      "51",
+      "53",
+      "52",
+      "54"
+    ],
+    "correctIndex": 2,
+    "explanation": "Add 26 once for each of the 2 bags.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-groups-1",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "There are 3 bags with 27 counters in each. How many counters are there?",
+    "options": [
+      "80",
+      "81",
+      "82",
+      "83"
+    ],
+    "correctIndex": 1,
+    "explanation": "Add 27 once for each of the 3 bags.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-groups-2",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "There are 4 bags with 28 counters in each. How many counters are there?",
+    "options": [
+      "112",
+      "111",
+      "113",
+      "114"
+    ],
+    "correctIndex": 0,
+    "explanation": "Add 28 once for each of the 4 bags.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-groups-3",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "There are 5 bags with 29 counters in each. How many counters are there?",
+    "options": [
+      "144",
+      "146",
+      "147",
+      "145"
+    ],
+    "correctIndex": 3,
+    "explanation": "Add 29 once for each of the 5 bags.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-groups-4",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "There are 6 bags with 30 counters in each. How many counters are there?",
+    "options": [
+      "179",
+      "181",
+      "180",
+      "182"
+    ],
+    "correctIndex": 2,
+    "explanation": "Add 30 once for each of the 6 bags.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-groups-5",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "There are 7 bags with 31 counters in each. How many counters are there?",
+    "options": [
+      "216",
+      "217",
+      "218",
+      "219"
+    ],
+    "correctIndex": 1,
+    "explanation": "Add 31 once for each of the 7 bags.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-groups-6",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "There are 2 bags with 32 counters in each. How many counters are there?",
+    "options": [
+      "64",
+      "63",
+      "65",
+      "66"
+    ],
+    "correctIndex": 0,
+    "explanation": "Add 32 once for each of the 2 bags.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-groups-7",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "There are 3 bags with 33 counters in each. How many counters are there?",
+    "options": [
+      "98",
+      "100",
+      "101",
+      "99"
+    ],
+    "correctIndex": 3,
+    "explanation": "Add 33 once for each of the 3 bags.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-tens-0",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What number is 10 tens and 2 ones?",
+    "options": [
+      "101",
+      "103",
+      "104",
+      "102"
+    ],
+    "correctIndex": 3,
+    "explanation": "The tens are 100 and the ones add 2.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-tens-1",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What number is 11 tens and 3 ones?",
+    "options": [
+      "112",
+      "114",
+      "113",
+      "115"
+    ],
+    "correctIndex": 2,
+    "explanation": "The tens are 110 and the ones add 3.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-tens-2",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What number is 12 tens and 4 ones?",
+    "options": [
+      "123",
+      "124",
+      "125",
+      "126"
+    ],
+    "correctIndex": 1,
+    "explanation": "The tens are 120 and the ones add 4.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-tens-3",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What number is 13 tens and 5 ones?",
+    "options": [
+      "135",
+      "134",
+      "136",
+      "137"
+    ],
+    "correctIndex": 0,
+    "explanation": "The tens are 130 and the ones add 5.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-tens-4",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What number is 14 tens and 6 ones?",
+    "options": [
+      "145",
+      "147",
+      "148",
+      "146"
+    ],
+    "correctIndex": 3,
+    "explanation": "The tens are 140 and the ones add 6.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-tens-5",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What number is 15 tens and 7 ones?",
+    "options": [
+      "156",
+      "158",
+      "157",
+      "159"
+    ],
+    "correctIndex": 2,
+    "explanation": "The tens are 150 and the ones add 7.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-tens-6",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What number is 16 tens and 2 ones?",
+    "options": [
+      "161",
+      "162",
+      "163",
+      "164"
+    ],
+    "correctIndex": 1,
+    "explanation": "The tens are 160 and the ones add 2.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-tens-7",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "What number is 17 tens and 3 ones?",
+    "options": [
+      "173",
+      "172",
+      "174",
+      "175"
+    ],
+    "correctIndex": 0,
+    "explanation": "The tens are 170 and the ones add 3.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-2-time-0",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "The clock shows 1:00. What hour will it show 2 hours later?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "correctIndex": 0,
+    "explanation": "Counting forward 2 hours gives 3:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-time-1",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "The clock shows 2:00. What hour will it show 2 hours later?",
+    "options": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "correctIndex": 3,
+    "explanation": "Counting forward 2 hours gives 4:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-time-2",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "The clock shows 3:00. What hour will it show 2 hours later?",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "7"
+    ],
+    "correctIndex": 2,
+    "explanation": "Counting forward 2 hours gives 5:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-time-3",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "The clock shows 4:00. What hour will it show 2 hours later?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correctIndex": 1,
+    "explanation": "Counting forward 2 hours gives 6:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-time-4",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "The clock shows 5:00. What hour will it show 2 hours later?",
+    "options": [
+      "7",
+      "6",
+      "8",
+      "9"
+    ],
+    "correctIndex": 0,
+    "explanation": "Counting forward 2 hours gives 7:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-time-5",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "The clock shows 6:00. What hour will it show 2 hours later?",
+    "options": [
+      "7",
+      "9",
+      "10",
+      "8"
+    ],
+    "correctIndex": 3,
+    "explanation": "Counting forward 2 hours gives 8:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-time-6",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "The clock shows 7:00. What hour will it show 2 hours later?",
+    "options": [
+      "8",
+      "10",
+      "9",
+      "11"
+    ],
+    "correctIndex": 2,
+    "explanation": "Counting forward 2 hours gives 9:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-time-7",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "The clock shows 8:00. What hour will it show 2 hours later?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "correctIndex": 1,
+    "explanation": "Counting forward 2 hours gives 10:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-coins-0",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "You have 26 tokens and trade 2 for a pencil. How many tokens remain?",
+    "options": [
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subtract the 2 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-coins-1",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "You have 27 tokens and trade 3 for a pencil. How many tokens remain?",
+    "options": [
+      "24",
+      "23",
+      "25",
+      "26"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subtract the 3 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-coins-2",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "You have 28 tokens and trade 4 for a pencil. How many tokens remain?",
+    "options": [
+      "23",
+      "25",
+      "26",
+      "24"
+    ],
+    "correctIndex": 3,
+    "explanation": "Subtract the 4 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-coins-3",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "You have 29 tokens and trade 5 for a pencil. How many tokens remain?",
+    "options": [
+      "23",
+      "25",
+      "24",
+      "26"
+    ],
+    "correctIndex": 2,
+    "explanation": "Subtract the 5 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-coins-4",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "You have 30 tokens and trade 6 for a pencil. How many tokens remain?",
+    "options": [
+      "23",
+      "24",
+      "25",
+      "26"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subtract the 6 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-coins-5",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "You have 31 tokens and trade 7 for a pencil. How many tokens remain?",
+    "options": [
+      "24",
+      "23",
+      "25",
+      "26"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subtract the 7 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-coins-6",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "You have 32 tokens and trade 2 for a pencil. How many tokens remain?",
+    "options": [
+      "29",
+      "31",
+      "32",
+      "30"
+    ],
+    "correctIndex": 3,
+    "explanation": "Subtract the 2 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-coins-7",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "You have 33 tokens and trade 3 for a pencil. How many tokens remain?",
+    "options": [
+      "29",
+      "31",
+      "30",
+      "32"
+    ],
+    "correctIndex": 2,
+    "explanation": "Subtract the 3 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-2-hand",
+    "grade": 2,
+    "subject": "Math",
+    "prompt": "How many centimetres make one metre?",
+    "options": [
+      "Ten",
+      "One hundred",
+      "One thousand",
+      "Fifty"
+    ],
+    "correctIndex": 1,
+    "explanation": "A metre equals 100 centimetres.",
+    "difficulty": "medium"
+  }
+]

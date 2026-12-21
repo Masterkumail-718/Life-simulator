@@ -1,0 +1,677 @@
+[
+  {
+    "id": "art-2-0-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the colour normally made by mixing red and yellow paint?",
+    "correctIndex": 0,
+    "options": [
+      "orange",
+      "green",
+      "purple",
+      "pink"
+    ],
+    "explanation": "Orange matches the clue “the colour normally made by mixing red and yellow paint”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-0-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “orange” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "the colour normally made by mixing blue and yellow paint",
+      "the colour normally made by mixing red and yellow paint",
+      "the colour normally made by mixing red and blue paint",
+      "the colour normally made by mixing red and white paint"
+    ],
+    "explanation": "Orange matches the clue “the colour normally made by mixing red and yellow paint”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-0-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “the colour normally made by mixing red and yellow paint” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "green — the colour normally made by mixing red and blue paint",
+      "purple — the colour normally made by mixing red and white paint",
+      "orange — the colour normally made by mixing red and yellow paint",
+      "pink — the colour normally made by mixing blue and yellow paint"
+    ],
+    "explanation": "Orange matches the clue “the colour normally made by mixing red and yellow paint”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-1-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the colour normally made by mixing blue and yellow paint?",
+    "correctIndex": 1,
+    "options": [
+      "orange",
+      "green",
+      "purple",
+      "pink"
+    ],
+    "explanation": "Green matches the clue “the colour normally made by mixing blue and yellow paint”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-1-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “green” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "the colour normally made by mixing red and yellow paint",
+      "the colour normally made by mixing red and blue paint",
+      "the colour normally made by mixing blue and yellow paint",
+      "the colour normally made by mixing red and white paint"
+    ],
+    "explanation": "Green matches the clue “the colour normally made by mixing blue and yellow paint”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-1-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “the colour normally made by mixing blue and yellow paint” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "orange — the colour normally made by mixing red and blue paint",
+      "purple — the colour normally made by mixing red and white paint",
+      "pink — the colour normally made by mixing red and yellow paint",
+      "green — the colour normally made by mixing blue and yellow paint"
+    ],
+    "explanation": "Green matches the clue “the colour normally made by mixing blue and yellow paint”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-2-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the colour normally made by mixing red and blue paint?",
+    "correctIndex": 2,
+    "options": [
+      "orange",
+      "green",
+      "purple",
+      "pink"
+    ],
+    "explanation": "Purple matches the clue “the colour normally made by mixing red and blue paint”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-2-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “purple” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "the colour normally made by mixing red and yellow paint",
+      "the colour normally made by mixing blue and yellow paint",
+      "the colour normally made by mixing red and white paint",
+      "the colour normally made by mixing red and blue paint"
+    ],
+    "explanation": "Purple matches the clue “the colour normally made by mixing red and blue paint”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-2-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “the colour normally made by mixing red and blue paint” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "purple — the colour normally made by mixing red and blue paint",
+      "orange — the colour normally made by mixing blue and yellow paint",
+      "green — the colour normally made by mixing red and white paint",
+      "pink — the colour normally made by mixing red and yellow paint"
+    ],
+    "explanation": "Purple matches the clue “the colour normally made by mixing red and blue paint”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-3-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the colour normally made by mixing red and white paint?",
+    "correctIndex": 3,
+    "options": [
+      "orange",
+      "green",
+      "purple",
+      "pink"
+    ],
+    "explanation": "Pink matches the clue “the colour normally made by mixing red and white paint”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-3-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “pink” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "the colour normally made by mixing red and white paint",
+      "the colour normally made by mixing red and yellow paint",
+      "the colour normally made by mixing blue and yellow paint",
+      "the colour normally made by mixing red and blue paint"
+    ],
+    "explanation": "Pink matches the clue “the colour normally made by mixing red and white paint”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-3-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “the colour normally made by mixing red and white paint” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "orange — the colour normally made by mixing blue and yellow paint",
+      "pink — the colour normally made by mixing red and white paint",
+      "green — the colour normally made by mixing red and blue paint",
+      "purple — the colour normally made by mixing red and yellow paint"
+    ],
+    "explanation": "Pink matches the clue “the colour normally made by mixing red and white paint”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-4-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the colour normally made by mixing black and white paint?",
+    "correctIndex": 0,
+    "options": [
+      "grey",
+      "orange",
+      "green",
+      "purple"
+    ],
+    "explanation": "Grey matches the clue “the colour normally made by mixing black and white paint”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-4-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “grey” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "the colour normally made by mixing red and yellow paint",
+      "the colour normally made by mixing black and white paint",
+      "the colour normally made by mixing blue and yellow paint",
+      "the colour normally made by mixing red and blue paint"
+    ],
+    "explanation": "Grey matches the clue “the colour normally made by mixing black and white paint”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-4-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “the colour normally made by mixing black and white paint” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "orange — the colour normally made by mixing blue and yellow paint",
+      "green — the colour normally made by mixing red and blue paint",
+      "grey — the colour normally made by mixing black and white paint",
+      "purple — the colour normally made by mixing red and yellow paint"
+    ],
+    "explanation": "Grey matches the clue “the colour normally made by mixing black and white paint”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-5-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: art showing a particular person?",
+    "correctIndex": 1,
+    "options": [
+      "landscape",
+      "portrait",
+      "still life",
+      "self-portrait"
+    ],
+    "explanation": "Portrait matches the clue “art showing a particular person”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-5-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “portrait” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "art chiefly showing natural scenery",
+      "art showing arranged objects such as a bowl and fruit",
+      "art showing a particular person",
+      "art in which an artist shows themself"
+    ],
+    "explanation": "Portrait matches the clue “art showing a particular person”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-5-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “art showing a particular person” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "landscape — art showing arranged objects such as a bowl and fruit",
+      "still life — art in which an artist shows themself",
+      "self-portrait — art chiefly showing natural scenery",
+      "portrait — art showing a particular person"
+    ],
+    "explanation": "Portrait matches the clue “art showing a particular person”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-6-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: art chiefly showing natural scenery?",
+    "correctIndex": 2,
+    "options": [
+      "portrait",
+      "still life",
+      "landscape",
+      "self-portrait"
+    ],
+    "explanation": "Landscape matches the clue “art chiefly showing natural scenery”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-6-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “landscape” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "art showing a particular person",
+      "art showing arranged objects such as a bowl and fruit",
+      "art in which an artist shows themself",
+      "art chiefly showing natural scenery"
+    ],
+    "explanation": "Landscape matches the clue “art chiefly showing natural scenery”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-6-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “art chiefly showing natural scenery” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "landscape — art chiefly showing natural scenery",
+      "portrait — art showing arranged objects such as a bowl and fruit",
+      "still life — art in which an artist shows themself",
+      "self-portrait — art showing a particular person"
+    ],
+    "explanation": "Landscape matches the clue “art chiefly showing natural scenery”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-7-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: art showing arranged objects such as a bowl and fruit?",
+    "correctIndex": 3,
+    "options": [
+      "portrait",
+      "landscape",
+      "self-portrait",
+      "still life"
+    ],
+    "explanation": "Still life matches the clue “art showing arranged objects such as a bowl and fruit”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-7-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “still life” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "art showing arranged objects such as a bowl and fruit",
+      "art showing a particular person",
+      "art chiefly showing natural scenery",
+      "art in which an artist shows themself"
+    ],
+    "explanation": "Still life matches the clue “art showing arranged objects such as a bowl and fruit”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-7-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “art showing arranged objects such as a bowl and fruit” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "portrait — art chiefly showing natural scenery",
+      "still life — art showing arranged objects such as a bowl and fruit",
+      "landscape — art in which an artist shows themself",
+      "self-portrait — art showing a particular person"
+    ],
+    "explanation": "Still life matches the clue “art showing arranged objects such as a bowl and fruit”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-8-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: art in which an artist shows themself?",
+    "correctIndex": 0,
+    "options": [
+      "self-portrait",
+      "portrait",
+      "landscape",
+      "still life"
+    ],
+    "explanation": "Self-portrait matches the clue “art in which an artist shows themself”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-8-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “self-portrait” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "art showing a particular person",
+      "art in which an artist shows themself",
+      "art chiefly showing natural scenery",
+      "art showing arranged objects such as a bowl and fruit"
+    ],
+    "explanation": "Self-portrait matches the clue “art in which an artist shows themself”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-8-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “art in which an artist shows themself” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "portrait — art chiefly showing natural scenery",
+      "landscape — art showing arranged objects such as a bowl and fruit",
+      "self-portrait — art in which an artist shows themself",
+      "still life — art showing a particular person"
+    ],
+    "explanation": "Self-portrait matches the clue “art in which an artist shows themself”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-9-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: art whose main subject is the sea?",
+    "correctIndex": 1,
+    "options": [
+      "portrait",
+      "seascape",
+      "landscape",
+      "still life"
+    ],
+    "explanation": "Seascape matches the clue “art whose main subject is the sea”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-9-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “seascape” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "art showing a particular person",
+      "art chiefly showing natural scenery",
+      "art whose main subject is the sea",
+      "art showing arranged objects such as a bowl and fruit"
+    ],
+    "explanation": "Seascape matches the clue “art whose main subject is the sea”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-9-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “art whose main subject is the sea” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "portrait — art chiefly showing natural scenery",
+      "landscape — art showing arranged objects such as a bowl and fruit",
+      "still life — art showing a particular person",
+      "seascape — art whose main subject is the sea"
+    ],
+    "explanation": "Seascape matches the clue “art whose main subject is the sea”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-10-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the part of a picture that looks closest to the viewer?",
+    "correctIndex": 2,
+    "options": [
+      "background",
+      "outline",
+      "foreground",
+      "pattern"
+    ],
+    "explanation": "Foreground matches the clue “the part of a picture that looks closest to the viewer”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-10-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “foreground” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "the part of a picture that looks farthest away",
+      "a line around the edge of a shape",
+      "an arrangement in which elements repeat in a regular way",
+      "the part of a picture that looks closest to the viewer"
+    ],
+    "explanation": "Foreground matches the clue “the part of a picture that looks closest to the viewer”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-10-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “the part of a picture that looks closest to the viewer” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "foreground — the part of a picture that looks closest to the viewer",
+      "background — a line around the edge of a shape",
+      "outline — an arrangement in which elements repeat in a regular way",
+      "pattern — the part of a picture that looks farthest away"
+    ],
+    "explanation": "Foreground matches the clue “the part of a picture that looks closest to the viewer”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-11-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the part of a picture that looks farthest away?",
+    "correctIndex": 3,
+    "options": [
+      "foreground",
+      "outline",
+      "pattern",
+      "background"
+    ],
+    "explanation": "Background matches the clue “the part of a picture that looks farthest away”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-11-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “background” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "the part of a picture that looks farthest away",
+      "the part of a picture that looks closest to the viewer",
+      "a line around the edge of a shape",
+      "an arrangement in which elements repeat in a regular way"
+    ],
+    "explanation": "Background matches the clue “the part of a picture that looks farthest away”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-11-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “the part of a picture that looks farthest away” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "foreground — a line around the edge of a shape",
+      "background — the part of a picture that looks farthest away",
+      "outline — an arrangement in which elements repeat in a regular way",
+      "pattern — the part of a picture that looks closest to the viewer"
+    ],
+    "explanation": "Background matches the clue “the part of a picture that looks farthest away”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-12-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a line around the edge of a shape?",
+    "correctIndex": 0,
+    "options": [
+      "outline",
+      "foreground",
+      "background",
+      "pattern"
+    ],
+    "explanation": "Outline matches the clue “a line around the edge of a shape”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-12-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “outline” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "the part of a picture that looks closest to the viewer",
+      "a line around the edge of a shape",
+      "the part of a picture that looks farthest away",
+      "an arrangement in which elements repeat in a regular way"
+    ],
+    "explanation": "Outline matches the clue “a line around the edge of a shape”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-12-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “a line around the edge of a shape” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "foreground — the part of a picture that looks farthest away",
+      "background — an arrangement in which elements repeat in a regular way",
+      "outline — a line around the edge of a shape",
+      "pattern — the part of a picture that looks closest to the viewer"
+    ],
+    "explanation": "Outline matches the clue “a line around the edge of a shape”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-13-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an arrangement in which elements repeat in a regular way?",
+    "correctIndex": 1,
+    "options": [
+      "foreground",
+      "pattern",
+      "background",
+      "outline"
+    ],
+    "explanation": "Pattern matches the clue “an arrangement in which elements repeat in a regular way”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-13-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “pattern” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "the part of a picture that looks closest to the viewer",
+      "the part of a picture that looks farthest away",
+      "an arrangement in which elements repeat in a regular way",
+      "a line around the edge of a shape"
+    ],
+    "explanation": "Pattern matches the clue “an arrangement in which elements repeat in a regular way”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-13-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “an arrangement in which elements repeat in a regular way” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "foreground — the part of a picture that looks farthest away",
+      "background — a line around the edge of a shape",
+      "outline — the part of a picture that looks closest to the viewer",
+      "pattern — an arrangement in which elements repeat in a regular way"
+    ],
+    "explanation": "Pattern matches the clue “an arrangement in which elements repeat in a regular way”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-2-14-term",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the way a surface feels or looks as though it would feel?",
+    "correctIndex": 2,
+    "options": [
+      "foreground",
+      "background",
+      "texture",
+      "outline"
+    ],
+    "explanation": "Texture matches the clue “the way a surface feels or looks as though it would feel”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-2-14-clue",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "Which meaning is right for “texture” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "the part of a picture that looks closest to the viewer",
+      "the part of a picture that looks farthest away",
+      "a line around the edge of a shape",
+      "the way a surface feels or looks as though it would feel"
+    ],
+    "explanation": "Texture matches the clue “the way a surface feels or looks as though it would feel”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-2-14-pair",
+    "grade": 2,
+    "subject": "Art",
+    "prompt": "You wrote “the way a surface feels or looks as though it would feel” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "texture — the way a surface feels or looks as though it would feel",
+      "foreground — the part of a picture that looks farthest away",
+      "background — a line around the edge of a shape",
+      "outline — the part of a picture that looks closest to the viewer"
+    ],
+    "explanation": "Texture matches the clue “the way a surface feels or looks as though it would feel”.",
+    "difficulty": "hard"
+  }
+]

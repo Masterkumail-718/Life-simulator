@@ -1,0 +1,384 @@
+# Language 0
+cat|a word that rhymes with hat
+sun|a word that rhymes with fun
+bed|a word that rhymes with red
+hop|a word that rhymes with top
+sing|a word that rhymes with ring
+apple|a fruit whose name starts with A
+dog|an animal whose name starts with D
+fish|an animal whose name starts with F
+moon|something in the sky whose name starts with M
+book|something to read whose name starts with B
+quiet|the opposite of loud
+small|the opposite of big
+slow|the opposite of fast
+soft|the opposite of hard
+closed|the opposite of open
+# Language 1
+dogs|the plural of dog
+boxes|the plural of box
+dishes|the plural of dish
+buses|the plural of bus
+wishes|the plural of wish
+question mark|the punctuation at the end of “Where is my bag”
+full stop|the punctuation at the end of the statement “I am here”
+comma|the punctuation separating apples and pears in a list with three fruits
+capital letter|what begins the name “Sam”
+space|what separates the words in “my book”
+jump|the action word in “I jump”
+swims|the action word in “The duck swims”
+red|the colour word in “the red hat”
+table|the thing named in “the table is wet”
+slowly|the word telling how in “I walked slowly”
+# Language 2
+children|the plural of child
+mice|the plural of mouse
+feet|the plural of foot
+teeth|the plural of tooth
+people|the usual plural of person
+walked|the past tense of walk
+ran|the past tense of run
+sang|the past tense of sing
+brought|the past tense of bring
+ate|the past tense of eat
+library|the place mentioned in “Lee borrowed a book from the library”
+umbrella|what Ali carried in “Ali took an umbrella because it was raining”
+window|where Jo looked in “Jo looked through the window before dinner”
+morning|when Ed left in “Ed left early in the morning”
+blue|the scarf colour in “Kim put on a blue scarf”
+# Language 3
+unhappy|a word meaning not happy
+rewrite|a word meaning write again
+careless|a word meaning without care
+helpful|a word meaning giving help
+preheat|a word meaning heat beforehand
+noun|the word type that names a person, place or thing
+verb|the word type that can show an action
+adjective|the word type that describes a noun
+pronoun|the word type that can replace a noun, like “she”
+adverb|the word type of “quickly” in “walk quickly”
+its|the missing word in “The dog wagged ___ tail”
+their|the missing word in “The children packed ___ bags”
+they're|the short form of “they are”
+isn't|the short form of “is not”
+we'll|the short form of “we will”
+# Language 4
+rapid|a synonym for fast
+fragile|a synonym for easily broken
+enormous|a synonym for very large
+silent|a synonym for making no sound
+brief|a synonym for short in time
+simile|the comparison used in “The lake shone like glass”
+alliteration|the repeated starting sounds in “silver sails slid”
+personification|the device in “the trees whispered” when trees are given a human action
+metaphor|the comparison in “the classroom was a zoo”
+rhyme|the shared final sounds in “light” and “night”
+cause|what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”
+sequence|the order of steps in a recipe
+setting|where and when a story happens
+dialogue|the words characters say to one another
+caption|a short label or explanation next to a picture
+# Language 5
+prefix|a group of letters added at the start of a word
+suffix|a group of letters added at the end of a word
+root|the core part of a word carrying its basic meaning
+compound|the kind of word formed by joining “sun” and “flower”
+contraction|a shortened form such as “doesn't”
+although|the linking word showing contrast in “Although it rained, we walked”
+therefore|a linking word that signals a result
+because|a linking word that introduces a reason
+meanwhile|a linking word for events happening at the same time
+finally|a linking word that introduces the last step
+summary|a short retelling of the main points
+inference|a conclusion drawn from clues rather than directly stated
+evidence|facts or examples that support a claim
+topic sentence|the sentence that states a paragraph's main idea
+index|the alphabetical list of topics and page numbers near a book's end
+# Science 0
+nose|the body part most directly used to smell a flower
+ears|the body parts that hear a bell
+eyes|the body parts used to see colour
+tongue|the body part most directly used to taste sweetness
+skin|the covering that helps you feel a soft blanket
+duck|a bird with a broad bill that often swims
+frog|an animal that begins as a tadpole
+butterfly|an insect that begins as a caterpillar
+bee|an insect that can collect nectar and make honey
+fish|an animal with fins that usually breathes using gills
+ice|water that has frozen solid
+rain|drops of liquid water falling from clouds
+wind|air moving around you
+snow|frozen crystals that fall from clouds
+shadow|a dark patch made when something blocks light
+# Science 1
+root|the plant part that usually takes up water from soil
+stem|the plant part that supports leaves and flowers
+leaf|the plant part that usually uses sunlight to make food
+flower|the plant part that can develop seeds after pollination
+seed|a structure that can grow into a new plant
+lungs|the organs that take in oxygen when you breathe
+heart|the organ that pumps blood
+stomach|an organ that helps break down food after you swallow
+brain|the organ that helps you think and control movement
+bones|the hard parts that support much of your body
+glass|a hard material through which you can usually see clearly
+rubber|a material often used in a stretchy band
+paper|a thin material commonly made from plant fibres for writing
+wood|the material that makes up most of a tree trunk
+steel|a strong metal alloy mainly made of iron
+# Science 2
+habitat|the natural place where an animal or plant lives
+predator|an animal that hunts and eats other animals
+prey|an animal hunted by another animal for food
+herbivore|an animal that feeds mainly on plants
+omnivore|an animal that eats both plants and animals
+evaporation|liquid water becoming water vapour
+condensation|water vapour becoming liquid water
+freezing|liquid water becoming solid ice
+melting|solid ice becoming liquid water
+precipitation|water falling from clouds as rain, snow or hail
+sun|the star nearest Earth
+moon|Earth's natural satellite
+planet|a large round world like Earth that orbits a star
+orbit|the curved path of one object around another
+daytime|the part of a day when your location faces the sun
+# Science 3
+force|a push or pull
+gravity|the attraction that pulls objects towards Earth
+friction|a force that resists sliding between surfaces
+magnetism|the attraction or repulsion associated with magnets
+air resistance|a force from air opposing a moving object
+solid|a state of matter that usually keeps its own shape
+liquid|a state of matter that keeps its volume but takes its container's shape
+gas|a state of matter that spreads to fill its container
+mixture|two or more substances combined without forming a new substance
+solution|a mixture such as salt evenly dissolved in water
+producer|an organism such as a green plant that makes its own food
+consumer|an organism that gets energy by eating other organisms
+decomposer|an organism such as a fungus that breaks down dead matter
+food chain|a model showing who eats whom in an order
+ecosystem|living things and the non-living surroundings they interact with
+# Science 4
+thermometer|a tool that measures temperature
+anemometer|a tool that measures wind speed
+rain gauge|a tool that measures how much rain falls
+barometer|a tool that measures air pressure
+wind vane|a tool that shows wind direction
+reflection|light bouncing off a surface
+refraction|light changing direction as it passes between materials
+absorption|a material taking in light energy
+opaque|a word for a material that does not let light through
+translucent|a word for a material that lets some light through but scatters it
+lever|a rigid bar that turns around a pivot
+pulley|a grooved wheel used with a rope to lift or move a load
+inclined plane|a simple machine shaped like a ramp
+wedge|a simple machine with a sloping edge that can split material
+wheel and axle|a large wheel fixed to a smaller shaft that turns with it
+# Science 5
+rotation|Earth spinning around its own axis
+revolution|Earth travelling once around the sun
+tilt|the slant of Earth's axis that contributes to the seasons
+solar eclipse|the moon blocking sunlight from reaching part of Earth
+lunar eclipse|Earth's shadow falling on the moon
+photosynthesis|a process using light to make sugars from water and carbon dioxide
+pollination|pollen moving to the part of a flower that receives it
+germination|the beginning of growth from a seed
+adaptation|an inherited feature that can help an organism survive in its surroundings
+migration|regular movement of animals from one region to another
+conductor|a material through which electric charge can flow easily
+insulator|a material through which electric charge flows poorly
+closed circuit|a complete path through which electric current can flow
+switch|a part that opens or closes a circuit
+battery|a device that supplies electrical energy from chemical changes
+# Social Studies 0
+teacher|a person who helps a class learn
+librarian|a person who helps people find books in a library
+firefighter|a person trained to put out fires
+doctor|a person trained to care for sick people
+baker|a person who makes bread for customers
+home|a place where you live
+school|a place where children learn in classes
+park|a public outdoor place for walking or playing
+library|a place to borrow books
+market|a place where people sell goods from stalls
+yesterday|the day before today
+tomorrow|the day after today
+morning|the early part of the day after waking
+evening|the later part of the day before night
+weekend|the two days that usually follow a five-day school week
+# Social Studies 1
+map|a drawing showing where places are
+globe|a round model of Earth
+compass|a tool that helps you find directions
+legend|the part of a map that explains its symbols
+route|a path you follow to get somewhere
+sidewalk|a path along a street for people walking
+crossing|a marked place to go across a road
+bus stop|a place to wait for a bus
+address|information that tells where a building can be found
+neighbourhood|the area around the place where you live
+rule|an instruction about what people should or should not do
+turn|your chance to use something shared
+team|a group working together towards a goal
+emergency|an unexpected dangerous situation needing quick help
+volunteer|a person who offers to help without being required to
+# Social Studies 2
+north|the direction opposite south
+east|the direction opposite west and generally where the sun rises
+south|the direction opposite north
+west|the direction opposite east and generally where the sun sets
+equator|the imaginary line halfway between the poles
+Africa|the continent that includes Kenya and Senegal
+Asia|the continent that includes Japan and India
+Europe|the continent that includes Italy and Norway
+South America|the continent that includes Peru and Brazil
+North America|the continent that includes Canada and Mexico
+past|the time before now
+present|the time happening now
+future|the time that has yet to happen
+timeline|a display that puts events in the order they happened
+decade|a period of ten years
+# Social Studies 3
+Pacific Ocean|the largest ocean
+Atlantic Ocean|the ocean between the Americas and Europe and Africa
+Indian Ocean|the ocean directly south of much of Asia
+Arctic Ocean|the ocean around the North Pole
+Southern Ocean|the ocean surrounding Antarctica
+island|land completely surrounded by water
+peninsula|land mostly surrounded by water but connected to a larger land area
+river|a natural stream of water flowing across land
+valley|a low area between hills or mountains
+plain|a broad area of mostly flat land
+primary source|a source made by someone who directly witnessed an event
+artefact|an object made or used by people in the past
+museum|a place that preserves and displays objects or artworks
+archive|a collection of records kept for future use
+oral history|a recorded account told by someone about their experiences
+# Social Studies 4
+latitude|distance north or south of the equator measured in degrees
+longitude|distance east or west of the prime meridian measured in degrees
+scale|the map feature that relates map distance to real distance
+contour|a line on a map joining places at the same height
+border|a line separating two areas or countries
+goods|objects that people make or trade
+services|work that people do for others
+producer|someone who makes a good or provides a service
+consumer|someone who uses a good or service
+resource|something useful that people can draw on
+nomad|a person who moves from place to place rather than living permanently in one spot
+settlement|a place where a group of people establishes homes
+agriculture|growing crops or keeping animals for food and other uses
+trade|exchange of goods or services
+tradition|a practice passed down over time
+# Social Studies 5
+civilisation|a complex society with organised communities and shared systems
+archaeology|study of the past through objects and other physical remains
+inscription|words cut into or written on a surface
+chronology|the arrangement of events in the order they happened
+century|a period of one hundred years
+delta|land built by sediment where a river spreads near its mouth
+estuary|a tidal area where river water mixes with seawater
+tributary|a smaller river or stream that flows into a larger one
+watershed|the land area draining to a common body of water
+erosion|the movement of soil or rock by wind, water or ice
+population density|the number of people per unit of area
+migration|movement of people from one place to live in another
+urban|describing a city or built-up area
+rural|describing the countryside
+multilingual|using or able to use several languages
+# Art 0
+circle|a round shape with no corners
+triangle|a flat shape with three straight sides
+square|a flat shape with four equal sides and four square corners
+rectangle|a flat shape like a door, with four square corners and two long sides
+oval|a rounded shape like the outline of an egg
+red|the colour of a ripe strawberry
+yellow|the colour of a ripe lemon's peel
+blue|the usual colour of a clear midday sky
+green|the usual colour of fresh grass
+orange|the colour of the peel on a typical ripe orange
+drum|an instrument usually played by striking a stretched surface
+piano|an instrument with black and white keys
+flute|an instrument played by blowing across an opening
+guitar|an instrument with strings that can be strummed
+shaker|an instrument that rattles when moved back and forth
+# Art 1
+zigzag|a line that changes direction in sharp turns
+curve|a line that bends without a sharp turn
+horizontal|the direction of a line going from side to side at the same height
+vertical|the direction of a line going straight up and down
+diagonal|the direction of a line slanting between two corners of a rectangle
+collage|art made by sticking pieces of material onto a surface
+drawing|an image made with marks from a pencil, pen or similar tool
+painting|an image made by applying paint
+sculpture|a three-dimensional artwork
+print|an image transferred from another surface
+beat|a regular pulse in music
+tempo|the speed of a piece of music
+rest|a marked silence in music
+pitch|how high or low a note sounds
+rhythm|a pattern of sounds and pauses in time
+# Art 2
+orange|the colour normally made by mixing red and yellow paint
+green|the colour normally made by mixing blue and yellow paint
+purple|the colour normally made by mixing red and blue paint
+pink|the colour normally made by mixing red and white paint
+grey|the colour normally made by mixing black and white paint
+portrait|art showing a particular person
+landscape|art chiefly showing natural scenery
+still life|art showing arranged objects such as a bowl and fruit
+self-portrait|art in which an artist shows themself
+seascape|art whose main subject is the sea
+foreground|the part of a picture that looks closest to the viewer
+background|the part of a picture that looks farthest away
+outline|a line around the edge of a shape
+pattern|an arrangement in which elements repeat in a regular way
+texture|the way a surface feels or looks as though it would feel
+# Art 3
+Mona Lisa|a Leonardo da Vinci portrait famous for its sitter's mild smile
+The Starry Night|a Vincent van Gogh painting with swirling stars over a village
+The Great Wave off Kanagawa|a Hokusai print with an enormous breaking wave and distant mountain
+Water Lilies|Claude Monet's series of works showing a pond at his garden
+Girl with a Pearl Earring|a Vermeer painting of a figure turning in a blue and yellow head covering
+dynamics|how loud or soft music sounds
+melody|a sequence of notes often heard as the tune
+harmony|notes sounding together to support or accompany a tune
+chorus|a repeated section of many songs with the same lyrics
+verse|a recurring song section whose lyrics often change between appearances
+symmetry|the property of matching parts across a line or around a point
+contrast|a noticeable difference between elements like light and dark
+balance|the way visual weight is arranged in an artwork
+composition|the overall arrangement of elements in an artwork
+emphasis|the use of elements to draw attention to an area
+# Art 4
+tint|a colour made lighter by adding white
+shade|a colour made darker by adding black
+hue|the name or family of a colour such as blue
+value|how light or dark a colour is
+monochrome|an artwork built mainly from one hue and its variations
+fresco|a painting technique often done on fresh wet plaster
+mosaic|a picture made from small pieces of stone, glass or similar material
+engraving|a printmaking technique using lines cut into a plate
+watercolour|a painting medium that uses water-soluble colour and often looks transparent
+charcoal|a black drawing material made from charred wood
+duet|a piece or performance for two musicians
+trio|a group of three performers
+quartet|a group of four performers
+orchestra|a large group playing instruments such as strings, winds and percussion
+solo|music played or sung by a single performer
+# Art 5
+perspective|a method of creating the appearance of depth on a flat surface
+vanishing point|the point where parallel lines appear to meet in a perspective drawing
+horizon line|the line representing eye level in a perspective drawing
+proportion|a size relationship between parts of a whole
+silhouette|a dark outline or shape shown against a lighter background
+Impressionism|the movement associated with Monet and attention to changing light
+Cubism|the movement associated with Picasso and Braque showing subjects from multiple viewpoints
+Pointillism|the technique using small separate dots associated with Seurat
+Surrealism|the movement known for dreamlike combinations and associated with Dalí
+Pop Art|the movement drawing on popular culture and images such as comic strips and packaging
+crescendo|a gradual increase in loudness
+decrescendo|a gradual decrease in loudness
+staccato|a way of playing notes short and separate
+legato|a way of playing notes smoothly connected
+refrain|a recurring line or group of lines in music or poetry

@@ -1,0 +1,677 @@
+[
+  {
+    "id": "art-5-0-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a method of creating the appearance of depth on a flat surface?",
+    "correctIndex": 0,
+    "options": [
+      "perspective",
+      "vanishing point",
+      "horizon line",
+      "proportion"
+    ],
+    "explanation": "Perspective matches the clue “a method of creating the appearance of depth on a flat surface”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-0-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “perspective” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "the point where parallel lines appear to meet in a perspective drawing",
+      "a method of creating the appearance of depth on a flat surface",
+      "the line representing eye level in a perspective drawing",
+      "a size relationship between parts of a whole"
+    ],
+    "explanation": "Perspective matches the clue “a method of creating the appearance of depth on a flat surface”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-0-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “a method of creating the appearance of depth on a flat surface” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "vanishing point — the line representing eye level in a perspective drawing",
+      "horizon line — a size relationship between parts of a whole",
+      "perspective — a method of creating the appearance of depth on a flat surface",
+      "proportion — the point where parallel lines appear to meet in a perspective drawing"
+    ],
+    "explanation": "Perspective matches the clue “a method of creating the appearance of depth on a flat surface”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-1-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the point where parallel lines appear to meet in a perspective drawing?",
+    "correctIndex": 1,
+    "options": [
+      "perspective",
+      "vanishing point",
+      "horizon line",
+      "proportion"
+    ],
+    "explanation": "Vanishing point matches the clue “the point where parallel lines appear to meet in a perspective drawing”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-1-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “vanishing point” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a method of creating the appearance of depth on a flat surface",
+      "the line representing eye level in a perspective drawing",
+      "the point where parallel lines appear to meet in a perspective drawing",
+      "a size relationship between parts of a whole"
+    ],
+    "explanation": "Vanishing point matches the clue “the point where parallel lines appear to meet in a perspective drawing”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-1-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “the point where parallel lines appear to meet in a perspective drawing” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "perspective — the line representing eye level in a perspective drawing",
+      "horizon line — a size relationship between parts of a whole",
+      "proportion — a method of creating the appearance of depth on a flat surface",
+      "vanishing point — the point where parallel lines appear to meet in a perspective drawing"
+    ],
+    "explanation": "Vanishing point matches the clue “the point where parallel lines appear to meet in a perspective drawing”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-2-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the line representing eye level in a perspective drawing?",
+    "correctIndex": 2,
+    "options": [
+      "perspective",
+      "vanishing point",
+      "horizon line",
+      "proportion"
+    ],
+    "explanation": "Horizon line matches the clue “the line representing eye level in a perspective drawing”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-2-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “horizon line” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a method of creating the appearance of depth on a flat surface",
+      "the point where parallel lines appear to meet in a perspective drawing",
+      "a size relationship between parts of a whole",
+      "the line representing eye level in a perspective drawing"
+    ],
+    "explanation": "Horizon line matches the clue “the line representing eye level in a perspective drawing”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-2-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “the line representing eye level in a perspective drawing” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "horizon line — the line representing eye level in a perspective drawing",
+      "perspective — the point where parallel lines appear to meet in a perspective drawing",
+      "vanishing point — a size relationship between parts of a whole",
+      "proportion — a method of creating the appearance of depth on a flat surface"
+    ],
+    "explanation": "Horizon line matches the clue “the line representing eye level in a perspective drawing”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-3-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a size relationship between parts of a whole?",
+    "correctIndex": 3,
+    "options": [
+      "perspective",
+      "vanishing point",
+      "horizon line",
+      "proportion"
+    ],
+    "explanation": "Proportion matches the clue “a size relationship between parts of a whole”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-3-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “proportion” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "a size relationship between parts of a whole",
+      "a method of creating the appearance of depth on a flat surface",
+      "the point where parallel lines appear to meet in a perspective drawing",
+      "the line representing eye level in a perspective drawing"
+    ],
+    "explanation": "Proportion matches the clue “a size relationship between parts of a whole”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-3-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “a size relationship between parts of a whole” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "perspective — the point where parallel lines appear to meet in a perspective drawing",
+      "proportion — a size relationship between parts of a whole",
+      "vanishing point — the line representing eye level in a perspective drawing",
+      "horizon line — a method of creating the appearance of depth on a flat surface"
+    ],
+    "explanation": "Proportion matches the clue “a size relationship between parts of a whole”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-4-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a dark outline or shape shown against a lighter background?",
+    "correctIndex": 0,
+    "options": [
+      "silhouette",
+      "perspective",
+      "vanishing point",
+      "horizon line"
+    ],
+    "explanation": "Silhouette matches the clue “a dark outline or shape shown against a lighter background”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-4-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “silhouette” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a method of creating the appearance of depth on a flat surface",
+      "a dark outline or shape shown against a lighter background",
+      "the point where parallel lines appear to meet in a perspective drawing",
+      "the line representing eye level in a perspective drawing"
+    ],
+    "explanation": "Silhouette matches the clue “a dark outline or shape shown against a lighter background”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-4-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “a dark outline or shape shown against a lighter background” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "perspective — the point where parallel lines appear to meet in a perspective drawing",
+      "vanishing point — the line representing eye level in a perspective drawing",
+      "silhouette — a dark outline or shape shown against a lighter background",
+      "horizon line — a method of creating the appearance of depth on a flat surface"
+    ],
+    "explanation": "Silhouette matches the clue “a dark outline or shape shown against a lighter background”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-5-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the movement associated with Monet and attention to changing light?",
+    "correctIndex": 1,
+    "options": [
+      "Cubism",
+      "Impressionism",
+      "Pointillism",
+      "Surrealism"
+    ],
+    "explanation": "Impressionism matches the clue “the movement associated with Monet and attention to changing light”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-5-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “Impressionism” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "the movement associated with Picasso and Braque showing subjects from multiple viewpoints",
+      "the technique using small separate dots associated with Seurat",
+      "the movement associated with Monet and attention to changing light",
+      "the movement known for dreamlike combinations and associated with Dalí"
+    ],
+    "explanation": "Impressionism matches the clue “the movement associated with Monet and attention to changing light”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-5-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “the movement associated with Monet and attention to changing light” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "Cubism — the technique using small separate dots associated with Seurat",
+      "Pointillism — the movement known for dreamlike combinations and associated with Dalí",
+      "Surrealism — the movement associated with Picasso and Braque showing subjects from multiple viewpoints",
+      "Impressionism — the movement associated with Monet and attention to changing light"
+    ],
+    "explanation": "Impressionism matches the clue “the movement associated with Monet and attention to changing light”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-6-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the movement associated with Picasso and Braque showing subjects from multiple viewpoints?",
+    "correctIndex": 2,
+    "options": [
+      "Impressionism",
+      "Pointillism",
+      "Cubism",
+      "Surrealism"
+    ],
+    "explanation": "Cubism matches the clue “the movement associated with Picasso and Braque showing subjects from multiple viewpoints”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-6-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “Cubism” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "the movement associated with Monet and attention to changing light",
+      "the technique using small separate dots associated with Seurat",
+      "the movement known for dreamlike combinations and associated with Dalí",
+      "the movement associated with Picasso and Braque showing subjects from multiple viewpoints"
+    ],
+    "explanation": "Cubism matches the clue “the movement associated with Picasso and Braque showing subjects from multiple viewpoints”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-6-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “the movement associated with Picasso and Braque showing subjects from multiple viewpoints” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "Cubism — the movement associated with Picasso and Braque showing subjects from multiple viewpoints",
+      "Impressionism — the technique using small separate dots associated with Seurat",
+      "Pointillism — the movement known for dreamlike combinations and associated with Dalí",
+      "Surrealism — the movement associated with Monet and attention to changing light"
+    ],
+    "explanation": "Cubism matches the clue “the movement associated with Picasso and Braque showing subjects from multiple viewpoints”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-7-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the technique using small separate dots associated with Seurat?",
+    "correctIndex": 3,
+    "options": [
+      "Impressionism",
+      "Cubism",
+      "Surrealism",
+      "Pointillism"
+    ],
+    "explanation": "Pointillism matches the clue “the technique using small separate dots associated with Seurat”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-7-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “Pointillism” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "the technique using small separate dots associated with Seurat",
+      "the movement associated with Monet and attention to changing light",
+      "the movement associated with Picasso and Braque showing subjects from multiple viewpoints",
+      "the movement known for dreamlike combinations and associated with Dalí"
+    ],
+    "explanation": "Pointillism matches the clue “the technique using small separate dots associated with Seurat”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-7-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “the technique using small separate dots associated with Seurat” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "Impressionism — the movement associated with Picasso and Braque showing subjects from multiple viewpoints",
+      "Pointillism — the technique using small separate dots associated with Seurat",
+      "Cubism — the movement known for dreamlike combinations and associated with Dalí",
+      "Surrealism — the movement associated with Monet and attention to changing light"
+    ],
+    "explanation": "Pointillism matches the clue “the technique using small separate dots associated with Seurat”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-8-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the movement known for dreamlike combinations and associated with Dalí?",
+    "correctIndex": 0,
+    "options": [
+      "Surrealism",
+      "Impressionism",
+      "Cubism",
+      "Pointillism"
+    ],
+    "explanation": "Surrealism matches the clue “the movement known for dreamlike combinations and associated with Dalí”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-8-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “Surrealism” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "the movement associated with Monet and attention to changing light",
+      "the movement known for dreamlike combinations and associated with Dalí",
+      "the movement associated with Picasso and Braque showing subjects from multiple viewpoints",
+      "the technique using small separate dots associated with Seurat"
+    ],
+    "explanation": "Surrealism matches the clue “the movement known for dreamlike combinations and associated with Dalí”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-8-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “the movement known for dreamlike combinations and associated with Dalí” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "Impressionism — the movement associated with Picasso and Braque showing subjects from multiple viewpoints",
+      "Cubism — the technique using small separate dots associated with Seurat",
+      "Surrealism — the movement known for dreamlike combinations and associated with Dalí",
+      "Pointillism — the movement associated with Monet and attention to changing light"
+    ],
+    "explanation": "Surrealism matches the clue “the movement known for dreamlike combinations and associated with Dalí”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-9-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the movement drawing on popular culture and images such as comic strips and packaging?",
+    "correctIndex": 1,
+    "options": [
+      "Impressionism",
+      "Pop Art",
+      "Cubism",
+      "Pointillism"
+    ],
+    "explanation": "Pop Art matches the clue “the movement drawing on popular culture and images such as comic strips and packaging”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-9-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “Pop Art” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "the movement associated with Monet and attention to changing light",
+      "the movement associated with Picasso and Braque showing subjects from multiple viewpoints",
+      "the movement drawing on popular culture and images such as comic strips and packaging",
+      "the technique using small separate dots associated with Seurat"
+    ],
+    "explanation": "Pop Art matches the clue “the movement drawing on popular culture and images such as comic strips and packaging”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-9-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “the movement drawing on popular culture and images such as comic strips and packaging” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "Impressionism — the movement associated with Picasso and Braque showing subjects from multiple viewpoints",
+      "Cubism — the technique using small separate dots associated with Seurat",
+      "Pointillism — the movement associated with Monet and attention to changing light",
+      "Pop Art — the movement drawing on popular culture and images such as comic strips and packaging"
+    ],
+    "explanation": "Pop Art matches the clue “the movement drawing on popular culture and images such as comic strips and packaging”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-10-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a gradual increase in loudness?",
+    "correctIndex": 2,
+    "options": [
+      "decrescendo",
+      "staccato",
+      "crescendo",
+      "legato"
+    ],
+    "explanation": "Crescendo matches the clue “a gradual increase in loudness”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-10-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “crescendo” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a gradual decrease in loudness",
+      "a way of playing notes short and separate",
+      "a way of playing notes smoothly connected",
+      "a gradual increase in loudness"
+    ],
+    "explanation": "Crescendo matches the clue “a gradual increase in loudness”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-10-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “a gradual increase in loudness” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "crescendo — a gradual increase in loudness",
+      "decrescendo — a way of playing notes short and separate",
+      "staccato — a way of playing notes smoothly connected",
+      "legato — a gradual decrease in loudness"
+    ],
+    "explanation": "Crescendo matches the clue “a gradual increase in loudness”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-11-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a gradual decrease in loudness?",
+    "correctIndex": 3,
+    "options": [
+      "crescendo",
+      "staccato",
+      "legato",
+      "decrescendo"
+    ],
+    "explanation": "Decrescendo matches the clue “a gradual decrease in loudness”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-11-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “decrescendo” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "a gradual decrease in loudness",
+      "a gradual increase in loudness",
+      "a way of playing notes short and separate",
+      "a way of playing notes smoothly connected"
+    ],
+    "explanation": "Decrescendo matches the clue “a gradual decrease in loudness”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-11-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “a gradual decrease in loudness” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "crescendo — a way of playing notes short and separate",
+      "decrescendo — a gradual decrease in loudness",
+      "staccato — a way of playing notes smoothly connected",
+      "legato — a gradual increase in loudness"
+    ],
+    "explanation": "Decrescendo matches the clue “a gradual decrease in loudness”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-12-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a way of playing notes short and separate?",
+    "correctIndex": 0,
+    "options": [
+      "staccato",
+      "crescendo",
+      "decrescendo",
+      "legato"
+    ],
+    "explanation": "Staccato matches the clue “a way of playing notes short and separate”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-12-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “staccato” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a gradual increase in loudness",
+      "a way of playing notes short and separate",
+      "a gradual decrease in loudness",
+      "a way of playing notes smoothly connected"
+    ],
+    "explanation": "Staccato matches the clue “a way of playing notes short and separate”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-12-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “a way of playing notes short and separate” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "crescendo — a gradual decrease in loudness",
+      "decrescendo — a way of playing notes smoothly connected",
+      "staccato — a way of playing notes short and separate",
+      "legato — a gradual increase in loudness"
+    ],
+    "explanation": "Staccato matches the clue “a way of playing notes short and separate”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-13-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a way of playing notes smoothly connected?",
+    "correctIndex": 1,
+    "options": [
+      "crescendo",
+      "legato",
+      "decrescendo",
+      "staccato"
+    ],
+    "explanation": "Legato matches the clue “a way of playing notes smoothly connected”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-13-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “legato” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a gradual increase in loudness",
+      "a gradual decrease in loudness",
+      "a way of playing notes smoothly connected",
+      "a way of playing notes short and separate"
+    ],
+    "explanation": "Legato matches the clue “a way of playing notes smoothly connected”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-13-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “a way of playing notes smoothly connected” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "crescendo — a gradual decrease in loudness",
+      "decrescendo — a way of playing notes short and separate",
+      "staccato — a gradual increase in loudness",
+      "legato — a way of playing notes smoothly connected"
+    ],
+    "explanation": "Legato matches the clue “a way of playing notes smoothly connected”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-5-14-term",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a recurring line or group of lines in music or poetry?",
+    "correctIndex": 2,
+    "options": [
+      "crescendo",
+      "decrescendo",
+      "refrain",
+      "staccato"
+    ],
+    "explanation": "Refrain matches the clue “a recurring line or group of lines in music or poetry”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-5-14-clue",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "Which statement correctly explains “refrain” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a gradual increase in loudness",
+      "a gradual decrease in loudness",
+      "a way of playing notes short and separate",
+      "a recurring line or group of lines in music or poetry"
+    ],
+    "explanation": "Refrain matches the clue “a recurring line or group of lines in music or poetry”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-5-14-pair",
+    "grade": 5,
+    "subject": "Art",
+    "prompt": "You wrote “a recurring line or group of lines in music or poetry” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "refrain — a recurring line or group of lines in music or poetry",
+      "crescendo — a gradual decrease in loudness",
+      "decrescendo — a way of playing notes short and separate",
+      "staccato — a gradual increase in loudness"
+    ],
+    "explanation": "Refrain matches the clue “a recurring line or group of lines in music or poetry”.",
+    "difficulty": "hard"
+  }
+]

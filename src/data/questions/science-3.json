@@ -1,0 +1,677 @@
+[
+  {
+    "id": "science-3-0-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a push or pull?",
+    "correctIndex": 0,
+    "options": [
+      "force",
+      "gravity",
+      "friction",
+      "magnetism"
+    ],
+    "explanation": "Force matches the clue “a push or pull”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-0-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “force” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "the attraction that pulls objects towards Earth",
+      "a push or pull",
+      "a force that resists sliding between surfaces",
+      "the attraction or repulsion associated with magnets"
+    ],
+    "explanation": "Force matches the clue “a push or pull”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-0-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “a push or pull” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "gravity — a force that resists sliding between surfaces",
+      "friction — the attraction or repulsion associated with magnets",
+      "force — a push or pull",
+      "magnetism — the attraction that pulls objects towards Earth"
+    ],
+    "explanation": "Force matches the clue “a push or pull”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-1-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the attraction that pulls objects towards Earth?",
+    "correctIndex": 1,
+    "options": [
+      "force",
+      "gravity",
+      "friction",
+      "magnetism"
+    ],
+    "explanation": "Gravity matches the clue “the attraction that pulls objects towards Earth”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-1-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “gravity” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "a push or pull",
+      "a force that resists sliding between surfaces",
+      "the attraction that pulls objects towards Earth",
+      "the attraction or repulsion associated with magnets"
+    ],
+    "explanation": "Gravity matches the clue “the attraction that pulls objects towards Earth”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-1-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “the attraction that pulls objects towards Earth” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "force — a force that resists sliding between surfaces",
+      "friction — the attraction or repulsion associated with magnets",
+      "magnetism — a push or pull",
+      "gravity — the attraction that pulls objects towards Earth"
+    ],
+    "explanation": "Gravity matches the clue “the attraction that pulls objects towards Earth”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-2-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a force that resists sliding between surfaces?",
+    "correctIndex": 2,
+    "options": [
+      "force",
+      "gravity",
+      "friction",
+      "magnetism"
+    ],
+    "explanation": "Friction matches the clue “a force that resists sliding between surfaces”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-2-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “friction” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a push or pull",
+      "the attraction that pulls objects towards Earth",
+      "the attraction or repulsion associated with magnets",
+      "a force that resists sliding between surfaces"
+    ],
+    "explanation": "Friction matches the clue “a force that resists sliding between surfaces”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-2-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “a force that resists sliding between surfaces” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "friction — a force that resists sliding between surfaces",
+      "force — the attraction that pulls objects towards Earth",
+      "gravity — the attraction or repulsion associated with magnets",
+      "magnetism — a push or pull"
+    ],
+    "explanation": "Friction matches the clue “a force that resists sliding between surfaces”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-3-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the attraction or repulsion associated with magnets?",
+    "correctIndex": 3,
+    "options": [
+      "force",
+      "gravity",
+      "friction",
+      "magnetism"
+    ],
+    "explanation": "Magnetism matches the clue “the attraction or repulsion associated with magnets”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-3-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “magnetism” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "the attraction or repulsion associated with magnets",
+      "a push or pull",
+      "the attraction that pulls objects towards Earth",
+      "a force that resists sliding between surfaces"
+    ],
+    "explanation": "Magnetism matches the clue “the attraction or repulsion associated with magnets”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-3-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “the attraction or repulsion associated with magnets” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "force — the attraction that pulls objects towards Earth",
+      "magnetism — the attraction or repulsion associated with magnets",
+      "gravity — a force that resists sliding between surfaces",
+      "friction — a push or pull"
+    ],
+    "explanation": "Magnetism matches the clue “the attraction or repulsion associated with magnets”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-4-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a force from air opposing a moving object?",
+    "correctIndex": 0,
+    "options": [
+      "air resistance",
+      "force",
+      "gravity",
+      "friction"
+    ],
+    "explanation": "Air resistance matches the clue “a force from air opposing a moving object”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-4-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “air resistance” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "a push or pull",
+      "a force from air opposing a moving object",
+      "the attraction that pulls objects towards Earth",
+      "a force that resists sliding between surfaces"
+    ],
+    "explanation": "Air resistance matches the clue “a force from air opposing a moving object”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-4-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “a force from air opposing a moving object” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "force — the attraction that pulls objects towards Earth",
+      "gravity — a force that resists sliding between surfaces",
+      "air resistance — a force from air opposing a moving object",
+      "friction — a push or pull"
+    ],
+    "explanation": "Air resistance matches the clue “a force from air opposing a moving object”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-5-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a state of matter that usually keeps its own shape?",
+    "correctIndex": 1,
+    "options": [
+      "liquid",
+      "solid",
+      "gas",
+      "mixture"
+    ],
+    "explanation": "Solid matches the clue “a state of matter that usually keeps its own shape”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-5-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “solid” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "a state of matter that keeps its volume but takes its container's shape",
+      "a state of matter that spreads to fill its container",
+      "a state of matter that usually keeps its own shape",
+      "two or more substances combined without forming a new substance"
+    ],
+    "explanation": "Solid matches the clue “a state of matter that usually keeps its own shape”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-5-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “a state of matter that usually keeps its own shape” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "liquid — a state of matter that spreads to fill its container",
+      "gas — two or more substances combined without forming a new substance",
+      "mixture — a state of matter that keeps its volume but takes its container's shape",
+      "solid — a state of matter that usually keeps its own shape"
+    ],
+    "explanation": "Solid matches the clue “a state of matter that usually keeps its own shape”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-6-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a state of matter that keeps its volume but takes its container's shape?",
+    "correctIndex": 2,
+    "options": [
+      "solid",
+      "gas",
+      "liquid",
+      "mixture"
+    ],
+    "explanation": "Liquid matches the clue “a state of matter that keeps its volume but takes its container's shape”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-6-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “liquid” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a state of matter that usually keeps its own shape",
+      "a state of matter that spreads to fill its container",
+      "two or more substances combined without forming a new substance",
+      "a state of matter that keeps its volume but takes its container's shape"
+    ],
+    "explanation": "Liquid matches the clue “a state of matter that keeps its volume but takes its container's shape”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-6-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “a state of matter that keeps its volume but takes its container's shape” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "liquid — a state of matter that keeps its volume but takes its container's shape",
+      "solid — a state of matter that spreads to fill its container",
+      "gas — two or more substances combined without forming a new substance",
+      "mixture — a state of matter that usually keeps its own shape"
+    ],
+    "explanation": "Liquid matches the clue “a state of matter that keeps its volume but takes its container's shape”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-7-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a state of matter that spreads to fill its container?",
+    "correctIndex": 3,
+    "options": [
+      "solid",
+      "liquid",
+      "mixture",
+      "gas"
+    ],
+    "explanation": "Gas matches the clue “a state of matter that spreads to fill its container”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-7-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “gas” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "a state of matter that spreads to fill its container",
+      "a state of matter that usually keeps its own shape",
+      "a state of matter that keeps its volume but takes its container's shape",
+      "two or more substances combined without forming a new substance"
+    ],
+    "explanation": "Gas matches the clue “a state of matter that spreads to fill its container”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-7-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “a state of matter that spreads to fill its container” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "solid — a state of matter that keeps its volume but takes its container's shape",
+      "gas — a state of matter that spreads to fill its container",
+      "liquid — two or more substances combined without forming a new substance",
+      "mixture — a state of matter that usually keeps its own shape"
+    ],
+    "explanation": "Gas matches the clue “a state of matter that spreads to fill its container”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-8-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: two or more substances combined without forming a new substance?",
+    "correctIndex": 0,
+    "options": [
+      "mixture",
+      "solid",
+      "liquid",
+      "gas"
+    ],
+    "explanation": "Mixture matches the clue “two or more substances combined without forming a new substance”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-8-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “mixture” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "a state of matter that usually keeps its own shape",
+      "two or more substances combined without forming a new substance",
+      "a state of matter that keeps its volume but takes its container's shape",
+      "a state of matter that spreads to fill its container"
+    ],
+    "explanation": "Mixture matches the clue “two or more substances combined without forming a new substance”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-8-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “two or more substances combined without forming a new substance” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "solid — a state of matter that keeps its volume but takes its container's shape",
+      "liquid — a state of matter that spreads to fill its container",
+      "mixture — two or more substances combined without forming a new substance",
+      "gas — a state of matter that usually keeps its own shape"
+    ],
+    "explanation": "Mixture matches the clue “two or more substances combined without forming a new substance”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-9-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a mixture such as salt evenly dissolved in water?",
+    "correctIndex": 1,
+    "options": [
+      "solid",
+      "solution",
+      "liquid",
+      "gas"
+    ],
+    "explanation": "Solution matches the clue “a mixture such as salt evenly dissolved in water”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-9-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “solution” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "a state of matter that usually keeps its own shape",
+      "a state of matter that keeps its volume but takes its container's shape",
+      "a mixture such as salt evenly dissolved in water",
+      "a state of matter that spreads to fill its container"
+    ],
+    "explanation": "Solution matches the clue “a mixture such as salt evenly dissolved in water”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-9-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “a mixture such as salt evenly dissolved in water” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "solid — a state of matter that keeps its volume but takes its container's shape",
+      "liquid — a state of matter that spreads to fill its container",
+      "gas — a state of matter that usually keeps its own shape",
+      "solution — a mixture such as salt evenly dissolved in water"
+    ],
+    "explanation": "Solution matches the clue “a mixture such as salt evenly dissolved in water”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-10-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an organism such as a green plant that makes its own food?",
+    "correctIndex": 2,
+    "options": [
+      "consumer",
+      "decomposer",
+      "producer",
+      "food chain"
+    ],
+    "explanation": "Producer matches the clue “an organism such as a green plant that makes its own food”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-10-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “producer” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "an organism that gets energy by eating other organisms",
+      "an organism such as a fungus that breaks down dead matter",
+      "a model showing who eats whom in an order",
+      "an organism such as a green plant that makes its own food"
+    ],
+    "explanation": "Producer matches the clue “an organism such as a green plant that makes its own food”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-10-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “an organism such as a green plant that makes its own food” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "producer — an organism such as a green plant that makes its own food",
+      "consumer — an organism such as a fungus that breaks down dead matter",
+      "decomposer — a model showing who eats whom in an order",
+      "food chain — an organism that gets energy by eating other organisms"
+    ],
+    "explanation": "Producer matches the clue “an organism such as a green plant that makes its own food”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-11-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an organism that gets energy by eating other organisms?",
+    "correctIndex": 3,
+    "options": [
+      "producer",
+      "decomposer",
+      "food chain",
+      "consumer"
+    ],
+    "explanation": "Consumer matches the clue “an organism that gets energy by eating other organisms”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-11-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “consumer” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "an organism that gets energy by eating other organisms",
+      "an organism such as a green plant that makes its own food",
+      "an organism such as a fungus that breaks down dead matter",
+      "a model showing who eats whom in an order"
+    ],
+    "explanation": "Consumer matches the clue “an organism that gets energy by eating other organisms”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-11-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “an organism that gets energy by eating other organisms” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "producer — an organism such as a fungus that breaks down dead matter",
+      "consumer — an organism that gets energy by eating other organisms",
+      "decomposer — a model showing who eats whom in an order",
+      "food chain — an organism such as a green plant that makes its own food"
+    ],
+    "explanation": "Consumer matches the clue “an organism that gets energy by eating other organisms”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-12-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an organism such as a fungus that breaks down dead matter?",
+    "correctIndex": 0,
+    "options": [
+      "decomposer",
+      "producer",
+      "consumer",
+      "food chain"
+    ],
+    "explanation": "Decomposer matches the clue “an organism such as a fungus that breaks down dead matter”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-12-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “decomposer” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "an organism such as a green plant that makes its own food",
+      "an organism such as a fungus that breaks down dead matter",
+      "an organism that gets energy by eating other organisms",
+      "a model showing who eats whom in an order"
+    ],
+    "explanation": "Decomposer matches the clue “an organism such as a fungus that breaks down dead matter”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-12-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “an organism such as a fungus that breaks down dead matter” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "producer — an organism that gets energy by eating other organisms",
+      "consumer — a model showing who eats whom in an order",
+      "decomposer — an organism such as a fungus that breaks down dead matter",
+      "food chain — an organism such as a green plant that makes its own food"
+    ],
+    "explanation": "Decomposer matches the clue “an organism such as a fungus that breaks down dead matter”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-13-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a model showing who eats whom in an order?",
+    "correctIndex": 1,
+    "options": [
+      "producer",
+      "food chain",
+      "consumer",
+      "decomposer"
+    ],
+    "explanation": "Food chain matches the clue “a model showing who eats whom in an order”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-13-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “food chain” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "an organism such as a green plant that makes its own food",
+      "an organism that gets energy by eating other organisms",
+      "a model showing who eats whom in an order",
+      "an organism such as a fungus that breaks down dead matter"
+    ],
+    "explanation": "Food chain matches the clue “a model showing who eats whom in an order”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-13-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “a model showing who eats whom in an order” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "producer — an organism that gets energy by eating other organisms",
+      "consumer — an organism such as a fungus that breaks down dead matter",
+      "decomposer — an organism such as a green plant that makes its own food",
+      "food chain — a model showing who eats whom in an order"
+    ],
+    "explanation": "Food chain matches the clue “a model showing who eats whom in an order”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-3-14-term",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: living things and the non-living surroundings they interact with?",
+    "correctIndex": 2,
+    "options": [
+      "producer",
+      "consumer",
+      "ecosystem",
+      "decomposer"
+    ],
+    "explanation": "Ecosystem matches the clue “living things and the non-living surroundings they interact with”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-3-14-clue",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "Which glossary clue defines “ecosystem” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "an organism such as a green plant that makes its own food",
+      "an organism that gets energy by eating other organisms",
+      "an organism such as a fungus that breaks down dead matter",
+      "living things and the non-living surroundings they interact with"
+    ],
+    "explanation": "Ecosystem matches the clue “living things and the non-living surroundings they interact with”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-3-14-pair",
+    "grade": 3,
+    "subject": "Science",
+    "prompt": "You wrote “living things and the non-living surroundings they interact with” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "ecosystem — living things and the non-living surroundings they interact with",
+      "producer — an organism that gets energy by eating other organisms",
+      "consumer — an organism such as a fungus that breaks down dead matter",
+      "decomposer — an organism such as a green plant that makes its own food"
+    ],
+    "explanation": "Ecosystem matches the clue “living things and the non-living surroundings they interact with”.",
+    "difficulty": "hard"
+  }
+]

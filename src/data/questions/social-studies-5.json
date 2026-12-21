@@ -1,0 +1,677 @@
+[
+  {
+    "id": "social-studies-5-0-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a complex society with organised communities and shared systems?",
+    "correctIndex": 0,
+    "options": [
+      "civilisation",
+      "archaeology",
+      "inscription",
+      "chronology"
+    ],
+    "explanation": "Civilisation matches the clue “a complex society with organised communities and shared systems”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-0-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “civilisation” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "study of the past through objects and other physical remains",
+      "a complex society with organised communities and shared systems",
+      "words cut into or written on a surface",
+      "the arrangement of events in the order they happened"
+    ],
+    "explanation": "Civilisation matches the clue “a complex society with organised communities and shared systems”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-0-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a complex society with organised communities and shared systems” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "archaeology — words cut into or written on a surface",
+      "inscription — the arrangement of events in the order they happened",
+      "civilisation — a complex society with organised communities and shared systems",
+      "chronology — study of the past through objects and other physical remains"
+    ],
+    "explanation": "Civilisation matches the clue “a complex society with organised communities and shared systems”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-1-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: study of the past through objects and other physical remains?",
+    "correctIndex": 1,
+    "options": [
+      "civilisation",
+      "archaeology",
+      "inscription",
+      "chronology"
+    ],
+    "explanation": "Archaeology matches the clue “study of the past through objects and other physical remains”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-1-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “archaeology” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a complex society with organised communities and shared systems",
+      "words cut into or written on a surface",
+      "study of the past through objects and other physical remains",
+      "the arrangement of events in the order they happened"
+    ],
+    "explanation": "Archaeology matches the clue “study of the past through objects and other physical remains”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-1-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “study of the past through objects and other physical remains” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "civilisation — words cut into or written on a surface",
+      "inscription — the arrangement of events in the order they happened",
+      "chronology — a complex society with organised communities and shared systems",
+      "archaeology — study of the past through objects and other physical remains"
+    ],
+    "explanation": "Archaeology matches the clue “study of the past through objects and other physical remains”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-2-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: words cut into or written on a surface?",
+    "correctIndex": 2,
+    "options": [
+      "civilisation",
+      "archaeology",
+      "inscription",
+      "chronology"
+    ],
+    "explanation": "Inscription matches the clue “words cut into or written on a surface”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-2-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “inscription” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "a complex society with organised communities and shared systems",
+      "study of the past through objects and other physical remains",
+      "the arrangement of events in the order they happened",
+      "words cut into or written on a surface"
+    ],
+    "explanation": "Inscription matches the clue “words cut into or written on a surface”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-2-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “words cut into or written on a surface” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "inscription — words cut into or written on a surface",
+      "civilisation — study of the past through objects and other physical remains",
+      "archaeology — the arrangement of events in the order they happened",
+      "chronology — a complex society with organised communities and shared systems"
+    ],
+    "explanation": "Inscription matches the clue “words cut into or written on a surface”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-3-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the arrangement of events in the order they happened?",
+    "correctIndex": 3,
+    "options": [
+      "civilisation",
+      "archaeology",
+      "inscription",
+      "chronology"
+    ],
+    "explanation": "Chronology matches the clue “the arrangement of events in the order they happened”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-3-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “chronology” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "the arrangement of events in the order they happened",
+      "a complex society with organised communities and shared systems",
+      "study of the past through objects and other physical remains",
+      "words cut into or written on a surface"
+    ],
+    "explanation": "Chronology matches the clue “the arrangement of events in the order they happened”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-3-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the arrangement of events in the order they happened” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "civilisation — study of the past through objects and other physical remains",
+      "chronology — the arrangement of events in the order they happened",
+      "archaeology — words cut into or written on a surface",
+      "inscription — a complex society with organised communities and shared systems"
+    ],
+    "explanation": "Chronology matches the clue “the arrangement of events in the order they happened”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-4-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a period of one hundred years?",
+    "correctIndex": 0,
+    "options": [
+      "century",
+      "civilisation",
+      "archaeology",
+      "inscription"
+    ],
+    "explanation": "Century matches the clue “a period of one hundred years”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-4-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “century” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "a complex society with organised communities and shared systems",
+      "a period of one hundred years",
+      "study of the past through objects and other physical remains",
+      "words cut into or written on a surface"
+    ],
+    "explanation": "Century matches the clue “a period of one hundred years”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-4-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a period of one hundred years” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "civilisation — study of the past through objects and other physical remains",
+      "archaeology — words cut into or written on a surface",
+      "century — a period of one hundred years",
+      "inscription — a complex society with organised communities and shared systems"
+    ],
+    "explanation": "Century matches the clue “a period of one hundred years”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-5-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: land built by sediment where a river spreads near its mouth?",
+    "correctIndex": 1,
+    "options": [
+      "estuary",
+      "delta",
+      "tributary",
+      "watershed"
+    ],
+    "explanation": "Delta matches the clue “land built by sediment where a river spreads near its mouth”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-5-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “delta” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a tidal area where river water mixes with seawater",
+      "a smaller river or stream that flows into a larger one",
+      "land built by sediment where a river spreads near its mouth",
+      "the land area draining to a common body of water"
+    ],
+    "explanation": "Delta matches the clue “land built by sediment where a river spreads near its mouth”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-5-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “land built by sediment where a river spreads near its mouth” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "estuary — a smaller river or stream that flows into a larger one",
+      "tributary — the land area draining to a common body of water",
+      "watershed — a tidal area where river water mixes with seawater",
+      "delta — land built by sediment where a river spreads near its mouth"
+    ],
+    "explanation": "Delta matches the clue “land built by sediment where a river spreads near its mouth”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-6-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a tidal area where river water mixes with seawater?",
+    "correctIndex": 2,
+    "options": [
+      "delta",
+      "tributary",
+      "estuary",
+      "watershed"
+    ],
+    "explanation": "Estuary matches the clue “a tidal area where river water mixes with seawater”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-6-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “estuary” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "land built by sediment where a river spreads near its mouth",
+      "a smaller river or stream that flows into a larger one",
+      "the land area draining to a common body of water",
+      "a tidal area where river water mixes with seawater"
+    ],
+    "explanation": "Estuary matches the clue “a tidal area where river water mixes with seawater”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-6-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a tidal area where river water mixes with seawater” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "estuary — a tidal area where river water mixes with seawater",
+      "delta — a smaller river or stream that flows into a larger one",
+      "tributary — the land area draining to a common body of water",
+      "watershed — land built by sediment where a river spreads near its mouth"
+    ],
+    "explanation": "Estuary matches the clue “a tidal area where river water mixes with seawater”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-7-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a smaller river or stream that flows into a larger one?",
+    "correctIndex": 3,
+    "options": [
+      "delta",
+      "estuary",
+      "watershed",
+      "tributary"
+    ],
+    "explanation": "Tributary matches the clue “a smaller river or stream that flows into a larger one”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-7-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “tributary” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "a smaller river or stream that flows into a larger one",
+      "land built by sediment where a river spreads near its mouth",
+      "a tidal area where river water mixes with seawater",
+      "the land area draining to a common body of water"
+    ],
+    "explanation": "Tributary matches the clue “a smaller river or stream that flows into a larger one”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-7-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a smaller river or stream that flows into a larger one” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "delta — a tidal area where river water mixes with seawater",
+      "tributary — a smaller river or stream that flows into a larger one",
+      "estuary — the land area draining to a common body of water",
+      "watershed — land built by sediment where a river spreads near its mouth"
+    ],
+    "explanation": "Tributary matches the clue “a smaller river or stream that flows into a larger one”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-8-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the land area draining to a common body of water?",
+    "correctIndex": 0,
+    "options": [
+      "watershed",
+      "delta",
+      "estuary",
+      "tributary"
+    ],
+    "explanation": "Watershed matches the clue “the land area draining to a common body of water”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-8-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “watershed” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "land built by sediment where a river spreads near its mouth",
+      "the land area draining to a common body of water",
+      "a tidal area where river water mixes with seawater",
+      "a smaller river or stream that flows into a larger one"
+    ],
+    "explanation": "Watershed matches the clue “the land area draining to a common body of water”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-8-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the land area draining to a common body of water” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "delta — a tidal area where river water mixes with seawater",
+      "estuary — a smaller river or stream that flows into a larger one",
+      "watershed — the land area draining to a common body of water",
+      "tributary — land built by sediment where a river spreads near its mouth"
+    ],
+    "explanation": "Watershed matches the clue “the land area draining to a common body of water”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-9-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the movement of soil or rock by wind, water or ice?",
+    "correctIndex": 1,
+    "options": [
+      "delta",
+      "erosion",
+      "estuary",
+      "tributary"
+    ],
+    "explanation": "Erosion matches the clue “the movement of soil or rock by wind, water or ice”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-9-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “erosion” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "land built by sediment where a river spreads near its mouth",
+      "a tidal area where river water mixes with seawater",
+      "the movement of soil or rock by wind, water or ice",
+      "a smaller river or stream that flows into a larger one"
+    ],
+    "explanation": "Erosion matches the clue “the movement of soil or rock by wind, water or ice”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-9-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the movement of soil or rock by wind, water or ice” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "delta — a tidal area where river water mixes with seawater",
+      "estuary — a smaller river or stream that flows into a larger one",
+      "tributary — land built by sediment where a river spreads near its mouth",
+      "erosion — the movement of soil or rock by wind, water or ice"
+    ],
+    "explanation": "Erosion matches the clue “the movement of soil or rock by wind, water or ice”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-10-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the number of people per unit of area?",
+    "correctIndex": 2,
+    "options": [
+      "migration",
+      "urban",
+      "population density",
+      "rural"
+    ],
+    "explanation": "Population density matches the clue “the number of people per unit of area”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-10-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “population density” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "movement of people from one place to live in another",
+      "describing a city or built-up area",
+      "describing the countryside",
+      "the number of people per unit of area"
+    ],
+    "explanation": "Population density matches the clue “the number of people per unit of area”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-10-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the number of people per unit of area” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "population density — the number of people per unit of area",
+      "migration — describing a city or built-up area",
+      "urban — describing the countryside",
+      "rural — movement of people from one place to live in another"
+    ],
+    "explanation": "Population density matches the clue “the number of people per unit of area”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-11-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: movement of people from one place to live in another?",
+    "correctIndex": 3,
+    "options": [
+      "population density",
+      "urban",
+      "rural",
+      "migration"
+    ],
+    "explanation": "Migration matches the clue “movement of people from one place to live in another”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-11-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “migration” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "movement of people from one place to live in another",
+      "the number of people per unit of area",
+      "describing a city or built-up area",
+      "describing the countryside"
+    ],
+    "explanation": "Migration matches the clue “movement of people from one place to live in another”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-11-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “movement of people from one place to live in another” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "population density — describing a city or built-up area",
+      "migration — movement of people from one place to live in another",
+      "urban — describing the countryside",
+      "rural — the number of people per unit of area"
+    ],
+    "explanation": "Migration matches the clue “movement of people from one place to live in another”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-12-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: describing a city or built-up area?",
+    "correctIndex": 0,
+    "options": [
+      "urban",
+      "population density",
+      "migration",
+      "rural"
+    ],
+    "explanation": "Urban matches the clue “describing a city or built-up area”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-12-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “urban” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "the number of people per unit of area",
+      "describing a city or built-up area",
+      "movement of people from one place to live in another",
+      "describing the countryside"
+    ],
+    "explanation": "Urban matches the clue “describing a city or built-up area”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-12-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “describing a city or built-up area” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "population density — movement of people from one place to live in another",
+      "migration — describing the countryside",
+      "urban — describing a city or built-up area",
+      "rural — the number of people per unit of area"
+    ],
+    "explanation": "Urban matches the clue “describing a city or built-up area”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-13-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: describing the countryside?",
+    "correctIndex": 1,
+    "options": [
+      "population density",
+      "rural",
+      "migration",
+      "urban"
+    ],
+    "explanation": "Rural matches the clue “describing the countryside”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-13-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “rural” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "the number of people per unit of area",
+      "movement of people from one place to live in another",
+      "describing the countryside",
+      "describing a city or built-up area"
+    ],
+    "explanation": "Rural matches the clue “describing the countryside”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-13-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “describing the countryside” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "population density — movement of people from one place to live in another",
+      "migration — describing a city or built-up area",
+      "urban — the number of people per unit of area",
+      "rural — describing the countryside"
+    ],
+    "explanation": "Rural matches the clue “describing the countryside”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-5-14-term",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: using or able to use several languages?",
+    "correctIndex": 2,
+    "options": [
+      "population density",
+      "migration",
+      "multilingual",
+      "urban"
+    ],
+    "explanation": "Multilingual matches the clue “using or able to use several languages”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-5-14-clue",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "Which statement correctly explains “multilingual” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "the number of people per unit of area",
+      "movement of people from one place to live in another",
+      "describing a city or built-up area",
+      "using or able to use several languages"
+    ],
+    "explanation": "Multilingual matches the clue “using or able to use several languages”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-5-14-pair",
+    "grade": 5,
+    "subject": "Social Studies",
+    "prompt": "You wrote “using or able to use several languages” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "multilingual — using or able to use several languages",
+      "population density — movement of people from one place to live in another",
+      "migration — describing a city or built-up area",
+      "urban — the number of people per unit of area"
+    ],
+    "explanation": "Multilingual matches the clue “using or able to use several languages”.",
+    "difficulty": "hard"
+  }
+]

@@ -1,0 +1,677 @@
+[
+  {
+    "id": "language-4-0-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a synonym for fast?",
+    "correctIndex": 0,
+    "options": [
+      "rapid",
+      "fragile",
+      "enormous",
+      "silent"
+    ],
+    "explanation": "Rapid matches the clue “a synonym for fast”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-0-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “rapid” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a synonym for easily broken",
+      "a synonym for fast",
+      "a synonym for very large",
+      "a synonym for making no sound"
+    ],
+    "explanation": "Rapid matches the clue “a synonym for fast”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-0-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “a synonym for fast” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "fragile — a synonym for very large",
+      "enormous — a synonym for making no sound",
+      "rapid — a synonym for fast",
+      "silent — a synonym for easily broken"
+    ],
+    "explanation": "Rapid matches the clue “a synonym for fast”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-1-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a synonym for easily broken?",
+    "correctIndex": 1,
+    "options": [
+      "rapid",
+      "fragile",
+      "enormous",
+      "silent"
+    ],
+    "explanation": "Fragile matches the clue “a synonym for easily broken”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-1-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “fragile” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "a synonym for fast",
+      "a synonym for very large",
+      "a synonym for easily broken",
+      "a synonym for making no sound"
+    ],
+    "explanation": "Fragile matches the clue “a synonym for easily broken”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-1-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “a synonym for easily broken” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "rapid — a synonym for very large",
+      "enormous — a synonym for making no sound",
+      "silent — a synonym for fast",
+      "fragile — a synonym for easily broken"
+    ],
+    "explanation": "Fragile matches the clue “a synonym for easily broken”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-2-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a synonym for very large?",
+    "correctIndex": 2,
+    "options": [
+      "rapid",
+      "fragile",
+      "enormous",
+      "silent"
+    ],
+    "explanation": "Enormous matches the clue “a synonym for very large”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-2-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “enormous” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "a synonym for fast",
+      "a synonym for easily broken",
+      "a synonym for making no sound",
+      "a synonym for very large"
+    ],
+    "explanation": "Enormous matches the clue “a synonym for very large”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-2-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “a synonym for very large” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "enormous — a synonym for very large",
+      "rapid — a synonym for easily broken",
+      "fragile — a synonym for making no sound",
+      "silent — a synonym for fast"
+    ],
+    "explanation": "Enormous matches the clue “a synonym for very large”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-3-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a synonym for making no sound?",
+    "correctIndex": 3,
+    "options": [
+      "rapid",
+      "fragile",
+      "enormous",
+      "silent"
+    ],
+    "explanation": "Silent matches the clue “a synonym for making no sound”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-3-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “silent” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "a synonym for making no sound",
+      "a synonym for fast",
+      "a synonym for easily broken",
+      "a synonym for very large"
+    ],
+    "explanation": "Silent matches the clue “a synonym for making no sound”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-3-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “a synonym for making no sound” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "rapid — a synonym for easily broken",
+      "silent — a synonym for making no sound",
+      "fragile — a synonym for very large",
+      "enormous — a synonym for fast"
+    ],
+    "explanation": "Silent matches the clue “a synonym for making no sound”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-4-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a synonym for short in time?",
+    "correctIndex": 0,
+    "options": [
+      "brief",
+      "rapid",
+      "fragile",
+      "enormous"
+    ],
+    "explanation": "Brief matches the clue “a synonym for short in time”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-4-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “brief” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a synonym for fast",
+      "a synonym for short in time",
+      "a synonym for easily broken",
+      "a synonym for very large"
+    ],
+    "explanation": "Brief matches the clue “a synonym for short in time”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-4-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “a synonym for short in time” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "rapid — a synonym for easily broken",
+      "fragile — a synonym for very large",
+      "brief — a synonym for short in time",
+      "enormous — a synonym for fast"
+    ],
+    "explanation": "Brief matches the clue “a synonym for short in time”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-5-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the comparison used in “The lake shone like glass”?",
+    "correctIndex": 1,
+    "options": [
+      "alliteration",
+      "simile",
+      "personification",
+      "metaphor"
+    ],
+    "explanation": "Simile matches the clue “the comparison used in “The lake shone like glass””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-5-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “simile” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the repeated starting sounds in “silver sails slid”",
+      "the device in “the trees whispered” when trees are given a human action",
+      "the comparison used in “The lake shone like glass”",
+      "the comparison in “the classroom was a zoo”"
+    ],
+    "explanation": "Simile matches the clue “the comparison used in “The lake shone like glass””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-5-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “the comparison used in “The lake shone like glass”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "alliteration — the device in “the trees whispered” when trees are given a human action",
+      "personification — the comparison in “the classroom was a zoo”",
+      "metaphor — the repeated starting sounds in “silver sails slid”",
+      "simile — the comparison used in “The lake shone like glass”"
+    ],
+    "explanation": "Simile matches the clue “the comparison used in “The lake shone like glass””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-6-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the repeated starting sounds in “silver sails slid”?",
+    "correctIndex": 2,
+    "options": [
+      "simile",
+      "personification",
+      "alliteration",
+      "metaphor"
+    ],
+    "explanation": "Alliteration matches the clue “the repeated starting sounds in “silver sails slid””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-6-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “alliteration” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the comparison used in “The lake shone like glass”",
+      "the device in “the trees whispered” when trees are given a human action",
+      "the comparison in “the classroom was a zoo”",
+      "the repeated starting sounds in “silver sails slid”"
+    ],
+    "explanation": "Alliteration matches the clue “the repeated starting sounds in “silver sails slid””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-6-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “the repeated starting sounds in “silver sails slid”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "alliteration — the repeated starting sounds in “silver sails slid”",
+      "simile — the device in “the trees whispered” when trees are given a human action",
+      "personification — the comparison in “the classroom was a zoo”",
+      "metaphor — the comparison used in “The lake shone like glass”"
+    ],
+    "explanation": "Alliteration matches the clue “the repeated starting sounds in “silver sails slid””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-7-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the device in “the trees whispered” when trees are given a human action?",
+    "correctIndex": 3,
+    "options": [
+      "simile",
+      "alliteration",
+      "metaphor",
+      "personification"
+    ],
+    "explanation": "Personification matches the clue “the device in “the trees whispered” when trees are given a human action”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-7-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “personification” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the device in “the trees whispered” when trees are given a human action",
+      "the comparison used in “The lake shone like glass”",
+      "the repeated starting sounds in “silver sails slid”",
+      "the comparison in “the classroom was a zoo”"
+    ],
+    "explanation": "Personification matches the clue “the device in “the trees whispered” when trees are given a human action”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-7-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “the device in “the trees whispered” when trees are given a human action” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "simile — the repeated starting sounds in “silver sails slid”",
+      "personification — the device in “the trees whispered” when trees are given a human action",
+      "alliteration — the comparison in “the classroom was a zoo”",
+      "metaphor — the comparison used in “The lake shone like glass”"
+    ],
+    "explanation": "Personification matches the clue “the device in “the trees whispered” when trees are given a human action”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-8-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the comparison in “the classroom was a zoo”?",
+    "correctIndex": 0,
+    "options": [
+      "metaphor",
+      "simile",
+      "alliteration",
+      "personification"
+    ],
+    "explanation": "Metaphor matches the clue “the comparison in “the classroom was a zoo””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-8-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “metaphor” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the comparison used in “The lake shone like glass”",
+      "the comparison in “the classroom was a zoo”",
+      "the repeated starting sounds in “silver sails slid”",
+      "the device in “the trees whispered” when trees are given a human action"
+    ],
+    "explanation": "Metaphor matches the clue “the comparison in “the classroom was a zoo””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-8-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “the comparison in “the classroom was a zoo”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "simile — the repeated starting sounds in “silver sails slid”",
+      "alliteration — the device in “the trees whispered” when trees are given a human action",
+      "metaphor — the comparison in “the classroom was a zoo”",
+      "personification — the comparison used in “The lake shone like glass”"
+    ],
+    "explanation": "Metaphor matches the clue “the comparison in “the classroom was a zoo””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-9-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the shared final sounds in “light” and “night”?",
+    "correctIndex": 1,
+    "options": [
+      "simile",
+      "rhyme",
+      "alliteration",
+      "personification"
+    ],
+    "explanation": "Rhyme matches the clue “the shared final sounds in “light” and “night””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-9-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “rhyme” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the comparison used in “The lake shone like glass”",
+      "the repeated starting sounds in “silver sails slid”",
+      "the shared final sounds in “light” and “night”",
+      "the device in “the trees whispered” when trees are given a human action"
+    ],
+    "explanation": "Rhyme matches the clue “the shared final sounds in “light” and “night””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-9-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “the shared final sounds in “light” and “night”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "simile — the repeated starting sounds in “silver sails slid”",
+      "alliteration — the device in “the trees whispered” when trees are given a human action",
+      "personification — the comparison used in “The lake shone like glass”",
+      "rhyme — the shared final sounds in “light” and “night”"
+    ],
+    "explanation": "Rhyme matches the clue “the shared final sounds in “light” and “night””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-10-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”?",
+    "correctIndex": 2,
+    "options": [
+      "sequence",
+      "setting",
+      "cause",
+      "dialogue"
+    ],
+    "explanation": "Cause matches the clue “what “It froze overnight” gives for the ice in “It froze overnight, so there was ice””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-10-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “cause” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the order of steps in a recipe",
+      "where and when a story happens",
+      "the words characters say to one another",
+      "what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”"
+    ],
+    "explanation": "Cause matches the clue “what “It froze overnight” gives for the ice in “It froze overnight, so there was ice””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-10-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "cause — what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”",
+      "sequence — where and when a story happens",
+      "setting — the words characters say to one another",
+      "dialogue — the order of steps in a recipe"
+    ],
+    "explanation": "Cause matches the clue “what “It froze overnight” gives for the ice in “It froze overnight, so there was ice””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-11-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the order of steps in a recipe?",
+    "correctIndex": 3,
+    "options": [
+      "cause",
+      "setting",
+      "dialogue",
+      "sequence"
+    ],
+    "explanation": "Sequence matches the clue “the order of steps in a recipe”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-11-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “sequence” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the order of steps in a recipe",
+      "what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”",
+      "where and when a story happens",
+      "the words characters say to one another"
+    ],
+    "explanation": "Sequence matches the clue “the order of steps in a recipe”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-11-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “the order of steps in a recipe” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "cause — where and when a story happens",
+      "sequence — the order of steps in a recipe",
+      "setting — the words characters say to one another",
+      "dialogue — what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”"
+    ],
+    "explanation": "Sequence matches the clue “the order of steps in a recipe”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-12-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: where and when a story happens?",
+    "correctIndex": 0,
+    "options": [
+      "setting",
+      "cause",
+      "sequence",
+      "dialogue"
+    ],
+    "explanation": "Setting matches the clue “where and when a story happens”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-12-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “setting” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”",
+      "where and when a story happens",
+      "the order of steps in a recipe",
+      "the words characters say to one another"
+    ],
+    "explanation": "Setting matches the clue “where and when a story happens”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-12-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “where and when a story happens” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "cause — the order of steps in a recipe",
+      "sequence — the words characters say to one another",
+      "setting — where and when a story happens",
+      "dialogue — what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”"
+    ],
+    "explanation": "Setting matches the clue “where and when a story happens”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-13-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the words characters say to one another?",
+    "correctIndex": 1,
+    "options": [
+      "cause",
+      "dialogue",
+      "sequence",
+      "setting"
+    ],
+    "explanation": "Dialogue matches the clue “the words characters say to one another”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-13-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “dialogue” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”",
+      "the order of steps in a recipe",
+      "the words characters say to one another",
+      "where and when a story happens"
+    ],
+    "explanation": "Dialogue matches the clue “the words characters say to one another”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-13-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “the words characters say to one another” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "cause — the order of steps in a recipe",
+      "sequence — where and when a story happens",
+      "setting — what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”",
+      "dialogue — the words characters say to one another"
+    ],
+    "explanation": "Dialogue matches the clue “the words characters say to one another”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-4-14-term",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a short label or explanation next to a picture?",
+    "correctIndex": 2,
+    "options": [
+      "cause",
+      "sequence",
+      "caption",
+      "setting"
+    ],
+    "explanation": "Caption matches the clue “a short label or explanation next to a picture”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-4-14-clue",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "Which explanation matches “caption” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”",
+      "the order of steps in a recipe",
+      "where and when a story happens",
+      "a short label or explanation next to a picture"
+    ],
+    "explanation": "Caption matches the clue “a short label or explanation next to a picture”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-4-14-pair",
+    "grade": 4,
+    "subject": "Language",
+    "prompt": "You wrote “a short label or explanation next to a picture” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "caption — a short label or explanation next to a picture",
+      "cause — the order of steps in a recipe",
+      "sequence — where and when a story happens",
+      "setting — what “It froze overnight” gives for the ice in “It froze overnight, so there was ice”"
+    ],
+    "explanation": "Caption matches the clue “a short label or explanation next to a picture”.",
+    "difficulty": "hard"
+  }
+]

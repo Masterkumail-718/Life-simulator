@@ -1,0 +1,677 @@
+[
+  {
+    "id": "social-studies-3-0-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the largest ocean?",
+    "correctIndex": 0,
+    "options": [
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Arctic Ocean"
+    ],
+    "explanation": "Pacific Ocean matches the clue “the largest ocean”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-0-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “Pacific Ocean” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "the ocean between the Americas and Europe and Africa",
+      "the largest ocean",
+      "the ocean directly south of much of Asia",
+      "the ocean around the North Pole"
+    ],
+    "explanation": "Pacific Ocean matches the clue “the largest ocean”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-0-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the largest ocean” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "Atlantic Ocean — the ocean directly south of much of Asia",
+      "Indian Ocean — the ocean around the North Pole",
+      "Pacific Ocean — the largest ocean",
+      "Arctic Ocean — the ocean between the Americas and Europe and Africa"
+    ],
+    "explanation": "Pacific Ocean matches the clue “the largest ocean”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-1-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the ocean between the Americas and Europe and Africa?",
+    "correctIndex": 1,
+    "options": [
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Arctic Ocean"
+    ],
+    "explanation": "Atlantic Ocean matches the clue “the ocean between the Americas and Europe and Africa”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-1-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “Atlantic Ocean” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "the largest ocean",
+      "the ocean directly south of much of Asia",
+      "the ocean between the Americas and Europe and Africa",
+      "the ocean around the North Pole"
+    ],
+    "explanation": "Atlantic Ocean matches the clue “the ocean between the Americas and Europe and Africa”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-1-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the ocean between the Americas and Europe and Africa” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "Pacific Ocean — the ocean directly south of much of Asia",
+      "Indian Ocean — the ocean around the North Pole",
+      "Arctic Ocean — the largest ocean",
+      "Atlantic Ocean — the ocean between the Americas and Europe and Africa"
+    ],
+    "explanation": "Atlantic Ocean matches the clue “the ocean between the Americas and Europe and Africa”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-2-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the ocean directly south of much of Asia?",
+    "correctIndex": 2,
+    "options": [
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Arctic Ocean"
+    ],
+    "explanation": "Indian Ocean matches the clue “the ocean directly south of much of Asia”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-2-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “Indian Ocean” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "the largest ocean",
+      "the ocean between the Americas and Europe and Africa",
+      "the ocean around the North Pole",
+      "the ocean directly south of much of Asia"
+    ],
+    "explanation": "Indian Ocean matches the clue “the ocean directly south of much of Asia”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-2-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the ocean directly south of much of Asia” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "Indian Ocean — the ocean directly south of much of Asia",
+      "Pacific Ocean — the ocean between the Americas and Europe and Africa",
+      "Atlantic Ocean — the ocean around the North Pole",
+      "Arctic Ocean — the largest ocean"
+    ],
+    "explanation": "Indian Ocean matches the clue “the ocean directly south of much of Asia”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-3-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the ocean around the North Pole?",
+    "correctIndex": 3,
+    "options": [
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Arctic Ocean"
+    ],
+    "explanation": "Arctic Ocean matches the clue “the ocean around the North Pole”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-3-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “Arctic Ocean” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "the ocean around the North Pole",
+      "the largest ocean",
+      "the ocean between the Americas and Europe and Africa",
+      "the ocean directly south of much of Asia"
+    ],
+    "explanation": "Arctic Ocean matches the clue “the ocean around the North Pole”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-3-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the ocean around the North Pole” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "Pacific Ocean — the ocean between the Americas and Europe and Africa",
+      "Arctic Ocean — the ocean around the North Pole",
+      "Atlantic Ocean — the ocean directly south of much of Asia",
+      "Indian Ocean — the largest ocean"
+    ],
+    "explanation": "Arctic Ocean matches the clue “the ocean around the North Pole”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-4-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the ocean surrounding Antarctica?",
+    "correctIndex": 0,
+    "options": [
+      "Southern Ocean",
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Indian Ocean"
+    ],
+    "explanation": "Southern Ocean matches the clue “the ocean surrounding Antarctica”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-4-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “Southern Ocean” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "the largest ocean",
+      "the ocean surrounding Antarctica",
+      "the ocean between the Americas and Europe and Africa",
+      "the ocean directly south of much of Asia"
+    ],
+    "explanation": "Southern Ocean matches the clue “the ocean surrounding Antarctica”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-4-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the ocean surrounding Antarctica” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "Pacific Ocean — the ocean between the Americas and Europe and Africa",
+      "Atlantic Ocean — the ocean directly south of much of Asia",
+      "Southern Ocean — the ocean surrounding Antarctica",
+      "Indian Ocean — the largest ocean"
+    ],
+    "explanation": "Southern Ocean matches the clue “the ocean surrounding Antarctica”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-5-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: land completely surrounded by water?",
+    "correctIndex": 1,
+    "options": [
+      "peninsula",
+      "island",
+      "river",
+      "valley"
+    ],
+    "explanation": "Island matches the clue “land completely surrounded by water”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-5-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “island” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "land mostly surrounded by water but connected to a larger land area",
+      "a natural stream of water flowing across land",
+      "land completely surrounded by water",
+      "a low area between hills or mountains"
+    ],
+    "explanation": "Island matches the clue “land completely surrounded by water”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-5-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “land completely surrounded by water” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "peninsula — a natural stream of water flowing across land",
+      "river — a low area between hills or mountains",
+      "valley — land mostly surrounded by water but connected to a larger land area",
+      "island — land completely surrounded by water"
+    ],
+    "explanation": "Island matches the clue “land completely surrounded by water”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-6-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: land mostly surrounded by water but connected to a larger land area?",
+    "correctIndex": 2,
+    "options": [
+      "island",
+      "river",
+      "peninsula",
+      "valley"
+    ],
+    "explanation": "Peninsula matches the clue “land mostly surrounded by water but connected to a larger land area”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-6-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “peninsula” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "land completely surrounded by water",
+      "a natural stream of water flowing across land",
+      "a low area between hills or mountains",
+      "land mostly surrounded by water but connected to a larger land area"
+    ],
+    "explanation": "Peninsula matches the clue “land mostly surrounded by water but connected to a larger land area”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-6-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “land mostly surrounded by water but connected to a larger land area” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "peninsula — land mostly surrounded by water but connected to a larger land area",
+      "island — a natural stream of water flowing across land",
+      "river — a low area between hills or mountains",
+      "valley — land completely surrounded by water"
+    ],
+    "explanation": "Peninsula matches the clue “land mostly surrounded by water but connected to a larger land area”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-7-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a natural stream of water flowing across land?",
+    "correctIndex": 3,
+    "options": [
+      "island",
+      "peninsula",
+      "valley",
+      "river"
+    ],
+    "explanation": "River matches the clue “a natural stream of water flowing across land”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-7-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “river” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "a natural stream of water flowing across land",
+      "land completely surrounded by water",
+      "land mostly surrounded by water but connected to a larger land area",
+      "a low area between hills or mountains"
+    ],
+    "explanation": "River matches the clue “a natural stream of water flowing across land”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-7-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a natural stream of water flowing across land” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "island — land mostly surrounded by water but connected to a larger land area",
+      "river — a natural stream of water flowing across land",
+      "peninsula — a low area between hills or mountains",
+      "valley — land completely surrounded by water"
+    ],
+    "explanation": "River matches the clue “a natural stream of water flowing across land”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-8-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a low area between hills or mountains?",
+    "correctIndex": 0,
+    "options": [
+      "valley",
+      "island",
+      "peninsula",
+      "river"
+    ],
+    "explanation": "Valley matches the clue “a low area between hills or mountains”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-8-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “valley” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "land completely surrounded by water",
+      "a low area between hills or mountains",
+      "land mostly surrounded by water but connected to a larger land area",
+      "a natural stream of water flowing across land"
+    ],
+    "explanation": "Valley matches the clue “a low area between hills or mountains”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-8-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a low area between hills or mountains” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "island — land mostly surrounded by water but connected to a larger land area",
+      "peninsula — a natural stream of water flowing across land",
+      "valley — a low area between hills or mountains",
+      "river — land completely surrounded by water"
+    ],
+    "explanation": "Valley matches the clue “a low area between hills or mountains”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-9-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a broad area of mostly flat land?",
+    "correctIndex": 1,
+    "options": [
+      "island",
+      "plain",
+      "peninsula",
+      "river"
+    ],
+    "explanation": "Plain matches the clue “a broad area of mostly flat land”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-9-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “plain” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "land completely surrounded by water",
+      "land mostly surrounded by water but connected to a larger land area",
+      "a broad area of mostly flat land",
+      "a natural stream of water flowing across land"
+    ],
+    "explanation": "Plain matches the clue “a broad area of mostly flat land”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-9-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a broad area of mostly flat land” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "island — land mostly surrounded by water but connected to a larger land area",
+      "peninsula — a natural stream of water flowing across land",
+      "river — land completely surrounded by water",
+      "plain — a broad area of mostly flat land"
+    ],
+    "explanation": "Plain matches the clue “a broad area of mostly flat land”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-10-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a source made by someone who directly witnessed an event?",
+    "correctIndex": 2,
+    "options": [
+      "artefact",
+      "museum",
+      "primary source",
+      "archive"
+    ],
+    "explanation": "Primary source matches the clue “a source made by someone who directly witnessed an event”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-10-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “primary source” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "an object made or used by people in the past",
+      "a place that preserves and displays objects or artworks",
+      "a collection of records kept for future use",
+      "a source made by someone who directly witnessed an event"
+    ],
+    "explanation": "Primary source matches the clue “a source made by someone who directly witnessed an event”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-10-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a source made by someone who directly witnessed an event” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "primary source — a source made by someone who directly witnessed an event",
+      "artefact — a place that preserves and displays objects or artworks",
+      "museum — a collection of records kept for future use",
+      "archive — an object made or used by people in the past"
+    ],
+    "explanation": "Primary source matches the clue “a source made by someone who directly witnessed an event”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-11-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: an object made or used by people in the past?",
+    "correctIndex": 3,
+    "options": [
+      "primary source",
+      "museum",
+      "archive",
+      "artefact"
+    ],
+    "explanation": "Artefact matches the clue “an object made or used by people in the past”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-11-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “artefact” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "an object made or used by people in the past",
+      "a source made by someone who directly witnessed an event",
+      "a place that preserves and displays objects or artworks",
+      "a collection of records kept for future use"
+    ],
+    "explanation": "Artefact matches the clue “an object made or used by people in the past”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-11-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “an object made or used by people in the past” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "primary source — a place that preserves and displays objects or artworks",
+      "artefact — an object made or used by people in the past",
+      "museum — a collection of records kept for future use",
+      "archive — a source made by someone who directly witnessed an event"
+    ],
+    "explanation": "Artefact matches the clue “an object made or used by people in the past”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-12-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a place that preserves and displays objects or artworks?",
+    "correctIndex": 0,
+    "options": [
+      "museum",
+      "primary source",
+      "artefact",
+      "archive"
+    ],
+    "explanation": "Museum matches the clue “a place that preserves and displays objects or artworks”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-12-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “museum” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "a source made by someone who directly witnessed an event",
+      "a place that preserves and displays objects or artworks",
+      "an object made or used by people in the past",
+      "a collection of records kept for future use"
+    ],
+    "explanation": "Museum matches the clue “a place that preserves and displays objects or artworks”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-12-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a place that preserves and displays objects or artworks” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "primary source — an object made or used by people in the past",
+      "artefact — a collection of records kept for future use",
+      "museum — a place that preserves and displays objects or artworks",
+      "archive — a source made by someone who directly witnessed an event"
+    ],
+    "explanation": "Museum matches the clue “a place that preserves and displays objects or artworks”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-13-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a collection of records kept for future use?",
+    "correctIndex": 1,
+    "options": [
+      "primary source",
+      "archive",
+      "artefact",
+      "museum"
+    ],
+    "explanation": "Archive matches the clue “a collection of records kept for future use”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-13-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “archive” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a source made by someone who directly witnessed an event",
+      "an object made or used by people in the past",
+      "a collection of records kept for future use",
+      "a place that preserves and displays objects or artworks"
+    ],
+    "explanation": "Archive matches the clue “a collection of records kept for future use”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-13-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a collection of records kept for future use” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "primary source — an object made or used by people in the past",
+      "artefact — a place that preserves and displays objects or artworks",
+      "museum — a source made by someone who directly witnessed an event",
+      "archive — a collection of records kept for future use"
+    ],
+    "explanation": "Archive matches the clue “a collection of records kept for future use”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-3-14-term",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a recorded account told by someone about their experiences?",
+    "correctIndex": 2,
+    "options": [
+      "primary source",
+      "artefact",
+      "oral history",
+      "museum"
+    ],
+    "explanation": "Oral history matches the clue “a recorded account told by someone about their experiences”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-3-14-clue",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "Which glossary clue defines “oral history” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "a source made by someone who directly witnessed an event",
+      "an object made or used by people in the past",
+      "a place that preserves and displays objects or artworks",
+      "a recorded account told by someone about their experiences"
+    ],
+    "explanation": "Oral history matches the clue “a recorded account told by someone about their experiences”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-3-14-pair",
+    "grade": 3,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a recorded account told by someone about their experiences” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "oral history — a recorded account told by someone about their experiences",
+      "primary source — an object made or used by people in the past",
+      "artefact — a place that preserves and displays objects or artworks",
+      "museum — a source made by someone who directly witnessed an event"
+    ],
+    "explanation": "Oral history matches the clue “a recorded account told by someone about their experiences”.",
+    "difficulty": "hard"
+  }
+]

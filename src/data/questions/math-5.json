@@ -1,0 +1,737 @@
+[
+  {
+    "id": "math-5-multiply-0",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is 62 × 2?",
+    "options": [
+      "124",
+      "123",
+      "125",
+      "126"
+    ],
+    "correctIndex": 0,
+    "explanation": "2 groups of 62 contain 124.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-multiply-1",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is 63 × 3?",
+    "options": [
+      "188",
+      "190",
+      "191",
+      "189"
+    ],
+    "correctIndex": 3,
+    "explanation": "3 groups of 63 contain 189.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-multiply-2",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is 64 × 4?",
+    "options": [
+      "255",
+      "257",
+      "256",
+      "258"
+    ],
+    "correctIndex": 2,
+    "explanation": "4 groups of 64 contain 256.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-multiply-3",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is 65 × 5?",
+    "options": [
+      "324",
+      "325",
+      "326",
+      "327"
+    ],
+    "correctIndex": 1,
+    "explanation": "5 groups of 65 contain 325.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-multiply-4",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is 66 × 6?",
+    "options": [
+      "396",
+      "395",
+      "397",
+      "398"
+    ],
+    "correctIndex": 0,
+    "explanation": "6 groups of 66 contain 396.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-multiply-5",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is 67 × 7?",
+    "options": [
+      "468",
+      "470",
+      "471",
+      "469"
+    ],
+    "correctIndex": 3,
+    "explanation": "7 groups of 67 contain 469.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-multiply-6",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is 68 × 2?",
+    "options": [
+      "135",
+      "137",
+      "136",
+      "138"
+    ],
+    "correctIndex": 2,
+    "explanation": "2 groups of 68 contain 136.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-multiply-7",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is 69 × 3?",
+    "options": [
+      "206",
+      "207",
+      "208",
+      "209"
+    ],
+    "correctIndex": 1,
+    "explanation": "3 groups of 69 contain 207.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-divide-0",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "Share 124 counters equally among 2 people. How many does each get?",
+    "options": [
+      "61",
+      "62",
+      "63",
+      "64"
+    ],
+    "correctIndex": 1,
+    "explanation": "2 × 62 = 124.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-divide-1",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "Share 189 counters equally among 3 people. How many does each get?",
+    "options": [
+      "63",
+      "62",
+      "64",
+      "65"
+    ],
+    "correctIndex": 0,
+    "explanation": "3 × 63 = 189.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-divide-2",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "Share 256 counters equally among 4 people. How many does each get?",
+    "options": [
+      "63",
+      "65",
+      "66",
+      "64"
+    ],
+    "correctIndex": 3,
+    "explanation": "4 × 64 = 256.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-divide-3",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "Share 325 counters equally among 5 people. How many does each get?",
+    "options": [
+      "64",
+      "66",
+      "65",
+      "67"
+    ],
+    "correctIndex": 2,
+    "explanation": "5 × 65 = 325.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-divide-4",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "Share 396 counters equally among 6 people. How many does each get?",
+    "options": [
+      "65",
+      "66",
+      "67",
+      "68"
+    ],
+    "correctIndex": 1,
+    "explanation": "6 × 66 = 396.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-divide-5",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "Share 469 counters equally among 7 people. How many does each get?",
+    "options": [
+      "67",
+      "66",
+      "68",
+      "69"
+    ],
+    "correctIndex": 0,
+    "explanation": "7 × 67 = 469.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-divide-6",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "Share 136 counters equally among 2 people. How many does each get?",
+    "options": [
+      "67",
+      "69",
+      "70",
+      "68"
+    ],
+    "correctIndex": 3,
+    "explanation": "2 × 68 = 136.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-divide-7",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "Share 207 counters equally among 3 people. How many does each get?",
+    "options": [
+      "68",
+      "70",
+      "69",
+      "71"
+    ],
+    "correctIndex": 2,
+    "explanation": "3 × 69 = 207.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-5-fractionMix-0",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the numerator of 1/12 + 1/3 when written in twelfths?",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "7"
+    ],
+    "correctIndex": 2,
+    "explanation": "One third equals four twelfths.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-fractionMix-1",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the numerator of 2/12 + 1/3 when written in twelfths?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "correctIndex": 1,
+    "explanation": "One third equals four twelfths.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-fractionMix-2",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the numerator of 3/12 + 1/3 when written in twelfths?",
+    "options": [
+      "7",
+      "6",
+      "8",
+      "9"
+    ],
+    "correctIndex": 0,
+    "explanation": "One third equals four twelfths.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-fractionMix-3",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the numerator of 4/12 + 1/3 when written in twelfths?",
+    "options": [
+      "7",
+      "9",
+      "10",
+      "8"
+    ],
+    "correctIndex": 3,
+    "explanation": "One third equals four twelfths.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-fractionMix-4",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the numerator of 5/12 + 1/3 when written in twelfths?",
+    "options": [
+      "8",
+      "10",
+      "9",
+      "11"
+    ],
+    "correctIndex": 2,
+    "explanation": "One third equals four twelfths.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-fractionMix-5",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the numerator of 6/12 + 1/3 when written in twelfths?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "correctIndex": 1,
+    "explanation": "One third equals four twelfths.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-fractionMix-6",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the numerator of 7/12 + 1/3 when written in twelfths?",
+    "options": [
+      "11",
+      "10",
+      "12",
+      "13"
+    ],
+    "correctIndex": 0,
+    "explanation": "One third equals four twelfths.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-fractionMix-7",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the numerator of 8/12 + 1/3 when written in twelfths?",
+    "options": [
+      "11",
+      "13",
+      "14",
+      "12"
+    ],
+    "correctIndex": 3,
+    "explanation": "One third equals four twelfths.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-place-0",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 125?",
+    "options": [
+      "19",
+      "21",
+      "22",
+      "20"
+    ],
+    "correctIndex": 3,
+    "explanation": "2 tens are worth 20.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-place-1",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 235?",
+    "options": [
+      "29",
+      "31",
+      "30",
+      "32"
+    ],
+    "correctIndex": 2,
+    "explanation": "3 tens are worth 30.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-place-2",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 345?",
+    "options": [
+      "39",
+      "40",
+      "41",
+      "42"
+    ],
+    "correctIndex": 1,
+    "explanation": "4 tens are worth 40.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-place-3",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 455?",
+    "options": [
+      "50",
+      "49",
+      "51",
+      "52"
+    ],
+    "correctIndex": 0,
+    "explanation": "5 tens are worth 50.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-place-4",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 565?",
+    "options": [
+      "59",
+      "61",
+      "62",
+      "60"
+    ],
+    "correctIndex": 3,
+    "explanation": "6 tens are worth 60.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-place-5",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 675?",
+    "options": [
+      "69",
+      "71",
+      "70",
+      "72"
+    ],
+    "correctIndex": 2,
+    "explanation": "7 tens are worth 70.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-place-6",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 725?",
+    "options": [
+      "19",
+      "20",
+      "21",
+      "22"
+    ],
+    "correctIndex": 1,
+    "explanation": "2 tens are worth 20.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-place-7",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 835?",
+    "options": [
+      "30",
+      "29",
+      "31",
+      "32"
+    ],
+    "correctIndex": 0,
+    "explanation": "3 tens are worth 30.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-5-time-0",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "The clock shows 1:00. What hour will it show 5 hours later?",
+    "options": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "correctIndex": 0,
+    "explanation": "Counting forward 5 hours gives 6:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-time-1",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "The clock shows 2:00. What hour will it show 5 hours later?",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "Counting forward 5 hours gives 7:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-time-2",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "The clock shows 3:00. What hour will it show 5 hours later?",
+    "options": [
+      "7",
+      "9",
+      "8",
+      "10"
+    ],
+    "correctIndex": 2,
+    "explanation": "Counting forward 5 hours gives 8:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-time-3",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "The clock shows 4:00. What hour will it show 5 hours later?",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "correctIndex": 1,
+    "explanation": "Counting forward 5 hours gives 9:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-time-4",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "The clock shows 5:00. What hour will it show 5 hours later?",
+    "options": [
+      "10",
+      "9",
+      "11",
+      "12"
+    ],
+    "correctIndex": 0,
+    "explanation": "Counting forward 5 hours gives 10:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-time-5",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "The clock shows 6:00. What hour will it show 5 hours later?",
+    "options": [
+      "10",
+      "12",
+      "9",
+      "11"
+    ],
+    "correctIndex": 3,
+    "explanation": "Counting forward 5 hours gives 11:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-time-6",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "The clock shows 7:00. What hour will it show 5 hours later?",
+    "options": [
+      "11",
+      "10",
+      "12",
+      "9"
+    ],
+    "correctIndex": 2,
+    "explanation": "Counting forward 5 hours gives 12:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-time-7",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "The clock shows 8:00. What hour will it show 5 hours later?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "correctIndex": 1,
+    "explanation": "Counting forward 5 hours gives 1:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-area-0",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the area, in square centimetres, of a rectangle 62 cm by 2 cm?",
+    "options": [
+      "123",
+      "124",
+      "125",
+      "126"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multiply the length by the width.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-area-1",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the area, in square centimetres, of a rectangle 63 cm by 3 cm?",
+    "options": [
+      "189",
+      "188",
+      "190",
+      "191"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the length by the width.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-area-2",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the area, in square centimetres, of a rectangle 64 cm by 4 cm?",
+    "options": [
+      "255",
+      "257",
+      "258",
+      "256"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multiply the length by the width.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-area-3",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the area, in square centimetres, of a rectangle 65 cm by 5 cm?",
+    "options": [
+      "324",
+      "326",
+      "325",
+      "327"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiply the length by the width.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-area-4",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the area, in square centimetres, of a rectangle 66 cm by 6 cm?",
+    "options": [
+      "395",
+      "396",
+      "397",
+      "398"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multiply the length by the width.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-area-5",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the area, in square centimetres, of a rectangle 67 cm by 7 cm?",
+    "options": [
+      "469",
+      "468",
+      "470",
+      "471"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply the length by the width.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-area-6",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the area, in square centimetres, of a rectangle 68 cm by 2 cm?",
+    "options": [
+      "135",
+      "137",
+      "138",
+      "136"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multiply the length by the width.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-area-7",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "What is the area, in square centimetres, of a rectangle 69 cm by 3 cm?",
+    "options": [
+      "206",
+      "208",
+      "207",
+      "209"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiply the length by the width.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-5-hand",
+    "grade": 5,
+    "subject": "Math",
+    "prompt": "Which decimal equals three quarters?",
+    "options": [
+      "0.25",
+      "0.34",
+      "0.7",
+      "0.75"
+    ],
+    "correctIndex": 3,
+    "explanation": "Three divided by four is 0.75.",
+    "difficulty": "medium"
+  }
+]

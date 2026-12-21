@@ -1,0 +1,677 @@
+[
+  {
+    "id": "art-4-0-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a colour made lighter by adding white?",
+    "correctIndex": 0,
+    "options": [
+      "tint",
+      "shade",
+      "hue",
+      "value"
+    ],
+    "explanation": "Tint matches the clue “a colour made lighter by adding white”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-0-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “tint” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a colour made darker by adding black",
+      "a colour made lighter by adding white",
+      "the name or family of a colour such as blue",
+      "how light or dark a colour is"
+    ],
+    "explanation": "Tint matches the clue “a colour made lighter by adding white”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-0-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a colour made lighter by adding white” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "shade — the name or family of a colour such as blue",
+      "hue — how light or dark a colour is",
+      "tint — a colour made lighter by adding white",
+      "value — a colour made darker by adding black"
+    ],
+    "explanation": "Tint matches the clue “a colour made lighter by adding white”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-1-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a colour made darker by adding black?",
+    "correctIndex": 1,
+    "options": [
+      "tint",
+      "shade",
+      "hue",
+      "value"
+    ],
+    "explanation": "Shade matches the clue “a colour made darker by adding black”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-1-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “shade” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a colour made lighter by adding white",
+      "the name or family of a colour such as blue",
+      "a colour made darker by adding black",
+      "how light or dark a colour is"
+    ],
+    "explanation": "Shade matches the clue “a colour made darker by adding black”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-1-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a colour made darker by adding black” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "tint — the name or family of a colour such as blue",
+      "hue — how light or dark a colour is",
+      "value — a colour made lighter by adding white",
+      "shade — a colour made darker by adding black"
+    ],
+    "explanation": "Shade matches the clue “a colour made darker by adding black”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-2-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the name or family of a colour such as blue?",
+    "correctIndex": 2,
+    "options": [
+      "tint",
+      "shade",
+      "hue",
+      "value"
+    ],
+    "explanation": "Hue matches the clue “the name or family of a colour such as blue”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-2-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “hue” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a colour made lighter by adding white",
+      "a colour made darker by adding black",
+      "how light or dark a colour is",
+      "the name or family of a colour such as blue"
+    ],
+    "explanation": "Hue matches the clue “the name or family of a colour such as blue”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-2-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “the name or family of a colour such as blue” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "hue — the name or family of a colour such as blue",
+      "tint — a colour made darker by adding black",
+      "shade — how light or dark a colour is",
+      "value — a colour made lighter by adding white"
+    ],
+    "explanation": "Hue matches the clue “the name or family of a colour such as blue”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-3-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: how light or dark a colour is?",
+    "correctIndex": 3,
+    "options": [
+      "tint",
+      "shade",
+      "hue",
+      "value"
+    ],
+    "explanation": "Value matches the clue “how light or dark a colour is”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-3-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “value” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "how light or dark a colour is",
+      "a colour made lighter by adding white",
+      "a colour made darker by adding black",
+      "the name or family of a colour such as blue"
+    ],
+    "explanation": "Value matches the clue “how light or dark a colour is”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-3-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “how light or dark a colour is” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "tint — a colour made darker by adding black",
+      "value — how light or dark a colour is",
+      "shade — the name or family of a colour such as blue",
+      "hue — a colour made lighter by adding white"
+    ],
+    "explanation": "Value matches the clue “how light or dark a colour is”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-4-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an artwork built mainly from one hue and its variations?",
+    "correctIndex": 0,
+    "options": [
+      "monochrome",
+      "tint",
+      "shade",
+      "hue"
+    ],
+    "explanation": "Monochrome matches the clue “an artwork built mainly from one hue and its variations”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-4-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “monochrome” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a colour made lighter by adding white",
+      "an artwork built mainly from one hue and its variations",
+      "a colour made darker by adding black",
+      "the name or family of a colour such as blue"
+    ],
+    "explanation": "Monochrome matches the clue “an artwork built mainly from one hue and its variations”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-4-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “an artwork built mainly from one hue and its variations” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "tint — a colour made darker by adding black",
+      "shade — the name or family of a colour such as blue",
+      "monochrome — an artwork built mainly from one hue and its variations",
+      "hue — a colour made lighter by adding white"
+    ],
+    "explanation": "Monochrome matches the clue “an artwork built mainly from one hue and its variations”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-5-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a painting technique often done on fresh wet plaster?",
+    "correctIndex": 1,
+    "options": [
+      "mosaic",
+      "fresco",
+      "engraving",
+      "watercolour"
+    ],
+    "explanation": "Fresco matches the clue “a painting technique often done on fresh wet plaster”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-5-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “fresco” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a picture made from small pieces of stone, glass or similar material",
+      "a printmaking technique using lines cut into a plate",
+      "a painting technique often done on fresh wet plaster",
+      "a painting medium that uses water-soluble colour and often looks transparent"
+    ],
+    "explanation": "Fresco matches the clue “a painting technique often done on fresh wet plaster”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-5-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a painting technique often done on fresh wet plaster” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "mosaic — a printmaking technique using lines cut into a plate",
+      "engraving — a painting medium that uses water-soluble colour and often looks transparent",
+      "watercolour — a picture made from small pieces of stone, glass or similar material",
+      "fresco — a painting technique often done on fresh wet plaster"
+    ],
+    "explanation": "Fresco matches the clue “a painting technique often done on fresh wet plaster”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-6-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a picture made from small pieces of stone, glass or similar material?",
+    "correctIndex": 2,
+    "options": [
+      "fresco",
+      "engraving",
+      "mosaic",
+      "watercolour"
+    ],
+    "explanation": "Mosaic matches the clue “a picture made from small pieces of stone, glass or similar material”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-6-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “mosaic” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a painting technique often done on fresh wet plaster",
+      "a printmaking technique using lines cut into a plate",
+      "a painting medium that uses water-soluble colour and often looks transparent",
+      "a picture made from small pieces of stone, glass or similar material"
+    ],
+    "explanation": "Mosaic matches the clue “a picture made from small pieces of stone, glass or similar material”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-6-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a picture made from small pieces of stone, glass or similar material” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "mosaic — a picture made from small pieces of stone, glass or similar material",
+      "fresco — a printmaking technique using lines cut into a plate",
+      "engraving — a painting medium that uses water-soluble colour and often looks transparent",
+      "watercolour — a painting technique often done on fresh wet plaster"
+    ],
+    "explanation": "Mosaic matches the clue “a picture made from small pieces of stone, glass or similar material”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-7-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a printmaking technique using lines cut into a plate?",
+    "correctIndex": 3,
+    "options": [
+      "fresco",
+      "mosaic",
+      "watercolour",
+      "engraving"
+    ],
+    "explanation": "Engraving matches the clue “a printmaking technique using lines cut into a plate”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-7-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “engraving” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "a printmaking technique using lines cut into a plate",
+      "a painting technique often done on fresh wet plaster",
+      "a picture made from small pieces of stone, glass or similar material",
+      "a painting medium that uses water-soluble colour and often looks transparent"
+    ],
+    "explanation": "Engraving matches the clue “a printmaking technique using lines cut into a plate”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-7-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a printmaking technique using lines cut into a plate” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "fresco — a picture made from small pieces of stone, glass or similar material",
+      "engraving — a printmaking technique using lines cut into a plate",
+      "mosaic — a painting medium that uses water-soluble colour and often looks transparent",
+      "watercolour — a painting technique often done on fresh wet plaster"
+    ],
+    "explanation": "Engraving matches the clue “a printmaking technique using lines cut into a plate”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-8-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a painting medium that uses water-soluble colour and often looks transparent?",
+    "correctIndex": 0,
+    "options": [
+      "watercolour",
+      "fresco",
+      "mosaic",
+      "engraving"
+    ],
+    "explanation": "Watercolour matches the clue “a painting medium that uses water-soluble colour and often looks transparent”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-8-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “watercolour” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a painting technique often done on fresh wet plaster",
+      "a painting medium that uses water-soluble colour and often looks transparent",
+      "a picture made from small pieces of stone, glass or similar material",
+      "a printmaking technique using lines cut into a plate"
+    ],
+    "explanation": "Watercolour matches the clue “a painting medium that uses water-soluble colour and often looks transparent”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-8-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a painting medium that uses water-soluble colour and often looks transparent” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "fresco — a picture made from small pieces of stone, glass or similar material",
+      "mosaic — a printmaking technique using lines cut into a plate",
+      "watercolour — a painting medium that uses water-soluble colour and often looks transparent",
+      "engraving — a painting technique often done on fresh wet plaster"
+    ],
+    "explanation": "Watercolour matches the clue “a painting medium that uses water-soluble colour and often looks transparent”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-9-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a black drawing material made from charred wood?",
+    "correctIndex": 1,
+    "options": [
+      "fresco",
+      "charcoal",
+      "mosaic",
+      "engraving"
+    ],
+    "explanation": "Charcoal matches the clue “a black drawing material made from charred wood”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-9-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “charcoal” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a painting technique often done on fresh wet plaster",
+      "a picture made from small pieces of stone, glass or similar material",
+      "a black drawing material made from charred wood",
+      "a printmaking technique using lines cut into a plate"
+    ],
+    "explanation": "Charcoal matches the clue “a black drawing material made from charred wood”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-9-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a black drawing material made from charred wood” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "fresco — a picture made from small pieces of stone, glass or similar material",
+      "mosaic — a printmaking technique using lines cut into a plate",
+      "engraving — a painting technique often done on fresh wet plaster",
+      "charcoal — a black drawing material made from charred wood"
+    ],
+    "explanation": "Charcoal matches the clue “a black drawing material made from charred wood”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-10-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a piece or performance for two musicians?",
+    "correctIndex": 2,
+    "options": [
+      "trio",
+      "quartet",
+      "duet",
+      "orchestra"
+    ],
+    "explanation": "Duet matches the clue “a piece or performance for two musicians”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-10-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “duet” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a group of three performers",
+      "a group of four performers",
+      "a large group playing instruments such as strings, winds and percussion",
+      "a piece or performance for two musicians"
+    ],
+    "explanation": "Duet matches the clue “a piece or performance for two musicians”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-10-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a piece or performance for two musicians” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "duet — a piece or performance for two musicians",
+      "trio — a group of four performers",
+      "quartet — a large group playing instruments such as strings, winds and percussion",
+      "orchestra — a group of three performers"
+    ],
+    "explanation": "Duet matches the clue “a piece or performance for two musicians”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-11-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a group of three performers?",
+    "correctIndex": 3,
+    "options": [
+      "duet",
+      "quartet",
+      "orchestra",
+      "trio"
+    ],
+    "explanation": "Trio matches the clue “a group of three performers”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-11-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “trio” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "a group of three performers",
+      "a piece or performance for two musicians",
+      "a group of four performers",
+      "a large group playing instruments such as strings, winds and percussion"
+    ],
+    "explanation": "Trio matches the clue “a group of three performers”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-11-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a group of three performers” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "duet — a group of four performers",
+      "trio — a group of three performers",
+      "quartet — a large group playing instruments such as strings, winds and percussion",
+      "orchestra — a piece or performance for two musicians"
+    ],
+    "explanation": "Trio matches the clue “a group of three performers”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-12-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a group of four performers?",
+    "correctIndex": 0,
+    "options": [
+      "quartet",
+      "duet",
+      "trio",
+      "orchestra"
+    ],
+    "explanation": "Quartet matches the clue “a group of four performers”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-12-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “quartet” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a piece or performance for two musicians",
+      "a group of four performers",
+      "a group of three performers",
+      "a large group playing instruments such as strings, winds and percussion"
+    ],
+    "explanation": "Quartet matches the clue “a group of four performers”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-12-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a group of four performers” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "duet — a group of three performers",
+      "trio — a large group playing instruments such as strings, winds and percussion",
+      "quartet — a group of four performers",
+      "orchestra — a piece or performance for two musicians"
+    ],
+    "explanation": "Quartet matches the clue “a group of four performers”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-13-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a large group playing instruments such as strings, winds and percussion?",
+    "correctIndex": 1,
+    "options": [
+      "duet",
+      "orchestra",
+      "trio",
+      "quartet"
+    ],
+    "explanation": "Orchestra matches the clue “a large group playing instruments such as strings, winds and percussion”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-13-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “orchestra” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a piece or performance for two musicians",
+      "a group of three performers",
+      "a large group playing instruments such as strings, winds and percussion",
+      "a group of four performers"
+    ],
+    "explanation": "Orchestra matches the clue “a large group playing instruments such as strings, winds and percussion”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-13-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “a large group playing instruments such as strings, winds and percussion” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "duet — a group of three performers",
+      "trio — a group of four performers",
+      "quartet — a piece or performance for two musicians",
+      "orchestra — a large group playing instruments such as strings, winds and percussion"
+    ],
+    "explanation": "Orchestra matches the clue “a large group playing instruments such as strings, winds and percussion”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-4-14-term",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: music played or sung by a single performer?",
+    "correctIndex": 2,
+    "options": [
+      "duet",
+      "trio",
+      "solo",
+      "quartet"
+    ],
+    "explanation": "Solo matches the clue “music played or sung by a single performer”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-4-14-clue",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "Which explanation matches “solo” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a piece or performance for two musicians",
+      "a group of three performers",
+      "a group of four performers",
+      "music played or sung by a single performer"
+    ],
+    "explanation": "Solo matches the clue “music played or sung by a single performer”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-4-14-pair",
+    "grade": 4,
+    "subject": "Art",
+    "prompt": "You wrote “music played or sung by a single performer” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "solo — music played or sung by a single performer",
+      "duet — a group of three performers",
+      "trio — a group of four performers",
+      "quartet — a piece or performance for two musicians"
+    ],
+    "explanation": "Solo matches the clue “music played or sung by a single performer”.",
+    "difficulty": "hard"
+  }
+]

@@ -1,0 +1,677 @@
+[
+  {
+    "id": "art-3-0-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a Leonardo da Vinci portrait famous for its sitter's mild smile?",
+    "correctIndex": 0,
+    "options": [
+      "Mona Lisa",
+      "The Starry Night",
+      "The Great Wave off Kanagawa",
+      "Water Lilies"
+    ],
+    "explanation": "Mona Lisa matches the clue “a Leonardo da Vinci portrait famous for its sitter's mild smile”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-0-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “Mona Lisa” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a Vincent van Gogh painting with swirling stars over a village",
+      "a Leonardo da Vinci portrait famous for its sitter's mild smile",
+      "a Hokusai print with an enormous breaking wave and distant mountain",
+      "Claude Monet's series of works showing a pond at his garden"
+    ],
+    "explanation": "Mona Lisa matches the clue “a Leonardo da Vinci portrait famous for its sitter's mild smile”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-0-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “a Leonardo da Vinci portrait famous for its sitter's mild smile” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "The Starry Night — a Hokusai print with an enormous breaking wave and distant mountain",
+      "The Great Wave off Kanagawa — Claude Monet's series of works showing a pond at his garden",
+      "Mona Lisa — a Leonardo da Vinci portrait famous for its sitter's mild smile",
+      "Water Lilies — a Vincent van Gogh painting with swirling stars over a village"
+    ],
+    "explanation": "Mona Lisa matches the clue “a Leonardo da Vinci portrait famous for its sitter's mild smile”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-1-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a Vincent van Gogh painting with swirling stars over a village?",
+    "correctIndex": 1,
+    "options": [
+      "Mona Lisa",
+      "The Starry Night",
+      "The Great Wave off Kanagawa",
+      "Water Lilies"
+    ],
+    "explanation": "The Starry Night matches the clue “a Vincent van Gogh painting with swirling stars over a village”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-1-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “The Starry Night” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a Leonardo da Vinci portrait famous for its sitter's mild smile",
+      "a Hokusai print with an enormous breaking wave and distant mountain",
+      "a Vincent van Gogh painting with swirling stars over a village",
+      "Claude Monet's series of works showing a pond at his garden"
+    ],
+    "explanation": "The Starry Night matches the clue “a Vincent van Gogh painting with swirling stars over a village”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-1-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “a Vincent van Gogh painting with swirling stars over a village” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "Mona Lisa — a Hokusai print with an enormous breaking wave and distant mountain",
+      "The Great Wave off Kanagawa — Claude Monet's series of works showing a pond at his garden",
+      "Water Lilies — a Leonardo da Vinci portrait famous for its sitter's mild smile",
+      "The Starry Night — a Vincent van Gogh painting with swirling stars over a village"
+    ],
+    "explanation": "The Starry Night matches the clue “a Vincent van Gogh painting with swirling stars over a village”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-2-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a Hokusai print with an enormous breaking wave and distant mountain?",
+    "correctIndex": 2,
+    "options": [
+      "Mona Lisa",
+      "The Starry Night",
+      "The Great Wave off Kanagawa",
+      "Water Lilies"
+    ],
+    "explanation": "The Great Wave off Kanagawa matches the clue “a Hokusai print with an enormous breaking wave and distant mountain”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-2-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “The Great Wave off Kanagawa” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a Leonardo da Vinci portrait famous for its sitter's mild smile",
+      "a Vincent van Gogh painting with swirling stars over a village",
+      "Claude Monet's series of works showing a pond at his garden",
+      "a Hokusai print with an enormous breaking wave and distant mountain"
+    ],
+    "explanation": "The Great Wave off Kanagawa matches the clue “a Hokusai print with an enormous breaking wave and distant mountain”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-2-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “a Hokusai print with an enormous breaking wave and distant mountain” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "The Great Wave off Kanagawa — a Hokusai print with an enormous breaking wave and distant mountain",
+      "Mona Lisa — a Vincent van Gogh painting with swirling stars over a village",
+      "The Starry Night — Claude Monet's series of works showing a pond at his garden",
+      "Water Lilies — a Leonardo da Vinci portrait famous for its sitter's mild smile"
+    ],
+    "explanation": "The Great Wave off Kanagawa matches the clue “a Hokusai print with an enormous breaking wave and distant mountain”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-3-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: Claude Monet's series of works showing a pond at his garden?",
+    "correctIndex": 3,
+    "options": [
+      "Mona Lisa",
+      "The Starry Night",
+      "The Great Wave off Kanagawa",
+      "Water Lilies"
+    ],
+    "explanation": "Water Lilies matches the clue “Claude Monet's series of works showing a pond at his garden”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-3-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “Water Lilies” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "Claude Monet's series of works showing a pond at his garden",
+      "a Leonardo da Vinci portrait famous for its sitter's mild smile",
+      "a Vincent van Gogh painting with swirling stars over a village",
+      "a Hokusai print with an enormous breaking wave and distant mountain"
+    ],
+    "explanation": "Water Lilies matches the clue “Claude Monet's series of works showing a pond at his garden”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-3-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “Claude Monet's series of works showing a pond at his garden” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "Mona Lisa — a Vincent van Gogh painting with swirling stars over a village",
+      "Water Lilies — Claude Monet's series of works showing a pond at his garden",
+      "The Starry Night — a Hokusai print with an enormous breaking wave and distant mountain",
+      "The Great Wave off Kanagawa — a Leonardo da Vinci portrait famous for its sitter's mild smile"
+    ],
+    "explanation": "Water Lilies matches the clue “Claude Monet's series of works showing a pond at his garden”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-4-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a Vermeer painting of a figure turning in a blue and yellow head covering?",
+    "correctIndex": 0,
+    "options": [
+      "Girl with a Pearl Earring",
+      "Mona Lisa",
+      "The Starry Night",
+      "The Great Wave off Kanagawa"
+    ],
+    "explanation": "Girl with a Pearl Earring matches the clue “a Vermeer painting of a figure turning in a blue and yellow head covering”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-4-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “Girl with a Pearl Earring” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a Leonardo da Vinci portrait famous for its sitter's mild smile",
+      "a Vermeer painting of a figure turning in a blue and yellow head covering",
+      "a Vincent van Gogh painting with swirling stars over a village",
+      "a Hokusai print with an enormous breaking wave and distant mountain"
+    ],
+    "explanation": "Girl with a Pearl Earring matches the clue “a Vermeer painting of a figure turning in a blue and yellow head covering”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-4-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “a Vermeer painting of a figure turning in a blue and yellow head covering” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "Mona Lisa — a Vincent van Gogh painting with swirling stars over a village",
+      "The Starry Night — a Hokusai print with an enormous breaking wave and distant mountain",
+      "Girl with a Pearl Earring — a Vermeer painting of a figure turning in a blue and yellow head covering",
+      "The Great Wave off Kanagawa — a Leonardo da Vinci portrait famous for its sitter's mild smile"
+    ],
+    "explanation": "Girl with a Pearl Earring matches the clue “a Vermeer painting of a figure turning in a blue and yellow head covering”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-5-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: how loud or soft music sounds?",
+    "correctIndex": 1,
+    "options": [
+      "melody",
+      "dynamics",
+      "harmony",
+      "chorus"
+    ],
+    "explanation": "Dynamics matches the clue “how loud or soft music sounds”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-5-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “dynamics” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a sequence of notes often heard as the tune",
+      "notes sounding together to support or accompany a tune",
+      "how loud or soft music sounds",
+      "a repeated section of many songs with the same lyrics"
+    ],
+    "explanation": "Dynamics matches the clue “how loud or soft music sounds”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-5-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “how loud or soft music sounds” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "melody — notes sounding together to support or accompany a tune",
+      "harmony — a repeated section of many songs with the same lyrics",
+      "chorus — a sequence of notes often heard as the tune",
+      "dynamics — how loud or soft music sounds"
+    ],
+    "explanation": "Dynamics matches the clue “how loud or soft music sounds”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-6-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a sequence of notes often heard as the tune?",
+    "correctIndex": 2,
+    "options": [
+      "dynamics",
+      "harmony",
+      "melody",
+      "chorus"
+    ],
+    "explanation": "Melody matches the clue “a sequence of notes often heard as the tune”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-6-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “melody” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "how loud or soft music sounds",
+      "notes sounding together to support or accompany a tune",
+      "a repeated section of many songs with the same lyrics",
+      "a sequence of notes often heard as the tune"
+    ],
+    "explanation": "Melody matches the clue “a sequence of notes often heard as the tune”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-6-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “a sequence of notes often heard as the tune” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "melody — a sequence of notes often heard as the tune",
+      "dynamics — notes sounding together to support or accompany a tune",
+      "harmony — a repeated section of many songs with the same lyrics",
+      "chorus — how loud or soft music sounds"
+    ],
+    "explanation": "Melody matches the clue “a sequence of notes often heard as the tune”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-7-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: notes sounding together to support or accompany a tune?",
+    "correctIndex": 3,
+    "options": [
+      "dynamics",
+      "melody",
+      "chorus",
+      "harmony"
+    ],
+    "explanation": "Harmony matches the clue “notes sounding together to support or accompany a tune”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-7-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “harmony” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "notes sounding together to support or accompany a tune",
+      "how loud or soft music sounds",
+      "a sequence of notes often heard as the tune",
+      "a repeated section of many songs with the same lyrics"
+    ],
+    "explanation": "Harmony matches the clue “notes sounding together to support or accompany a tune”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-7-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “notes sounding together to support or accompany a tune” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "dynamics — a sequence of notes often heard as the tune",
+      "harmony — notes sounding together to support or accompany a tune",
+      "melody — a repeated section of many songs with the same lyrics",
+      "chorus — how loud or soft music sounds"
+    ],
+    "explanation": "Harmony matches the clue “notes sounding together to support or accompany a tune”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-8-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a repeated section of many songs with the same lyrics?",
+    "correctIndex": 0,
+    "options": [
+      "chorus",
+      "dynamics",
+      "melody",
+      "harmony"
+    ],
+    "explanation": "Chorus matches the clue “a repeated section of many songs with the same lyrics”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-8-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “chorus” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "how loud or soft music sounds",
+      "a repeated section of many songs with the same lyrics",
+      "a sequence of notes often heard as the tune",
+      "notes sounding together to support or accompany a tune"
+    ],
+    "explanation": "Chorus matches the clue “a repeated section of many songs with the same lyrics”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-8-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “a repeated section of many songs with the same lyrics” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "dynamics — a sequence of notes often heard as the tune",
+      "melody — notes sounding together to support or accompany a tune",
+      "chorus — a repeated section of many songs with the same lyrics",
+      "harmony — how loud or soft music sounds"
+    ],
+    "explanation": "Chorus matches the clue “a repeated section of many songs with the same lyrics”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-9-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a recurring song section whose lyrics often change between appearances?",
+    "correctIndex": 1,
+    "options": [
+      "dynamics",
+      "verse",
+      "melody",
+      "harmony"
+    ],
+    "explanation": "Verse matches the clue “a recurring song section whose lyrics often change between appearances”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-9-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “verse” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "how loud or soft music sounds",
+      "a sequence of notes often heard as the tune",
+      "a recurring song section whose lyrics often change between appearances",
+      "notes sounding together to support or accompany a tune"
+    ],
+    "explanation": "Verse matches the clue “a recurring song section whose lyrics often change between appearances”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-9-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “a recurring song section whose lyrics often change between appearances” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "dynamics — a sequence of notes often heard as the tune",
+      "melody — notes sounding together to support or accompany a tune",
+      "harmony — how loud or soft music sounds",
+      "verse — a recurring song section whose lyrics often change between appearances"
+    ],
+    "explanation": "Verse matches the clue “a recurring song section whose lyrics often change between appearances”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-10-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the property of matching parts across a line or around a point?",
+    "correctIndex": 2,
+    "options": [
+      "contrast",
+      "balance",
+      "symmetry",
+      "composition"
+    ],
+    "explanation": "Symmetry matches the clue “the property of matching parts across a line or around a point”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-10-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “symmetry” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a noticeable difference between elements like light and dark",
+      "the way visual weight is arranged in an artwork",
+      "the overall arrangement of elements in an artwork",
+      "the property of matching parts across a line or around a point"
+    ],
+    "explanation": "Symmetry matches the clue “the property of matching parts across a line or around a point”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-10-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “the property of matching parts across a line or around a point” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "symmetry — the property of matching parts across a line or around a point",
+      "contrast — the way visual weight is arranged in an artwork",
+      "balance — the overall arrangement of elements in an artwork",
+      "composition — a noticeable difference between elements like light and dark"
+    ],
+    "explanation": "Symmetry matches the clue “the property of matching parts across a line or around a point”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-11-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a noticeable difference between elements like light and dark?",
+    "correctIndex": 3,
+    "options": [
+      "symmetry",
+      "balance",
+      "composition",
+      "contrast"
+    ],
+    "explanation": "Contrast matches the clue “a noticeable difference between elements like light and dark”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-11-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “contrast” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "a noticeable difference between elements like light and dark",
+      "the property of matching parts across a line or around a point",
+      "the way visual weight is arranged in an artwork",
+      "the overall arrangement of elements in an artwork"
+    ],
+    "explanation": "Contrast matches the clue “a noticeable difference between elements like light and dark”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-11-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “a noticeable difference between elements like light and dark” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "symmetry — the way visual weight is arranged in an artwork",
+      "contrast — a noticeable difference between elements like light and dark",
+      "balance — the overall arrangement of elements in an artwork",
+      "composition — the property of matching parts across a line or around a point"
+    ],
+    "explanation": "Contrast matches the clue “a noticeable difference between elements like light and dark”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-12-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the way visual weight is arranged in an artwork?",
+    "correctIndex": 0,
+    "options": [
+      "balance",
+      "symmetry",
+      "contrast",
+      "composition"
+    ],
+    "explanation": "Balance matches the clue “the way visual weight is arranged in an artwork”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-12-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “balance” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "the property of matching parts across a line or around a point",
+      "the way visual weight is arranged in an artwork",
+      "a noticeable difference between elements like light and dark",
+      "the overall arrangement of elements in an artwork"
+    ],
+    "explanation": "Balance matches the clue “the way visual weight is arranged in an artwork”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-12-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “the way visual weight is arranged in an artwork” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "symmetry — a noticeable difference between elements like light and dark",
+      "contrast — the overall arrangement of elements in an artwork",
+      "balance — the way visual weight is arranged in an artwork",
+      "composition — the property of matching parts across a line or around a point"
+    ],
+    "explanation": "Balance matches the clue “the way visual weight is arranged in an artwork”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-13-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the overall arrangement of elements in an artwork?",
+    "correctIndex": 1,
+    "options": [
+      "symmetry",
+      "composition",
+      "contrast",
+      "balance"
+    ],
+    "explanation": "Composition matches the clue “the overall arrangement of elements in an artwork”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-13-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “composition” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "the property of matching parts across a line or around a point",
+      "a noticeable difference between elements like light and dark",
+      "the overall arrangement of elements in an artwork",
+      "the way visual weight is arranged in an artwork"
+    ],
+    "explanation": "Composition matches the clue “the overall arrangement of elements in an artwork”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-13-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “the overall arrangement of elements in an artwork” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "symmetry — a noticeable difference between elements like light and dark",
+      "contrast — the way visual weight is arranged in an artwork",
+      "balance — the property of matching parts across a line or around a point",
+      "composition — the overall arrangement of elements in an artwork"
+    ],
+    "explanation": "Composition matches the clue “the overall arrangement of elements in an artwork”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-3-14-term",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the use of elements to draw attention to an area?",
+    "correctIndex": 2,
+    "options": [
+      "symmetry",
+      "contrast",
+      "emphasis",
+      "balance"
+    ],
+    "explanation": "Emphasis matches the clue “the use of elements to draw attention to an area”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-3-14-clue",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "Which glossary clue defines “emphasis” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "the property of matching parts across a line or around a point",
+      "a noticeable difference between elements like light and dark",
+      "the way visual weight is arranged in an artwork",
+      "the use of elements to draw attention to an area"
+    ],
+    "explanation": "Emphasis matches the clue “the use of elements to draw attention to an area”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-3-14-pair",
+    "grade": 3,
+    "subject": "Art",
+    "prompt": "You wrote “the use of elements to draw attention to an area” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "emphasis — the use of elements to draw attention to an area",
+      "symmetry — a noticeable difference between elements like light and dark",
+      "contrast — the way visual weight is arranged in an artwork",
+      "balance — the property of matching parts across a line or around a point"
+    ],
+    "explanation": "Emphasis matches the clue “the use of elements to draw attention to an area”.",
+    "difficulty": "hard"
+  }
+]

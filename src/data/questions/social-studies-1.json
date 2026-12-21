@@ -1,0 +1,677 @@
+[
+  {
+    "id": "social-studies-1-0-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a drawing showing where places are?",
+    "correctIndex": 0,
+    "options": [
+      "map",
+      "globe",
+      "compass",
+      "legend"
+    ],
+    "explanation": "Map matches the clue “a drawing showing where places are”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-0-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “map” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "a round model of Earth",
+      "a drawing showing where places are",
+      "a tool that helps you find directions",
+      "the part of a map that explains its symbols"
+    ],
+    "explanation": "Map matches the clue “a drawing showing where places are”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-0-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a drawing showing where places are” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "globe — a tool that helps you find directions",
+      "compass — the part of a map that explains its symbols",
+      "map — a drawing showing where places are",
+      "legend — a round model of Earth"
+    ],
+    "explanation": "Map matches the clue “a drawing showing where places are”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-1-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a round model of Earth?",
+    "correctIndex": 1,
+    "options": [
+      "map",
+      "globe",
+      "compass",
+      "legend"
+    ],
+    "explanation": "Globe matches the clue “a round model of Earth”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-1-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “globe” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a drawing showing where places are",
+      "a tool that helps you find directions",
+      "a round model of Earth",
+      "the part of a map that explains its symbols"
+    ],
+    "explanation": "Globe matches the clue “a round model of Earth”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-1-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a round model of Earth” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "map — a tool that helps you find directions",
+      "compass — the part of a map that explains its symbols",
+      "legend — a drawing showing where places are",
+      "globe — a round model of Earth"
+    ],
+    "explanation": "Globe matches the clue “a round model of Earth”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-2-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a tool that helps you find directions?",
+    "correctIndex": 2,
+    "options": [
+      "map",
+      "globe",
+      "compass",
+      "legend"
+    ],
+    "explanation": "Compass matches the clue “a tool that helps you find directions”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-2-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “compass” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "a drawing showing where places are",
+      "a round model of Earth",
+      "the part of a map that explains its symbols",
+      "a tool that helps you find directions"
+    ],
+    "explanation": "Compass matches the clue “a tool that helps you find directions”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-2-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a tool that helps you find directions” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "compass — a tool that helps you find directions",
+      "map — a round model of Earth",
+      "globe — the part of a map that explains its symbols",
+      "legend — a drawing showing where places are"
+    ],
+    "explanation": "Compass matches the clue “a tool that helps you find directions”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-3-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the part of a map that explains its symbols?",
+    "correctIndex": 3,
+    "options": [
+      "map",
+      "globe",
+      "compass",
+      "legend"
+    ],
+    "explanation": "Legend matches the clue “the part of a map that explains its symbols”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-3-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “legend” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "the part of a map that explains its symbols",
+      "a drawing showing where places are",
+      "a round model of Earth",
+      "a tool that helps you find directions"
+    ],
+    "explanation": "Legend matches the clue “the part of a map that explains its symbols”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-3-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the part of a map that explains its symbols” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "map — a round model of Earth",
+      "legend — the part of a map that explains its symbols",
+      "globe — a tool that helps you find directions",
+      "compass — a drawing showing where places are"
+    ],
+    "explanation": "Legend matches the clue “the part of a map that explains its symbols”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-4-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a path you follow to get somewhere?",
+    "correctIndex": 0,
+    "options": [
+      "route",
+      "map",
+      "globe",
+      "compass"
+    ],
+    "explanation": "Route matches the clue “a path you follow to get somewhere”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-4-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “route” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "a drawing showing where places are",
+      "a path you follow to get somewhere",
+      "a round model of Earth",
+      "a tool that helps you find directions"
+    ],
+    "explanation": "Route matches the clue “a path you follow to get somewhere”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-4-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a path you follow to get somewhere” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "map — a round model of Earth",
+      "globe — a tool that helps you find directions",
+      "route — a path you follow to get somewhere",
+      "compass — a drawing showing where places are"
+    ],
+    "explanation": "Route matches the clue “a path you follow to get somewhere”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-5-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a path along a street for people walking?",
+    "correctIndex": 1,
+    "options": [
+      "crossing",
+      "sidewalk",
+      "bus stop",
+      "address"
+    ],
+    "explanation": "Sidewalk matches the clue “a path along a street for people walking”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-5-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “sidewalk” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a marked place to go across a road",
+      "a place to wait for a bus",
+      "a path along a street for people walking",
+      "information that tells where a building can be found"
+    ],
+    "explanation": "Sidewalk matches the clue “a path along a street for people walking”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-5-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a path along a street for people walking” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "crossing — a place to wait for a bus",
+      "bus stop — information that tells where a building can be found",
+      "address — a marked place to go across a road",
+      "sidewalk — a path along a street for people walking"
+    ],
+    "explanation": "Sidewalk matches the clue “a path along a street for people walking”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-6-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a marked place to go across a road?",
+    "correctIndex": 2,
+    "options": [
+      "sidewalk",
+      "bus stop",
+      "crossing",
+      "address"
+    ],
+    "explanation": "Crossing matches the clue “a marked place to go across a road”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-6-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “crossing” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "a path along a street for people walking",
+      "a place to wait for a bus",
+      "information that tells where a building can be found",
+      "a marked place to go across a road"
+    ],
+    "explanation": "Crossing matches the clue “a marked place to go across a road”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-6-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a marked place to go across a road” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "crossing — a marked place to go across a road",
+      "sidewalk — a place to wait for a bus",
+      "bus stop — information that tells where a building can be found",
+      "address — a path along a street for people walking"
+    ],
+    "explanation": "Crossing matches the clue “a marked place to go across a road”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-7-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a place to wait for a bus?",
+    "correctIndex": 3,
+    "options": [
+      "sidewalk",
+      "crossing",
+      "address",
+      "bus stop"
+    ],
+    "explanation": "Bus stop matches the clue “a place to wait for a bus”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-7-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “bus stop” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "a place to wait for a bus",
+      "a path along a street for people walking",
+      "a marked place to go across a road",
+      "information that tells where a building can be found"
+    ],
+    "explanation": "Bus stop matches the clue “a place to wait for a bus”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-7-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a place to wait for a bus” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "sidewalk — a marked place to go across a road",
+      "bus stop — a place to wait for a bus",
+      "crossing — information that tells where a building can be found",
+      "address — a path along a street for people walking"
+    ],
+    "explanation": "Bus stop matches the clue “a place to wait for a bus”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-8-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: information that tells where a building can be found?",
+    "correctIndex": 0,
+    "options": [
+      "address",
+      "sidewalk",
+      "crossing",
+      "bus stop"
+    ],
+    "explanation": "Address matches the clue “information that tells where a building can be found”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-8-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “address” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "a path along a street for people walking",
+      "information that tells where a building can be found",
+      "a marked place to go across a road",
+      "a place to wait for a bus"
+    ],
+    "explanation": "Address matches the clue “information that tells where a building can be found”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-8-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “information that tells where a building can be found” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "sidewalk — a marked place to go across a road",
+      "crossing — a place to wait for a bus",
+      "address — information that tells where a building can be found",
+      "bus stop — a path along a street for people walking"
+    ],
+    "explanation": "Address matches the clue “information that tells where a building can be found”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-9-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the area around the place where you live?",
+    "correctIndex": 1,
+    "options": [
+      "sidewalk",
+      "neighbourhood",
+      "crossing",
+      "bus stop"
+    ],
+    "explanation": "Neighbourhood matches the clue “the area around the place where you live”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-9-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “neighbourhood” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a path along a street for people walking",
+      "a marked place to go across a road",
+      "the area around the place where you live",
+      "a place to wait for a bus"
+    ],
+    "explanation": "Neighbourhood matches the clue “the area around the place where you live”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-9-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the area around the place where you live” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "sidewalk — a marked place to go across a road",
+      "crossing — a place to wait for a bus",
+      "bus stop — a path along a street for people walking",
+      "neighbourhood — the area around the place where you live"
+    ],
+    "explanation": "Neighbourhood matches the clue “the area around the place where you live”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-10-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: an instruction about what people should or should not do?",
+    "correctIndex": 2,
+    "options": [
+      "turn",
+      "team",
+      "rule",
+      "emergency"
+    ],
+    "explanation": "Rule matches the clue “an instruction about what people should or should not do”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-10-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “rule” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "your chance to use something shared",
+      "a group working together towards a goal",
+      "an unexpected dangerous situation needing quick help",
+      "an instruction about what people should or should not do"
+    ],
+    "explanation": "Rule matches the clue “an instruction about what people should or should not do”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-10-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “an instruction about what people should or should not do” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "rule — an instruction about what people should or should not do",
+      "turn — a group working together towards a goal",
+      "team — an unexpected dangerous situation needing quick help",
+      "emergency — your chance to use something shared"
+    ],
+    "explanation": "Rule matches the clue “an instruction about what people should or should not do”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-11-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: your chance to use something shared?",
+    "correctIndex": 3,
+    "options": [
+      "rule",
+      "team",
+      "emergency",
+      "turn"
+    ],
+    "explanation": "Turn matches the clue “your chance to use something shared”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-11-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “turn” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "your chance to use something shared",
+      "an instruction about what people should or should not do",
+      "a group working together towards a goal",
+      "an unexpected dangerous situation needing quick help"
+    ],
+    "explanation": "Turn matches the clue “your chance to use something shared”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-11-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “your chance to use something shared” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "rule — a group working together towards a goal",
+      "turn — your chance to use something shared",
+      "team — an unexpected dangerous situation needing quick help",
+      "emergency — an instruction about what people should or should not do"
+    ],
+    "explanation": "Turn matches the clue “your chance to use something shared”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-12-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a group working together towards a goal?",
+    "correctIndex": 0,
+    "options": [
+      "team",
+      "rule",
+      "turn",
+      "emergency"
+    ],
+    "explanation": "Team matches the clue “a group working together towards a goal”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-12-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “team” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "an instruction about what people should or should not do",
+      "a group working together towards a goal",
+      "your chance to use something shared",
+      "an unexpected dangerous situation needing quick help"
+    ],
+    "explanation": "Team matches the clue “a group working together towards a goal”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-12-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a group working together towards a goal” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "rule — your chance to use something shared",
+      "turn — an unexpected dangerous situation needing quick help",
+      "team — a group working together towards a goal",
+      "emergency — an instruction about what people should or should not do"
+    ],
+    "explanation": "Team matches the clue “a group working together towards a goal”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-13-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: an unexpected dangerous situation needing quick help?",
+    "correctIndex": 1,
+    "options": [
+      "rule",
+      "emergency",
+      "turn",
+      "team"
+    ],
+    "explanation": "Emergency matches the clue “an unexpected dangerous situation needing quick help”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-13-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “emergency” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "an instruction about what people should or should not do",
+      "your chance to use something shared",
+      "an unexpected dangerous situation needing quick help",
+      "a group working together towards a goal"
+    ],
+    "explanation": "Emergency matches the clue “an unexpected dangerous situation needing quick help”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-13-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “an unexpected dangerous situation needing quick help” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "rule — your chance to use something shared",
+      "turn — a group working together towards a goal",
+      "team — an instruction about what people should or should not do",
+      "emergency — an unexpected dangerous situation needing quick help"
+    ],
+    "explanation": "Emergency matches the clue “an unexpected dangerous situation needing quick help”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-1-14-term",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a person who offers to help without being required to?",
+    "correctIndex": 2,
+    "options": [
+      "rule",
+      "turn",
+      "volunteer",
+      "team"
+    ],
+    "explanation": "Volunteer matches the clue “a person who offers to help without being required to”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-1-14-clue",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "Which description best fits “volunteer” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "an instruction about what people should or should not do",
+      "your chance to use something shared",
+      "a group working together towards a goal",
+      "a person who offers to help without being required to"
+    ],
+    "explanation": "Volunteer matches the clue “a person who offers to help without being required to”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-1-14-pair",
+    "grade": 1,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a person who offers to help without being required to” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "volunteer — a person who offers to help without being required to",
+      "rule — your chance to use something shared",
+      "turn — a group working together towards a goal",
+      "team — an instruction about what people should or should not do"
+    ],
+    "explanation": "Volunteer matches the clue “a person who offers to help without being required to”.",
+    "difficulty": "hard"
+  }
+]

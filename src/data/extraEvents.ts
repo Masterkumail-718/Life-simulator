@@ -1,0 +1,88 @@
+export type StoryTone = 'warm' | 'curious' | 'active' | 'setback' | 'school';
+type StoryRow = readonly [string, string, number, StoryTone, string];
+const observations: readonly StoryRow[] = [
+  ['songHush','A quiet song',0,'warm','the last note of {parent}’s song hanging in the room'],
+  ['blanketFold','A blanket fold',0,'warm','a fold in the blanket that fits your whole hand'],
+  ['windowBird','A visitor at the window',0,'curious','one quick wing brushing past the glass'],
+  ['softClack','The kitchen sound',0,'curious','a soft clack every time the cupboard closes'],
+  ['doorDraft','Under the door',0,'curious','a cool line of air slipping under the door'],
+  ['warmTowel','Straight from the bath',0,'warm','a towel still warm on one side'],
+  ['fabricTag','The smallest label',0,'curious','a scratchy label hidden inside the sleeve'],
+  ['carCurtain','Passing lights',0,'curious','small lights travelling across the curtains'],
+  ['tinyBell','Something rings',0,'curious','a bell that keeps going after it stops moving'],
+  ['newSpoon','A new spoon',1,'curious','the first spoon with a handle you can hold all the way around'],
+  ['buttonClick','The loose button',1,'curious','a loose button clicking against the table'],
+  ['breadSmell','Warm bread',1,'warm','the smell of toast before you can see it'],
+  ['cartRide','Bumps on the path',1,'active','a bump in the path that makes both wheels jump'],
+  ['wrongFoot','Shoes swapped',1,'setback','two shoes pointing in the wrong directions'],
+  ['bubbleGlass','Bath bubbles',1,'warm','a bubble stuck against the bathroom mirror'],
+  ['rollingPear','Fruit on the move',1,'active','a pear rolling off in an uneven circle'],
+  ['emptyBin','A surprising echo',1,'curious','a hollow sound from the empty toy bin'],
+  ['stickerGift','A paper star',2,'warm','a star sticker that {parent} helps you peel from your sleeve'],
+  ['flourCloud','The baking bowl',2,'curious','a puff of flour leaving the mixing bowl'],
+  ['threeSeeds','In the soil',2,'curious','three seeds in soil that feels colder than the air'],
+  ['sockPuppet','A sock speaks',2,'warm','a sock puppet with no matching sock'],
+  ['mudPrint','Muddy signature',2,'active','a print from your boot drying in the hall'],
+  ['wrongVerse','A different verse',2,'warm','the wrong ending to {song} that still fits the tune'],
+  ['chairShadow','Under the chair',2,'curious','a shadow under a chair shaped like another chair'],
+  ['cupTower','A tall stack',2,'active','the bottom cup buckling under the others'],
+  ['backwardBook','A book upside down',2,'setback','a picture you recognise before turning the book around'],
+  ['doorKnock','A knock at the door',3,'curious','a double knock that stops when you answer'],
+  ['gardenGuest','The garden visitor',3,'curious','a snail slowly crossing the last dry stone'],
+  ['singTogether','Two voices',3,'warm','{song} sounding different with two voices together'],
+  ['paperBoat','A paper boat',3,'active','one wet corner on the paper boat before it sinks'],
+  ['crumbTrail','A trail of crumbs',3,'curious','crumbs ending exactly where you last sat down'],
+  ['quietLibrary','Library walls',3,'warm','the way a page turning seems loud in the library'],
+  ['windyHill','A windy hill',3,'active','wind pushing your hood flat against your back'],
+  ['unusualCloud','A cloud shape',3,'curious','a cloud losing the part you thought was a nose'],
+  ['favouriteSnack','A favourite bite',3,'warm','the first bite of {food} after a long afternoon'],
+  ['toyRepair','A repair at home',3,'warm','a line of glue drying on {toy}'],
+  ['frostDesign','Window frost',4,'curious','a fern shape drawn in frost on the window'],
+  ['wetSleeve','Rain in the cuff',4,'setback','a cold trickle down the inside of one sleeve'],
+  ['barrow','Helping outside',4,'active','a wheelbarrow squeaking every time it turns'],
+  ['bentPegs','Clothesline work',4,'warm','a row of pegs pointing whichever way you left them'],
+  ['lateShadow','A longer shadow',4,'curious','your shadow stretching onto the next paving stone'],
+  ['earlyBus','The early bus',5,'curious','a bus window fogging up before it pulls away'],
+  ['parkMap','A park map',5,'curious','a “you are here” dot almost rubbed away'],
+  ['chairSwap','Different seats',5,'warm','the room looking bigger from the other chair'],
+  ['recitalPractice','Practising a tune',5,'active','one note in {song} that you finally remember'],
+  ['borrowedBook','A borrowed book',5,'warm','a dry leaf someone has left between two pages'],
+  ['weatherChart','Your weather chart',6,'school','a cloud drawn over a dry patch on the chart'],
+  ['spareSeat','A spare seat',6,'warm','a spare seat with one leg shorter than the others'],
+  ['pathShortcut','A new shortcut',6,'active','a shortcut that takes longer because you keep looking around'],
+  ['mendedBag','A mended bag',6,'warm','an uneven new stitch near the worn bit of your bag'],
+  ['seedNotebook','The bean notebook',6,'curious','a drawing of a bean that is now taller than the page'],
+  ['paintTrade','Shared paint',6,'school','one clean patch of green in a messy paint tray'],
+  ['rainGauge','Checking the rain',6,'curious','the water line in your rain jar stopping just below a mark'],
+  ['puzzleEdge','Finding the edge',7,'curious','a puzzle piece turned the right way at last'],
+  ['gardenPlan','A planting plan',7,'active','the short pencil marks where you want to plant seeds'],
+  ['lostButton','A missing button',7,'setback','a button in your pocket that you forgot to sew back on'],
+  ['envelope','A letter for home',8,'warm','an envelope with one corner that refuses to stick'],
+  ['quietBench','The far bench',8,'warm','a warm bench with a small patch of shade'],
+  ['lockbox','The small lock',8,'curious','a stiff lock clicking when you try the key from the other side'],
+  ['clockGuess','Guess the time',9,'curious','the clock hand much farther round than you expected'],
+];
+
+type CampusEvent = readonly [string, string, number, string, readonly [string, string, string], readonly [string, string, string]];
+const school: readonly CampusEvent[] = [
+  ['spelling','A spelling contest',5,'a word you only remember when you see it written down',['Have a go','Help a classmate practise','Listen from your seat'],['your letters coming out slowly but in order','your classmate sounding out the last syllable','the pause before the next word']],
+  ['photo','Picture day',4,'a comb left on the end of the picture-day bench',['Choose the front row','Stand with a classmate','Fix your collar first'],['the bench feeling cooler than it looks','a familiar sleeve brushing yours for the photo','the last fold coming out of your collar']],
+  ['trip','A field trip',5,'a sheet with the stops marked in coloured pencil',['Explore with the group','Sketch what you see','Ask a question'],['the group stopping at the same glass case','one sketch taking up half the page','a guide pointing to a detail you missed']],
+  ['classPet','The class pet',4,'a quiet rustle from the class pet’s bedding',['Watch quietly','Help measure the food','Draw the pet'],['the animal poking its nose out at last','a scoop filled exactly to the line','a pair of whiskers running off the edge of your drawing']],
+  ['substitute','A substitute teacher',5,'an unfamiliar name written at the top of the board',['Explain the class routine','Listen for a new routine','Show where the books go'],['a new name beside the familiar timetable','a new way to get everyone settled','a book put back in its usual spot']],
+  ['lunchBox','A missing lunch box',4,'an empty space under the bench where your lunch box goes',['Check the last room','Ask a classmate','Tell the teacher'],['your lunch box tucked behind the coat stand','a classmate pointing to the corner you missed','the box waiting on the teacher’s desk']],
+  ['disagree','A playground disagreement',5,'two hands reaching for the same skipping rope',['Suggest taking turns','Choose a different game','Ask what happened'],['two turns counted out loud','a chalk maze drawn in a spare corner','a rule you each remembered differently']],
+  ['concert','The school concert',5,'the tap of a shoe behind the concert curtain',['Sing with the group','Help put chairs out','Listen from the side'],['someone finding your note halfway through the song','one final chair fitting at the end of the row','the music sounding softer behind the curtain']],
+  ['party','A classmate’s birthday',5,'a paper invitation folded small enough to fit your pocket',['Make a card','Choose a game','Thank them for asking'],['a card with a painted edge still wet','a game everyone can join without learning a new rule','a smile over the folded invitation']],
+];
+
+export const extraEvents = observations.map(([id,title,minAge,tone,detail]) =>
+  ({id,title,minAge,tone,detail,text:'You notice '+detail+'.'}));
+export const campusEvents = school.map(([id,title,minAge,detail,labels,outcomes]) =>
+  ({id,title,minAge,tone:'school' as const,detail,text:'You notice '+detail+'.',schoolOnly:true,
+    choices:labels.map((label,index)=>({label,detail:outcomes[index],text:'You notice '+outcomes[index]+'.',tone:(['school','warm','curious'] as const)[index]}))}));
+
+export const chainEvents = [
+  {id:'toySearch',title:'Looking for the toy',text:'You look beneath the cushions.',detail:'a trail of loose threads under the cushions',minAge:1,tone:'curious' as const,chainOnly:true},
+  {id:'toyFound',title:'The toy turns up',text:'Your toy turns up in the laundry.',detail:'your toy tucked beside a clean towel',minAge:1,tone:'warm' as const,chainOnly:true},
+];

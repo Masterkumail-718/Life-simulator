@@ -1,0 +1,677 @@
+[
+  {
+    "id": "social-studies-0-0-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a person who helps a class learn?",
+    "correctIndex": 0,
+    "options": [
+      "teacher",
+      "librarian",
+      "firefighter",
+      "doctor"
+    ],
+    "explanation": "Teacher matches the clue “a person who helps a class learn”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-0-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “teacher” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "a person who helps people find books in a library",
+      "a person who helps a class learn",
+      "a person trained to put out fires",
+      "a person trained to care for sick people"
+    ],
+    "explanation": "Teacher matches the clue “a person who helps a class learn”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-0-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a person who helps a class learn” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "librarian — a person trained to put out fires",
+      "firefighter — a person trained to care for sick people",
+      "teacher — a person who helps a class learn",
+      "doctor — a person who helps people find books in a library"
+    ],
+    "explanation": "Teacher matches the clue “a person who helps a class learn”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-1-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a person who helps people find books in a library?",
+    "correctIndex": 1,
+    "options": [
+      "teacher",
+      "librarian",
+      "firefighter",
+      "doctor"
+    ],
+    "explanation": "Librarian matches the clue “a person who helps people find books in a library”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-1-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “librarian” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a person who helps a class learn",
+      "a person trained to put out fires",
+      "a person who helps people find books in a library",
+      "a person trained to care for sick people"
+    ],
+    "explanation": "Librarian matches the clue “a person who helps people find books in a library”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-1-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a person who helps people find books in a library” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "teacher — a person trained to put out fires",
+      "firefighter — a person trained to care for sick people",
+      "doctor — a person who helps a class learn",
+      "librarian — a person who helps people find books in a library"
+    ],
+    "explanation": "Librarian matches the clue “a person who helps people find books in a library”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-2-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a person trained to put out fires?",
+    "correctIndex": 2,
+    "options": [
+      "teacher",
+      "librarian",
+      "firefighter",
+      "doctor"
+    ],
+    "explanation": "Firefighter matches the clue “a person trained to put out fires”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-2-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “firefighter” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "a person who helps a class learn",
+      "a person who helps people find books in a library",
+      "a person trained to care for sick people",
+      "a person trained to put out fires"
+    ],
+    "explanation": "Firefighter matches the clue “a person trained to put out fires”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-2-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a person trained to put out fires” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "firefighter — a person trained to put out fires",
+      "teacher — a person who helps people find books in a library",
+      "librarian — a person trained to care for sick people",
+      "doctor — a person who helps a class learn"
+    ],
+    "explanation": "Firefighter matches the clue “a person trained to put out fires”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-3-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a person trained to care for sick people?",
+    "correctIndex": 3,
+    "options": [
+      "teacher",
+      "librarian",
+      "firefighter",
+      "doctor"
+    ],
+    "explanation": "Doctor matches the clue “a person trained to care for sick people”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-3-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “doctor” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "a person trained to care for sick people",
+      "a person who helps a class learn",
+      "a person who helps people find books in a library",
+      "a person trained to put out fires"
+    ],
+    "explanation": "Doctor matches the clue “a person trained to care for sick people”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-3-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a person trained to care for sick people” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "teacher — a person who helps people find books in a library",
+      "doctor — a person trained to care for sick people",
+      "librarian — a person trained to put out fires",
+      "firefighter — a person who helps a class learn"
+    ],
+    "explanation": "Doctor matches the clue “a person trained to care for sick people”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-4-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a person who makes bread for customers?",
+    "correctIndex": 0,
+    "options": [
+      "baker",
+      "teacher",
+      "librarian",
+      "firefighter"
+    ],
+    "explanation": "Baker matches the clue “a person who makes bread for customers”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-4-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “baker” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "a person who helps a class learn",
+      "a person who makes bread for customers",
+      "a person who helps people find books in a library",
+      "a person trained to put out fires"
+    ],
+    "explanation": "Baker matches the clue “a person who makes bread for customers”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-4-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a person who makes bread for customers” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "teacher — a person who helps people find books in a library",
+      "librarian — a person trained to put out fires",
+      "baker — a person who makes bread for customers",
+      "firefighter — a person who helps a class learn"
+    ],
+    "explanation": "Baker matches the clue “a person who makes bread for customers”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-5-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a place where you live?",
+    "correctIndex": 1,
+    "options": [
+      "school",
+      "home",
+      "park",
+      "library"
+    ],
+    "explanation": "Home matches the clue “a place where you live”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-5-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “home” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a place where children learn in classes",
+      "a public outdoor place for walking or playing",
+      "a place where you live",
+      "a place to borrow books"
+    ],
+    "explanation": "Home matches the clue “a place where you live”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-5-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a place where you live” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "school — a public outdoor place for walking or playing",
+      "park — a place to borrow books",
+      "library — a place where children learn in classes",
+      "home — a place where you live"
+    ],
+    "explanation": "Home matches the clue “a place where you live”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-6-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a place where children learn in classes?",
+    "correctIndex": 2,
+    "options": [
+      "home",
+      "park",
+      "school",
+      "library"
+    ],
+    "explanation": "School matches the clue “a place where children learn in classes”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-6-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “school” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "a place where you live",
+      "a public outdoor place for walking or playing",
+      "a place to borrow books",
+      "a place where children learn in classes"
+    ],
+    "explanation": "School matches the clue “a place where children learn in classes”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-6-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a place where children learn in classes” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "school — a place where children learn in classes",
+      "home — a public outdoor place for walking or playing",
+      "park — a place to borrow books",
+      "library — a place where you live"
+    ],
+    "explanation": "School matches the clue “a place where children learn in classes”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-7-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a public outdoor place for walking or playing?",
+    "correctIndex": 3,
+    "options": [
+      "home",
+      "school",
+      "library",
+      "park"
+    ],
+    "explanation": "Park matches the clue “a public outdoor place for walking or playing”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-7-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “park” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "a public outdoor place for walking or playing",
+      "a place where you live",
+      "a place where children learn in classes",
+      "a place to borrow books"
+    ],
+    "explanation": "Park matches the clue “a public outdoor place for walking or playing”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-7-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a public outdoor place for walking or playing” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "home — a place where children learn in classes",
+      "park — a public outdoor place for walking or playing",
+      "school — a place to borrow books",
+      "library — a place where you live"
+    ],
+    "explanation": "Park matches the clue “a public outdoor place for walking or playing”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-8-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a place to borrow books?",
+    "correctIndex": 0,
+    "options": [
+      "library",
+      "home",
+      "school",
+      "park"
+    ],
+    "explanation": "Library matches the clue “a place to borrow books”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-8-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “library” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "a place where you live",
+      "a place to borrow books",
+      "a place where children learn in classes",
+      "a public outdoor place for walking or playing"
+    ],
+    "explanation": "Library matches the clue “a place to borrow books”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-8-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a place to borrow books” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "home — a place where children learn in classes",
+      "school — a public outdoor place for walking or playing",
+      "library — a place to borrow books",
+      "park — a place where you live"
+    ],
+    "explanation": "Library matches the clue “a place to borrow books”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-9-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a place where people sell goods from stalls?",
+    "correctIndex": 1,
+    "options": [
+      "home",
+      "market",
+      "school",
+      "park"
+    ],
+    "explanation": "Market matches the clue “a place where people sell goods from stalls”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-9-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “market” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a place where you live",
+      "a place where children learn in classes",
+      "a place where people sell goods from stalls",
+      "a public outdoor place for walking or playing"
+    ],
+    "explanation": "Market matches the clue “a place where people sell goods from stalls”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-9-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a place where people sell goods from stalls” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "home — a place where children learn in classes",
+      "school — a public outdoor place for walking or playing",
+      "park — a place where you live",
+      "market — a place where people sell goods from stalls"
+    ],
+    "explanation": "Market matches the clue “a place where people sell goods from stalls”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-10-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the day before today?",
+    "correctIndex": 2,
+    "options": [
+      "tomorrow",
+      "morning",
+      "yesterday",
+      "evening"
+    ],
+    "explanation": "Yesterday matches the clue “the day before today”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-10-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “yesterday” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "the day after today",
+      "the early part of the day after waking",
+      "the later part of the day before night",
+      "the day before today"
+    ],
+    "explanation": "Yesterday matches the clue “the day before today”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-10-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the day before today” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "yesterday — the day before today",
+      "tomorrow — the early part of the day after waking",
+      "morning — the later part of the day before night",
+      "evening — the day after today"
+    ],
+    "explanation": "Yesterday matches the clue “the day before today”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-11-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the day after today?",
+    "correctIndex": 3,
+    "options": [
+      "yesterday",
+      "morning",
+      "evening",
+      "tomorrow"
+    ],
+    "explanation": "Tomorrow matches the clue “the day after today”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-11-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “tomorrow” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "the day after today",
+      "the day before today",
+      "the early part of the day after waking",
+      "the later part of the day before night"
+    ],
+    "explanation": "Tomorrow matches the clue “the day after today”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-11-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the day after today” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "yesterday — the early part of the day after waking",
+      "tomorrow — the day after today",
+      "morning — the later part of the day before night",
+      "evening — the day before today"
+    ],
+    "explanation": "Tomorrow matches the clue “the day after today”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-12-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the early part of the day after waking?",
+    "correctIndex": 0,
+    "options": [
+      "morning",
+      "yesterday",
+      "tomorrow",
+      "evening"
+    ],
+    "explanation": "Morning matches the clue “the early part of the day after waking”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-12-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “morning” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "the day before today",
+      "the early part of the day after waking",
+      "the day after today",
+      "the later part of the day before night"
+    ],
+    "explanation": "Morning matches the clue “the early part of the day after waking”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-12-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the early part of the day after waking” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "yesterday — the day after today",
+      "tomorrow — the later part of the day before night",
+      "morning — the early part of the day after waking",
+      "evening — the day before today"
+    ],
+    "explanation": "Morning matches the clue “the early part of the day after waking”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-13-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the later part of the day before night?",
+    "correctIndex": 1,
+    "options": [
+      "yesterday",
+      "evening",
+      "tomorrow",
+      "morning"
+    ],
+    "explanation": "Evening matches the clue “the later part of the day before night”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-13-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “evening” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "the day before today",
+      "the day after today",
+      "the later part of the day before night",
+      "the early part of the day after waking"
+    ],
+    "explanation": "Evening matches the clue “the later part of the day before night”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-13-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the later part of the day before night” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "yesterday — the day after today",
+      "tomorrow — the early part of the day after waking",
+      "morning — the day before today",
+      "evening — the later part of the day before night"
+    ],
+    "explanation": "Evening matches the clue “the later part of the day before night”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-0-14-term",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the two days that usually follow a five-day school week?",
+    "correctIndex": 2,
+    "options": [
+      "yesterday",
+      "tomorrow",
+      "weekend",
+      "morning"
+    ],
+    "explanation": "Weekend matches the clue “the two days that usually follow a five-day school week”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-0-14-clue",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "Which simple clue fits “weekend” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "the day before today",
+      "the day after today",
+      "the early part of the day after waking",
+      "the two days that usually follow a five-day school week"
+    ],
+    "explanation": "Weekend matches the clue “the two days that usually follow a five-day school week”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-0-14-pair",
+    "grade": 0,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the two days that usually follow a five-day school week” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "weekend — the two days that usually follow a five-day school week",
+      "yesterday — the day after today",
+      "tomorrow — the early part of the day after waking",
+      "morning — the day before today"
+    ],
+    "explanation": "Weekend matches the clue “the two days that usually follow a five-day school week”.",
+    "difficulty": "hard"
+  }
+]

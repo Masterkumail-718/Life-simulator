@@ -1,0 +1,677 @@
+[
+  {
+    "id": "science-5-0-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: Earth spinning around its own axis?",
+    "correctIndex": 0,
+    "options": [
+      "rotation",
+      "revolution",
+      "tilt",
+      "solar eclipse"
+    ],
+    "explanation": "Rotation matches the clue “Earth spinning around its own axis”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-0-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “rotation” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "Earth travelling once around the sun",
+      "Earth spinning around its own axis",
+      "the slant of Earth's axis that contributes to the seasons",
+      "the moon blocking sunlight from reaching part of Earth"
+    ],
+    "explanation": "Rotation matches the clue “Earth spinning around its own axis”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-0-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “Earth spinning around its own axis” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "revolution — the slant of Earth's axis that contributes to the seasons",
+      "tilt — the moon blocking sunlight from reaching part of Earth",
+      "rotation — Earth spinning around its own axis",
+      "solar eclipse — Earth travelling once around the sun"
+    ],
+    "explanation": "Rotation matches the clue “Earth spinning around its own axis”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-1-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: Earth travelling once around the sun?",
+    "correctIndex": 1,
+    "options": [
+      "rotation",
+      "revolution",
+      "tilt",
+      "solar eclipse"
+    ],
+    "explanation": "Revolution matches the clue “Earth travelling once around the sun”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-1-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “revolution” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "Earth spinning around its own axis",
+      "the slant of Earth's axis that contributes to the seasons",
+      "Earth travelling once around the sun",
+      "the moon blocking sunlight from reaching part of Earth"
+    ],
+    "explanation": "Revolution matches the clue “Earth travelling once around the sun”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-1-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “Earth travelling once around the sun” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "rotation — the slant of Earth's axis that contributes to the seasons",
+      "tilt — the moon blocking sunlight from reaching part of Earth",
+      "solar eclipse — Earth spinning around its own axis",
+      "revolution — Earth travelling once around the sun"
+    ],
+    "explanation": "Revolution matches the clue “Earth travelling once around the sun”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-2-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the slant of Earth's axis that contributes to the seasons?",
+    "correctIndex": 2,
+    "options": [
+      "rotation",
+      "revolution",
+      "tilt",
+      "solar eclipse"
+    ],
+    "explanation": "Tilt matches the clue “the slant of Earth's axis that contributes to the seasons”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-2-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “tilt” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "Earth spinning around its own axis",
+      "Earth travelling once around the sun",
+      "the moon blocking sunlight from reaching part of Earth",
+      "the slant of Earth's axis that contributes to the seasons"
+    ],
+    "explanation": "Tilt matches the clue “the slant of Earth's axis that contributes to the seasons”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-2-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “the slant of Earth's axis that contributes to the seasons” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "tilt — the slant of Earth's axis that contributes to the seasons",
+      "rotation — Earth travelling once around the sun",
+      "revolution — the moon blocking sunlight from reaching part of Earth",
+      "solar eclipse — Earth spinning around its own axis"
+    ],
+    "explanation": "Tilt matches the clue “the slant of Earth's axis that contributes to the seasons”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-3-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the moon blocking sunlight from reaching part of Earth?",
+    "correctIndex": 3,
+    "options": [
+      "rotation",
+      "revolution",
+      "tilt",
+      "solar eclipse"
+    ],
+    "explanation": "Solar eclipse matches the clue “the moon blocking sunlight from reaching part of Earth”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-3-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “solar eclipse” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "the moon blocking sunlight from reaching part of Earth",
+      "Earth spinning around its own axis",
+      "Earth travelling once around the sun",
+      "the slant of Earth's axis that contributes to the seasons"
+    ],
+    "explanation": "Solar eclipse matches the clue “the moon blocking sunlight from reaching part of Earth”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-3-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “the moon blocking sunlight from reaching part of Earth” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "rotation — Earth travelling once around the sun",
+      "solar eclipse — the moon blocking sunlight from reaching part of Earth",
+      "revolution — the slant of Earth's axis that contributes to the seasons",
+      "tilt — Earth spinning around its own axis"
+    ],
+    "explanation": "Solar eclipse matches the clue “the moon blocking sunlight from reaching part of Earth”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-4-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: Earth's shadow falling on the moon?",
+    "correctIndex": 0,
+    "options": [
+      "lunar eclipse",
+      "rotation",
+      "revolution",
+      "tilt"
+    ],
+    "explanation": "Lunar eclipse matches the clue “Earth's shadow falling on the moon”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-4-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “lunar eclipse” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "Earth spinning around its own axis",
+      "Earth's shadow falling on the moon",
+      "Earth travelling once around the sun",
+      "the slant of Earth's axis that contributes to the seasons"
+    ],
+    "explanation": "Lunar eclipse matches the clue “Earth's shadow falling on the moon”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-4-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “Earth's shadow falling on the moon” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "rotation — Earth travelling once around the sun",
+      "revolution — the slant of Earth's axis that contributes to the seasons",
+      "lunar eclipse — Earth's shadow falling on the moon",
+      "tilt — Earth spinning around its own axis"
+    ],
+    "explanation": "Lunar eclipse matches the clue “Earth's shadow falling on the moon”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-5-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a process using light to make sugars from water and carbon dioxide?",
+    "correctIndex": 1,
+    "options": [
+      "pollination",
+      "photosynthesis",
+      "germination",
+      "adaptation"
+    ],
+    "explanation": "Photosynthesis matches the clue “a process using light to make sugars from water and carbon dioxide”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-5-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “photosynthesis” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "pollen moving to the part of a flower that receives it",
+      "the beginning of growth from a seed",
+      "a process using light to make sugars from water and carbon dioxide",
+      "an inherited feature that can help an organism survive in its surroundings"
+    ],
+    "explanation": "Photosynthesis matches the clue “a process using light to make sugars from water and carbon dioxide”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-5-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “a process using light to make sugars from water and carbon dioxide” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "pollination — the beginning of growth from a seed",
+      "germination — an inherited feature that can help an organism survive in its surroundings",
+      "adaptation — pollen moving to the part of a flower that receives it",
+      "photosynthesis — a process using light to make sugars from water and carbon dioxide"
+    ],
+    "explanation": "Photosynthesis matches the clue “a process using light to make sugars from water and carbon dioxide”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-6-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: pollen moving to the part of a flower that receives it?",
+    "correctIndex": 2,
+    "options": [
+      "photosynthesis",
+      "germination",
+      "pollination",
+      "adaptation"
+    ],
+    "explanation": "Pollination matches the clue “pollen moving to the part of a flower that receives it”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-6-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “pollination” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a process using light to make sugars from water and carbon dioxide",
+      "the beginning of growth from a seed",
+      "an inherited feature that can help an organism survive in its surroundings",
+      "pollen moving to the part of a flower that receives it"
+    ],
+    "explanation": "Pollination matches the clue “pollen moving to the part of a flower that receives it”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-6-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “pollen moving to the part of a flower that receives it” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "pollination — pollen moving to the part of a flower that receives it",
+      "photosynthesis — the beginning of growth from a seed",
+      "germination — an inherited feature that can help an organism survive in its surroundings",
+      "adaptation — a process using light to make sugars from water and carbon dioxide"
+    ],
+    "explanation": "Pollination matches the clue “pollen moving to the part of a flower that receives it”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-7-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the beginning of growth from a seed?",
+    "correctIndex": 3,
+    "options": [
+      "photosynthesis",
+      "pollination",
+      "adaptation",
+      "germination"
+    ],
+    "explanation": "Germination matches the clue “the beginning of growth from a seed”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-7-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “germination” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "the beginning of growth from a seed",
+      "a process using light to make sugars from water and carbon dioxide",
+      "pollen moving to the part of a flower that receives it",
+      "an inherited feature that can help an organism survive in its surroundings"
+    ],
+    "explanation": "Germination matches the clue “the beginning of growth from a seed”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-7-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “the beginning of growth from a seed” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "photosynthesis — pollen moving to the part of a flower that receives it",
+      "germination — the beginning of growth from a seed",
+      "pollination — an inherited feature that can help an organism survive in its surroundings",
+      "adaptation — a process using light to make sugars from water and carbon dioxide"
+    ],
+    "explanation": "Germination matches the clue “the beginning of growth from a seed”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-8-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an inherited feature that can help an organism survive in its surroundings?",
+    "correctIndex": 0,
+    "options": [
+      "adaptation",
+      "photosynthesis",
+      "pollination",
+      "germination"
+    ],
+    "explanation": "Adaptation matches the clue “an inherited feature that can help an organism survive in its surroundings”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-8-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “adaptation” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "a process using light to make sugars from water and carbon dioxide",
+      "an inherited feature that can help an organism survive in its surroundings",
+      "pollen moving to the part of a flower that receives it",
+      "the beginning of growth from a seed"
+    ],
+    "explanation": "Adaptation matches the clue “an inherited feature that can help an organism survive in its surroundings”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-8-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “an inherited feature that can help an organism survive in its surroundings” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "photosynthesis — pollen moving to the part of a flower that receives it",
+      "pollination — the beginning of growth from a seed",
+      "adaptation — an inherited feature that can help an organism survive in its surroundings",
+      "germination — a process using light to make sugars from water and carbon dioxide"
+    ],
+    "explanation": "Adaptation matches the clue “an inherited feature that can help an organism survive in its surroundings”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-9-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: regular movement of animals from one region to another?",
+    "correctIndex": 1,
+    "options": [
+      "photosynthesis",
+      "migration",
+      "pollination",
+      "germination"
+    ],
+    "explanation": "Migration matches the clue “regular movement of animals from one region to another”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-9-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “migration” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "a process using light to make sugars from water and carbon dioxide",
+      "pollen moving to the part of a flower that receives it",
+      "regular movement of animals from one region to another",
+      "the beginning of growth from a seed"
+    ],
+    "explanation": "Migration matches the clue “regular movement of animals from one region to another”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-9-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “regular movement of animals from one region to another” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "photosynthesis — pollen moving to the part of a flower that receives it",
+      "pollination — the beginning of growth from a seed",
+      "germination — a process using light to make sugars from water and carbon dioxide",
+      "migration — regular movement of animals from one region to another"
+    ],
+    "explanation": "Migration matches the clue “regular movement of animals from one region to another”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-10-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a material through which electric charge can flow easily?",
+    "correctIndex": 2,
+    "options": [
+      "insulator",
+      "closed circuit",
+      "conductor",
+      "switch"
+    ],
+    "explanation": "Conductor matches the clue “a material through which electric charge can flow easily”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-10-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “conductor” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a material through which electric charge flows poorly",
+      "a complete path through which electric current can flow",
+      "a part that opens or closes a circuit",
+      "a material through which electric charge can flow easily"
+    ],
+    "explanation": "Conductor matches the clue “a material through which electric charge can flow easily”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-10-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “a material through which electric charge can flow easily” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "conductor — a material through which electric charge can flow easily",
+      "insulator — a complete path through which electric current can flow",
+      "closed circuit — a part that opens or closes a circuit",
+      "switch — a material through which electric charge flows poorly"
+    ],
+    "explanation": "Conductor matches the clue “a material through which electric charge can flow easily”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-11-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a material through which electric charge flows poorly?",
+    "correctIndex": 3,
+    "options": [
+      "conductor",
+      "closed circuit",
+      "switch",
+      "insulator"
+    ],
+    "explanation": "Insulator matches the clue “a material through which electric charge flows poorly”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-11-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “insulator” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "a material through which electric charge flows poorly",
+      "a material through which electric charge can flow easily",
+      "a complete path through which electric current can flow",
+      "a part that opens or closes a circuit"
+    ],
+    "explanation": "Insulator matches the clue “a material through which electric charge flows poorly”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-11-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “a material through which electric charge flows poorly” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "conductor — a complete path through which electric current can flow",
+      "insulator — a material through which electric charge flows poorly",
+      "closed circuit — a part that opens or closes a circuit",
+      "switch — a material through which electric charge can flow easily"
+    ],
+    "explanation": "Insulator matches the clue “a material through which electric charge flows poorly”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-12-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a complete path through which electric current can flow?",
+    "correctIndex": 0,
+    "options": [
+      "closed circuit",
+      "conductor",
+      "insulator",
+      "switch"
+    ],
+    "explanation": "Closed circuit matches the clue “a complete path through which electric current can flow”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-12-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “closed circuit” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "a material through which electric charge can flow easily",
+      "a complete path through which electric current can flow",
+      "a material through which electric charge flows poorly",
+      "a part that opens or closes a circuit"
+    ],
+    "explanation": "Closed circuit matches the clue “a complete path through which electric current can flow”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-12-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “a complete path through which electric current can flow” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "conductor — a material through which electric charge flows poorly",
+      "insulator — a part that opens or closes a circuit",
+      "closed circuit — a complete path through which electric current can flow",
+      "switch — a material through which electric charge can flow easily"
+    ],
+    "explanation": "Closed circuit matches the clue “a complete path through which electric current can flow”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-13-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a part that opens or closes a circuit?",
+    "correctIndex": 1,
+    "options": [
+      "conductor",
+      "switch",
+      "insulator",
+      "closed circuit"
+    ],
+    "explanation": "Switch matches the clue “a part that opens or closes a circuit”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-13-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “switch” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "a material through which electric charge can flow easily",
+      "a material through which electric charge flows poorly",
+      "a part that opens or closes a circuit",
+      "a complete path through which electric current can flow"
+    ],
+    "explanation": "Switch matches the clue “a part that opens or closes a circuit”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-13-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “a part that opens or closes a circuit” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "conductor — a material through which electric charge flows poorly",
+      "insulator — a complete path through which electric current can flow",
+      "closed circuit — a material through which electric charge can flow easily",
+      "switch — a part that opens or closes a circuit"
+    ],
+    "explanation": "Switch matches the clue “a part that opens or closes a circuit”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-5-14-term",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a device that supplies electrical energy from chemical changes?",
+    "correctIndex": 2,
+    "options": [
+      "conductor",
+      "insulator",
+      "battery",
+      "closed circuit"
+    ],
+    "explanation": "Battery matches the clue “a device that supplies electrical energy from chemical changes”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-5-14-clue",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "Which statement correctly explains “battery” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a material through which electric charge can flow easily",
+      "a material through which electric charge flows poorly",
+      "a complete path through which electric current can flow",
+      "a device that supplies electrical energy from chemical changes"
+    ],
+    "explanation": "Battery matches the clue “a device that supplies electrical energy from chemical changes”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-5-14-pair",
+    "grade": 5,
+    "subject": "Science",
+    "prompt": "You wrote “a device that supplies electrical energy from chemical changes” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "battery — a device that supplies electrical energy from chemical changes",
+      "conductor — a material through which electric charge flows poorly",
+      "insulator — a complete path through which electric current can flow",
+      "closed circuit — a material through which electric charge can flow easily"
+    ],
+    "explanation": "Battery matches the clue “a device that supplies electrical energy from chemical changes”.",
+    "difficulty": "hard"
+  }
+]

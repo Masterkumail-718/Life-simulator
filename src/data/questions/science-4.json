@@ -1,0 +1,677 @@
+[
+  {
+    "id": "science-4-0-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a tool that measures temperature?",
+    "correctIndex": 0,
+    "options": [
+      "thermometer",
+      "anemometer",
+      "rain gauge",
+      "barometer"
+    ],
+    "explanation": "Thermometer matches the clue “a tool that measures temperature”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-0-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “thermometer” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "a tool that measures wind speed",
+      "a tool that measures temperature",
+      "a tool that measures how much rain falls",
+      "a tool that measures air pressure"
+    ],
+    "explanation": "Thermometer matches the clue “a tool that measures temperature”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-0-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a tool that measures temperature” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "anemometer — a tool that measures how much rain falls",
+      "rain gauge — a tool that measures air pressure",
+      "thermometer — a tool that measures temperature",
+      "barometer — a tool that measures wind speed"
+    ],
+    "explanation": "Thermometer matches the clue “a tool that measures temperature”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-1-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a tool that measures wind speed?",
+    "correctIndex": 1,
+    "options": [
+      "thermometer",
+      "anemometer",
+      "rain gauge",
+      "barometer"
+    ],
+    "explanation": "Anemometer matches the clue “a tool that measures wind speed”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-1-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “anemometer” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "a tool that measures temperature",
+      "a tool that measures how much rain falls",
+      "a tool that measures wind speed",
+      "a tool that measures air pressure"
+    ],
+    "explanation": "Anemometer matches the clue “a tool that measures wind speed”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-1-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a tool that measures wind speed” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "thermometer — a tool that measures how much rain falls",
+      "rain gauge — a tool that measures air pressure",
+      "barometer — a tool that measures temperature",
+      "anemometer — a tool that measures wind speed"
+    ],
+    "explanation": "Anemometer matches the clue “a tool that measures wind speed”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-2-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a tool that measures how much rain falls?",
+    "correctIndex": 2,
+    "options": [
+      "thermometer",
+      "anemometer",
+      "rain gauge",
+      "barometer"
+    ],
+    "explanation": "Rain gauge matches the clue “a tool that measures how much rain falls”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-2-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “rain gauge” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a tool that measures temperature",
+      "a tool that measures wind speed",
+      "a tool that measures air pressure",
+      "a tool that measures how much rain falls"
+    ],
+    "explanation": "Rain gauge matches the clue “a tool that measures how much rain falls”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-2-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a tool that measures how much rain falls” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "rain gauge — a tool that measures how much rain falls",
+      "thermometer — a tool that measures wind speed",
+      "anemometer — a tool that measures air pressure",
+      "barometer — a tool that measures temperature"
+    ],
+    "explanation": "Rain gauge matches the clue “a tool that measures how much rain falls”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-3-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a tool that measures air pressure?",
+    "correctIndex": 3,
+    "options": [
+      "thermometer",
+      "anemometer",
+      "rain gauge",
+      "barometer"
+    ],
+    "explanation": "Barometer matches the clue “a tool that measures air pressure”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-3-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “barometer” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "a tool that measures air pressure",
+      "a tool that measures temperature",
+      "a tool that measures wind speed",
+      "a tool that measures how much rain falls"
+    ],
+    "explanation": "Barometer matches the clue “a tool that measures air pressure”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-3-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a tool that measures air pressure” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "thermometer — a tool that measures wind speed",
+      "barometer — a tool that measures air pressure",
+      "anemometer — a tool that measures how much rain falls",
+      "rain gauge — a tool that measures temperature"
+    ],
+    "explanation": "Barometer matches the clue “a tool that measures air pressure”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-4-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a tool that shows wind direction?",
+    "correctIndex": 0,
+    "options": [
+      "wind vane",
+      "thermometer",
+      "anemometer",
+      "rain gauge"
+    ],
+    "explanation": "Wind vane matches the clue “a tool that shows wind direction”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-4-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “wind vane” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "a tool that measures temperature",
+      "a tool that shows wind direction",
+      "a tool that measures wind speed",
+      "a tool that measures how much rain falls"
+    ],
+    "explanation": "Wind vane matches the clue “a tool that shows wind direction”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-4-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a tool that shows wind direction” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "thermometer — a tool that measures wind speed",
+      "anemometer — a tool that measures how much rain falls",
+      "wind vane — a tool that shows wind direction",
+      "rain gauge — a tool that measures temperature"
+    ],
+    "explanation": "Wind vane matches the clue “a tool that shows wind direction”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-5-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: light bouncing off a surface?",
+    "correctIndex": 1,
+    "options": [
+      "refraction",
+      "reflection",
+      "absorption",
+      "opaque"
+    ],
+    "explanation": "Reflection matches the clue “light bouncing off a surface”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-5-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “reflection” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "light changing direction as it passes between materials",
+      "a material taking in light energy",
+      "light bouncing off a surface",
+      "a word for a material that does not let light through"
+    ],
+    "explanation": "Reflection matches the clue “light bouncing off a surface”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-5-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “light bouncing off a surface” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "refraction — a material taking in light energy",
+      "absorption — a word for a material that does not let light through",
+      "opaque — light changing direction as it passes between materials",
+      "reflection — light bouncing off a surface"
+    ],
+    "explanation": "Reflection matches the clue “light bouncing off a surface”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-6-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: light changing direction as it passes between materials?",
+    "correctIndex": 2,
+    "options": [
+      "reflection",
+      "absorption",
+      "refraction",
+      "opaque"
+    ],
+    "explanation": "Refraction matches the clue “light changing direction as it passes between materials”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-6-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “refraction” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "light bouncing off a surface",
+      "a material taking in light energy",
+      "a word for a material that does not let light through",
+      "light changing direction as it passes between materials"
+    ],
+    "explanation": "Refraction matches the clue “light changing direction as it passes between materials”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-6-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “light changing direction as it passes between materials” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "refraction — light changing direction as it passes between materials",
+      "reflection — a material taking in light energy",
+      "absorption — a word for a material that does not let light through",
+      "opaque — light bouncing off a surface"
+    ],
+    "explanation": "Refraction matches the clue “light changing direction as it passes between materials”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-7-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a material taking in light energy?",
+    "correctIndex": 3,
+    "options": [
+      "reflection",
+      "refraction",
+      "opaque",
+      "absorption"
+    ],
+    "explanation": "Absorption matches the clue “a material taking in light energy”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-7-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “absorption” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "a material taking in light energy",
+      "light bouncing off a surface",
+      "light changing direction as it passes between materials",
+      "a word for a material that does not let light through"
+    ],
+    "explanation": "Absorption matches the clue “a material taking in light energy”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-7-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a material taking in light energy” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "reflection — light changing direction as it passes between materials",
+      "absorption — a material taking in light energy",
+      "refraction — a word for a material that does not let light through",
+      "opaque — light bouncing off a surface"
+    ],
+    "explanation": "Absorption matches the clue “a material taking in light energy”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-8-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a word for a material that does not let light through?",
+    "correctIndex": 0,
+    "options": [
+      "opaque",
+      "reflection",
+      "refraction",
+      "absorption"
+    ],
+    "explanation": "Opaque matches the clue “a word for a material that does not let light through”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-8-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “opaque” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "light bouncing off a surface",
+      "a word for a material that does not let light through",
+      "light changing direction as it passes between materials",
+      "a material taking in light energy"
+    ],
+    "explanation": "Opaque matches the clue “a word for a material that does not let light through”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-8-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a word for a material that does not let light through” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "reflection — light changing direction as it passes between materials",
+      "refraction — a material taking in light energy",
+      "opaque — a word for a material that does not let light through",
+      "absorption — light bouncing off a surface"
+    ],
+    "explanation": "Opaque matches the clue “a word for a material that does not let light through”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-9-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a word for a material that lets some light through but scatters it?",
+    "correctIndex": 1,
+    "options": [
+      "reflection",
+      "translucent",
+      "refraction",
+      "absorption"
+    ],
+    "explanation": "Translucent matches the clue “a word for a material that lets some light through but scatters it”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-9-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “translucent” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "light bouncing off a surface",
+      "light changing direction as it passes between materials",
+      "a word for a material that lets some light through but scatters it",
+      "a material taking in light energy"
+    ],
+    "explanation": "Translucent matches the clue “a word for a material that lets some light through but scatters it”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-9-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a word for a material that lets some light through but scatters it” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "reflection — light changing direction as it passes between materials",
+      "refraction — a material taking in light energy",
+      "absorption — light bouncing off a surface",
+      "translucent — a word for a material that lets some light through but scatters it"
+    ],
+    "explanation": "Translucent matches the clue “a word for a material that lets some light through but scatters it”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-10-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a rigid bar that turns around a pivot?",
+    "correctIndex": 2,
+    "options": [
+      "pulley",
+      "inclined plane",
+      "lever",
+      "wedge"
+    ],
+    "explanation": "Lever matches the clue “a rigid bar that turns around a pivot”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-10-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “lever” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a grooved wheel used with a rope to lift or move a load",
+      "a simple machine shaped like a ramp",
+      "a simple machine with a sloping edge that can split material",
+      "a rigid bar that turns around a pivot"
+    ],
+    "explanation": "Lever matches the clue “a rigid bar that turns around a pivot”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-10-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a rigid bar that turns around a pivot” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "lever — a rigid bar that turns around a pivot",
+      "pulley — a simple machine shaped like a ramp",
+      "inclined plane — a simple machine with a sloping edge that can split material",
+      "wedge — a grooved wheel used with a rope to lift or move a load"
+    ],
+    "explanation": "Lever matches the clue “a rigid bar that turns around a pivot”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-11-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a grooved wheel used with a rope to lift or move a load?",
+    "correctIndex": 3,
+    "options": [
+      "lever",
+      "inclined plane",
+      "wedge",
+      "pulley"
+    ],
+    "explanation": "Pulley matches the clue “a grooved wheel used with a rope to lift or move a load”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-11-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “pulley” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "a grooved wheel used with a rope to lift or move a load",
+      "a rigid bar that turns around a pivot",
+      "a simple machine shaped like a ramp",
+      "a simple machine with a sloping edge that can split material"
+    ],
+    "explanation": "Pulley matches the clue “a grooved wheel used with a rope to lift or move a load”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-11-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a grooved wheel used with a rope to lift or move a load” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "lever — a simple machine shaped like a ramp",
+      "pulley — a grooved wheel used with a rope to lift or move a load",
+      "inclined plane — a simple machine with a sloping edge that can split material",
+      "wedge — a rigid bar that turns around a pivot"
+    ],
+    "explanation": "Pulley matches the clue “a grooved wheel used with a rope to lift or move a load”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-12-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a simple machine shaped like a ramp?",
+    "correctIndex": 0,
+    "options": [
+      "inclined plane",
+      "lever",
+      "pulley",
+      "wedge"
+    ],
+    "explanation": "Inclined plane matches the clue “a simple machine shaped like a ramp”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-12-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “inclined plane” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "a rigid bar that turns around a pivot",
+      "a simple machine shaped like a ramp",
+      "a grooved wheel used with a rope to lift or move a load",
+      "a simple machine with a sloping edge that can split material"
+    ],
+    "explanation": "Inclined plane matches the clue “a simple machine shaped like a ramp”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-12-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a simple machine shaped like a ramp” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "lever — a grooved wheel used with a rope to lift or move a load",
+      "pulley — a simple machine with a sloping edge that can split material",
+      "inclined plane — a simple machine shaped like a ramp",
+      "wedge — a rigid bar that turns around a pivot"
+    ],
+    "explanation": "Inclined plane matches the clue “a simple machine shaped like a ramp”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-13-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a simple machine with a sloping edge that can split material?",
+    "correctIndex": 1,
+    "options": [
+      "lever",
+      "wedge",
+      "pulley",
+      "inclined plane"
+    ],
+    "explanation": "Wedge matches the clue “a simple machine with a sloping edge that can split material”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-13-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “wedge” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "a rigid bar that turns around a pivot",
+      "a grooved wheel used with a rope to lift or move a load",
+      "a simple machine with a sloping edge that can split material",
+      "a simple machine shaped like a ramp"
+    ],
+    "explanation": "Wedge matches the clue “a simple machine with a sloping edge that can split material”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-13-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a simple machine with a sloping edge that can split material” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "lever — a grooved wheel used with a rope to lift or move a load",
+      "pulley — a simple machine shaped like a ramp",
+      "inclined plane — a rigid bar that turns around a pivot",
+      "wedge — a simple machine with a sloping edge that can split material"
+    ],
+    "explanation": "Wedge matches the clue “a simple machine with a sloping edge that can split material”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-4-14-term",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a large wheel fixed to a smaller shaft that turns with it?",
+    "correctIndex": 2,
+    "options": [
+      "lever",
+      "pulley",
+      "wheel and axle",
+      "inclined plane"
+    ],
+    "explanation": "Wheel and axle matches the clue “a large wheel fixed to a smaller shaft that turns with it”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-4-14-clue",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "Which explanation matches “wheel and axle” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a rigid bar that turns around a pivot",
+      "a grooved wheel used with a rope to lift or move a load",
+      "a simple machine shaped like a ramp",
+      "a large wheel fixed to a smaller shaft that turns with it"
+    ],
+    "explanation": "Wheel and axle matches the clue “a large wheel fixed to a smaller shaft that turns with it”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-4-14-pair",
+    "grade": 4,
+    "subject": "Science",
+    "prompt": "You wrote “a large wheel fixed to a smaller shaft that turns with it” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "wheel and axle — a large wheel fixed to a smaller shaft that turns with it",
+      "lever — a grooved wheel used with a rope to lift or move a load",
+      "pulley — a simple machine shaped like a ramp",
+      "inclined plane — a rigid bar that turns around a pivot"
+    ],
+    "explanation": "Wheel and axle matches the clue “a large wheel fixed to a smaller shaft that turns with it”.",
+    "difficulty": "hard"
+  }
+]

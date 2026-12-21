@@ -1,0 +1,22 @@
+// Each row pairs a term with its defining clue, ordered by difficulty.
+export const pairs = {
+ language:'Noun|names a person, place or thing;Verb|expresses an action or state;Adjective|describes a noun;Pronoun|stands in for a noun phrase;Synonym|has nearly the same meaning as another word;Antonym|has the opposite meaning to another word;Prefix|comes before a root;Suffix|comes after a root;Simile|compares using like or as;Alliteration|repeats initial consonant sounds',
+ english:'Went|past tense of go;Children|plural of child;Better|comparative of good;Written|past participle of write;Fewer|fits before countable items in “___ books” when expressing a smaller number;Their|possessive determiner for they;Whose|asks about possession;Had eaten|past perfect form of eat;Although|introduces a clause of concession;Would have gone|completes “If I had known, I ___ there” for an unreal past result',
+ maths:'Triangle|polygon with three sides;Square|rectangle with four equal sides;Radius|distance from centre to edge of a circle;Diameter|chord passing through the centre;Median|middle value of an odd sorted list;Mode|most frequent value;Prime|integer greater than one with exactly two positive divisors;Hypotenuse|longest side of a right triangle;Tangent|line touching a circle at exactly one point;Logarithm|exponent needed to raise a given base to a target value',
+ science:'Gravity|attraction between masses;Evaporation|liquid becoming gas at its surface;Condensation|gas turning into liquid;Photosynthesis|uses light to make sugars in plants;Nucleus|contains most of a plant cell’s DNA;Electron|negatively charged particle in an atom;Proton|positively charged particle in an atomic nucleus;Catalyst|speeds a reaction without being consumed overall;Isotopes|atoms of one element with different neutron counts;Osmosis|net movement of water across a selectively permeable membrane due to a water potential difference',
+ history:'Archaeology|study of past societies through material remains;Chronology|ordering events in time;Century|period of one hundred years;Millennium|period of one thousand years;Oral history|records spoken memories of the past;Primary source|firsthand account from an event;Secondary source|later analysis based on original records;Cuneiform|wedge-shaped writing of ancient Mesopotamia;Silk Roads|historical trade routes connecting East Asia with the Mediterranean;Anachronism|detail placed in the wrong historical period',
+ art:'Portrait|depiction of a particular person;Landscape|view of natural scenery;Sculpture|three-dimensional work carved or modelled;Collage|composition made by attaching pieces to a surface;Mosaic|picture assembled from small tiles;Hue|colour family such as red or green;Value|lightness or darkness of a colour;Perspective|technique for suggesting depth on a flat surface;Fresco|painting in pigment on fresh wet plaster;Negative space|area around and between depicted objects',
+ pe:'Sprint|short race at maximum speed;Relay|race in which teammates take turns;Balance|ability to stay stable;Flexibility|range of motion around a joint;Endurance|ability to sustain prolonged effort;Agility|ability to change direction quickly under control;Coordination|ability to combine movements smoothly;Reaction time|delay between a signal and the start of a response;Isometric contraction|muscle produces tension without changing length;Cadence|number of steps per minute while running',
+ elective:'Keyboard|device with keys for typing;Monitor|screen displaying computer output;Browser|software for viewing web pages;Algorithm|finite sequence of steps to solve a problem;Loop|instruction that repeats a block of code;Variable|named storage for a value;Boolean|type with true and false values;Binary|number system using only zero and one;Pixel|individual picture element in a raster image;Recursion|technique where a function calls itself'
+};
+export function bank(options:number,bands:number){
+ return Object.entries(pairs).flatMap(([subject,raw])=>{
+  const rows=raw.split(';').map(row=>row.split('|'));
+  return rows.map(([answer,clue],i)=>{
+    const correctIndex=(i+subject.length)%options;
+    return {subject,id:subject+'-'+i,band:1+Math.floor(i*bands/rows.length),prompt:'Which term matches “'+clue+'”?',
+      options:Array.from({length:options},(_,j)=>rows[(i+j-correctIndex+rows.length)%rows.length][0]),
+      correctIndex,explanation:answer+' — '+clue+'.'};
+  });
+ });
+}

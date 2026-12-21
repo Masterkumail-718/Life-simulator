@@ -1,131 +1,663 @@
-import { Application } from 'pixi.js';
-import { Artwork } from './assets';
-import { Soundscape } from './audio';
-import { config, during } from './config';
-import { RainScene } from './scene';
+import { childhood, life, task04, task05 } from './config';
+import { activities } from './data/activities';
+import { events } from './data/events';
+import type { PersonId } from './data/family';
+import {
+  automaticChild, autoChoice, autoplayActivity, doParent, enroll, giveCare, homework, type ParentActivity, type Subject,
+} from './childhood';
+import { answerQuiz, finishQuiz, loadGrade, startQuiz } from './quiz';
+import { CareerScreen, QuizScreen } from './careerScreens';
+import { activityLock, advanceMonth, changeStats, createLife, doActivity, endingMonth, interact, monthsPerTurn, requiresEnding, resolveEvent, schoolDisplayName, syncPlannerSchedule, yearsAt, type Save } from './life';
+import { actionPoints } from './sim/planner';
+import { FirstRainScene, SceneManager, wait } from './manager';
+import {
+  BirthScene, EndCard, EventCard, MomentCard, MainScene, PersonProfile, RelationshipsScreen, StartScene,
+  button, closeDialog, closeHeader, dialog, element, openDialog, type SettingsOptions, PlannerScreen, LifeLogScreen,
+} from './screens';
+import { chooseMoment, momentDelay, momentRemaining, openMoment } from './baby';
+import { doCampus, syncCampus } from './campus';
+import { Lives, applyAccessibilitySettings } from './lives';
+import { LivesScreen, storageMessage } from './livesScreen';
 import './style.css';
+import { featureRegistry, markFeatureSeen, type FeatureId } from './sim/features';
+import { isPaid, setPaid, slotLimit } from './entitlements';
+import { countries } from './data/countries';
+import { traits, traitLabels } from './data/traits';
+import { worldUi } from './data/worldUi';
+import { statNames } from './life';
 
-const view = document.querySelector<HTMLElement>('#scene')!;
-const startButton = document.querySelector<HTMLButtonElement>('#start')!;
-const replayButton = document.querySelector<HTMLButtonElement>('#replay')!;
-const { timing, effects, stage } = config;
-const app = new Application();
-const audio = new Soundscape();
-let scene: RainScene | undefined;
-let state: 'loading' | 'waiting' | 'playing' | 'ended' = 'loading';
-let elapsed = 0;
-let previous = performance.now();
-let replaying = false;
+const manager = new SceneManager();
+const lives = new Lives();
+let activeId: string | undefined;
+let save: Save | undefined;
+let { sound, autoplay, frequency } = lives.settings;
+let busy = false;
+let main: MainScene | undefined;
+let timer: number | undefined;
+let babyTimer: number | undefined;
+let responseTimer: number | undefined;
+let babyDue: number | undefined;
+let paused = false;
+let speed: number = childhood.speeds[0];
+let versionTapCount = 0;
 
-function resize() {
-  const { clientWidth: width, clientHeight: height } = view;
-  if (!width || !height) return;
-  app.renderer.resize(width, height);
-  scene?.resize(width, height);
+function tapVersion() {
+  if (!import.meta.env.DEV) return;
+  versionTapCount++;
+  if (versionTapCount < 7) return;
+  versionTapCount = 0;
+  developerMenu();
 }
 
-async function prepareScene() {
-  const artwork = new Artwork();
-  await artwork.load();
-  scene = new RainScene(artwork);
-  app.stage.addChild(scene.root);
-  resize();
+function applyAccessibility() {
+  applyAccessibilitySettings(document.documentElement, lives.settings);
+}
+applyAccessibility();
+
+function commit(next: Save) {
+  save = next;
+  if (activeId) lives.save(activeId, next);
+  main?.updateStorage();
 }
 
-function begin() {
-  startButton.hidden = true;
-  replayButton.hidden = true;
-  state = 'playing';
-  previous = performance.now();
-  elapsed = 0;
-  audio.start();
-  app.start();
+function schedule() {
+  window.clearTimeout(timer);
+  scheduleBaby();
+  if (!main || !save || busy || paused || save.baby.card || (!automaticChild(save) && !autoplay) || save.pending.length) return;
+  timer = window.setTimeout(() => {
+    if (document.hidden || manager.ui.querySelector('dialog[open]')) {
+      schedule();
+      return;
+    }
+    run(async () => {
+      if (!save) return;
+      await advance(monthsPerTurn(save), true);
+    });
+  }, childhood.interval / speed);
 }
 
-function finish() {
-  try {
-    localStorage.setItem('firstRain', 'true');
-  } catch {
-    // Playback and replay also work when storage is disabled.
+function scheduleBaby() {
+  window.clearTimeout(babyTimer);
+  if (!main || !save || !automaticChild(save) || paused || busy || save.baby.card || save.pending.length) return;
+  if (babyDue === undefined) {
+    const delay = momentDelay(frequency, Math.random());
+    if (delay === undefined) return;
+    babyDue = Date.now() + delay;
   }
-  audio.stop();
-  app.renderer.render(app.stage);
-  scene?.destroy();
-  scene = undefined;
-  state = 'ended';
-  replayButton.hidden = false;
-  app.stop();
+  babyTimer = window.setTimeout(() => {
+    if (document.hidden || busy || manager.ui.querySelector('dialog[open]')) {
+      babyDue = Date.now() + life.timing.month;
+      scheduleBaby();
+      return;
+    }
+    run(async () => showMoment(false));
+  }, Math.max(0, babyDue - Date.now()));
 }
 
-async function replay() {
-  audio.unlock();
-  state = 'loading';
-  replayButton.hidden = true;
-  try {
-    await prepareScene();
-    replaying = true;
-    begin();
-  } catch (error) {
-    console.error('First Rain could not reload its artwork.', error);
-    state = 'ended';
-    replayButton.hidden = false;
+function showMoment(manual: boolean) {
+  if (!save || !main) return;
+  const next = openMoment(save, Date.now(), manual);
+  if (next !== save) commit(next);
+  if (!save.baby.card) return;
+  babyDue = undefined;
+  presentMoment();
+}
+
+function presentMoment() {
+  if (!save?.baby.card) return;
+  const card = save.baby.card;
+  let answered = false;
+  const finish = (id?: string) => {
+    if (answered || !save || save.baby.card !== card) return;
+    answered = true;
+    window.clearTimeout(responseTimer);
+    closeDialog(panel, () => run(async () => {
+      if (save) commit(chooseMoment(save, id));
+      await resume();
+    }));
+  };
+  const panel = new MomentCard(save, finish).open(manager.ui);
+  const left = momentRemaining(card, Date.now());
+  panel.style.setProperty('--moment-time', left + 'ms');
+  responseTimer = window.setTimeout(() => finish(), left);
+}
+
+function run(task: () => Promise<void>) {
+  if (busy) return;
+  window.clearTimeout(timer);
+  window.clearTimeout(babyTimer);
+  busy = true;
+  void task().catch(async (error) => {
+    console.error('Life could not open a scene.', error);
+    try {
+      await showStart();
+    } catch {
+      const boot = document.querySelector<HTMLElement>('#boot')!;
+      boot.textContent = 'Life could not load.';
+      boot.hidden = false;
+    }
+  }).finally(() => { busy = false; schedule(); });
+}
+
+function settings(fromMain = false): SettingsOptions {
+  return {
+    sound, hasSave: lives.size > 0, autoplay, frequency,
+    accessibility: {
+      textSize: lives.settings.textSize, highContrast: lives.settings.highContrast, colourBlindSafe: lives.settings.colourBlindSafe,
+      reduceMotion: lives.settings.reduceMotion, reduceFlashing: lives.settings.reduceFlashing, hints: lives.settings.hints,
+    },
+    updateAccessibility: (changes) => { lives.writeSettings(changes); applyAccessibility(); },
+    toggle: (value) => {
+      sound = value;
+      manager.mute(!sound);
+      main?.setSoundEnabled(sound);
+      lives.writeSettings({ sound });
+    },
+    toggleAutoplay: (value) => {
+      autoplay = value;
+      paused = false;
+      lives.writeSettings({ autoplay });
+      main?.updateAuto();
+      schedule();
+    },
+    setFrequency: (value) => {
+      frequency = value;
+      lives.writeSettings({ frequency });
+      babyDue = undefined;
+      schedule();
+    },
+    switchLife: fromMain || lives.size > 0 ? () => run(showLives) : undefined,
+    menu: fromMain ? () => run(showStart) : undefined,
+  };
+}
+
+function leave(scene: Parameters<SceneManager['show']>[0]) {
+  window.clearTimeout(timer);
+  window.clearTimeout(babyTimer);
+  window.clearTimeout(responseTimer);
+  babyDue = undefined;
+  main = undefined;
+  return manager.show(scene);
+}
+
+function showStart() {
+  return leave(new StartScene({
+    settings: () => settings(),
+    begin: () => run(begin),
+    full: () => lives.full,
+    message: () => storageMessage(lives),
+    versionTap: tapVersion,
+    continue: () => run(async () => {
+      const slots = lives.list();
+      if (slots.length === 1) await playSlot(slots[0].id);
+      else await showLives();
+    }),
+  }));
+}
+
+function showLives() {
+  if (save && activeId) lives.save(activeId, save);
+  activeId = undefined;
+  save = undefined;
+  return leave(new LivesScreen(lives, () => run(showStart), (id) => run(() => playSlot(id)), (id) => lives.remove(id)));
+}
+
+async function playSlot(id: string) {
+  const next = lives.load(id);
+  if (!next) return showLives();
+  activeId = id;
+  paused = false;
+  speed = childhood.speeds[0];
+  enroll(next);
+  syncCampus(next);
+  commit(next);
+  await resume();
+}
+
+async function begin(replay?: Pick<Save, 'seed' | 'country' | 'wealthBand'>) {
+  if (lives.full) return showLives();
+  const [seed] = crypto.getRandomValues(new Uint32Array(1));
+  const fresh = replay ? createLife(replay.seed, sound, { countryId: replay.country.id, wealthBand: replay.wealthBand }) : createLife(seed, sound);
+  const slot = lives.create(fresh);
+  if (!slot) return showLives();
+  activeId = slot.id;
+  speed = childhood.speeds[0];
+  paused = false;
+  save = fresh;
+  await leave(new BirthScene(manager));
+  await wait(life.timing.birth);
+  await resume();
+}
+
+async function ensureMain() {
+  if (main || !save) return;
+  main = new MainScene(save, {
+    settings: () => settings(true),
+    storage: () => storageMessage(lives),
+    manageLives: () => run(showLives),
+    baby: () => run(async () => showMoment(true)),
+    age: () => run(async () => {
+      if (save && !automaticChild(save)) await advance(monthsPerTurn(save));
+    }),
+    relationships: () => openFeature('relationships', relationships),
+    career: () => openFeature('career_school', () => career()),
+    parent: (id, activity) => {
+      if (!busy && save) parentAct(id, activity);
+    },
+    care: (index) => {
+      if (!busy && save) {
+        commit(giveCare(save, index));
+        main?.refresh(save);
+      }
+    },
+    auto: () => ({ paused, speed }),
+    pause: () => {
+      paused = !paused;
+      main?.updateAuto();
+      schedule();
+    },
+    speed: (value) => {
+      speed = value;
+      main?.updateAuto();
+      schedule();
+    },
+    activity: (activity) => {
+      if (busy || !save) return;
+      const next = doActivity(save, activity);
+      if (next === save) return;
+      commit(next);
+      manager.play(activity.sound);
+      main?.refresh(next);
+    },
+    planner: () => openFeature('planner', openPlanner),
+    lifeLog: () => openFeature('life_log', openLifeLog),
+    setTimeScale: (scale) => {
+      if (!save) return;
+      commit({ ...save, timeScale: scale });
+      main?.refresh(save);
+    },
+    featureOpen,
+    versionTap: tapVersion,
+  });
+  await manager.show(main);
+}
+
+function featureOpen(id: FeatureId) {
+  if (!save || save.featureSeen[id]) return;
+  commit({ ...save, featureSeen: markFeatureSeen(save.featureSeen, id) });
+  main?.refresh(save);
+  return lives.settings.hints ? featureRegistry[id].hint : undefined;
+}
+
+function openFeature(id: FeatureId, open: () => Promise<void>) {
+  run(async () => {
+    const hint = featureOpen(id);
+    await open();
+    if (hint) {
+      const panel = dialog(manager.ui, worldUi.hints.title, 'center-sheet');
+      panel.append(closeHeader(panel, worldUi.hints.title), element('p', 'feature-hint', hint));
+      openDialog(panel);
+    }
+  });
+}
+
+function developerMenu() {
+  if (!import.meta.env.DEV) return;
+  const panel = dialog(manager.ui, 'Developer tools');
+  panel.append(closeHeader(panel, 'Developer tools'));
+  const field = <T extends HTMLInputElement | HTMLSelectElement>(label: string, control: T): T => {
+    const row = element('label', 'settings-row');
+    row.append(element('span', '', label), control);
+    panel.append(row);
+    return control;
+  };
+  const select = (items: readonly { value: string; label: string }[], current: string) => {
+    const node = element('select', 'input-select');
+    for (const item of items) {
+      const option = element('option', '', item.label);
+      option.value = item.value;
+      option.selected = item.value === current;
+      node.append(option);
+    }
+    return node;
+  };
+  const number = (value: number, min: number, max: number, step = 1) => {
+    const node = element('input', 'settings-input');
+    node.type = 'number'; node.value = String(value); node.min = String(min); node.max = String(max); node.step = String(step);
+    return node;
+  };
+  const status = element('p', 'menu-note');
+  panel.append(status);
+
+  const country = field('New life country', select(countries.map((item) => ({ value: item.id, label: item.name })), save?.country.id ?? countries[0].id) as HTMLSelectElement);
+  const wealth = field('New life family spread', select(task05.wealthBands.map((value) => ({ value, label: value.replace('_', ' ') })), save?.wealthBand ?? 'middle') as HTMLSelectElement);
+  panel.append(button('Start a new life with these settings', () => {
+    if (lives.full) { status.textContent = 'There is no free life slot. Let a life go before creating another.'; return; }
+    closeDialog(panel, () => run(async () => {
+      const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+      const fresh = createLife(seed, sound, { countryId: country.value, wealthBand: wealth.value as Save['wealthBand'] });
+      const slot = lives.create(fresh);
+      if (!slot) return showLives();
+      activeId = slot.id; save = fresh; speed = childhood.speeds[0]; paused = false;
+      await leave(new BirthScene(manager));
+      await wait(life.timing.birth);
+      await resume();
+    }));
+  }, 'quiet-button'));
+
+  const paid = button(`Paid slots: ${isPaid() ? 'on' : 'off'} · ${slotLimit()} slots`, () => {
+    setPaid(!isPaid());
+    paid.textContent = `Paid slots: ${isPaid() ? 'on' : 'off'} · ${slotLimit()} slots`;
+  }, 'quiet-button');
+  panel.append(paid);
+  if (save) {
+    const age = field('Jump to age', number(yearsAt(save.ageMonths), 0, task05.dataAgeCap) as HTMLInputElement);
+    panel.append(button('Jump', () => {
+      const nextAge = Math.max(0, Math.min(task05.dataAgeCap, Number(age.value)));
+      const next = structuredClone(save!);
+      next.ageMonths = nextAge * life.monthsPerYear;
+      next.flags.keepPlaying = nextAge > life.finalAge;
+      next.pending = []; next.child.advanceRemaining = 0; next.child.enrollmentNotice = false; delete next.baby.card;
+      enroll(next); syncCampus(next); syncPlannerSchedule(next, false);
+      next.actionPoints = actionPoints(next.planner);
+      commit(next);
+      closeDialog(panel, () => run(resume));
+    }, 'quiet-button'));
+
+    const statId = field('Stat', select(statNames.map((id) => ({ value: id, label: id[0].toUpperCase() + id.slice(1) })), 'health') as HTMLSelectElement);
+    const statValue = field('Stat value (0–100)', number(Math.round(save.stats.health * 100), 0, 100) as HTMLInputElement);
+    panel.append(button('Set stat', () => {
+      const id = statId.value as keyof Save['stats'];
+      const value = Number(statValue.value) / 100;
+      commit({ ...save!, stats: changeStats(save!.stats, { [id]: value - save!.stats[id] }) });
+      main?.refresh(save!);
+    }, 'quiet-button'));
+
+    const traitId = field('Trait', select(traits.map((id) => ({ value: id, label: traitLabels[id] })), 'curious') as HTMLSelectElement);
+    const traitValue = field('Trait score (0–100)', number(save.traits.curious.score, 0, 100));
+    panel.append(button('Set trait', () => {
+      const next = structuredClone(save!);
+      const id = traitId.value as keyof Save['traits'];
+      next.traits[id].score = Math.max(0, Math.min(100, Number(traitValue.value)));
+      next.traits[id].reasons = ['developer edit', ...next.traits[id].reasons].slice(0, 5);
+      commit(next); main?.refresh(next);
+    }, 'quiet-button'));
+
+    const eventId = field('Trigger event', select(events.map((event) => ({ value: event.id, label: event.title })), events[0].id) as HTMLSelectElement);
+    panel.append(button('Trigger event', () => {
+      const next = { ...save!, pending: [eventId.value] };
+      commit(next); closeDialog(panel, () => run(resume));
+    }, 'quiet-button'));
+
+    const phase = field('Economy phase', select(['boom','normal','slowdown','recession'].map((value) => ({ value, label: value })), save.world.economies[save.country.id]?.phase ?? 'normal') as HTMLSelectElement);
+    panel.append(button('Force local economy phase', () => {
+      const id = save!.country.id;
+      const prior = save!.world.economies[id];
+      commit({ ...save!, world: { ...save!.world, economies: { ...save!.world.economies, [id]: { ...prior, phase: phase.value as 'boom' | 'normal' | 'slowdown' | 'recession' } } } });
+      main?.refresh(save!);
+    }, 'quiet-button'));
+
+    const scale = field('Time scale', select([{ value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }], save.timeScale) as HTMLSelectElement);
+    panel.append(button('Set time scale', () => { commit({ ...save!, timeScale: scale.value as Save['timeScale'] }); main?.refresh(save!); }, 'quiet-button'));
+
+    panel.append(button('Export current save as JSON', () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(save, null, 2)], { type: 'application/json' }));
+      const link = element('a'); link.href = url; link.download = 'life-save.json'; link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }, 'quiet-button'));
+
+    const months = field('Simulate months', number(12, 1, task05.dataAgeCap * life.monthsPerYear) as HTMLInputElement);
+    panel.append(button('Simulate', () => {
+      const count = Math.max(1, Math.min(task05.dataAgeCap * life.monthsPerYear, Number(months.value)));
+      closeDialog(panel, () => run(async () => {
+        let next = structuredClone(save!);
+        const resumeAllowed = next.flags.keepPlaying;
+        if (next.ageMonths >= endingMonth) next.flags.keepPlaying = true;
+        for (let index = 0; index < count; index++) {
+          if (next.baby.card) next = chooseMoment(next);
+          while (next.pending.length) {
+            const event = events.find((item) => item.id === next.pending[0]);
+            if (!event) { next.pending.shift(); continue; }
+            next = resolveEvent(next, event, event.choices ? autoChoice(next, event.choices.length) : undefined);
+          }
+          const advanced = advanceMonth(next);
+          if (advanced === next) break;
+          next = advanced;
+        }
+        next.flags.keepPlaying = resumeAllowed;
+        commit(next);
+        await resume();
+      }));
+    }, 'quiet-button'));
   }
+  openDialog(panel);
 }
 
-function frame() {
-  const now = performance.now();
-  if (!document.hidden) elapsed += (now - previous) / 1000;
-  previous = now;
-  if (state !== 'waiting' && state !== 'playing') return;
-  const waiting = state === 'waiting';
-  const time = waiting ? 0 : Math.min(timing.end, elapsed);
-  scene?.draw(time, elapsed, waiting, waiting || !replaying ? 1 : during(elapsed, timing.reveal));
-  if (waiting) return;
-  audio.update(time);
-  if (time >= timing.end) finish();
+function parentAct(id: PersonId, activity: ParentActivity) {
+  if (!save) return;
+  const next = doParent(save, id, activity);
+  if (next === save) return;
+  const wentToPark = activity.id === 'park' && next.stats.energy < save.stats.energy;
+  commit(next);
+  manager.play(wentToPark ? 'swing_creak.m4a' : 'cuddle.wav');
+  main?.refresh(next);
 }
 
-document.addEventListener('visibilitychange', () => {
-  previous = performance.now();
-});
+async function advance(months: number, automatic = false) {
+  if (!save || save.pending.length || save.baby.card || requiresEnding(save)) return;
+  commit({ ...save, child: { ...save.child, advanceRemaining: months, advanceAuto: automatic } });
+  await resume();
+}
+
+async function resume() {
+  if (!save) return showStart();
+  if (save.baby.card) {
+    await ensureMain();
+    presentMoment();
+    return;
+  }
+
+  while (true) {
+    while (save.pending.length) {
+      const event = events.find((event) => event.id === save!.pending[0])!;
+      if (event.choices && !automaticChild(save)) {
+        if (autoplay) paused = true;
+        await ensureMain();
+        main?.refresh(save);
+        new EventCard(event, (choice) => run(async () => {
+          if (!save) return;
+          commit(resolveEvent(save, event, choice));
+          await resume();
+        })).open(manager.ui);
+        return;
+      }
+      if (event.scene === 'first-rain' && !save.flags.firstRain) {
+        await ensureMain();
+        main?.refresh(save, 'month');
+        await wait(life.timing.month);
+        let complete!: () => void;
+        const end = new Promise<void>((resolve) => { complete = resolve; });
+        await leave(new FirstRainScene(complete));
+        await end;
+      }
+      const next = event.choices ? structuredClone(save) : save;
+      commit(resolveEvent(next, event, event.choices ? autoChoice(next, event.choices.length) : undefined));
+    }
+
+    if (save.child.enrollmentNotice) {
+      await ensureMain();
+      main?.refresh(save);
+      const title = (save.child.school?.grade ?? -1) < 0 ? 'Starting preschool' : 'Starting school';
+      const panel = dialog(manager.ui, title, 'center-sheet');
+      panel.addEventListener('cancel', (event) => event.preventDefault());
+      panel.append(element('h2', '', title),
+        element('p', '', save.child.school?.mode === 'home' ? 'There is a new place for learning at home.' : 'A place is ready for you at ' + schoolDisplayName(save) + '.'),
+        button('Continue', () => closeDialog(panel, () => run(async () => {
+          if (!save) return;
+          commit({ ...save, child: { ...save.child, enrollmentNotice: false } });
+          await resume();
+        })), 'button primary'));
+      openDialog(panel);
+      return;
+    }
+
+    if (requiresEnding(save)) {
+      if (save.child.advanceRemaining) commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
+      if(!save.teen.finished){
+        await ensureMain();
+        teenPanel(manager.ui,save,commit,()=>run(async()=>{
+          save!.teen.finished=true;commit(save!);await resume();
+        }));
+        return;
+      }
+      const completed = save;
+      await leave(new EndCard(() => run(() => begin(completed)), () => run(() => begin()), () => run(async () => {
+        if (!save) return;
+        commit({ ...save, flags: { ...save.flags, keepPlaying: true }, child: { ...save.child, advanceRemaining: 0 } });
+        await resume();
+      })));
+      return;
+    }
+
+    if (save.plannerNotice) {
+      await ensureMain();
+      main?.refresh(save);
+      const panel = dialog(manager.ui, worldUi.planner.changed, 'center-sheet');
+      panel.addEventListener('cancel', (event) => event.preventDefault());
+      panel.append(element('h2', '', worldUi.planner.changed),
+        element('p', '', worldUi.planner.changedMessage),
+        button('Continue', () => closeDialog(panel, () => run(async () => {
+          if (!save) return;
+          commit({ ...save, plannerNotice: false });
+          await resume();
+        })), 'button primary'));
+      openDialog(panel);
+      return;
+    }
+    if (!save.child.advanceRemaining) break;
+    if (save.child.advanceAuto && !automaticChild(save) && save.ageMonths < endingMonth) {
+      const choice = autoplayActivity(save, activities.filter((activity) => !activityLock(save!, activity)));
+      if (choice) commit(doActivity(save, choice));
+    }
+    const next = advanceMonth(save);
+    if (next === save) {
+      commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
+      break;
+    }
+    next.child.advanceRemaining--;
+    commit(next);
+    await ensureMain();
+    const birthday = next.ageMonths % life.monthsPerYear === 0 && next.ageMonths <= life.finalAge * life.monthsPerYear;
+    main?.refresh(next, birthday ? 'birthday' : 'month');
+    main?.monthBusy(true);
+    if (birthday || !automaticChild(next)) manager.play(birthday ? life.audio.birthday : life.audio.month);
+    if (birthday || next.child.advanceRemaining) {
+      manager.ui.inert = true;
+      await wait(birthday ? life.timing.birthday : life.timing.month);
+      manager.ui.inert = false;
+    }
+  }
+
+  await ensureMain();
+  main?.refresh(save);
+  main?.monthBusy(false);
+}
+
+async function relationships() {
+  if (!save) return;
+  await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id))));
+}
+
+async function openPlanner() {
+  if (!save || yearsAt(save.ageMonths) < task05.planner.unlockAge) return resume();
+  await leave(new PlannerScreen(save, (next) => commit(next), () => run(resume)));
+}
+
+async function openLifeLog() {
+  if (!save) return resume();
+  await leave(new LifeLogScreen(save, () => run(resume)));
+}
+
+async function profile(id: PersonId) {
+  const person = save?.people.find((person) => person.id === id);
+  if (!save || !person) return;
+  const update = () => {
+    if (save) screen.refresh(save, save.people.find((person) => person.id === id)!, save.feed[0].text);
+  };
+  const screen = new PersonProfile(save, person, () => run(relationships), (action) => {
+    if (busy || !save) return;
+    const next = interact(save, id, action);
+    if (next === save) return;
+    commit(next);
+    manager.play('cuddle.wav');
+    update();
+  }, (activity) => {
+    if (!busy && save) { parentAct(id, activity); update(); }
+  }, () => run(() => career(true, id)));
+  await leave(screen);
+}
+
+import { teenPanel } from './teenScreen';
+async function career(school = false, person?: PersonId, campus=false) {
+  if(save && !campus && !person && yearsAt(save.ageMonths)>=task05.planner.unlockAge && yearsAt(save.ageMonths)<task05.maxAge){
+    teenPanel(manager.ui,save,commit,()=>run(resume),()=>run(()=>career(true,undefined,true)));
+    return;
+  }
+  if (!save) return;
+  const bank = await loadGrade(save.child.school?.grade ?? -1);
+  const screen = new CareerScreen(save, bank, () => run(resume), (subject) => run(() => quiz(subject)), (subject) => {
+    if (!save) return;
+    commit(homework(save, subject));
+    screen.refresh(save);
+  }, () => run(quiz), (action, target, selection) => {
+    if (busy || !save) return;
+    const next = doCampus(save, action, target, selection);
+    if (next === save) return;
+    commit(next);
+    manager.play('window.wav');
+    screen.showResult(next);
+  }, school, person);
+  await leave(screen);
+}
+
+async function quiz(subject?: Subject) {
+  if (!save) return;
+  const bank = await loadGrade(save.child.attempt?.grade ?? save.child.school?.grade ?? -1);
+  if (subject) commit(startQuiz(save, subject, bank));
+  if (!save.child.attempt) return;
+  const screen = new QuizScreen(save, bank, () => run(career), (answer) => {
+    if (!save) return;
+    commit(answerQuiz(save, answer));
+    screen.refresh(save);
+  }, () => run(async () => {
+    if (save) commit(finishQuiz(save, bank));
+    await career();
+  }));
+  await leave(screen);
+}
+
 for (const gesture of ['gesturestart', 'gesturechange', 'gestureend', 'contextmenu']) {
   document.addEventListener(gesture, (event) => event.preventDefault(), { passive: false });
 }
 
-startButton.addEventListener('click', () => {
-  if (state !== 'waiting') return;
-  audio.unlock();
-  begin();
-});
-replayButton.addEventListener('click', () => {
-  if (state === 'ended') void replay();
-});
-view.addEventListener('pointerdown', (event) => {
-  const time = elapsed;
-  if (state !== 'playing' || time < timing.stepOutside || time >= timing.return) return;
-  if (event.pointerType === 'mouse' && event.button !== 0) return;
-  const bounds = view.getBoundingClientRect();
-  scene?.tap(event.clientX - bounds.left, event.clientY - bounds.top, time);
-  audio.tap();
-});
-
 async function init() {
-  await app.init({
-    preference: 'webgl',
-    background: effects.background,
-    autoDensity: true,
-    autoStart: false,
-    resolution: Math.min(window.devicePixelRatio || 1, stage.resolution),
-    powerPreference: 'high-performance',
-  });
-  view.append(app.canvas);
-  new ResizeObserver(resize).observe(view);
-  await Promise.all([prepareScene(), audio.ready]);
-  state = 'waiting';
-  startButton.hidden = false;
-  previous = performance.now();
-  app.ticker.add(frame);
-  app.start();
+  manager.init();
+  manager.mute(!sound);
+  await showStart();
+  document.querySelector<HTMLElement>('#boot')!.hidden = true;
 }
 
-void init().catch((error) => console.error('First Rain could not start.', error));
+void init().catch((error) => {
+  console.error('Life could not start.', error);
+  document.querySelector<HTMLElement>('#boot')!.textContent = 'Life could not load.';
+});
+
+if (import.meta.env.DEV) {
+  Object.assign(window, {
+    lifeDebug: async () => {
+      const result = (await import('./textCheck')).simulateJournal();
+      console.info(result.percent.toFixed(2) + '% repeated lines', result);
+      return result;
+    },
+  });
+}

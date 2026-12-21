@@ -1,0 +1,677 @@
+[
+  {
+    "id": "social-studies-2-0-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the direction opposite south?",
+    "correctIndex": 0,
+    "options": [
+      "north",
+      "east",
+      "south",
+      "west"
+    ],
+    "explanation": "North matches the clue “the direction opposite south”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-0-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “north” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "the direction opposite west and generally where the sun rises",
+      "the direction opposite south",
+      "the direction opposite north",
+      "the direction opposite east and generally where the sun sets"
+    ],
+    "explanation": "North matches the clue “the direction opposite south”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-0-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the direction opposite south” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "east — the direction opposite north",
+      "south — the direction opposite east and generally where the sun sets",
+      "north — the direction opposite south",
+      "west — the direction opposite west and generally where the sun rises"
+    ],
+    "explanation": "North matches the clue “the direction opposite south”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-1-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the direction opposite west and generally where the sun rises?",
+    "correctIndex": 1,
+    "options": [
+      "north",
+      "east",
+      "south",
+      "west"
+    ],
+    "explanation": "East matches the clue “the direction opposite west and generally where the sun rises”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-1-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “east” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "the direction opposite south",
+      "the direction opposite north",
+      "the direction opposite west and generally where the sun rises",
+      "the direction opposite east and generally where the sun sets"
+    ],
+    "explanation": "East matches the clue “the direction opposite west and generally where the sun rises”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-1-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the direction opposite west and generally where the sun rises” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "north — the direction opposite north",
+      "south — the direction opposite east and generally where the sun sets",
+      "west — the direction opposite south",
+      "east — the direction opposite west and generally where the sun rises"
+    ],
+    "explanation": "East matches the clue “the direction opposite west and generally where the sun rises”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-2-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the direction opposite north?",
+    "correctIndex": 2,
+    "options": [
+      "north",
+      "east",
+      "south",
+      "west"
+    ],
+    "explanation": "South matches the clue “the direction opposite north”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-2-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “south” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "the direction opposite south",
+      "the direction opposite west and generally where the sun rises",
+      "the direction opposite east and generally where the sun sets",
+      "the direction opposite north"
+    ],
+    "explanation": "South matches the clue “the direction opposite north”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-2-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the direction opposite north” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "south — the direction opposite north",
+      "north — the direction opposite west and generally where the sun rises",
+      "east — the direction opposite east and generally where the sun sets",
+      "west — the direction opposite south"
+    ],
+    "explanation": "South matches the clue “the direction opposite north”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-3-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the direction opposite east and generally where the sun sets?",
+    "correctIndex": 3,
+    "options": [
+      "north",
+      "east",
+      "south",
+      "west"
+    ],
+    "explanation": "West matches the clue “the direction opposite east and generally where the sun sets”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-3-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “west” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "the direction opposite east and generally where the sun sets",
+      "the direction opposite south",
+      "the direction opposite west and generally where the sun rises",
+      "the direction opposite north"
+    ],
+    "explanation": "West matches the clue “the direction opposite east and generally where the sun sets”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-3-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the direction opposite east and generally where the sun sets” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "north — the direction opposite west and generally where the sun rises",
+      "west — the direction opposite east and generally where the sun sets",
+      "east — the direction opposite north",
+      "south — the direction opposite south"
+    ],
+    "explanation": "West matches the clue “the direction opposite east and generally where the sun sets”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-4-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the imaginary line halfway between the poles?",
+    "correctIndex": 0,
+    "options": [
+      "equator",
+      "north",
+      "east",
+      "south"
+    ],
+    "explanation": "Equator matches the clue “the imaginary line halfway between the poles”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-4-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “equator” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "the direction opposite south",
+      "the imaginary line halfway between the poles",
+      "the direction opposite west and generally where the sun rises",
+      "the direction opposite north"
+    ],
+    "explanation": "Equator matches the clue “the imaginary line halfway between the poles”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-4-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the imaginary line halfway between the poles” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "north — the direction opposite west and generally where the sun rises",
+      "east — the direction opposite north",
+      "equator — the imaginary line halfway between the poles",
+      "south — the direction opposite south"
+    ],
+    "explanation": "Equator matches the clue “the imaginary line halfway between the poles”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-5-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the continent that includes Kenya and Senegal?",
+    "correctIndex": 1,
+    "options": [
+      "Asia",
+      "Africa",
+      "Europe",
+      "South America"
+    ],
+    "explanation": "Africa matches the clue “the continent that includes Kenya and Senegal”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-5-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “Africa” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "the continent that includes Japan and India",
+      "the continent that includes Italy and Norway",
+      "the continent that includes Kenya and Senegal",
+      "the continent that includes Peru and Brazil"
+    ],
+    "explanation": "Africa matches the clue “the continent that includes Kenya and Senegal”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-5-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the continent that includes Kenya and Senegal” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "Asia — the continent that includes Italy and Norway",
+      "Europe — the continent that includes Peru and Brazil",
+      "South America — the continent that includes Japan and India",
+      "Africa — the continent that includes Kenya and Senegal"
+    ],
+    "explanation": "Africa matches the clue “the continent that includes Kenya and Senegal”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-6-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the continent that includes Japan and India?",
+    "correctIndex": 2,
+    "options": [
+      "Africa",
+      "Europe",
+      "Asia",
+      "South America"
+    ],
+    "explanation": "Asia matches the clue “the continent that includes Japan and India”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-6-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “Asia” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "the continent that includes Kenya and Senegal",
+      "the continent that includes Italy and Norway",
+      "the continent that includes Peru and Brazil",
+      "the continent that includes Japan and India"
+    ],
+    "explanation": "Asia matches the clue “the continent that includes Japan and India”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-6-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the continent that includes Japan and India” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "Asia — the continent that includes Japan and India",
+      "Africa — the continent that includes Italy and Norway",
+      "Europe — the continent that includes Peru and Brazil",
+      "South America — the continent that includes Kenya and Senegal"
+    ],
+    "explanation": "Asia matches the clue “the continent that includes Japan and India”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-7-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the continent that includes Italy and Norway?",
+    "correctIndex": 3,
+    "options": [
+      "Africa",
+      "Asia",
+      "South America",
+      "Europe"
+    ],
+    "explanation": "Europe matches the clue “the continent that includes Italy and Norway”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-7-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “Europe” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "the continent that includes Italy and Norway",
+      "the continent that includes Kenya and Senegal",
+      "the continent that includes Japan and India",
+      "the continent that includes Peru and Brazil"
+    ],
+    "explanation": "Europe matches the clue “the continent that includes Italy and Norway”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-7-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the continent that includes Italy and Norway” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "Africa — the continent that includes Japan and India",
+      "Europe — the continent that includes Italy and Norway",
+      "Asia — the continent that includes Peru and Brazil",
+      "South America — the continent that includes Kenya and Senegal"
+    ],
+    "explanation": "Europe matches the clue “the continent that includes Italy and Norway”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-8-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the continent that includes Peru and Brazil?",
+    "correctIndex": 0,
+    "options": [
+      "South America",
+      "Africa",
+      "Asia",
+      "Europe"
+    ],
+    "explanation": "South America matches the clue “the continent that includes Peru and Brazil”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-8-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “South America” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "the continent that includes Kenya and Senegal",
+      "the continent that includes Peru and Brazil",
+      "the continent that includes Japan and India",
+      "the continent that includes Italy and Norway"
+    ],
+    "explanation": "South America matches the clue “the continent that includes Peru and Brazil”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-8-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the continent that includes Peru and Brazil” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "Africa — the continent that includes Japan and India",
+      "Asia — the continent that includes Italy and Norway",
+      "South America — the continent that includes Peru and Brazil",
+      "Europe — the continent that includes Kenya and Senegal"
+    ],
+    "explanation": "South America matches the clue “the continent that includes Peru and Brazil”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-9-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the continent that includes Canada and Mexico?",
+    "correctIndex": 1,
+    "options": [
+      "Africa",
+      "North America",
+      "Asia",
+      "Europe"
+    ],
+    "explanation": "North America matches the clue “the continent that includes Canada and Mexico”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-9-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “North America” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "the continent that includes Kenya and Senegal",
+      "the continent that includes Japan and India",
+      "the continent that includes Canada and Mexico",
+      "the continent that includes Italy and Norway"
+    ],
+    "explanation": "North America matches the clue “the continent that includes Canada and Mexico”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-9-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the continent that includes Canada and Mexico” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "Africa — the continent that includes Japan and India",
+      "Asia — the continent that includes Italy and Norway",
+      "Europe — the continent that includes Kenya and Senegal",
+      "North America — the continent that includes Canada and Mexico"
+    ],
+    "explanation": "North America matches the clue “the continent that includes Canada and Mexico”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-10-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the time before now?",
+    "correctIndex": 2,
+    "options": [
+      "present",
+      "future",
+      "past",
+      "timeline"
+    ],
+    "explanation": "Past matches the clue “the time before now”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-10-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “past” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "the time happening now",
+      "the time that has yet to happen",
+      "a display that puts events in the order they happened",
+      "the time before now"
+    ],
+    "explanation": "Past matches the clue “the time before now”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-10-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the time before now” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "past — the time before now",
+      "present — the time that has yet to happen",
+      "future — a display that puts events in the order they happened",
+      "timeline — the time happening now"
+    ],
+    "explanation": "Past matches the clue “the time before now”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-11-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the time happening now?",
+    "correctIndex": 3,
+    "options": [
+      "past",
+      "future",
+      "timeline",
+      "present"
+    ],
+    "explanation": "Present matches the clue “the time happening now”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-11-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “present” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "the time happening now",
+      "the time before now",
+      "the time that has yet to happen",
+      "a display that puts events in the order they happened"
+    ],
+    "explanation": "Present matches the clue “the time happening now”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-11-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the time happening now” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "past — the time that has yet to happen",
+      "present — the time happening now",
+      "future — a display that puts events in the order they happened",
+      "timeline — the time before now"
+    ],
+    "explanation": "Present matches the clue “the time happening now”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-12-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the time that has yet to happen?",
+    "correctIndex": 0,
+    "options": [
+      "future",
+      "past",
+      "present",
+      "timeline"
+    ],
+    "explanation": "Future matches the clue “the time that has yet to happen”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-12-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “future” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "the time before now",
+      "the time that has yet to happen",
+      "the time happening now",
+      "a display that puts events in the order they happened"
+    ],
+    "explanation": "Future matches the clue “the time that has yet to happen”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-12-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the time that has yet to happen” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "past — the time happening now",
+      "present — a display that puts events in the order they happened",
+      "future — the time that has yet to happen",
+      "timeline — the time before now"
+    ],
+    "explanation": "Future matches the clue “the time that has yet to happen”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-13-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a display that puts events in the order they happened?",
+    "correctIndex": 1,
+    "options": [
+      "past",
+      "timeline",
+      "present",
+      "future"
+    ],
+    "explanation": "Timeline matches the clue “a display that puts events in the order they happened”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-13-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “timeline” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "the time before now",
+      "the time happening now",
+      "a display that puts events in the order they happened",
+      "the time that has yet to happen"
+    ],
+    "explanation": "Timeline matches the clue “a display that puts events in the order they happened”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-13-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a display that puts events in the order they happened” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "past — the time happening now",
+      "present — the time that has yet to happen",
+      "future — the time before now",
+      "timeline — a display that puts events in the order they happened"
+    ],
+    "explanation": "Timeline matches the clue “a display that puts events in the order they happened”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-2-14-term",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a period of ten years?",
+    "correctIndex": 2,
+    "options": [
+      "past",
+      "present",
+      "decade",
+      "future"
+    ],
+    "explanation": "Decade matches the clue “a period of ten years”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-2-14-clue",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "Which meaning is right for “decade” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "the time before now",
+      "the time happening now",
+      "the time that has yet to happen",
+      "a period of ten years"
+    ],
+    "explanation": "Decade matches the clue “a period of ten years”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-2-14-pair",
+    "grade": 2,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a period of ten years” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "decade — a period of ten years",
+      "past — the time happening now",
+      "present — the time that has yet to happen",
+      "future — the time before now"
+    ],
+    "explanation": "Decade matches the clue “a period of ten years”.",
+    "difficulty": "hard"
+  }
+]

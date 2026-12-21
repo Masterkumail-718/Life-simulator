@@ -1,0 +1,21 @@
+export const causeText: Record<string, string> = {
+  short_on_sleep: 'You had less sleep than your body needed.',
+  low_daily_tasks: 'There was less time for everyday tasks than the plan recommended.',
+  overpacked_day: 'Your day left little room to unwind.',
+  health_sickness_chance: 'Sleep, stress, and seasonal conditions shaped how your body felt.',
+  planned_study_time: 'You made time to study this month.',
+  planned_exercise: 'You made room for exercise in your day.',
+  stressful_month: 'A stressful month made things feel heavier.',
+  family_could_afford_a_tutor: 'Your family could make tutoring available.',
+  close_with_parent: 'You had a close connection with someone at home.',
+  economy_slowdown: 'The local economy was moving slowly this year.',
+  family_time: 'Time spent together helped you feel connected.',
+  wealth_health_baseline: 'Your early living conditions shaped your starting health.',
+  trait_curious: 'Curiosity influenced how you approached the moment.',
+  trait_influence: 'Your strengths shaped how you approached the moment.',
+  planner_choice: 'The way you planned your time shaped this month.',
+  social_time: 'Making time for friends helped those relationships grow.',
+  hobby_time: 'The time you set aside for hobbies gave you room to practise.',
+  free_time: 'Time to yourself gave you a chance to unwind.',
+};
+export const describeCause = (id: string) => causeText[id] ?? 'Several parts of your life came together in this moment.';

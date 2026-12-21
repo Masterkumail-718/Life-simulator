@@ -1,0 +1,677 @@
+[
+  {
+    "id": "science-1-0-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the plant part that usually takes up water from soil?",
+    "correctIndex": 0,
+    "options": [
+      "root",
+      "stem",
+      "leaf",
+      "flower"
+    ],
+    "explanation": "Root matches the clue “the plant part that usually takes up water from soil”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-0-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “root” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "the plant part that supports leaves and flowers",
+      "the plant part that usually takes up water from soil",
+      "the plant part that usually uses sunlight to make food",
+      "the plant part that can develop seeds after pollination"
+    ],
+    "explanation": "Root matches the clue “the plant part that usually takes up water from soil”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-0-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “the plant part that usually takes up water from soil” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "stem — the plant part that usually uses sunlight to make food",
+      "leaf — the plant part that can develop seeds after pollination",
+      "root — the plant part that usually takes up water from soil",
+      "flower — the plant part that supports leaves and flowers"
+    ],
+    "explanation": "Root matches the clue “the plant part that usually takes up water from soil”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-1-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the plant part that supports leaves and flowers?",
+    "correctIndex": 1,
+    "options": [
+      "root",
+      "stem",
+      "leaf",
+      "flower"
+    ],
+    "explanation": "Stem matches the clue “the plant part that supports leaves and flowers”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-1-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “stem” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "the plant part that usually takes up water from soil",
+      "the plant part that usually uses sunlight to make food",
+      "the plant part that supports leaves and flowers",
+      "the plant part that can develop seeds after pollination"
+    ],
+    "explanation": "Stem matches the clue “the plant part that supports leaves and flowers”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-1-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “the plant part that supports leaves and flowers” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "root — the plant part that usually uses sunlight to make food",
+      "leaf — the plant part that can develop seeds after pollination",
+      "flower — the plant part that usually takes up water from soil",
+      "stem — the plant part that supports leaves and flowers"
+    ],
+    "explanation": "Stem matches the clue “the plant part that supports leaves and flowers”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-2-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the plant part that usually uses sunlight to make food?",
+    "correctIndex": 2,
+    "options": [
+      "root",
+      "stem",
+      "leaf",
+      "flower"
+    ],
+    "explanation": "Leaf matches the clue “the plant part that usually uses sunlight to make food”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-2-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “leaf” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "the plant part that usually takes up water from soil",
+      "the plant part that supports leaves and flowers",
+      "the plant part that can develop seeds after pollination",
+      "the plant part that usually uses sunlight to make food"
+    ],
+    "explanation": "Leaf matches the clue “the plant part that usually uses sunlight to make food”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-2-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “the plant part that usually uses sunlight to make food” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "leaf — the plant part that usually uses sunlight to make food",
+      "root — the plant part that supports leaves and flowers",
+      "stem — the plant part that can develop seeds after pollination",
+      "flower — the plant part that usually takes up water from soil"
+    ],
+    "explanation": "Leaf matches the clue “the plant part that usually uses sunlight to make food”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-3-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the plant part that can develop seeds after pollination?",
+    "correctIndex": 3,
+    "options": [
+      "root",
+      "stem",
+      "leaf",
+      "flower"
+    ],
+    "explanation": "Flower matches the clue “the plant part that can develop seeds after pollination”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-3-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “flower” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "the plant part that can develop seeds after pollination",
+      "the plant part that usually takes up water from soil",
+      "the plant part that supports leaves and flowers",
+      "the plant part that usually uses sunlight to make food"
+    ],
+    "explanation": "Flower matches the clue “the plant part that can develop seeds after pollination”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-3-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “the plant part that can develop seeds after pollination” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "root — the plant part that supports leaves and flowers",
+      "flower — the plant part that can develop seeds after pollination",
+      "stem — the plant part that usually uses sunlight to make food",
+      "leaf — the plant part that usually takes up water from soil"
+    ],
+    "explanation": "Flower matches the clue “the plant part that can develop seeds after pollination”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-4-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a structure that can grow into a new plant?",
+    "correctIndex": 0,
+    "options": [
+      "seed",
+      "root",
+      "stem",
+      "leaf"
+    ],
+    "explanation": "Seed matches the clue “a structure that can grow into a new plant”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-4-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “seed” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "the plant part that usually takes up water from soil",
+      "a structure that can grow into a new plant",
+      "the plant part that supports leaves and flowers",
+      "the plant part that usually uses sunlight to make food"
+    ],
+    "explanation": "Seed matches the clue “a structure that can grow into a new plant”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-4-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “a structure that can grow into a new plant” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "root — the plant part that supports leaves and flowers",
+      "stem — the plant part that usually uses sunlight to make food",
+      "seed — a structure that can grow into a new plant",
+      "leaf — the plant part that usually takes up water from soil"
+    ],
+    "explanation": "Seed matches the clue “a structure that can grow into a new plant”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-5-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the organs that take in oxygen when you breathe?",
+    "correctIndex": 1,
+    "options": [
+      "heart",
+      "lungs",
+      "stomach",
+      "brain"
+    ],
+    "explanation": "Lungs matches the clue “the organs that take in oxygen when you breathe”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-5-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “lungs” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "the organ that pumps blood",
+      "an organ that helps break down food after you swallow",
+      "the organs that take in oxygen when you breathe",
+      "the organ that helps you think and control movement"
+    ],
+    "explanation": "Lungs matches the clue “the organs that take in oxygen when you breathe”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-5-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “the organs that take in oxygen when you breathe” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "heart — an organ that helps break down food after you swallow",
+      "stomach — the organ that helps you think and control movement",
+      "brain — the organ that pumps blood",
+      "lungs — the organs that take in oxygen when you breathe"
+    ],
+    "explanation": "Lungs matches the clue “the organs that take in oxygen when you breathe”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-6-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the organ that pumps blood?",
+    "correctIndex": 2,
+    "options": [
+      "lungs",
+      "stomach",
+      "heart",
+      "brain"
+    ],
+    "explanation": "Heart matches the clue “the organ that pumps blood”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-6-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “heart” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "the organs that take in oxygen when you breathe",
+      "an organ that helps break down food after you swallow",
+      "the organ that helps you think and control movement",
+      "the organ that pumps blood"
+    ],
+    "explanation": "Heart matches the clue “the organ that pumps blood”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-6-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “the organ that pumps blood” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "heart — the organ that pumps blood",
+      "lungs — an organ that helps break down food after you swallow",
+      "stomach — the organ that helps you think and control movement",
+      "brain — the organs that take in oxygen when you breathe"
+    ],
+    "explanation": "Heart matches the clue “the organ that pumps blood”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-7-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an organ that helps break down food after you swallow?",
+    "correctIndex": 3,
+    "options": [
+      "lungs",
+      "heart",
+      "brain",
+      "stomach"
+    ],
+    "explanation": "Stomach matches the clue “an organ that helps break down food after you swallow”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-7-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “stomach” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "an organ that helps break down food after you swallow",
+      "the organs that take in oxygen when you breathe",
+      "the organ that pumps blood",
+      "the organ that helps you think and control movement"
+    ],
+    "explanation": "Stomach matches the clue “an organ that helps break down food after you swallow”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-7-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “an organ that helps break down food after you swallow” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "lungs — the organ that pumps blood",
+      "stomach — an organ that helps break down food after you swallow",
+      "heart — the organ that helps you think and control movement",
+      "brain — the organs that take in oxygen when you breathe"
+    ],
+    "explanation": "Stomach matches the clue “an organ that helps break down food after you swallow”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-8-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the organ that helps you think and control movement?",
+    "correctIndex": 0,
+    "options": [
+      "brain",
+      "lungs",
+      "heart",
+      "stomach"
+    ],
+    "explanation": "Brain matches the clue “the organ that helps you think and control movement”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-8-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “brain” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "the organs that take in oxygen when you breathe",
+      "the organ that helps you think and control movement",
+      "the organ that pumps blood",
+      "an organ that helps break down food after you swallow"
+    ],
+    "explanation": "Brain matches the clue “the organ that helps you think and control movement”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-8-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “the organ that helps you think and control movement” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "lungs — the organ that pumps blood",
+      "heart — an organ that helps break down food after you swallow",
+      "brain — the organ that helps you think and control movement",
+      "stomach — the organs that take in oxygen when you breathe"
+    ],
+    "explanation": "Brain matches the clue “the organ that helps you think and control movement”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-9-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the hard parts that support much of your body?",
+    "correctIndex": 1,
+    "options": [
+      "lungs",
+      "bones",
+      "heart",
+      "stomach"
+    ],
+    "explanation": "Bones matches the clue “the hard parts that support much of your body”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-9-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “bones” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "the organs that take in oxygen when you breathe",
+      "the organ that pumps blood",
+      "the hard parts that support much of your body",
+      "an organ that helps break down food after you swallow"
+    ],
+    "explanation": "Bones matches the clue “the hard parts that support much of your body”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-9-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “the hard parts that support much of your body” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "lungs — the organ that pumps blood",
+      "heart — an organ that helps break down food after you swallow",
+      "stomach — the organs that take in oxygen when you breathe",
+      "bones — the hard parts that support much of your body"
+    ],
+    "explanation": "Bones matches the clue “the hard parts that support much of your body”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-10-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a hard material through which you can usually see clearly?",
+    "correctIndex": 2,
+    "options": [
+      "rubber",
+      "paper",
+      "glass",
+      "wood"
+    ],
+    "explanation": "Glass matches the clue “a hard material through which you can usually see clearly”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-10-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “glass” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a material often used in a stretchy band",
+      "a thin material commonly made from plant fibres for writing",
+      "the material that makes up most of a tree trunk",
+      "a hard material through which you can usually see clearly"
+    ],
+    "explanation": "Glass matches the clue “a hard material through which you can usually see clearly”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-10-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “a hard material through which you can usually see clearly” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "glass — a hard material through which you can usually see clearly",
+      "rubber — a thin material commonly made from plant fibres for writing",
+      "paper — the material that makes up most of a tree trunk",
+      "wood — a material often used in a stretchy band"
+    ],
+    "explanation": "Glass matches the clue “a hard material through which you can usually see clearly”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-11-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a material often used in a stretchy band?",
+    "correctIndex": 3,
+    "options": [
+      "glass",
+      "paper",
+      "wood",
+      "rubber"
+    ],
+    "explanation": "Rubber matches the clue “a material often used in a stretchy band”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-11-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “rubber” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "a material often used in a stretchy band",
+      "a hard material through which you can usually see clearly",
+      "a thin material commonly made from plant fibres for writing",
+      "the material that makes up most of a tree trunk"
+    ],
+    "explanation": "Rubber matches the clue “a material often used in a stretchy band”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-11-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “a material often used in a stretchy band” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "glass — a thin material commonly made from plant fibres for writing",
+      "rubber — a material often used in a stretchy band",
+      "paper — the material that makes up most of a tree trunk",
+      "wood — a hard material through which you can usually see clearly"
+    ],
+    "explanation": "Rubber matches the clue “a material often used in a stretchy band”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-12-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a thin material commonly made from plant fibres for writing?",
+    "correctIndex": 0,
+    "options": [
+      "paper",
+      "glass",
+      "rubber",
+      "wood"
+    ],
+    "explanation": "Paper matches the clue “a thin material commonly made from plant fibres for writing”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-12-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “paper” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "a hard material through which you can usually see clearly",
+      "a thin material commonly made from plant fibres for writing",
+      "a material often used in a stretchy band",
+      "the material that makes up most of a tree trunk"
+    ],
+    "explanation": "Paper matches the clue “a thin material commonly made from plant fibres for writing”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-12-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “a thin material commonly made from plant fibres for writing” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "glass — a material often used in a stretchy band",
+      "rubber — the material that makes up most of a tree trunk",
+      "paper — a thin material commonly made from plant fibres for writing",
+      "wood — a hard material through which you can usually see clearly"
+    ],
+    "explanation": "Paper matches the clue “a thin material commonly made from plant fibres for writing”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-13-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the material that makes up most of a tree trunk?",
+    "correctIndex": 1,
+    "options": [
+      "glass",
+      "wood",
+      "rubber",
+      "paper"
+    ],
+    "explanation": "Wood matches the clue “the material that makes up most of a tree trunk”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-13-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “wood” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "a hard material through which you can usually see clearly",
+      "a material often used in a stretchy band",
+      "the material that makes up most of a tree trunk",
+      "a thin material commonly made from plant fibres for writing"
+    ],
+    "explanation": "Wood matches the clue “the material that makes up most of a tree trunk”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-13-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “the material that makes up most of a tree trunk” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "glass — a material often used in a stretchy band",
+      "rubber — a thin material commonly made from plant fibres for writing",
+      "paper — a hard material through which you can usually see clearly",
+      "wood — the material that makes up most of a tree trunk"
+    ],
+    "explanation": "Wood matches the clue “the material that makes up most of a tree trunk”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-1-14-term",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a strong metal alloy mainly made of iron?",
+    "correctIndex": 2,
+    "options": [
+      "glass",
+      "rubber",
+      "steel",
+      "paper"
+    ],
+    "explanation": "Steel matches the clue “a strong metal alloy mainly made of iron”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-1-14-clue",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "Which description best fits “steel” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a hard material through which you can usually see clearly",
+      "a material often used in a stretchy band",
+      "a thin material commonly made from plant fibres for writing",
+      "a strong metal alloy mainly made of iron"
+    ],
+    "explanation": "Steel matches the clue “a strong metal alloy mainly made of iron”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-1-14-pair",
+    "grade": 1,
+    "subject": "Science",
+    "prompt": "You wrote “a strong metal alloy mainly made of iron” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "steel — a strong metal alloy mainly made of iron",
+      "glass — a material often used in a stretchy band",
+      "rubber — a thin material commonly made from plant fibres for writing",
+      "paper — a hard material through which you can usually see clearly"
+    ],
+    "explanation": "Steel matches the clue “a strong metal alloy mainly made of iron”.",
+    "difficulty": "hard"
+  }
+]

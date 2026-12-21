@@ -1,0 +1,677 @@
+[
+  {
+    "id": "art-1-0-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a line that changes direction in sharp turns?",
+    "correctIndex": 0,
+    "options": [
+      "zigzag",
+      "curve",
+      "horizontal",
+      "vertical"
+    ],
+    "explanation": "Zigzag matches the clue “a line that changes direction in sharp turns”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-0-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “zigzag” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a line that bends without a sharp turn",
+      "a line that changes direction in sharp turns",
+      "the direction of a line going from side to side at the same height",
+      "the direction of a line going straight up and down"
+    ],
+    "explanation": "Zigzag matches the clue “a line that changes direction in sharp turns”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-0-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “a line that changes direction in sharp turns” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "curve — the direction of a line going from side to side at the same height",
+      "horizontal — the direction of a line going straight up and down",
+      "zigzag — a line that changes direction in sharp turns",
+      "vertical — a line that bends without a sharp turn"
+    ],
+    "explanation": "Zigzag matches the clue “a line that changes direction in sharp turns”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-1-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a line that bends without a sharp turn?",
+    "correctIndex": 1,
+    "options": [
+      "zigzag",
+      "curve",
+      "horizontal",
+      "vertical"
+    ],
+    "explanation": "Curve matches the clue “a line that bends without a sharp turn”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-1-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “curve” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a line that changes direction in sharp turns",
+      "the direction of a line going from side to side at the same height",
+      "a line that bends without a sharp turn",
+      "the direction of a line going straight up and down"
+    ],
+    "explanation": "Curve matches the clue “a line that bends without a sharp turn”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-1-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “a line that bends without a sharp turn” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "zigzag — the direction of a line going from side to side at the same height",
+      "horizontal — the direction of a line going straight up and down",
+      "vertical — a line that changes direction in sharp turns",
+      "curve — a line that bends without a sharp turn"
+    ],
+    "explanation": "Curve matches the clue “a line that bends without a sharp turn”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-2-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the direction of a line going from side to side at the same height?",
+    "correctIndex": 2,
+    "options": [
+      "zigzag",
+      "curve",
+      "horizontal",
+      "vertical"
+    ],
+    "explanation": "Horizontal matches the clue “the direction of a line going from side to side at the same height”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-2-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “horizontal” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a line that changes direction in sharp turns",
+      "a line that bends without a sharp turn",
+      "the direction of a line going straight up and down",
+      "the direction of a line going from side to side at the same height"
+    ],
+    "explanation": "Horizontal matches the clue “the direction of a line going from side to side at the same height”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-2-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “the direction of a line going from side to side at the same height” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "horizontal — the direction of a line going from side to side at the same height",
+      "zigzag — a line that bends without a sharp turn",
+      "curve — the direction of a line going straight up and down",
+      "vertical — a line that changes direction in sharp turns"
+    ],
+    "explanation": "Horizontal matches the clue “the direction of a line going from side to side at the same height”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-3-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the direction of a line going straight up and down?",
+    "correctIndex": 3,
+    "options": [
+      "zigzag",
+      "curve",
+      "horizontal",
+      "vertical"
+    ],
+    "explanation": "Vertical matches the clue “the direction of a line going straight up and down”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-3-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “vertical” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "the direction of a line going straight up and down",
+      "a line that changes direction in sharp turns",
+      "a line that bends without a sharp turn",
+      "the direction of a line going from side to side at the same height"
+    ],
+    "explanation": "Vertical matches the clue “the direction of a line going straight up and down”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-3-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “the direction of a line going straight up and down” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "zigzag — a line that bends without a sharp turn",
+      "vertical — the direction of a line going straight up and down",
+      "curve — the direction of a line going from side to side at the same height",
+      "horizontal — a line that changes direction in sharp turns"
+    ],
+    "explanation": "Vertical matches the clue “the direction of a line going straight up and down”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-4-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the direction of a line slanting between two corners of a rectangle?",
+    "correctIndex": 0,
+    "options": [
+      "diagonal",
+      "zigzag",
+      "curve",
+      "horizontal"
+    ],
+    "explanation": "Diagonal matches the clue “the direction of a line slanting between two corners of a rectangle”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-4-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “diagonal” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a line that changes direction in sharp turns",
+      "the direction of a line slanting between two corners of a rectangle",
+      "a line that bends without a sharp turn",
+      "the direction of a line going from side to side at the same height"
+    ],
+    "explanation": "Diagonal matches the clue “the direction of a line slanting between two corners of a rectangle”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-4-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “the direction of a line slanting between two corners of a rectangle” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "zigzag — a line that bends without a sharp turn",
+      "curve — the direction of a line going from side to side at the same height",
+      "diagonal — the direction of a line slanting between two corners of a rectangle",
+      "horizontal — a line that changes direction in sharp turns"
+    ],
+    "explanation": "Diagonal matches the clue “the direction of a line slanting between two corners of a rectangle”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-5-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: art made by sticking pieces of material onto a surface?",
+    "correctIndex": 1,
+    "options": [
+      "drawing",
+      "collage",
+      "painting",
+      "sculpture"
+    ],
+    "explanation": "Collage matches the clue “art made by sticking pieces of material onto a surface”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-5-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “collage” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "an image made with marks from a pencil, pen or similar tool",
+      "an image made by applying paint",
+      "art made by sticking pieces of material onto a surface",
+      "a three-dimensional artwork"
+    ],
+    "explanation": "Collage matches the clue “art made by sticking pieces of material onto a surface”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-5-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “art made by sticking pieces of material onto a surface” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "drawing — an image made by applying paint",
+      "painting — a three-dimensional artwork",
+      "sculpture — an image made with marks from a pencil, pen or similar tool",
+      "collage — art made by sticking pieces of material onto a surface"
+    ],
+    "explanation": "Collage matches the clue “art made by sticking pieces of material onto a surface”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-6-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an image made with marks from a pencil, pen or similar tool?",
+    "correctIndex": 2,
+    "options": [
+      "collage",
+      "painting",
+      "drawing",
+      "sculpture"
+    ],
+    "explanation": "Drawing matches the clue “an image made with marks from a pencil, pen or similar tool”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-6-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “drawing” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "art made by sticking pieces of material onto a surface",
+      "an image made by applying paint",
+      "a three-dimensional artwork",
+      "an image made with marks from a pencil, pen or similar tool"
+    ],
+    "explanation": "Drawing matches the clue “an image made with marks from a pencil, pen or similar tool”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-6-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “an image made with marks from a pencil, pen or similar tool” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "drawing — an image made with marks from a pencil, pen or similar tool",
+      "collage — an image made by applying paint",
+      "painting — a three-dimensional artwork",
+      "sculpture — art made by sticking pieces of material onto a surface"
+    ],
+    "explanation": "Drawing matches the clue “an image made with marks from a pencil, pen or similar tool”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-7-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an image made by applying paint?",
+    "correctIndex": 3,
+    "options": [
+      "collage",
+      "drawing",
+      "sculpture",
+      "painting"
+    ],
+    "explanation": "Painting matches the clue “an image made by applying paint”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-7-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “painting” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "an image made by applying paint",
+      "art made by sticking pieces of material onto a surface",
+      "an image made with marks from a pencil, pen or similar tool",
+      "a three-dimensional artwork"
+    ],
+    "explanation": "Painting matches the clue “an image made by applying paint”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-7-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “an image made by applying paint” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "collage — an image made with marks from a pencil, pen or similar tool",
+      "painting — an image made by applying paint",
+      "drawing — a three-dimensional artwork",
+      "sculpture — art made by sticking pieces of material onto a surface"
+    ],
+    "explanation": "Painting matches the clue “an image made by applying paint”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-8-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a three-dimensional artwork?",
+    "correctIndex": 0,
+    "options": [
+      "sculpture",
+      "collage",
+      "drawing",
+      "painting"
+    ],
+    "explanation": "Sculpture matches the clue “a three-dimensional artwork”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-8-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “sculpture” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "art made by sticking pieces of material onto a surface",
+      "a three-dimensional artwork",
+      "an image made with marks from a pencil, pen or similar tool",
+      "an image made by applying paint"
+    ],
+    "explanation": "Sculpture matches the clue “a three-dimensional artwork”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-8-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “a three-dimensional artwork” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "collage — an image made with marks from a pencil, pen or similar tool",
+      "drawing — an image made by applying paint",
+      "sculpture — a three-dimensional artwork",
+      "painting — art made by sticking pieces of material onto a surface"
+    ],
+    "explanation": "Sculpture matches the clue “a three-dimensional artwork”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-9-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an image transferred from another surface?",
+    "correctIndex": 1,
+    "options": [
+      "collage",
+      "print",
+      "drawing",
+      "painting"
+    ],
+    "explanation": "Print matches the clue “an image transferred from another surface”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-9-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “print” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "art made by sticking pieces of material onto a surface",
+      "an image made with marks from a pencil, pen or similar tool",
+      "an image transferred from another surface",
+      "an image made by applying paint"
+    ],
+    "explanation": "Print matches the clue “an image transferred from another surface”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-9-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “an image transferred from another surface” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "collage — an image made with marks from a pencil, pen or similar tool",
+      "drawing — an image made by applying paint",
+      "painting — art made by sticking pieces of material onto a surface",
+      "print — an image transferred from another surface"
+    ],
+    "explanation": "Print matches the clue “an image transferred from another surface”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-10-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a regular pulse in music?",
+    "correctIndex": 2,
+    "options": [
+      "tempo",
+      "rest",
+      "beat",
+      "pitch"
+    ],
+    "explanation": "Beat matches the clue “a regular pulse in music”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-10-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “beat” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "the speed of a piece of music",
+      "a marked silence in music",
+      "how high or low a note sounds",
+      "a regular pulse in music"
+    ],
+    "explanation": "Beat matches the clue “a regular pulse in music”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-10-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “a regular pulse in music” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "beat — a regular pulse in music",
+      "tempo — a marked silence in music",
+      "rest — how high or low a note sounds",
+      "pitch — the speed of a piece of music"
+    ],
+    "explanation": "Beat matches the clue “a regular pulse in music”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-11-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the speed of a piece of music?",
+    "correctIndex": 3,
+    "options": [
+      "beat",
+      "rest",
+      "pitch",
+      "tempo"
+    ],
+    "explanation": "Tempo matches the clue “the speed of a piece of music”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-11-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “tempo” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "the speed of a piece of music",
+      "a regular pulse in music",
+      "a marked silence in music",
+      "how high or low a note sounds"
+    ],
+    "explanation": "Tempo matches the clue “the speed of a piece of music”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-11-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “the speed of a piece of music” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "beat — a marked silence in music",
+      "tempo — the speed of a piece of music",
+      "rest — how high or low a note sounds",
+      "pitch — a regular pulse in music"
+    ],
+    "explanation": "Tempo matches the clue “the speed of a piece of music”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-12-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a marked silence in music?",
+    "correctIndex": 0,
+    "options": [
+      "rest",
+      "beat",
+      "tempo",
+      "pitch"
+    ],
+    "explanation": "Rest matches the clue “a marked silence in music”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-12-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “rest” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a regular pulse in music",
+      "a marked silence in music",
+      "the speed of a piece of music",
+      "how high or low a note sounds"
+    ],
+    "explanation": "Rest matches the clue “a marked silence in music”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-12-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “a marked silence in music” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "beat — the speed of a piece of music",
+      "tempo — how high or low a note sounds",
+      "rest — a marked silence in music",
+      "pitch — a regular pulse in music"
+    ],
+    "explanation": "Rest matches the clue “a marked silence in music”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-13-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: how high or low a note sounds?",
+    "correctIndex": 1,
+    "options": [
+      "beat",
+      "pitch",
+      "tempo",
+      "rest"
+    ],
+    "explanation": "Pitch matches the clue “how high or low a note sounds”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-13-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “pitch” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a regular pulse in music",
+      "the speed of a piece of music",
+      "how high or low a note sounds",
+      "a marked silence in music"
+    ],
+    "explanation": "Pitch matches the clue “how high or low a note sounds”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-13-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “how high or low a note sounds” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "beat — the speed of a piece of music",
+      "tempo — a marked silence in music",
+      "rest — a regular pulse in music",
+      "pitch — how high or low a note sounds"
+    ],
+    "explanation": "Pitch matches the clue “how high or low a note sounds”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-1-14-term",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a pattern of sounds and pauses in time?",
+    "correctIndex": 2,
+    "options": [
+      "beat",
+      "tempo",
+      "rhythm",
+      "rest"
+    ],
+    "explanation": "Rhythm matches the clue “a pattern of sounds and pauses in time”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-1-14-clue",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "Which description best fits “rhythm” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a regular pulse in music",
+      "the speed of a piece of music",
+      "a marked silence in music",
+      "a pattern of sounds and pauses in time"
+    ],
+    "explanation": "Rhythm matches the clue “a pattern of sounds and pauses in time”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-1-14-pair",
+    "grade": 1,
+    "subject": "Art",
+    "prompt": "You wrote “a pattern of sounds and pauses in time” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "rhythm — a pattern of sounds and pauses in time",
+      "beat — the speed of a piece of music",
+      "tempo — a marked silence in music",
+      "rest — a regular pulse in music"
+    ],
+    "explanation": "Rhythm matches the clue “a pattern of sounds and pauses in time”.",
+    "difficulty": "hard"
+  }
+]

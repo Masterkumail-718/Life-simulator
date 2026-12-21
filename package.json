@@ -6,7 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run --config vitest.config.mts",
+    "check:countries": "node --experimental-strip-types scripts/check-countries.mjs",
+    "check:names": "node --experimental-strip-types scripts/check-names.mjs",
+    "check:questions": "node --experimental-strip-types scripts/check-questions.mjs",
+    "check:text": "vitest run --config vitest.config.mts tests/text.test.ts --disableConsoleIntercept",
+    "check:browser": "node scripts/headless-smoke.mjs",
+    "sim": "node --experimental-strip-types scripts/sim.mjs"
   },
   "dependencies": {
     "howler": "2.2.4",
@@ -15,6 +22,7 @@
   "devDependencies": {
     "@types/howler": "^2.2.12",
     "typescript": "~5.9.3",
-    "vite": "^8.0.0"
+    "vite": "^8.0.0",
+    "vitest": "^5.1.2"
   }
 }

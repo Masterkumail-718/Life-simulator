@@ -55,7 +55,7 @@ export class RainScene {
   private roomReleased = false;
   private dreamReleased = false;
 
-  constructor(private readonly art: Artwork) {
+  constructor(private readonly art: Artwork, private readonly reduceMotion = false, private readonly reduceFlashing = false) {
     this.sky = this.layer(this.outdoors, 'garden_sky');
     this.far = this.layer(this.outdoors, 'garden_far');
     this.near = this.layer(this.outdoors, 'garden_near');
@@ -145,8 +145,8 @@ export class RainScene {
     const dream = during(time, t.ascent) * (1 - returnProgress);
     const lookUp = tilt * (1 - returnProgress);
     const fade = during(time, t.fade);
-    const bob = Math.sin(walk * Math.PI * 2 * camera.stepCount) * Math.sin(walk * Math.PI) * camera.stepHeight;
-    const sway = Math.sin(time * camera.swayRate) * camera.sway * lookUp;
+    const bob = this.reduceMotion ? 0 : Math.sin(walk * Math.PI * 2 * camera.stepCount) * Math.sin(walk * Math.PI) * camera.stepHeight;
+    const sway = this.reduceMotion ? 0 : Math.sin(time * camera.swayRate) * camera.sway * lookUp;
 
     if (!this.roomReleased) {
       this.drawRoom(time, waitingTime, waiting, walk, crossing, bob);
@@ -159,13 +159,13 @@ export class RainScene {
     }
 
     this.outdoors.visible = time >= t.door;
-    this.outdoors.scale.set(camera.gardenZoom + tilt * camera.tiltZoom * (1 - returnProgress));
+    this.outdoors.scale.set(camera.gardenZoom + (this.reduceMotion ? 0 : tilt * camera.tiltZoom * (1 - returnProgress)));
     this.outdoors.y = bob * crossing;
     const tint = deepTint(dream);
-    const tiltY = lookUp * camera.tiltOffset;
-    const thresholdShift = (1 - crossing) * camera.thresholdParallax;
+    const tiltY = this.reduceMotion ? 0 : lookUp * camera.tiltOffset;
+    const thresholdShift = this.reduceMotion ? 0 : (1 - crossing) * camera.thresholdParallax;
     const p = camera.parallax;
-    const lift = camera.lift;
+    const lift = this.reduceMotion ? { sky: 0, far: 0, near: 0, ground: 0, mist: 0 } : camera.lift;
     this.sky.position.set(sway * p.sky, dream * lift.sky);
     this.far.position.set(sway * p.far, tiltY * p.far + dream * lift.far + thresholdShift * p.far);
     this.near.position.set(sway * p.near, tiltY * p.near + dream * lift.near + thresholdShift * p.near);
@@ -181,7 +181,8 @@ export class RainScene {
       this.dream.y = (1 - dream) * lift.mist;
       this.clouds.forEach((sprite, index) => {
         const cloud = camera.clouds[index];
-        sprite.position.set(cloud.x + cloud.speed * (time - t.dream) * dream, cloud.y + (1 - dream) * cloud.lift);
+        const drift = this.reduceMotion ? 0 : cloud.speed * (time - t.dream) * dream;
+        sprite.position.set(cloud.x + drift, cloud.y + (this.reduceMotion ? 0 : (1 - dream) * cloud.lift));
       });
       if (time >= t.releaseDream) {
         this.mist.destroy({ children: true });
@@ -192,12 +193,12 @@ export class RainScene {
 
     const hand = during(time, t.hand) * (1 - returnProgress);
     const age = time - this.lastTap;
-    const press = ease(age / fx.handAttack) * (1 - ease((age - fx.handAttack) / fx.handPress));
+    const press = this.reduceMotion ? 0 : ease(age / fx.handAttack) * (1 - ease((age - fx.handAttack) / fx.handPress));
     this.hand.visible = hand > 0;
     this.hand.alpha = hand;
     this.hand.position.set(
-      camera.hand.x + sway + dream * camera.hand.driftX,
-      camera.hand.y + (1 - hand) * camera.hand.slide - dream * camera.hand.driftY,
+      camera.hand.x + (this.reduceMotion ? 0 : sway + dream * camera.hand.driftX),
+      camera.hand.y + (this.reduceMotion ? 0 : (1 - hand) * camera.hand.slide - dream * camera.hand.driftY),
     );
     this.openHand.alpha = 1 - press * fx.closedOpacity;
     this.closedHand.alpha = press;
@@ -212,8 +213,8 @@ export class RainScene {
 
   private drawRoom(time: number, waitingTime: number, waiting: boolean, walk: number, crossing: number, bob: number) {
     const { doorwayX, door, glass, pulse } = layout;
-    const zoom = mix(camera.interiorZoom, camera.doorwayZoom, walk);
-    const turn = during(time, t.turn);
+    const zoom = this.reduceMotion ? camera.interiorZoom : mix(camera.interiorZoom, camera.doorwayZoom, walk);
+    const turn = this.reduceMotion ? 0 : during(time, t.turn);
     const x = -doorwayX * turn * zoom;
     this.interior.scale.set(zoom);
     this.interior.position.set(x, bob);
@@ -221,7 +222,7 @@ export class RainScene {
     this.jamb.position.set(x + doorwayX * zoom, bob);
     this.jamb.scale.set(zoom);
     this.door.width = door.width * mix(door.closed, door.open, during(time, t.open));
-    const pulseAmount = ease((1 - Math.cos(waitingTime * Math.PI * 2 / pulse.period)) * 0.5);
+    const pulseAmount = this.reduceFlashing || this.reduceMotion ? 0 : ease((1 - Math.cos(waitingTime * Math.PI * 2 / pulse.period)) * 0.5);
     this.pulse.alpha = mix(pulse.minAlpha, pulse.maxAlpha, pulseAmount)
       * (waiting ? 1 : 1 - during(time, t.reveal));
     this.pulse.width = this.pulse.height = pulse.size * mix(pulse.minScale, pulse.maxScale, pulseAmount);
@@ -231,14 +232,14 @@ export class RainScene {
       const trail = ease(age / glass.trail);
       const x = layout.windowDrop.x + Math.sin(index * 2.61) * glass.spread;
       drop.position.set(x, layout.windowDrop.y - glass.rise * (1 - fall) + trail * glass.distance);
-      drop.alpha = fall * (1 - trail) * (1 - turn);
+      drop.alpha = this.reduceMotion ? 0 : fall * (1 - trail) * (1 - turn);
     });
   }
 
   private drawEffects(time: number, crossing: number, dream: number) {
     const heavy = during(time, t.heaviness);
     const rain = crossing * (1 - during(time, t.rainOut));
-    const count = mix(fx.rainLightCount, fx.rainCount, heavy);
+    const count = this.reduceMotion ? 0 : mix(fx.rainLightCount, fx.rainCount, heavy);
     const span = stage.height + fx.rainEntrance + fx.rainExit;
     this.rain.forEach(({ sprite, x, phase, speed }, index) => {
       sprite.visible = rain > 0 && index < count;
@@ -250,18 +251,18 @@ export class RainScene {
       sprite.alpha = fx.rainOpacity * rain * ease((count - index) / fx.rainLightCount)
         * mix(1 - edge, 1, Math.sin(travel * Math.PI));
     });
-    this.lens.position.set(fx.lens.x + dream * fx.lens.driftX, fx.lens.y + dream * fx.lens.driftY);
+    this.lens.position.set(fx.lens.x + (this.reduceMotion ? 0 : dream * fx.lens.driftX), fx.lens.y + (this.reduceMotion ? 0 : dream * fx.lens.driftY));
     this.lens.alpha = fx.lens.opacity * rain * heavy;
     this.paint.alpha = fx.textureAlpha;
     for (const { ring, splash, born } of this.ripples) {
       const age = time - born;
       const ripple = clamp(age / fx.rippleDuration);
       const impact = clamp(age / fx.splashDuration);
-      ring.visible = ripple < 1;
-      splash.visible = impact < 1;
+      ring.visible = !this.reduceMotion && ripple < 1;
+      splash.visible = !this.reduceMotion && !this.reduceFlashing && impact < 1;
       if (ring.visible) {
         ring.width = ring.height = fx.rippleWidth * mix(fx.rippleStart, 1, ease(ripple));
-        ring.alpha = fx.rippleOpacity * (1 - ease(ripple));
+        ring.alpha = fx.rippleOpacity * (this.reduceFlashing ? .35 : 1) * (1 - ease(ripple));
       }
       if (splash.visible) {
         splash.width = splash.height = fx.splashWidth * ease(impact);

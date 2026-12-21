@@ -1,0 +1,677 @@
+[
+  {
+    "id": "social-studies-4-0-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: distance north or south of the equator measured in degrees?",
+    "correctIndex": 0,
+    "options": [
+      "latitude",
+      "longitude",
+      "scale",
+      "contour"
+    ],
+    "explanation": "Latitude matches the clue “distance north or south of the equator measured in degrees”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-0-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “latitude” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "distance east or west of the prime meridian measured in degrees",
+      "distance north or south of the equator measured in degrees",
+      "the map feature that relates map distance to real distance",
+      "a line on a map joining places at the same height"
+    ],
+    "explanation": "Latitude matches the clue “distance north or south of the equator measured in degrees”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-0-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “distance north or south of the equator measured in degrees” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "longitude — the map feature that relates map distance to real distance",
+      "scale — a line on a map joining places at the same height",
+      "latitude — distance north or south of the equator measured in degrees",
+      "contour — distance east or west of the prime meridian measured in degrees"
+    ],
+    "explanation": "Latitude matches the clue “distance north or south of the equator measured in degrees”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-1-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: distance east or west of the prime meridian measured in degrees?",
+    "correctIndex": 1,
+    "options": [
+      "latitude",
+      "longitude",
+      "scale",
+      "contour"
+    ],
+    "explanation": "Longitude matches the clue “distance east or west of the prime meridian measured in degrees”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-1-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “longitude” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "distance north or south of the equator measured in degrees",
+      "the map feature that relates map distance to real distance",
+      "distance east or west of the prime meridian measured in degrees",
+      "a line on a map joining places at the same height"
+    ],
+    "explanation": "Longitude matches the clue “distance east or west of the prime meridian measured in degrees”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-1-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “distance east or west of the prime meridian measured in degrees” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "latitude — the map feature that relates map distance to real distance",
+      "scale — a line on a map joining places at the same height",
+      "contour — distance north or south of the equator measured in degrees",
+      "longitude — distance east or west of the prime meridian measured in degrees"
+    ],
+    "explanation": "Longitude matches the clue “distance east or west of the prime meridian measured in degrees”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-2-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: the map feature that relates map distance to real distance?",
+    "correctIndex": 2,
+    "options": [
+      "latitude",
+      "longitude",
+      "scale",
+      "contour"
+    ],
+    "explanation": "Scale matches the clue “the map feature that relates map distance to real distance”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-2-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “scale” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "distance north or south of the equator measured in degrees",
+      "distance east or west of the prime meridian measured in degrees",
+      "a line on a map joining places at the same height",
+      "the map feature that relates map distance to real distance"
+    ],
+    "explanation": "Scale matches the clue “the map feature that relates map distance to real distance”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-2-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “the map feature that relates map distance to real distance” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "scale — the map feature that relates map distance to real distance",
+      "latitude — distance east or west of the prime meridian measured in degrees",
+      "longitude — a line on a map joining places at the same height",
+      "contour — distance north or south of the equator measured in degrees"
+    ],
+    "explanation": "Scale matches the clue “the map feature that relates map distance to real distance”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-3-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a line on a map joining places at the same height?",
+    "correctIndex": 3,
+    "options": [
+      "latitude",
+      "longitude",
+      "scale",
+      "contour"
+    ],
+    "explanation": "Contour matches the clue “a line on a map joining places at the same height”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-3-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “contour” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "a line on a map joining places at the same height",
+      "distance north or south of the equator measured in degrees",
+      "distance east or west of the prime meridian measured in degrees",
+      "the map feature that relates map distance to real distance"
+    ],
+    "explanation": "Contour matches the clue “a line on a map joining places at the same height”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-3-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a line on a map joining places at the same height” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "latitude — distance east or west of the prime meridian measured in degrees",
+      "contour — a line on a map joining places at the same height",
+      "longitude — the map feature that relates map distance to real distance",
+      "scale — distance north or south of the equator measured in degrees"
+    ],
+    "explanation": "Contour matches the clue “a line on a map joining places at the same height”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-4-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a line separating two areas or countries?",
+    "correctIndex": 0,
+    "options": [
+      "border",
+      "latitude",
+      "longitude",
+      "scale"
+    ],
+    "explanation": "Border matches the clue “a line separating two areas or countries”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-4-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “border” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "distance north or south of the equator measured in degrees",
+      "a line separating two areas or countries",
+      "distance east or west of the prime meridian measured in degrees",
+      "the map feature that relates map distance to real distance"
+    ],
+    "explanation": "Border matches the clue “a line separating two areas or countries”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-4-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a line separating two areas or countries” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "latitude — distance east or west of the prime meridian measured in degrees",
+      "longitude — the map feature that relates map distance to real distance",
+      "border — a line separating two areas or countries",
+      "scale — distance north or south of the equator measured in degrees"
+    ],
+    "explanation": "Border matches the clue “a line separating two areas or countries”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-5-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: objects that people make or trade?",
+    "correctIndex": 1,
+    "options": [
+      "services",
+      "goods",
+      "producer",
+      "consumer"
+    ],
+    "explanation": "Goods matches the clue “objects that people make or trade”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-5-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “goods” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "work that people do for others",
+      "someone who makes a good or provides a service",
+      "objects that people make or trade",
+      "someone who uses a good or service"
+    ],
+    "explanation": "Goods matches the clue “objects that people make or trade”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-5-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “objects that people make or trade” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "services — someone who makes a good or provides a service",
+      "producer — someone who uses a good or service",
+      "consumer — work that people do for others",
+      "goods — objects that people make or trade"
+    ],
+    "explanation": "Goods matches the clue “objects that people make or trade”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-6-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: work that people do for others?",
+    "correctIndex": 2,
+    "options": [
+      "goods",
+      "producer",
+      "services",
+      "consumer"
+    ],
+    "explanation": "Services matches the clue “work that people do for others”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-6-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “services” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "objects that people make or trade",
+      "someone who makes a good or provides a service",
+      "someone who uses a good or service",
+      "work that people do for others"
+    ],
+    "explanation": "Services matches the clue “work that people do for others”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-6-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “work that people do for others” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "services — work that people do for others",
+      "goods — someone who makes a good or provides a service",
+      "producer — someone who uses a good or service",
+      "consumer — objects that people make or trade"
+    ],
+    "explanation": "Services matches the clue “work that people do for others”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-7-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: someone who makes a good or provides a service?",
+    "correctIndex": 3,
+    "options": [
+      "goods",
+      "services",
+      "consumer",
+      "producer"
+    ],
+    "explanation": "Producer matches the clue “someone who makes a good or provides a service”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-7-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “producer” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "someone who makes a good or provides a service",
+      "objects that people make or trade",
+      "work that people do for others",
+      "someone who uses a good or service"
+    ],
+    "explanation": "Producer matches the clue “someone who makes a good or provides a service”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-7-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “someone who makes a good or provides a service” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "goods — work that people do for others",
+      "producer — someone who makes a good or provides a service",
+      "services — someone who uses a good or service",
+      "consumer — objects that people make or trade"
+    ],
+    "explanation": "Producer matches the clue “someone who makes a good or provides a service”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-8-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: someone who uses a good or service?",
+    "correctIndex": 0,
+    "options": [
+      "consumer",
+      "goods",
+      "services",
+      "producer"
+    ],
+    "explanation": "Consumer matches the clue “someone who uses a good or service”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-8-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “consumer” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "objects that people make or trade",
+      "someone who uses a good or service",
+      "work that people do for others",
+      "someone who makes a good or provides a service"
+    ],
+    "explanation": "Consumer matches the clue “someone who uses a good or service”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-8-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “someone who uses a good or service” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "goods — work that people do for others",
+      "services — someone who makes a good or provides a service",
+      "consumer — someone who uses a good or service",
+      "producer — objects that people make or trade"
+    ],
+    "explanation": "Consumer matches the clue “someone who uses a good or service”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-9-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: something useful that people can draw on?",
+    "correctIndex": 1,
+    "options": [
+      "goods",
+      "resource",
+      "services",
+      "producer"
+    ],
+    "explanation": "Resource matches the clue “something useful that people can draw on”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-9-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “resource” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "objects that people make or trade",
+      "work that people do for others",
+      "something useful that people can draw on",
+      "someone who makes a good or provides a service"
+    ],
+    "explanation": "Resource matches the clue “something useful that people can draw on”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-9-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “something useful that people can draw on” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "goods — work that people do for others",
+      "services — someone who makes a good or provides a service",
+      "producer — objects that people make or trade",
+      "resource — something useful that people can draw on"
+    ],
+    "explanation": "Resource matches the clue “something useful that people can draw on”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-10-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a person who moves from place to place rather than living permanently in one spot?",
+    "correctIndex": 2,
+    "options": [
+      "settlement",
+      "agriculture",
+      "nomad",
+      "trade"
+    ],
+    "explanation": "Nomad matches the clue “a person who moves from place to place rather than living permanently in one spot”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-10-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “nomad” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "a place where a group of people establishes homes",
+      "growing crops or keeping animals for food and other uses",
+      "exchange of goods or services",
+      "a person who moves from place to place rather than living permanently in one spot"
+    ],
+    "explanation": "Nomad matches the clue “a person who moves from place to place rather than living permanently in one spot”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-10-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a person who moves from place to place rather than living permanently in one spot” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "nomad — a person who moves from place to place rather than living permanently in one spot",
+      "settlement — growing crops or keeping animals for food and other uses",
+      "agriculture — exchange of goods or services",
+      "trade — a place where a group of people establishes homes"
+    ],
+    "explanation": "Nomad matches the clue “a person who moves from place to place rather than living permanently in one spot”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-11-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a place where a group of people establishes homes?",
+    "correctIndex": 3,
+    "options": [
+      "nomad",
+      "agriculture",
+      "trade",
+      "settlement"
+    ],
+    "explanation": "Settlement matches the clue “a place where a group of people establishes homes”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-11-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “settlement” in Social Studies?",
+    "correctIndex": 0,
+    "options": [
+      "a place where a group of people establishes homes",
+      "a person who moves from place to place rather than living permanently in one spot",
+      "growing crops or keeping animals for food and other uses",
+      "exchange of goods or services"
+    ],
+    "explanation": "Settlement matches the clue “a place where a group of people establishes homes”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-11-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a place where a group of people establishes homes” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "nomad — growing crops or keeping animals for food and other uses",
+      "settlement — a place where a group of people establishes homes",
+      "agriculture — exchange of goods or services",
+      "trade — a person who moves from place to place rather than living permanently in one spot"
+    ],
+    "explanation": "Settlement matches the clue “a place where a group of people establishes homes”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-12-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: growing crops or keeping animals for food and other uses?",
+    "correctIndex": 0,
+    "options": [
+      "agriculture",
+      "nomad",
+      "settlement",
+      "trade"
+    ],
+    "explanation": "Agriculture matches the clue “growing crops or keeping animals for food and other uses”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-12-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “agriculture” in Social Studies?",
+    "correctIndex": 1,
+    "options": [
+      "a person who moves from place to place rather than living permanently in one spot",
+      "growing crops or keeping animals for food and other uses",
+      "a place where a group of people establishes homes",
+      "exchange of goods or services"
+    ],
+    "explanation": "Agriculture matches the clue “growing crops or keeping animals for food and other uses”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-12-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “growing crops or keeping animals for food and other uses” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "nomad — a place where a group of people establishes homes",
+      "settlement — exchange of goods or services",
+      "agriculture — growing crops or keeping animals for food and other uses",
+      "trade — a person who moves from place to place rather than living permanently in one spot"
+    ],
+    "explanation": "Agriculture matches the clue “growing crops or keeping animals for food and other uses”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-13-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: exchange of goods or services?",
+    "correctIndex": 1,
+    "options": [
+      "nomad",
+      "trade",
+      "settlement",
+      "agriculture"
+    ],
+    "explanation": "Trade matches the clue “exchange of goods or services”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-13-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “trade” in Social Studies?",
+    "correctIndex": 2,
+    "options": [
+      "a person who moves from place to place rather than living permanently in one spot",
+      "a place where a group of people establishes homes",
+      "exchange of goods or services",
+      "growing crops or keeping animals for food and other uses"
+    ],
+    "explanation": "Trade matches the clue “exchange of goods or services”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-13-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “exchange of goods or services” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "nomad — a place where a group of people establishes homes",
+      "settlement — growing crops or keeping animals for food and other uses",
+      "agriculture — a person who moves from place to place rather than living permanently in one spot",
+      "trade — exchange of goods or services"
+    ],
+    "explanation": "Trade matches the clue “exchange of goods or services”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "social-studies-4-14-term",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which answer matches this Social Studies clue: a practice passed down over time?",
+    "correctIndex": 2,
+    "options": [
+      "nomad",
+      "settlement",
+      "tradition",
+      "agriculture"
+    ],
+    "explanation": "Tradition matches the clue “a practice passed down over time”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "social-studies-4-14-clue",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "Which explanation matches “tradition” in Social Studies?",
+    "correctIndex": 3,
+    "options": [
+      "a person who moves from place to place rather than living permanently in one spot",
+      "a place where a group of people establishes homes",
+      "growing crops or keeping animals for food and other uses",
+      "a practice passed down over time"
+    ],
+    "explanation": "Tradition matches the clue “a practice passed down over time”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "social-studies-4-14-pair",
+    "grade": 4,
+    "subject": "Social Studies",
+    "prompt": "You wrote “a practice passed down over time” in your Social Studies notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "tradition — a practice passed down over time",
+      "nomad — a place where a group of people establishes homes",
+      "settlement — growing crops or keeping animals for food and other uses",
+      "agriculture — a person who moves from place to place rather than living permanently in one spot"
+    ],
+    "explanation": "Tradition matches the clue “a practice passed down over time”.",
+    "difficulty": "hard"
+  }
+]

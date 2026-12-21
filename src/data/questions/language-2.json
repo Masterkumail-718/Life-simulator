@@ -1,0 +1,677 @@
+[
+  {
+    "id": "language-2-0-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the plural of child?",
+    "correctIndex": 0,
+    "options": [
+      "children",
+      "mice",
+      "feet",
+      "teeth"
+    ],
+    "explanation": "Children matches the clue “the plural of child”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-0-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “children” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the plural of mouse",
+      "the plural of child",
+      "the plural of foot",
+      "the plural of tooth"
+    ],
+    "explanation": "Children matches the clue “the plural of child”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-0-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the plural of child” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "mice — the plural of foot",
+      "feet — the plural of tooth",
+      "children — the plural of child",
+      "teeth — the plural of mouse"
+    ],
+    "explanation": "Children matches the clue “the plural of child”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-1-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the plural of mouse?",
+    "correctIndex": 1,
+    "options": [
+      "children",
+      "mice",
+      "feet",
+      "teeth"
+    ],
+    "explanation": "Mice matches the clue “the plural of mouse”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-1-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “mice” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the plural of child",
+      "the plural of foot",
+      "the plural of mouse",
+      "the plural of tooth"
+    ],
+    "explanation": "Mice matches the clue “the plural of mouse”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-1-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the plural of mouse” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "children — the plural of foot",
+      "feet — the plural of tooth",
+      "teeth — the plural of child",
+      "mice — the plural of mouse"
+    ],
+    "explanation": "Mice matches the clue “the plural of mouse”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-2-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the plural of foot?",
+    "correctIndex": 2,
+    "options": [
+      "children",
+      "mice",
+      "feet",
+      "teeth"
+    ],
+    "explanation": "Feet matches the clue “the plural of foot”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-2-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “feet” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the plural of child",
+      "the plural of mouse",
+      "the plural of tooth",
+      "the plural of foot"
+    ],
+    "explanation": "Feet matches the clue “the plural of foot”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-2-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the plural of foot” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "feet — the plural of foot",
+      "children — the plural of mouse",
+      "mice — the plural of tooth",
+      "teeth — the plural of child"
+    ],
+    "explanation": "Feet matches the clue “the plural of foot”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-3-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the plural of tooth?",
+    "correctIndex": 3,
+    "options": [
+      "children",
+      "mice",
+      "feet",
+      "teeth"
+    ],
+    "explanation": "Teeth matches the clue “the plural of tooth”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-3-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “teeth” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the plural of tooth",
+      "the plural of child",
+      "the plural of mouse",
+      "the plural of foot"
+    ],
+    "explanation": "Teeth matches the clue “the plural of tooth”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-3-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the plural of tooth” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "children — the plural of mouse",
+      "teeth — the plural of tooth",
+      "mice — the plural of foot",
+      "feet — the plural of child"
+    ],
+    "explanation": "Teeth matches the clue “the plural of tooth”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-4-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the usual plural of person?",
+    "correctIndex": 0,
+    "options": [
+      "people",
+      "children",
+      "mice",
+      "feet"
+    ],
+    "explanation": "People matches the clue “the usual plural of person”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-4-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “people” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the plural of child",
+      "the usual plural of person",
+      "the plural of mouse",
+      "the plural of foot"
+    ],
+    "explanation": "People matches the clue “the usual plural of person”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-4-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the usual plural of person” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "children — the plural of mouse",
+      "mice — the plural of foot",
+      "people — the usual plural of person",
+      "feet — the plural of child"
+    ],
+    "explanation": "People matches the clue “the usual plural of person”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-5-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the past tense of walk?",
+    "correctIndex": 1,
+    "options": [
+      "ran",
+      "walked",
+      "sang",
+      "brought"
+    ],
+    "explanation": "Walked matches the clue “the past tense of walk”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-5-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “walked” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the past tense of run",
+      "the past tense of sing",
+      "the past tense of walk",
+      "the past tense of bring"
+    ],
+    "explanation": "Walked matches the clue “the past tense of walk”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-5-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the past tense of walk” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "ran — the past tense of sing",
+      "sang — the past tense of bring",
+      "brought — the past tense of run",
+      "walked — the past tense of walk"
+    ],
+    "explanation": "Walked matches the clue “the past tense of walk”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-6-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the past tense of run?",
+    "correctIndex": 2,
+    "options": [
+      "walked",
+      "sang",
+      "ran",
+      "brought"
+    ],
+    "explanation": "Ran matches the clue “the past tense of run”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-6-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “ran” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the past tense of walk",
+      "the past tense of sing",
+      "the past tense of bring",
+      "the past tense of run"
+    ],
+    "explanation": "Ran matches the clue “the past tense of run”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-6-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the past tense of run” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "ran — the past tense of run",
+      "walked — the past tense of sing",
+      "sang — the past tense of bring",
+      "brought — the past tense of walk"
+    ],
+    "explanation": "Ran matches the clue “the past tense of run”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-7-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the past tense of sing?",
+    "correctIndex": 3,
+    "options": [
+      "walked",
+      "ran",
+      "brought",
+      "sang"
+    ],
+    "explanation": "Sang matches the clue “the past tense of sing”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-7-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “sang” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the past tense of sing",
+      "the past tense of walk",
+      "the past tense of run",
+      "the past tense of bring"
+    ],
+    "explanation": "Sang matches the clue “the past tense of sing”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-7-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the past tense of sing” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "walked — the past tense of run",
+      "sang — the past tense of sing",
+      "ran — the past tense of bring",
+      "brought — the past tense of walk"
+    ],
+    "explanation": "Sang matches the clue “the past tense of sing”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-8-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the past tense of bring?",
+    "correctIndex": 0,
+    "options": [
+      "brought",
+      "walked",
+      "ran",
+      "sang"
+    ],
+    "explanation": "Brought matches the clue “the past tense of bring”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-8-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “brought” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the past tense of walk",
+      "the past tense of bring",
+      "the past tense of run",
+      "the past tense of sing"
+    ],
+    "explanation": "Brought matches the clue “the past tense of bring”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-8-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the past tense of bring” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "walked — the past tense of run",
+      "ran — the past tense of sing",
+      "brought — the past tense of bring",
+      "sang — the past tense of walk"
+    ],
+    "explanation": "Brought matches the clue “the past tense of bring”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-9-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the past tense of eat?",
+    "correctIndex": 1,
+    "options": [
+      "walked",
+      "ate",
+      "ran",
+      "sang"
+    ],
+    "explanation": "Ate matches the clue “the past tense of eat”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-9-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “ate” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the past tense of walk",
+      "the past tense of run",
+      "the past tense of eat",
+      "the past tense of sing"
+    ],
+    "explanation": "Ate matches the clue “the past tense of eat”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-9-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the past tense of eat” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "walked — the past tense of run",
+      "ran — the past tense of sing",
+      "sang — the past tense of walk",
+      "ate — the past tense of eat"
+    ],
+    "explanation": "Ate matches the clue “the past tense of eat”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-10-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the place mentioned in “Lee borrowed a book from the library”?",
+    "correctIndex": 2,
+    "options": [
+      "umbrella",
+      "window",
+      "library",
+      "morning"
+    ],
+    "explanation": "Library matches the clue “the place mentioned in “Lee borrowed a book from the library””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-10-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “library” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "what Ali carried in “Ali took an umbrella because it was raining”",
+      "where Jo looked in “Jo looked through the window before dinner”",
+      "when Ed left in “Ed left early in the morning”",
+      "the place mentioned in “Lee borrowed a book from the library”"
+    ],
+    "explanation": "Library matches the clue “the place mentioned in “Lee borrowed a book from the library””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-10-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the place mentioned in “Lee borrowed a book from the library”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "library — the place mentioned in “Lee borrowed a book from the library”",
+      "umbrella — where Jo looked in “Jo looked through the window before dinner”",
+      "window — when Ed left in “Ed left early in the morning”",
+      "morning — what Ali carried in “Ali took an umbrella because it was raining”"
+    ],
+    "explanation": "Library matches the clue “the place mentioned in “Lee borrowed a book from the library””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-11-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: what Ali carried in “Ali took an umbrella because it was raining”?",
+    "correctIndex": 3,
+    "options": [
+      "library",
+      "window",
+      "morning",
+      "umbrella"
+    ],
+    "explanation": "Umbrella matches the clue “what Ali carried in “Ali took an umbrella because it was raining””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-11-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “umbrella” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "what Ali carried in “Ali took an umbrella because it was raining”",
+      "the place mentioned in “Lee borrowed a book from the library”",
+      "where Jo looked in “Jo looked through the window before dinner”",
+      "when Ed left in “Ed left early in the morning”"
+    ],
+    "explanation": "Umbrella matches the clue “what Ali carried in “Ali took an umbrella because it was raining””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-11-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “what Ali carried in “Ali took an umbrella because it was raining”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "library — where Jo looked in “Jo looked through the window before dinner”",
+      "umbrella — what Ali carried in “Ali took an umbrella because it was raining”",
+      "window — when Ed left in “Ed left early in the morning”",
+      "morning — the place mentioned in “Lee borrowed a book from the library”"
+    ],
+    "explanation": "Umbrella matches the clue “what Ali carried in “Ali took an umbrella because it was raining””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-12-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: where Jo looked in “Jo looked through the window before dinner”?",
+    "correctIndex": 0,
+    "options": [
+      "window",
+      "library",
+      "umbrella",
+      "morning"
+    ],
+    "explanation": "Window matches the clue “where Jo looked in “Jo looked through the window before dinner””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-12-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “window” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the place mentioned in “Lee borrowed a book from the library”",
+      "where Jo looked in “Jo looked through the window before dinner”",
+      "what Ali carried in “Ali took an umbrella because it was raining”",
+      "when Ed left in “Ed left early in the morning”"
+    ],
+    "explanation": "Window matches the clue “where Jo looked in “Jo looked through the window before dinner””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-12-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “where Jo looked in “Jo looked through the window before dinner”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "library — what Ali carried in “Ali took an umbrella because it was raining”",
+      "umbrella — when Ed left in “Ed left early in the morning”",
+      "window — where Jo looked in “Jo looked through the window before dinner”",
+      "morning — the place mentioned in “Lee borrowed a book from the library”"
+    ],
+    "explanation": "Window matches the clue “where Jo looked in “Jo looked through the window before dinner””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-13-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: when Ed left in “Ed left early in the morning”?",
+    "correctIndex": 1,
+    "options": [
+      "library",
+      "morning",
+      "umbrella",
+      "window"
+    ],
+    "explanation": "Morning matches the clue “when Ed left in “Ed left early in the morning””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-13-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “morning” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the place mentioned in “Lee borrowed a book from the library”",
+      "what Ali carried in “Ali took an umbrella because it was raining”",
+      "when Ed left in “Ed left early in the morning”",
+      "where Jo looked in “Jo looked through the window before dinner”"
+    ],
+    "explanation": "Morning matches the clue “when Ed left in “Ed left early in the morning””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-13-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “when Ed left in “Ed left early in the morning”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "library — what Ali carried in “Ali took an umbrella because it was raining”",
+      "umbrella — where Jo looked in “Jo looked through the window before dinner”",
+      "window — the place mentioned in “Lee borrowed a book from the library”",
+      "morning — when Ed left in “Ed left early in the morning”"
+    ],
+    "explanation": "Morning matches the clue “when Ed left in “Ed left early in the morning””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-2-14-term",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the scarf colour in “Kim put on a blue scarf”?",
+    "correctIndex": 2,
+    "options": [
+      "library",
+      "umbrella",
+      "blue",
+      "window"
+    ],
+    "explanation": "Blue matches the clue “the scarf colour in “Kim put on a blue scarf””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-2-14-clue",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "Which meaning is right for “blue” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the place mentioned in “Lee borrowed a book from the library”",
+      "what Ali carried in “Ali took an umbrella because it was raining”",
+      "where Jo looked in “Jo looked through the window before dinner”",
+      "the scarf colour in “Kim put on a blue scarf”"
+    ],
+    "explanation": "Blue matches the clue “the scarf colour in “Kim put on a blue scarf””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-2-14-pair",
+    "grade": 2,
+    "subject": "Language",
+    "prompt": "You wrote “the scarf colour in “Kim put on a blue scarf”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "blue — the scarf colour in “Kim put on a blue scarf”",
+      "library — what Ali carried in “Ali took an umbrella because it was raining”",
+      "umbrella — where Jo looked in “Jo looked through the window before dinner”",
+      "window — the place mentioned in “Lee borrowed a book from the library”"
+    ],
+    "explanation": "Blue matches the clue “the scarf colour in “Kim put on a blue scarf””.",
+    "difficulty": "hard"
+  }
+]

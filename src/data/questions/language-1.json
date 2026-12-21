@@ -1,0 +1,677 @@
+[
+  {
+    "id": "language-1-0-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the plural of dog?",
+    "correctIndex": 0,
+    "options": [
+      "dogs",
+      "boxes",
+      "dishes",
+      "buses"
+    ],
+    "explanation": "Dogs matches the clue “the plural of dog”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-0-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “dogs” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the plural of box",
+      "the plural of dog",
+      "the plural of dish",
+      "the plural of bus"
+    ],
+    "explanation": "Dogs matches the clue “the plural of dog”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-0-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the plural of dog” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "boxes — the plural of dish",
+      "dishes — the plural of bus",
+      "dogs — the plural of dog",
+      "buses — the plural of box"
+    ],
+    "explanation": "Dogs matches the clue “the plural of dog”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-1-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the plural of box?",
+    "correctIndex": 1,
+    "options": [
+      "dogs",
+      "boxes",
+      "dishes",
+      "buses"
+    ],
+    "explanation": "Boxes matches the clue “the plural of box”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-1-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “boxes” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the plural of dog",
+      "the plural of dish",
+      "the plural of box",
+      "the plural of bus"
+    ],
+    "explanation": "Boxes matches the clue “the plural of box”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-1-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the plural of box” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "dogs — the plural of dish",
+      "dishes — the plural of bus",
+      "buses — the plural of dog",
+      "boxes — the plural of box"
+    ],
+    "explanation": "Boxes matches the clue “the plural of box”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-2-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the plural of dish?",
+    "correctIndex": 2,
+    "options": [
+      "dogs",
+      "boxes",
+      "dishes",
+      "buses"
+    ],
+    "explanation": "Dishes matches the clue “the plural of dish”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-2-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “dishes” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the plural of dog",
+      "the plural of box",
+      "the plural of bus",
+      "the plural of dish"
+    ],
+    "explanation": "Dishes matches the clue “the plural of dish”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-2-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the plural of dish” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "dishes — the plural of dish",
+      "dogs — the plural of box",
+      "boxes — the plural of bus",
+      "buses — the plural of dog"
+    ],
+    "explanation": "Dishes matches the clue “the plural of dish”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-3-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the plural of bus?",
+    "correctIndex": 3,
+    "options": [
+      "dogs",
+      "boxes",
+      "dishes",
+      "buses"
+    ],
+    "explanation": "Buses matches the clue “the plural of bus”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-3-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “buses” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the plural of bus",
+      "the plural of dog",
+      "the plural of box",
+      "the plural of dish"
+    ],
+    "explanation": "Buses matches the clue “the plural of bus”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-3-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the plural of bus” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "dogs — the plural of box",
+      "buses — the plural of bus",
+      "boxes — the plural of dish",
+      "dishes — the plural of dog"
+    ],
+    "explanation": "Buses matches the clue “the plural of bus”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-4-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the plural of wish?",
+    "correctIndex": 0,
+    "options": [
+      "wishes",
+      "dogs",
+      "boxes",
+      "dishes"
+    ],
+    "explanation": "Wishes matches the clue “the plural of wish”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-4-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “wishes” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the plural of dog",
+      "the plural of wish",
+      "the plural of box",
+      "the plural of dish"
+    ],
+    "explanation": "Wishes matches the clue “the plural of wish”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-4-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the plural of wish” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "dogs — the plural of box",
+      "boxes — the plural of dish",
+      "wishes — the plural of wish",
+      "dishes — the plural of dog"
+    ],
+    "explanation": "Wishes matches the clue “the plural of wish”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-5-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the punctuation at the end of “Where is my bag”?",
+    "correctIndex": 1,
+    "options": [
+      "full stop",
+      "question mark",
+      "comma",
+      "capital letter"
+    ],
+    "explanation": "Question mark matches the clue “the punctuation at the end of “Where is my bag””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-5-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “question mark” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the punctuation at the end of the statement “I am here”",
+      "the punctuation separating apples and pears in a list with three fruits",
+      "the punctuation at the end of “Where is my bag”",
+      "what begins the name “Sam”"
+    ],
+    "explanation": "Question mark matches the clue “the punctuation at the end of “Where is my bag””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-5-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the punctuation at the end of “Where is my bag”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "full stop — the punctuation separating apples and pears in a list with three fruits",
+      "comma — what begins the name “Sam”",
+      "capital letter — the punctuation at the end of the statement “I am here”",
+      "question mark — the punctuation at the end of “Where is my bag”"
+    ],
+    "explanation": "Question mark matches the clue “the punctuation at the end of “Where is my bag””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-6-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the punctuation at the end of the statement “I am here”?",
+    "correctIndex": 2,
+    "options": [
+      "question mark",
+      "comma",
+      "full stop",
+      "capital letter"
+    ],
+    "explanation": "Full stop matches the clue “the punctuation at the end of the statement “I am here””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-6-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “full stop” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the punctuation at the end of “Where is my bag”",
+      "the punctuation separating apples and pears in a list with three fruits",
+      "what begins the name “Sam”",
+      "the punctuation at the end of the statement “I am here”"
+    ],
+    "explanation": "Full stop matches the clue “the punctuation at the end of the statement “I am here””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-6-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the punctuation at the end of the statement “I am here”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "full stop — the punctuation at the end of the statement “I am here”",
+      "question mark — the punctuation separating apples and pears in a list with three fruits",
+      "comma — what begins the name “Sam”",
+      "capital letter — the punctuation at the end of “Where is my bag”"
+    ],
+    "explanation": "Full stop matches the clue “the punctuation at the end of the statement “I am here””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-7-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the punctuation separating apples and pears in a list with three fruits?",
+    "correctIndex": 3,
+    "options": [
+      "question mark",
+      "full stop",
+      "capital letter",
+      "comma"
+    ],
+    "explanation": "Comma matches the clue “the punctuation separating apples and pears in a list with three fruits”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-7-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “comma” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the punctuation separating apples and pears in a list with three fruits",
+      "the punctuation at the end of “Where is my bag”",
+      "the punctuation at the end of the statement “I am here”",
+      "what begins the name “Sam”"
+    ],
+    "explanation": "Comma matches the clue “the punctuation separating apples and pears in a list with three fruits”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-7-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the punctuation separating apples and pears in a list with three fruits” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "question mark — the punctuation at the end of the statement “I am here”",
+      "comma — the punctuation separating apples and pears in a list with three fruits",
+      "full stop — what begins the name “Sam”",
+      "capital letter — the punctuation at the end of “Where is my bag”"
+    ],
+    "explanation": "Comma matches the clue “the punctuation separating apples and pears in a list with three fruits”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-8-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: what begins the name “Sam”?",
+    "correctIndex": 0,
+    "options": [
+      "capital letter",
+      "question mark",
+      "full stop",
+      "comma"
+    ],
+    "explanation": "Capital letter matches the clue “what begins the name “Sam””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-8-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “capital letter” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the punctuation at the end of “Where is my bag”",
+      "what begins the name “Sam”",
+      "the punctuation at the end of the statement “I am here”",
+      "the punctuation separating apples and pears in a list with three fruits"
+    ],
+    "explanation": "Capital letter matches the clue “what begins the name “Sam””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-8-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “what begins the name “Sam”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "question mark — the punctuation at the end of the statement “I am here”",
+      "full stop — the punctuation separating apples and pears in a list with three fruits",
+      "capital letter — what begins the name “Sam”",
+      "comma — the punctuation at the end of “Where is my bag”"
+    ],
+    "explanation": "Capital letter matches the clue “what begins the name “Sam””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-9-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: what separates the words in “my book”?",
+    "correctIndex": 1,
+    "options": [
+      "question mark",
+      "space",
+      "full stop",
+      "comma"
+    ],
+    "explanation": "Space matches the clue “what separates the words in “my book””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-9-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “space” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the punctuation at the end of “Where is my bag”",
+      "the punctuation at the end of the statement “I am here”",
+      "what separates the words in “my book”",
+      "the punctuation separating apples and pears in a list with three fruits"
+    ],
+    "explanation": "Space matches the clue “what separates the words in “my book””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-9-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “what separates the words in “my book”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "question mark — the punctuation at the end of the statement “I am here”",
+      "full stop — the punctuation separating apples and pears in a list with three fruits",
+      "comma — the punctuation at the end of “Where is my bag”",
+      "space — what separates the words in “my book”"
+    ],
+    "explanation": "Space matches the clue “what separates the words in “my book””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-10-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the action word in “I jump”?",
+    "correctIndex": 2,
+    "options": [
+      "swims",
+      "red",
+      "jump",
+      "table"
+    ],
+    "explanation": "Jump matches the clue “the action word in “I jump””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-10-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “jump” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the action word in “The duck swims”",
+      "the colour word in “the red hat”",
+      "the thing named in “the table is wet”",
+      "the action word in “I jump”"
+    ],
+    "explanation": "Jump matches the clue “the action word in “I jump””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-10-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the action word in “I jump”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "jump — the action word in “I jump”",
+      "swims — the colour word in “the red hat”",
+      "red — the thing named in “the table is wet”",
+      "table — the action word in “The duck swims”"
+    ],
+    "explanation": "Jump matches the clue “the action word in “I jump””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-11-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the action word in “The duck swims”?",
+    "correctIndex": 3,
+    "options": [
+      "jump",
+      "red",
+      "table",
+      "swims"
+    ],
+    "explanation": "Swims matches the clue “the action word in “The duck swims””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-11-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “swims” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the action word in “The duck swims”",
+      "the action word in “I jump”",
+      "the colour word in “the red hat”",
+      "the thing named in “the table is wet”"
+    ],
+    "explanation": "Swims matches the clue “the action word in “The duck swims””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-11-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the action word in “The duck swims”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "jump — the colour word in “the red hat”",
+      "swims — the action word in “The duck swims”",
+      "red — the thing named in “the table is wet”",
+      "table — the action word in “I jump”"
+    ],
+    "explanation": "Swims matches the clue “the action word in “The duck swims””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-12-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the colour word in “the red hat”?",
+    "correctIndex": 0,
+    "options": [
+      "red",
+      "jump",
+      "swims",
+      "table"
+    ],
+    "explanation": "Red matches the clue “the colour word in “the red hat””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-12-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “red” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the action word in “I jump”",
+      "the colour word in “the red hat”",
+      "the action word in “The duck swims”",
+      "the thing named in “the table is wet”"
+    ],
+    "explanation": "Red matches the clue “the colour word in “the red hat””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-12-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the colour word in “the red hat”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "jump — the action word in “The duck swims”",
+      "swims — the thing named in “the table is wet”",
+      "red — the colour word in “the red hat”",
+      "table — the action word in “I jump”"
+    ],
+    "explanation": "Red matches the clue “the colour word in “the red hat””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-13-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the thing named in “the table is wet”?",
+    "correctIndex": 1,
+    "options": [
+      "jump",
+      "table",
+      "swims",
+      "red"
+    ],
+    "explanation": "Table matches the clue “the thing named in “the table is wet””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-13-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “table” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the action word in “I jump”",
+      "the action word in “The duck swims”",
+      "the thing named in “the table is wet”",
+      "the colour word in “the red hat”"
+    ],
+    "explanation": "Table matches the clue “the thing named in “the table is wet””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-13-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the thing named in “the table is wet”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "jump — the action word in “The duck swims”",
+      "swims — the colour word in “the red hat”",
+      "red — the action word in “I jump”",
+      "table — the thing named in “the table is wet”"
+    ],
+    "explanation": "Table matches the clue “the thing named in “the table is wet””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-1-14-term",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the word telling how in “I walked slowly”?",
+    "correctIndex": 2,
+    "options": [
+      "jump",
+      "swims",
+      "slowly",
+      "red"
+    ],
+    "explanation": "Slowly matches the clue “the word telling how in “I walked slowly””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-1-14-clue",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "Which description best fits “slowly” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the action word in “I jump”",
+      "the action word in “The duck swims”",
+      "the colour word in “the red hat”",
+      "the word telling how in “I walked slowly”"
+    ],
+    "explanation": "Slowly matches the clue “the word telling how in “I walked slowly””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-1-14-pair",
+    "grade": 1,
+    "subject": "Language",
+    "prompt": "You wrote “the word telling how in “I walked slowly”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "slowly — the word telling how in “I walked slowly”",
+      "jump — the action word in “The duck swims”",
+      "swims — the colour word in “the red hat”",
+      "red — the action word in “I jump”"
+    ],
+    "explanation": "Slowly matches the clue “the word telling how in “I walked slowly””.",
+    "difficulty": "hard"
+  }
+]

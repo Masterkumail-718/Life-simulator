@@ -1,0 +1,677 @@
+[
+  {
+    "id": "language-0-0-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word that rhymes with hat?",
+    "correctIndex": 0,
+    "options": [
+      "cat",
+      "sun",
+      "bed",
+      "hop"
+    ],
+    "explanation": "Cat matches the clue “a word that rhymes with hat”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-0-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “cat” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a word that rhymes with fun",
+      "a word that rhymes with hat",
+      "a word that rhymes with red",
+      "a word that rhymes with top"
+    ],
+    "explanation": "Cat matches the clue “a word that rhymes with hat”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-0-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “a word that rhymes with hat” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "sun — a word that rhymes with red",
+      "bed — a word that rhymes with top",
+      "cat — a word that rhymes with hat",
+      "hop — a word that rhymes with fun"
+    ],
+    "explanation": "Cat matches the clue “a word that rhymes with hat”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-1-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word that rhymes with fun?",
+    "correctIndex": 1,
+    "options": [
+      "cat",
+      "sun",
+      "bed",
+      "hop"
+    ],
+    "explanation": "Sun matches the clue “a word that rhymes with fun”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-1-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “sun” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "a word that rhymes with hat",
+      "a word that rhymes with red",
+      "a word that rhymes with fun",
+      "a word that rhymes with top"
+    ],
+    "explanation": "Sun matches the clue “a word that rhymes with fun”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-1-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “a word that rhymes with fun” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "cat — a word that rhymes with red",
+      "bed — a word that rhymes with top",
+      "hop — a word that rhymes with hat",
+      "sun — a word that rhymes with fun"
+    ],
+    "explanation": "Sun matches the clue “a word that rhymes with fun”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-2-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word that rhymes with red?",
+    "correctIndex": 2,
+    "options": [
+      "cat",
+      "sun",
+      "bed",
+      "hop"
+    ],
+    "explanation": "Bed matches the clue “a word that rhymes with red”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-2-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “bed” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "a word that rhymes with hat",
+      "a word that rhymes with fun",
+      "a word that rhymes with top",
+      "a word that rhymes with red"
+    ],
+    "explanation": "Bed matches the clue “a word that rhymes with red”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-2-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “a word that rhymes with red” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "bed — a word that rhymes with red",
+      "cat — a word that rhymes with fun",
+      "sun — a word that rhymes with top",
+      "hop — a word that rhymes with hat"
+    ],
+    "explanation": "Bed matches the clue “a word that rhymes with red”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-3-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word that rhymes with top?",
+    "correctIndex": 3,
+    "options": [
+      "cat",
+      "sun",
+      "bed",
+      "hop"
+    ],
+    "explanation": "Hop matches the clue “a word that rhymes with top”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-3-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “hop” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "a word that rhymes with top",
+      "a word that rhymes with hat",
+      "a word that rhymes with fun",
+      "a word that rhymes with red"
+    ],
+    "explanation": "Hop matches the clue “a word that rhymes with top”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-3-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “a word that rhymes with top” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "cat — a word that rhymes with fun",
+      "hop — a word that rhymes with top",
+      "sun — a word that rhymes with red",
+      "bed — a word that rhymes with hat"
+    ],
+    "explanation": "Hop matches the clue “a word that rhymes with top”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-4-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word that rhymes with ring?",
+    "correctIndex": 0,
+    "options": [
+      "sing",
+      "cat",
+      "sun",
+      "bed"
+    ],
+    "explanation": "Sing matches the clue “a word that rhymes with ring”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-4-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “sing” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a word that rhymes with hat",
+      "a word that rhymes with ring",
+      "a word that rhymes with fun",
+      "a word that rhymes with red"
+    ],
+    "explanation": "Sing matches the clue “a word that rhymes with ring”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-4-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “a word that rhymes with ring” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "cat — a word that rhymes with fun",
+      "sun — a word that rhymes with red",
+      "sing — a word that rhymes with ring",
+      "bed — a word that rhymes with hat"
+    ],
+    "explanation": "Sing matches the clue “a word that rhymes with ring”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-5-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a fruit whose name starts with A?",
+    "correctIndex": 1,
+    "options": [
+      "dog",
+      "apple",
+      "fish",
+      "moon"
+    ],
+    "explanation": "Apple matches the clue “a fruit whose name starts with A”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-5-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “apple” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "an animal whose name starts with D",
+      "an animal whose name starts with F",
+      "a fruit whose name starts with A",
+      "something in the sky whose name starts with M"
+    ],
+    "explanation": "Apple matches the clue “a fruit whose name starts with A”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-5-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “a fruit whose name starts with A” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "dog — an animal whose name starts with F",
+      "fish — something in the sky whose name starts with M",
+      "moon — an animal whose name starts with D",
+      "apple — a fruit whose name starts with A"
+    ],
+    "explanation": "Apple matches the clue “a fruit whose name starts with A”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-6-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: an animal whose name starts with D?",
+    "correctIndex": 2,
+    "options": [
+      "apple",
+      "fish",
+      "dog",
+      "moon"
+    ],
+    "explanation": "Dog matches the clue “an animal whose name starts with D”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-6-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “dog” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "a fruit whose name starts with A",
+      "an animal whose name starts with F",
+      "something in the sky whose name starts with M",
+      "an animal whose name starts with D"
+    ],
+    "explanation": "Dog matches the clue “an animal whose name starts with D”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-6-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “an animal whose name starts with D” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "dog — an animal whose name starts with D",
+      "apple — an animal whose name starts with F",
+      "fish — something in the sky whose name starts with M",
+      "moon — a fruit whose name starts with A"
+    ],
+    "explanation": "Dog matches the clue “an animal whose name starts with D”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-7-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: an animal whose name starts with F?",
+    "correctIndex": 3,
+    "options": [
+      "apple",
+      "dog",
+      "moon",
+      "fish"
+    ],
+    "explanation": "Fish matches the clue “an animal whose name starts with F”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-7-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “fish” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "an animal whose name starts with F",
+      "a fruit whose name starts with A",
+      "an animal whose name starts with D",
+      "something in the sky whose name starts with M"
+    ],
+    "explanation": "Fish matches the clue “an animal whose name starts with F”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-7-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “an animal whose name starts with F” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "apple — an animal whose name starts with D",
+      "fish — an animal whose name starts with F",
+      "dog — something in the sky whose name starts with M",
+      "moon — a fruit whose name starts with A"
+    ],
+    "explanation": "Fish matches the clue “an animal whose name starts with F”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-8-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: something in the sky whose name starts with M?",
+    "correctIndex": 0,
+    "options": [
+      "moon",
+      "apple",
+      "dog",
+      "fish"
+    ],
+    "explanation": "Moon matches the clue “something in the sky whose name starts with M”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-8-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “moon” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a fruit whose name starts with A",
+      "something in the sky whose name starts with M",
+      "an animal whose name starts with D",
+      "an animal whose name starts with F"
+    ],
+    "explanation": "Moon matches the clue “something in the sky whose name starts with M”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-8-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “something in the sky whose name starts with M” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "apple — an animal whose name starts with D",
+      "dog — an animal whose name starts with F",
+      "moon — something in the sky whose name starts with M",
+      "fish — a fruit whose name starts with A"
+    ],
+    "explanation": "Moon matches the clue “something in the sky whose name starts with M”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-9-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: something to read whose name starts with B?",
+    "correctIndex": 1,
+    "options": [
+      "apple",
+      "book",
+      "dog",
+      "fish"
+    ],
+    "explanation": "Book matches the clue “something to read whose name starts with B”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-9-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “book” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "a fruit whose name starts with A",
+      "an animal whose name starts with D",
+      "something to read whose name starts with B",
+      "an animal whose name starts with F"
+    ],
+    "explanation": "Book matches the clue “something to read whose name starts with B”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-9-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “something to read whose name starts with B” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "apple — an animal whose name starts with D",
+      "dog — an animal whose name starts with F",
+      "fish — a fruit whose name starts with A",
+      "book — something to read whose name starts with B"
+    ],
+    "explanation": "Book matches the clue “something to read whose name starts with B”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-10-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the opposite of loud?",
+    "correctIndex": 2,
+    "options": [
+      "small",
+      "slow",
+      "quiet",
+      "soft"
+    ],
+    "explanation": "Quiet matches the clue “the opposite of loud”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-10-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “quiet” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the opposite of big",
+      "the opposite of fast",
+      "the opposite of hard",
+      "the opposite of loud"
+    ],
+    "explanation": "Quiet matches the clue “the opposite of loud”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-10-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “the opposite of loud” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "quiet — the opposite of loud",
+      "small — the opposite of fast",
+      "slow — the opposite of hard",
+      "soft — the opposite of big"
+    ],
+    "explanation": "Quiet matches the clue “the opposite of loud”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-11-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the opposite of big?",
+    "correctIndex": 3,
+    "options": [
+      "quiet",
+      "slow",
+      "soft",
+      "small"
+    ],
+    "explanation": "Small matches the clue “the opposite of big”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-11-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “small” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the opposite of big",
+      "the opposite of loud",
+      "the opposite of fast",
+      "the opposite of hard"
+    ],
+    "explanation": "Small matches the clue “the opposite of big”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-11-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “the opposite of big” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "quiet — the opposite of fast",
+      "small — the opposite of big",
+      "slow — the opposite of hard",
+      "soft — the opposite of loud"
+    ],
+    "explanation": "Small matches the clue “the opposite of big”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-12-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the opposite of fast?",
+    "correctIndex": 0,
+    "options": [
+      "slow",
+      "quiet",
+      "small",
+      "soft"
+    ],
+    "explanation": "Slow matches the clue “the opposite of fast”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-12-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “slow” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the opposite of loud",
+      "the opposite of fast",
+      "the opposite of big",
+      "the opposite of hard"
+    ],
+    "explanation": "Slow matches the clue “the opposite of fast”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-12-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “the opposite of fast” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "quiet — the opposite of big",
+      "small — the opposite of hard",
+      "slow — the opposite of fast",
+      "soft — the opposite of loud"
+    ],
+    "explanation": "Slow matches the clue “the opposite of fast”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-13-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the opposite of hard?",
+    "correctIndex": 1,
+    "options": [
+      "quiet",
+      "soft",
+      "small",
+      "slow"
+    ],
+    "explanation": "Soft matches the clue “the opposite of hard”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-13-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “soft” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the opposite of loud",
+      "the opposite of big",
+      "the opposite of hard",
+      "the opposite of fast"
+    ],
+    "explanation": "Soft matches the clue “the opposite of hard”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-13-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “the opposite of hard” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "quiet — the opposite of big",
+      "small — the opposite of fast",
+      "slow — the opposite of loud",
+      "soft — the opposite of hard"
+    ],
+    "explanation": "Soft matches the clue “the opposite of hard”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-0-14-term",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the opposite of open?",
+    "correctIndex": 2,
+    "options": [
+      "quiet",
+      "small",
+      "closed",
+      "slow"
+    ],
+    "explanation": "Closed matches the clue “the opposite of open”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-0-14-clue",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "Which simple clue fits “closed” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the opposite of loud",
+      "the opposite of big",
+      "the opposite of fast",
+      "the opposite of open"
+    ],
+    "explanation": "Closed matches the clue “the opposite of open”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-0-14-pair",
+    "grade": 0,
+    "subject": "Language",
+    "prompt": "You wrote “the opposite of open” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "closed — the opposite of open",
+      "quiet — the opposite of big",
+      "small — the opposite of fast",
+      "slow — the opposite of loud"
+    ],
+    "explanation": "Closed matches the clue “the opposite of open”.",
+    "difficulty": "hard"
+  }
+]

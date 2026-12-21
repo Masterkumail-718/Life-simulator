@@ -1,0 +1,617 @@
+[
+  {
+    "id": "math-0-count-0",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is the number of dots if you see • •?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "correctIndex": 0,
+    "explanation": "Count each dot once.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-count-1",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is the number of dots if you see • • •?",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "Count each dot once.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-count-2",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is the number of dots if you see • • • •?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "Count each dot once.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-count-3",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is the number of dots if you see • • • • •?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correctIndex": 1,
+    "explanation": "Count each dot once.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-count-4",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is the number of dots if you see • • • • • •?",
+    "options": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "correctIndex": 0,
+    "explanation": "Count each dot once.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-count-5",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is the number of dots if you see • • • • • • •?",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "Count each dot once.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-count-6",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is the number of dots if you see • • • • • • • •?",
+    "options": [
+      "7",
+      "9",
+      "8",
+      "10"
+    ],
+    "correctIndex": 2,
+    "explanation": "Count each dot once.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-count-7",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is the number of dots if you see • • • • • • • • •?",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "correctIndex": 1,
+    "explanation": "Count each dot once.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-before-0",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just before 2?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "correctIndex": 1,
+    "explanation": "One less than 2 is 1.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-before-1",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just before 3?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "correctIndex": 0,
+    "explanation": "One less than 3 is 2.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-before-2",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just before 4?",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "One less than 4 is 3.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-before-3",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just before 5?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "One less than 5 is 4.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-before-4",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just before 6?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correctIndex": 1,
+    "explanation": "One less than 6 is 5.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-before-5",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just before 7?",
+    "options": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "correctIndex": 0,
+    "explanation": "One less than 7 is 6.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-before-6",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just before 8?",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "One less than 8 is 7.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-before-7",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just before 9?",
+    "options": [
+      "7",
+      "9",
+      "8",
+      "10"
+    ],
+    "correctIndex": 2,
+    "explanation": "One less than 9 is 8.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-0-after-0",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just after 2?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "correctIndex": 2,
+    "explanation": "One more than 2 is 3.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-after-1",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just after 3?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctIndex": 1,
+    "explanation": "One more than 3 is 4.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-after-2",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just after 4?",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "correctIndex": 0,
+    "explanation": "One more than 4 is 5.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-after-3",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just after 5?",
+    "options": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "One more than 5 is 6.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-after-4",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just after 6?",
+    "options": [
+      "6",
+      "8",
+      "7",
+      "9"
+    ],
+    "correctIndex": 2,
+    "explanation": "One more than 6 is 7.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-after-5",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just after 7?",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "correctIndex": 1,
+    "explanation": "One more than 7 is 8.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-after-6",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just after 8?",
+    "options": [
+      "9",
+      "8",
+      "10",
+      "11"
+    ],
+    "correctIndex": 0,
+    "explanation": "One more than 8 is 9.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-after-7",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What number comes just after 9?",
+    "options": [
+      "9",
+      "11",
+      "12",
+      "10"
+    ],
+    "correctIndex": 3,
+    "explanation": "One more than 9 is 10.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-shapes-0",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "How many straight sides does a triangle have?",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "It has 3 straight sides.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-shapes-1",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "How many straight sides does a square have?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "It has 4 straight sides.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-shapes-2",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "How many straight sides does a rectangle have?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctIndex": 1,
+    "explanation": "It has 4 straight sides.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-shapes-3",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "How many straight sides does a paper triangle have?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "correctIndex": 0,
+    "explanation": "It has 3 straight sides.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-shapes-4",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "How many straight sides does a square tile have?",
+    "options": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "correctIndex": 3,
+    "explanation": "It has 4 straight sides.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-shapes-5",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "How many straight sides does a rectangle like a door have?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "It has 4 straight sides.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-shapes-6",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "How many straight sides does a triangle drawn on paper have?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 1,
+    "explanation": "It has 3 straight sides.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-shapes-7",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "How many straight sides does a square on a page have?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "correctIndex": 0,
+    "explanation": "It has 4 straight sides.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-0-add-0",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is 2 + 2?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "correctIndex": 0,
+    "explanation": "Start with 2 and count up 2 to get 4.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-0-add-1",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is 3 + 3?",
+    "options": [
+      "5",
+      "7",
+      "8",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "Start with 3 and count up 3 to get 6.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-0-add-2",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is 4 + 4?",
+    "options": [
+      "7",
+      "9",
+      "8",
+      "10"
+    ],
+    "correctIndex": 2,
+    "explanation": "Start with 4 and count up 4 to get 8.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-0-add-3",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is 5 + 5?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "correctIndex": 1,
+    "explanation": "Start with 5 and count up 5 to get 10.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-0-add-4",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is 6 + 6?",
+    "options": [
+      "12",
+      "11",
+      "13",
+      "14"
+    ],
+    "correctIndex": 0,
+    "explanation": "Start with 6 and count up 6 to get 12.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-0-add-5",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is 7 + 7?",
+    "options": [
+      "13",
+      "15",
+      "16",
+      "14"
+    ],
+    "correctIndex": 3,
+    "explanation": "Start with 7 and count up 7 to get 14.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-0-add-6",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is 8 + 2?",
+    "options": [
+      "9",
+      "11",
+      "10",
+      "12"
+    ],
+    "correctIndex": 2,
+    "explanation": "Start with 8 and count up 2 to get 10.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-0-add-7",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "What is 9 + 3?",
+    "options": [
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "correctIndex": 1,
+    "explanation": "Start with 9 and count up 3 to get 12.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-0-hand",
+    "grade": 0,
+    "subject": "Math",
+    "prompt": "How many corners does a square have?",
+    "options": [
+      "Three",
+      "Four",
+      "Five",
+      "Six"
+    ],
+    "correctIndex": 1,
+    "explanation": "A square has four corners.",
+    "difficulty": "medium"
+  }
+]

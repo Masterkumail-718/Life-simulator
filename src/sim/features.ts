@@ -1,0 +1,18 @@
+import { childhood, task05 } from '../config';
+
+export type FeatureId = 'activities' | 'relationships' | 'career_school' | 'planner' | 'stats_sheet' | 'life_log' | 'time_scale';
+export type Feature = { id: FeatureId; minAge: number; target: string; hint: string };
+export const featureRegistry: Record<FeatureId, Feature> = {
+  activities: { id: 'activities', minAge: childhood.autoAge, target: 'Activities button', hint: 'Choose a small activity to shape your day.' },
+  relationships: { id: 'relationships', minAge: childhood.autoAge, target: 'Relationships button', hint: 'People grow closer when you make time for them.' },
+  career_school: { id: 'career_school', minAge: childhood.school.firstAge, target: 'Career button', hint: 'School grows with you, one year at a time.' },
+  planner: { id: 'planner', minAge: task05.planner.unlockAge, target: 'Planner button', hint: 'Shape a day that leaves room for what matters.' },
+  stats_sheet: { id: 'stats_sheet', minAge: 0, target: 'Stats panel', hint: 'Your strengths shift gently as life unfolds.' },
+  life_log: { id: 'life_log', minAge: 0, target: 'Life Log button', hint: 'Your past years stay together in one place.' },
+  time_scale: { id: 'time_scale', minAge: childhood.autoAge, target: 'Month / Year switch', hint: 'Choose a month at a time or move through a full year.' },
+};
+export type FeatureSeen = Partial<Record<FeatureId, boolean>>;
+
+export function unlockedFeatures(age: number) { return Object.values(featureRegistry).filter((feature) => age >= feature.minAge); }
+export function unseenFeatures(age: number, seen: FeatureSeen) { return unlockedFeatures(age).filter((feature) => !seen[feature.id]); }
+export function markFeatureSeen(seen: FeatureSeen, id: FeatureId): FeatureSeen { return { ...seen, [id]: true }; }

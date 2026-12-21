@@ -1,0 +1,42 @@
+export const worldUi = {
+  chapter: {
+    title: 'Chapter one complete',
+    message: 'You have reached adulthood. Take another look at this life or begin a new one.',
+    start: 'Start a new life',
+    replay: 'Replay this life',
+    stay: 'Keep this life going',
+  },
+  time: { month: 'Month', year: 'Year', summary: 'Year summary', more: 'More moments from this year' },
+  hints: { title: 'A new feature' },
+  profile: { stats: 'Stats and skills', languages: 'Languages', firstLanguage: 'First language', traits: 'Defining traits' },
+  planner: {
+    title: 'Your day',
+    changed: 'Your day changed',
+    changedMessage: 'Your day has been adjusted around your new schedule.',
+    fixed: 'Fixed time',
+    flexible: 'Flexible time',
+    noBlocks: 'No fixed study or work schedule is active.',
+    shortSleep: '◒ Sleep is below your recommended range',
+    lowDailyTime: '◇ Everyday tasks need at least 3 hours',
+    overpacked: '△ The day leaves little room to unwind',
+    invalid: '△ The plan needs a little adjustment',
+    hours: {
+      sleep: 'Sleep', daily: 'Daily tasks', study: 'Study at home', family: 'Family', social: 'Social',
+      hobbies: 'Hobbies and skills', rest: 'Free time and rest', exercise: 'Exercise',
+    },
+  },
+  log: {
+    title: 'Life Log',
+    why: 'Why this happened',
+    empty: 'No entries match this search yet.',
+    categories: { all: 'All entries', family: 'Family', school: 'School', health: 'Health', money: 'Money', world: 'World' },
+  },
+  accessibility: {
+    title: 'Accessibility',
+    highContrast: 'High contrast',
+    colourBlindSafe: 'Colour-blind safe visuals',
+    reduceMotion: 'Reduce motion',
+    reduceFlashing: 'Reduce flashing',
+    hints: 'Hints',
+  },
+} as const;

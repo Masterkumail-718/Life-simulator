@@ -1,0 +1,737 @@
+[
+  {
+    "id": "math-3-multiply-0",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is 38 × 2?",
+    "options": [
+      "76",
+      "75",
+      "77",
+      "78"
+    ],
+    "correctIndex": 0,
+    "explanation": "2 groups of 38 contain 76.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-multiply-1",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is 39 × 3?",
+    "options": [
+      "116",
+      "118",
+      "119",
+      "117"
+    ],
+    "correctIndex": 3,
+    "explanation": "3 groups of 39 contain 117.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-multiply-2",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is 40 × 4?",
+    "options": [
+      "159",
+      "161",
+      "160",
+      "162"
+    ],
+    "correctIndex": 2,
+    "explanation": "4 groups of 40 contain 160.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-multiply-3",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is 41 × 5?",
+    "options": [
+      "204",
+      "205",
+      "206",
+      "207"
+    ],
+    "correctIndex": 1,
+    "explanation": "5 groups of 41 contain 205.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-multiply-4",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is 42 × 6?",
+    "options": [
+      "252",
+      "251",
+      "253",
+      "254"
+    ],
+    "correctIndex": 0,
+    "explanation": "6 groups of 42 contain 252.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-multiply-5",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is 43 × 7?",
+    "options": [
+      "300",
+      "302",
+      "303",
+      "301"
+    ],
+    "correctIndex": 3,
+    "explanation": "7 groups of 43 contain 301.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-multiply-6",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is 44 × 2?",
+    "options": [
+      "87",
+      "89",
+      "88",
+      "90"
+    ],
+    "correctIndex": 2,
+    "explanation": "2 groups of 44 contain 88.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-multiply-7",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is 45 × 3?",
+    "options": [
+      "134",
+      "135",
+      "136",
+      "137"
+    ],
+    "correctIndex": 1,
+    "explanation": "3 groups of 45 contain 135.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-divide-0",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "Share 76 counters equally among 2 people. How many does each get?",
+    "options": [
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "correctIndex": 1,
+    "explanation": "2 × 38 = 76.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-divide-1",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "Share 117 counters equally among 3 people. How many does each get?",
+    "options": [
+      "39",
+      "38",
+      "40",
+      "41"
+    ],
+    "correctIndex": 0,
+    "explanation": "3 × 39 = 117.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-divide-2",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "Share 160 counters equally among 4 people. How many does each get?",
+    "options": [
+      "39",
+      "41",
+      "42",
+      "40"
+    ],
+    "correctIndex": 3,
+    "explanation": "4 × 40 = 160.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-divide-3",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "Share 205 counters equally among 5 people. How many does each get?",
+    "options": [
+      "40",
+      "42",
+      "41",
+      "43"
+    ],
+    "correctIndex": 2,
+    "explanation": "5 × 41 = 205.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-divide-4",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "Share 252 counters equally among 6 people. How many does each get?",
+    "options": [
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "correctIndex": 1,
+    "explanation": "6 × 42 = 252.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-divide-5",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "Share 301 counters equally among 7 people. How many does each get?",
+    "options": [
+      "43",
+      "42",
+      "44",
+      "45"
+    ],
+    "correctIndex": 0,
+    "explanation": "7 × 43 = 301.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-divide-6",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "Share 88 counters equally among 2 people. How many does each get?",
+    "options": [
+      "43",
+      "45",
+      "46",
+      "44"
+    ],
+    "correctIndex": 3,
+    "explanation": "2 × 44 = 88.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-divide-7",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "Share 135 counters equally among 3 people. How many does each get?",
+    "options": [
+      "44",
+      "46",
+      "45",
+      "47"
+    ],
+    "correctIndex": 2,
+    "explanation": "3 × 45 = 135.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "math-3-fractionOf-0",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is one half of 76?",
+    "options": [
+      "37",
+      "39",
+      "38",
+      "40"
+    ],
+    "correctIndex": 2,
+    "explanation": "Divide 76 into 2 equal groups.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-fractionOf-1",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is one third of 117?",
+    "options": [
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "correctIndex": 1,
+    "explanation": "Divide 117 into 3 equal groups.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-fractionOf-2",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is one quarter of 160?",
+    "options": [
+      "40",
+      "39",
+      "41",
+      "42"
+    ],
+    "correctIndex": 0,
+    "explanation": "Divide 160 into 4 equal groups.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-fractionOf-3",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is one fifth of 205?",
+    "options": [
+      "40",
+      "42",
+      "43",
+      "41"
+    ],
+    "correctIndex": 3,
+    "explanation": "Divide 205 into 5 equal groups.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-fractionOf-4",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is one sixth of 252?",
+    "options": [
+      "41",
+      "43",
+      "42",
+      "44"
+    ],
+    "correctIndex": 2,
+    "explanation": "Divide 252 into 6 equal groups.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-fractionOf-5",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is one seventh of 301?",
+    "options": [
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "correctIndex": 1,
+    "explanation": "Divide 301 into 7 equal groups.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-fractionOf-6",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is one half of 88?",
+    "options": [
+      "44",
+      "43",
+      "45",
+      "46"
+    ],
+    "correctIndex": 0,
+    "explanation": "Divide 88 into 2 equal groups.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-fractionOf-7",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is one third of 135?",
+    "options": [
+      "44",
+      "46",
+      "47",
+      "45"
+    ],
+    "correctIndex": 3,
+    "explanation": "Divide 135 into 3 equal groups.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-place-0",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 123?",
+    "options": [
+      "19",
+      "21",
+      "22",
+      "20"
+    ],
+    "correctIndex": 3,
+    "explanation": "2 tens are worth 20.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-place-1",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 233?",
+    "options": [
+      "29",
+      "31",
+      "30",
+      "32"
+    ],
+    "correctIndex": 2,
+    "explanation": "3 tens are worth 30.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-place-2",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 343?",
+    "options": [
+      "39",
+      "40",
+      "41",
+      "42"
+    ],
+    "correctIndex": 1,
+    "explanation": "4 tens are worth 40.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-place-3",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 453?",
+    "options": [
+      "50",
+      "49",
+      "51",
+      "52"
+    ],
+    "correctIndex": 0,
+    "explanation": "5 tens are worth 50.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-place-4",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 563?",
+    "options": [
+      "59",
+      "61",
+      "62",
+      "60"
+    ],
+    "correctIndex": 3,
+    "explanation": "6 tens are worth 60.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-place-5",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 673?",
+    "options": [
+      "69",
+      "71",
+      "70",
+      "72"
+    ],
+    "correctIndex": 2,
+    "explanation": "7 tens are worth 70.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-place-6",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 723?",
+    "options": [
+      "19",
+      "20",
+      "21",
+      "22"
+    ],
+    "correctIndex": 1,
+    "explanation": "2 tens are worth 20.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-place-7",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "What is the value of the tens digit in 833?",
+    "options": [
+      "30",
+      "29",
+      "31",
+      "32"
+    ],
+    "correctIndex": 0,
+    "explanation": "3 tens are worth 30.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "math-3-time-0",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "The clock shows 1:00. What hour will it show 3 hours later?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "correctIndex": 0,
+    "explanation": "Counting forward 3 hours gives 4:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-time-1",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "The clock shows 2:00. What hour will it show 3 hours later?",
+    "options": [
+      "4",
+      "6",
+      "7",
+      "5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Counting forward 3 hours gives 5:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-time-2",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "The clock shows 3:00. What hour will it show 3 hours later?",
+    "options": [
+      "5",
+      "7",
+      "6",
+      "8"
+    ],
+    "correctIndex": 2,
+    "explanation": "Counting forward 3 hours gives 6:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-time-3",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "The clock shows 4:00. What hour will it show 3 hours later?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "correctIndex": 1,
+    "explanation": "Counting forward 3 hours gives 7:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-time-4",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "The clock shows 5:00. What hour will it show 3 hours later?",
+    "options": [
+      "8",
+      "7",
+      "9",
+      "10"
+    ],
+    "correctIndex": 0,
+    "explanation": "Counting forward 3 hours gives 8:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-time-5",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "The clock shows 6:00. What hour will it show 3 hours later?",
+    "options": [
+      "8",
+      "10",
+      "11",
+      "9"
+    ],
+    "correctIndex": 3,
+    "explanation": "Counting forward 3 hours gives 9:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-time-6",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "The clock shows 7:00. What hour will it show 3 hours later?",
+    "options": [
+      "9",
+      "11",
+      "10",
+      "12"
+    ],
+    "correctIndex": 2,
+    "explanation": "Counting forward 3 hours gives 10:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-time-7",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "The clock shows 8:00. What hour will it show 3 hours later?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "9"
+    ],
+    "correctIndex": 1,
+    "explanation": "Counting forward 3 hours gives 11:00 on a 12-hour clock.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-coins-0",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "You have 38 tokens and trade 2 for a pencil. How many tokens remain?",
+    "options": [
+      "35",
+      "36",
+      "37",
+      "38"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subtract the 2 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-coins-1",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "You have 39 tokens and trade 3 for a pencil. How many tokens remain?",
+    "options": [
+      "36",
+      "35",
+      "37",
+      "38"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subtract the 3 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-coins-2",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "You have 40 tokens and trade 4 for a pencil. How many tokens remain?",
+    "options": [
+      "35",
+      "37",
+      "38",
+      "36"
+    ],
+    "correctIndex": 3,
+    "explanation": "Subtract the 4 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-coins-3",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "You have 41 tokens and trade 5 for a pencil. How many tokens remain?",
+    "options": [
+      "35",
+      "37",
+      "36",
+      "38"
+    ],
+    "correctIndex": 2,
+    "explanation": "Subtract the 5 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-coins-4",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "You have 42 tokens and trade 6 for a pencil. How many tokens remain?",
+    "options": [
+      "35",
+      "36",
+      "37",
+      "38"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subtract the 6 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-coins-5",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "You have 43 tokens and trade 7 for a pencil. How many tokens remain?",
+    "options": [
+      "36",
+      "35",
+      "37",
+      "38"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subtract the 7 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-coins-6",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "You have 44 tokens and trade 2 for a pencil. How many tokens remain?",
+    "options": [
+      "41",
+      "43",
+      "44",
+      "42"
+    ],
+    "correctIndex": 3,
+    "explanation": "Subtract the 2 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-coins-7",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "You have 45 tokens and trade 3 for a pencil. How many tokens remain?",
+    "options": [
+      "41",
+      "43",
+      "42",
+      "44"
+    ],
+    "correctIndex": 2,
+    "explanation": "Subtract the 3 tokens you traded.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "math-3-hand",
+    "grade": 3,
+    "subject": "Math",
+    "prompt": "Which fraction is equal to one half?",
+    "options": [
+      "1/4",
+      "2/3",
+      "3/4",
+      "2/4"
+    ],
+    "correctIndex": 3,
+    "explanation": "Two of four equal parts are half.",
+    "difficulty": "medium"
+  }
+]

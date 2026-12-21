@@ -1,0 +1,677 @@
+[
+  {
+    "id": "science-0-0-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the body part most directly used to smell a flower?",
+    "correctIndex": 0,
+    "options": [
+      "nose",
+      "ears",
+      "eyes",
+      "tongue"
+    ],
+    "explanation": "Nose matches the clue “the body part most directly used to smell a flower”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-0-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “nose” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "the body parts that hear a bell",
+      "the body part most directly used to smell a flower",
+      "the body parts used to see colour",
+      "the body part most directly used to taste sweetness"
+    ],
+    "explanation": "Nose matches the clue “the body part most directly used to smell a flower”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-0-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “the body part most directly used to smell a flower” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "ears — the body parts used to see colour",
+      "eyes — the body part most directly used to taste sweetness",
+      "nose — the body part most directly used to smell a flower",
+      "tongue — the body parts that hear a bell"
+    ],
+    "explanation": "Nose matches the clue “the body part most directly used to smell a flower”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-1-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the body parts that hear a bell?",
+    "correctIndex": 1,
+    "options": [
+      "nose",
+      "ears",
+      "eyes",
+      "tongue"
+    ],
+    "explanation": "Ears matches the clue “the body parts that hear a bell”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-1-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “ears” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "the body part most directly used to smell a flower",
+      "the body parts used to see colour",
+      "the body parts that hear a bell",
+      "the body part most directly used to taste sweetness"
+    ],
+    "explanation": "Ears matches the clue “the body parts that hear a bell”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-1-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “the body parts that hear a bell” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "nose — the body parts used to see colour",
+      "eyes — the body part most directly used to taste sweetness",
+      "tongue — the body part most directly used to smell a flower",
+      "ears — the body parts that hear a bell"
+    ],
+    "explanation": "Ears matches the clue “the body parts that hear a bell”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-2-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the body parts used to see colour?",
+    "correctIndex": 2,
+    "options": [
+      "nose",
+      "ears",
+      "eyes",
+      "tongue"
+    ],
+    "explanation": "Eyes matches the clue “the body parts used to see colour”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-2-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “eyes” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "the body part most directly used to smell a flower",
+      "the body parts that hear a bell",
+      "the body part most directly used to taste sweetness",
+      "the body parts used to see colour"
+    ],
+    "explanation": "Eyes matches the clue “the body parts used to see colour”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-2-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “the body parts used to see colour” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "eyes — the body parts used to see colour",
+      "nose — the body parts that hear a bell",
+      "ears — the body part most directly used to taste sweetness",
+      "tongue — the body part most directly used to smell a flower"
+    ],
+    "explanation": "Eyes matches the clue “the body parts used to see colour”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-3-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the body part most directly used to taste sweetness?",
+    "correctIndex": 3,
+    "options": [
+      "nose",
+      "ears",
+      "eyes",
+      "tongue"
+    ],
+    "explanation": "Tongue matches the clue “the body part most directly used to taste sweetness”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-3-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “tongue” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "the body part most directly used to taste sweetness",
+      "the body part most directly used to smell a flower",
+      "the body parts that hear a bell",
+      "the body parts used to see colour"
+    ],
+    "explanation": "Tongue matches the clue “the body part most directly used to taste sweetness”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-3-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “the body part most directly used to taste sweetness” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "nose — the body parts that hear a bell",
+      "tongue — the body part most directly used to taste sweetness",
+      "ears — the body parts used to see colour",
+      "eyes — the body part most directly used to smell a flower"
+    ],
+    "explanation": "Tongue matches the clue “the body part most directly used to taste sweetness”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-4-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: the covering that helps you feel a soft blanket?",
+    "correctIndex": 0,
+    "options": [
+      "skin",
+      "nose",
+      "ears",
+      "eyes"
+    ],
+    "explanation": "Skin matches the clue “the covering that helps you feel a soft blanket”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-4-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “skin” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "the body part most directly used to smell a flower",
+      "the covering that helps you feel a soft blanket",
+      "the body parts that hear a bell",
+      "the body parts used to see colour"
+    ],
+    "explanation": "Skin matches the clue “the covering that helps you feel a soft blanket”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-4-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “the covering that helps you feel a soft blanket” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "nose — the body parts that hear a bell",
+      "ears — the body parts used to see colour",
+      "skin — the covering that helps you feel a soft blanket",
+      "eyes — the body part most directly used to smell a flower"
+    ],
+    "explanation": "Skin matches the clue “the covering that helps you feel a soft blanket”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-5-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a bird with a broad bill that often swims?",
+    "correctIndex": 1,
+    "options": [
+      "frog",
+      "duck",
+      "butterfly",
+      "bee"
+    ],
+    "explanation": "Duck matches the clue “a bird with a broad bill that often swims”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-5-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “duck” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "an animal that begins as a tadpole",
+      "an insect that begins as a caterpillar",
+      "a bird with a broad bill that often swims",
+      "an insect that can collect nectar and make honey"
+    ],
+    "explanation": "Duck matches the clue “a bird with a broad bill that often swims”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-5-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “a bird with a broad bill that often swims” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "frog — an insect that begins as a caterpillar",
+      "butterfly — an insect that can collect nectar and make honey",
+      "bee — an animal that begins as a tadpole",
+      "duck — a bird with a broad bill that often swims"
+    ],
+    "explanation": "Duck matches the clue “a bird with a broad bill that often swims”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-6-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an animal that begins as a tadpole?",
+    "correctIndex": 2,
+    "options": [
+      "duck",
+      "butterfly",
+      "frog",
+      "bee"
+    ],
+    "explanation": "Frog matches the clue “an animal that begins as a tadpole”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-6-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “frog” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "a bird with a broad bill that often swims",
+      "an insect that begins as a caterpillar",
+      "an insect that can collect nectar and make honey",
+      "an animal that begins as a tadpole"
+    ],
+    "explanation": "Frog matches the clue “an animal that begins as a tadpole”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-6-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “an animal that begins as a tadpole” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "frog — an animal that begins as a tadpole",
+      "duck — an insect that begins as a caterpillar",
+      "butterfly — an insect that can collect nectar and make honey",
+      "bee — a bird with a broad bill that often swims"
+    ],
+    "explanation": "Frog matches the clue “an animal that begins as a tadpole”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-7-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an insect that begins as a caterpillar?",
+    "correctIndex": 3,
+    "options": [
+      "duck",
+      "frog",
+      "bee",
+      "butterfly"
+    ],
+    "explanation": "Butterfly matches the clue “an insect that begins as a caterpillar”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-7-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “butterfly” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "an insect that begins as a caterpillar",
+      "a bird with a broad bill that often swims",
+      "an animal that begins as a tadpole",
+      "an insect that can collect nectar and make honey"
+    ],
+    "explanation": "Butterfly matches the clue “an insect that begins as a caterpillar”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-7-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “an insect that begins as a caterpillar” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "duck — an animal that begins as a tadpole",
+      "butterfly — an insect that begins as a caterpillar",
+      "frog — an insect that can collect nectar and make honey",
+      "bee — a bird with a broad bill that often swims"
+    ],
+    "explanation": "Butterfly matches the clue “an insect that begins as a caterpillar”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-8-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an insect that can collect nectar and make honey?",
+    "correctIndex": 0,
+    "options": [
+      "bee",
+      "duck",
+      "frog",
+      "butterfly"
+    ],
+    "explanation": "Bee matches the clue “an insect that can collect nectar and make honey”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-8-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “bee” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "a bird with a broad bill that often swims",
+      "an insect that can collect nectar and make honey",
+      "an animal that begins as a tadpole",
+      "an insect that begins as a caterpillar"
+    ],
+    "explanation": "Bee matches the clue “an insect that can collect nectar and make honey”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-8-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “an insect that can collect nectar and make honey” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "duck — an animal that begins as a tadpole",
+      "frog — an insect that begins as a caterpillar",
+      "bee — an insect that can collect nectar and make honey",
+      "butterfly — a bird with a broad bill that often swims"
+    ],
+    "explanation": "Bee matches the clue “an insect that can collect nectar and make honey”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-9-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: an animal with fins that usually breathes using gills?",
+    "correctIndex": 1,
+    "options": [
+      "duck",
+      "fish",
+      "frog",
+      "butterfly"
+    ],
+    "explanation": "Fish matches the clue “an animal with fins that usually breathes using gills”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-9-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “fish” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "a bird with a broad bill that often swims",
+      "an animal that begins as a tadpole",
+      "an animal with fins that usually breathes using gills",
+      "an insect that begins as a caterpillar"
+    ],
+    "explanation": "Fish matches the clue “an animal with fins that usually breathes using gills”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-9-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “an animal with fins that usually breathes using gills” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "duck — an animal that begins as a tadpole",
+      "frog — an insect that begins as a caterpillar",
+      "butterfly — a bird with a broad bill that often swims",
+      "fish — an animal with fins that usually breathes using gills"
+    ],
+    "explanation": "Fish matches the clue “an animal with fins that usually breathes using gills”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-10-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: water that has frozen solid?",
+    "correctIndex": 2,
+    "options": [
+      "rain",
+      "wind",
+      "ice",
+      "snow"
+    ],
+    "explanation": "Ice matches the clue “water that has frozen solid”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-10-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “ice” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "drops of liquid water falling from clouds",
+      "air moving around you",
+      "frozen crystals that fall from clouds",
+      "water that has frozen solid"
+    ],
+    "explanation": "Ice matches the clue “water that has frozen solid”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-10-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “water that has frozen solid” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "ice — water that has frozen solid",
+      "rain — air moving around you",
+      "wind — frozen crystals that fall from clouds",
+      "snow — drops of liquid water falling from clouds"
+    ],
+    "explanation": "Ice matches the clue “water that has frozen solid”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-11-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: drops of liquid water falling from clouds?",
+    "correctIndex": 3,
+    "options": [
+      "ice",
+      "wind",
+      "snow",
+      "rain"
+    ],
+    "explanation": "Rain matches the clue “drops of liquid water falling from clouds”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-11-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “rain” in Science?",
+    "correctIndex": 0,
+    "options": [
+      "drops of liquid water falling from clouds",
+      "water that has frozen solid",
+      "air moving around you",
+      "frozen crystals that fall from clouds"
+    ],
+    "explanation": "Rain matches the clue “drops of liquid water falling from clouds”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-11-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “drops of liquid water falling from clouds” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "ice — air moving around you",
+      "rain — drops of liquid water falling from clouds",
+      "wind — frozen crystals that fall from clouds",
+      "snow — water that has frozen solid"
+    ],
+    "explanation": "Rain matches the clue “drops of liquid water falling from clouds”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-12-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: air moving around you?",
+    "correctIndex": 0,
+    "options": [
+      "wind",
+      "ice",
+      "rain",
+      "snow"
+    ],
+    "explanation": "Wind matches the clue “air moving around you”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-12-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “wind” in Science?",
+    "correctIndex": 1,
+    "options": [
+      "water that has frozen solid",
+      "air moving around you",
+      "drops of liquid water falling from clouds",
+      "frozen crystals that fall from clouds"
+    ],
+    "explanation": "Wind matches the clue “air moving around you”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-12-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “air moving around you” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "ice — drops of liquid water falling from clouds",
+      "rain — frozen crystals that fall from clouds",
+      "wind — air moving around you",
+      "snow — water that has frozen solid"
+    ],
+    "explanation": "Wind matches the clue “air moving around you”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-13-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: frozen crystals that fall from clouds?",
+    "correctIndex": 1,
+    "options": [
+      "ice",
+      "snow",
+      "rain",
+      "wind"
+    ],
+    "explanation": "Snow matches the clue “frozen crystals that fall from clouds”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-13-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “snow” in Science?",
+    "correctIndex": 2,
+    "options": [
+      "water that has frozen solid",
+      "drops of liquid water falling from clouds",
+      "frozen crystals that fall from clouds",
+      "air moving around you"
+    ],
+    "explanation": "Snow matches the clue “frozen crystals that fall from clouds”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-13-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “frozen crystals that fall from clouds” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "ice — drops of liquid water falling from clouds",
+      "rain — air moving around you",
+      "wind — water that has frozen solid",
+      "snow — frozen crystals that fall from clouds"
+    ],
+    "explanation": "Snow matches the clue “frozen crystals that fall from clouds”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "science-0-14-term",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which answer matches this Science clue: a dark patch made when something blocks light?",
+    "correctIndex": 2,
+    "options": [
+      "ice",
+      "rain",
+      "shadow",
+      "wind"
+    ],
+    "explanation": "Shadow matches the clue “a dark patch made when something blocks light”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "science-0-14-clue",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "Which simple clue fits “shadow” in Science?",
+    "correctIndex": 3,
+    "options": [
+      "water that has frozen solid",
+      "drops of liquid water falling from clouds",
+      "air moving around you",
+      "a dark patch made when something blocks light"
+    ],
+    "explanation": "Shadow matches the clue “a dark patch made when something blocks light”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "science-0-14-pair",
+    "grade": 0,
+    "subject": "Science",
+    "prompt": "You wrote “a dark patch made when something blocks light” in your Science notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "shadow — a dark patch made when something blocks light",
+      "ice — drops of liquid water falling from clouds",
+      "rain — air moving around you",
+      "wind — water that has frozen solid"
+    ],
+    "explanation": "Shadow matches the clue “a dark patch made when something blocks light”.",
+    "difficulty": "hard"
+  }
+]

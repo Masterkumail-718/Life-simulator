@@ -2,18 +2,23 @@ import { Howl, Howler } from 'howler';
 import { assetUrl } from './assets';
 import { clamp, config, during } from './config';
 
-const loopNames = ['room_tone', 'rain_light', 'rain_heavy', 'dream_music'] as const;
+const loopNames = ['room_tone', 'rain_light', 'rain_heavy'] as const;
 const noteNames = ['note_01', 'note_02', 'note_03', 'note_04', 'note_05', 'note_06'] as const;
 const names = [...loopNames, 'drop_single', 'parent_call', ...noteNames] as const;
 type Sound = typeof names[number];
+type Loop = typeof loopNames[number];
+type Note = typeof noteNames[number];
 type Voice = { howl: Howl; id: number };
+type NoteVoice = Voice & { onEnd: () => void };
 
 export class Soundscape {
   private sounds = new Map<Sound, Howl>();
-  private loops: Voice[] = [];
-  private voices: Voice[] = [];
-  private retiring = new Set<Voice>();
-  private notes = 0;
+  private loops = new Map<Loop, Voice>();
+  private voices: NoteVoice[] = [];
+  private oneShots: Voice[] = [];
+  private pendingNotes: Note[] = [];
+  private releasing?: NoteVoice;
+  private nextNote = 0;
   private dropPlayed = false;
   private parentPlayed = false;
   readonly ready: Promise<unknown>;
@@ -41,70 +46,111 @@ export class Soundscape {
   start() {
     this.stop();
     Howler.volume(1);
-    this.notes = 0;
+    this.nextNote = 0;
     this.dropPlayed = false;
     this.parentPlayed = false;
-    this.loops = loopNames.map((name) => {
-      const howl = this.sounds.get(name)!;
-      const id = howl.play();
-      howl.volume(0, id);
-      return { howl, id };
-    });
+    this.mixLoop('room_tone', 0);
   }
 
   update(time: number) {
     const { timing: t, sound: s } = config;
+    const firstDrop = t.glassDrops[0];
     const heavy = during(time, t.heaviness);
     const rain = during(time, t.lightRain) * (1 - during(time, t.rainOut));
     Howler.volume(1 - during(time, t.fade));
-    const mix = [
-      s.room * during(time, t.roomAttack) * (1 - during(time, t.quiet)),
-      s.light * rain * (1 - heavy),
-      s.heavy * rain * heavy,
-      s.music * during(time, t.music) * (1 - during(time, t.rainOut)),
-    ];
-    this.loops.forEach(({ howl, id }, index) => howl.volume(clamp(mix[index]), id));
-    if (!this.dropPlayed && time >= t.glassDrops[0]) {
+    this.mixLoop('room_tone', s.room * during(time, t.roomAttack)
+      * (1 - during(time, [firstDrop, firstDrop + t.roomRelease])));
+    if (time >= t.lightRain[0]) this.mixLoop('rain_light', s.light * rain * (1 - heavy));
+    if (time >= t.heaviness[0]) this.mixLoop('rain_heavy', s.heavy * rain * heavy);
+    if (!this.dropPlayed && time >= firstDrop) {
       this.dropPlayed = true;
-      this.play('drop_single', s.drop);
+      this.playOneShot('drop_single', s.drop);
     }
     if (!this.parentPlayed && time >= t.parent) {
       this.parentPlayed = true;
-      this.play('parent_call', s.parent);
+      this.playOneShot('parent_call', s.parent);
     }
   }
 
   tap() {
-    this.play(noteNames[this.notes++ % noteNames.length], config.sound.note);
+    this.pendingNotes.push(noteNames[this.nextNote++ % noteNames.length]);
+    this.playPendingNotes();
   }
 
   stop() {
-    for (const { howl, id } of [...this.loops, ...this.voices, ...this.retiring]) howl.stop(id);
-    this.loops = [];
+    this.pendingNotes = [];
+    this.releasing = undefined;
+    for (const { howl, id, onEnd } of this.voices) howl.off('end', onEnd, id);
+    for (const { howl, id } of [...this.loops.values(), ...this.voices, ...this.oneShots]) howl.stop(id);
+    this.loops.clear();
     this.voices = [];
-    this.retiring.clear();
+    this.oneShots = [];
   }
 
-  private play(name: Sound, volume: number) {
-    const { voices, attack, release } = config.sound;
-    if (this.voices.length >= voices) {
-      const retiring = this.voices.shift()!;
-      this.retiring.add(retiring);
-      const current = retiring.howl.volume(retiring.id);
-      if (typeof current === 'number') retiring.howl.fade(current, 0, release, retiring.id);
-      retiring.howl.once('fade', () => {
-        retiring.howl.stop(retiring.id);
-        this.retiring.delete(retiring);
-      }, retiring.id);
+  destroy() {
+    this.stop();
+    for (const sound of this.sounds.values()) sound.unload();
+    this.sounds.clear();
+  }
+
+  private mixLoop(name: Loop, volume: number) {
+    let voice = this.loops.get(name);
+    if (!voice) {
+      const howl = this.sounds.get(name)!;
+      voice = { howl, id: howl.play() };
+      this.loops.set(name, voice);
     }
+    voice.howl.volume(clamp(volume), voice.id);
+  }
+
+  private playPendingNotes() {
+    const { voices, release, note } = config.sound;
+    while (this.pendingNotes.length && this.voices.length < voices) {
+      const voice: NoteVoice = {
+        ...this.play(this.pendingNotes.shift()!, note),
+        onEnd: () => this.finishNote(voice),
+      };
+      this.voices.push(voice);
+      voice.howl.once('end', voice.onEnd, voice.id);
+    }
+    if (!this.pendingNotes.length || this.releasing) return;
+
+    const oldest = this.voices[0];
+    this.releasing = oldest;
+    const current = oldest.howl.volume(oldest.id);
+    if (current === 0) {
+      oldest.howl.stop(oldest.id);
+      this.finishNote(oldest);
+      return;
+    }
+    oldest.howl.fade(typeof current === 'number' ? current : note, 0, release, oldest.id);
+    oldest.howl.once('fade', () => {
+      if (this.releasing !== oldest) return;
+      oldest.howl.stop(oldest.id);
+      this.finishNote(oldest);
+    }, oldest.id);
+  }
+
+  private finishNote(voice: NoteVoice) {
+    voice.howl.off('end', voice.onEnd, voice.id);
+    if (this.releasing === voice) this.releasing = undefined;
+    this.voices = this.voices.filter((active) => active !== voice);
+    this.playPendingNotes();
+  }
+
+  private playOneShot(name: 'drop_single' | 'parent_call', volume: number) {
+    const voice = this.play(name, volume);
+    this.oneShots.push(voice);
+    voice.howl.once('end', () => {
+      this.oneShots = this.oneShots.filter((active) => active !== voice);
+    }, voice.id);
+  }
+
+  private play(name: Sound, volume: number): Voice {
     const howl = this.sounds.get(name)!;
     const id = howl.play();
     howl.volume(0, id);
-    howl.fade(0, volume, attack, id);
-    howl.once('end', () => {
-      this.voices = this.voices.filter((voice) => voice.id !== id);
-      for (const voice of this.retiring) if (voice.id === id) this.retiring.delete(voice);
-    }, id);
-    this.voices.push({ howl, id });
+    howl.fade(0, volume, config.sound.attack, id);
+    return { howl, id };
   }
 }

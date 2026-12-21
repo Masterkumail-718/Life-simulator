@@ -1,0 +1,677 @@
+[
+  {
+    "id": "art-0-0-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a round shape with no corners?",
+    "correctIndex": 0,
+    "options": [
+      "circle",
+      "triangle",
+      "square",
+      "rectangle"
+    ],
+    "explanation": "Circle matches the clue “a round shape with no corners”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-0-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “circle” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a flat shape with three straight sides",
+      "a round shape with no corners",
+      "a flat shape with four equal sides and four square corners",
+      "a flat shape like a door, with four square corners and two long sides"
+    ],
+    "explanation": "Circle matches the clue “a round shape with no corners”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-0-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “a round shape with no corners” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "triangle — a flat shape with four equal sides and four square corners",
+      "square — a flat shape like a door, with four square corners and two long sides",
+      "circle — a round shape with no corners",
+      "rectangle — a flat shape with three straight sides"
+    ],
+    "explanation": "Circle matches the clue “a round shape with no corners”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-1-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a flat shape with three straight sides?",
+    "correctIndex": 1,
+    "options": [
+      "circle",
+      "triangle",
+      "square",
+      "rectangle"
+    ],
+    "explanation": "Triangle matches the clue “a flat shape with three straight sides”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-1-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “triangle” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "a round shape with no corners",
+      "a flat shape with four equal sides and four square corners",
+      "a flat shape with three straight sides",
+      "a flat shape like a door, with four square corners and two long sides"
+    ],
+    "explanation": "Triangle matches the clue “a flat shape with three straight sides”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-1-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “a flat shape with three straight sides” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "circle — a flat shape with four equal sides and four square corners",
+      "square — a flat shape like a door, with four square corners and two long sides",
+      "rectangle — a round shape with no corners",
+      "triangle — a flat shape with three straight sides"
+    ],
+    "explanation": "Triangle matches the clue “a flat shape with three straight sides”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-2-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a flat shape with four equal sides and four square corners?",
+    "correctIndex": 2,
+    "options": [
+      "circle",
+      "triangle",
+      "square",
+      "rectangle"
+    ],
+    "explanation": "Square matches the clue “a flat shape with four equal sides and four square corners”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-2-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “square” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "a round shape with no corners",
+      "a flat shape with three straight sides",
+      "a flat shape like a door, with four square corners and two long sides",
+      "a flat shape with four equal sides and four square corners"
+    ],
+    "explanation": "Square matches the clue “a flat shape with four equal sides and four square corners”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-2-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “a flat shape with four equal sides and four square corners” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "square — a flat shape with four equal sides and four square corners",
+      "circle — a flat shape with three straight sides",
+      "triangle — a flat shape like a door, with four square corners and two long sides",
+      "rectangle — a round shape with no corners"
+    ],
+    "explanation": "Square matches the clue “a flat shape with four equal sides and four square corners”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-3-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a flat shape like a door, with four square corners and two long sides?",
+    "correctIndex": 3,
+    "options": [
+      "circle",
+      "triangle",
+      "square",
+      "rectangle"
+    ],
+    "explanation": "Rectangle matches the clue “a flat shape like a door, with four square corners and two long sides”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-3-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “rectangle” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "a flat shape like a door, with four square corners and two long sides",
+      "a round shape with no corners",
+      "a flat shape with three straight sides",
+      "a flat shape with four equal sides and four square corners"
+    ],
+    "explanation": "Rectangle matches the clue “a flat shape like a door, with four square corners and two long sides”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-3-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “a flat shape like a door, with four square corners and two long sides” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "circle — a flat shape with three straight sides",
+      "rectangle — a flat shape like a door, with four square corners and two long sides",
+      "triangle — a flat shape with four equal sides and four square corners",
+      "square — a round shape with no corners"
+    ],
+    "explanation": "Rectangle matches the clue “a flat shape like a door, with four square corners and two long sides”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-4-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: a rounded shape like the outline of an egg?",
+    "correctIndex": 0,
+    "options": [
+      "oval",
+      "circle",
+      "triangle",
+      "square"
+    ],
+    "explanation": "Oval matches the clue “a rounded shape like the outline of an egg”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-4-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “oval” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "a round shape with no corners",
+      "a rounded shape like the outline of an egg",
+      "a flat shape with three straight sides",
+      "a flat shape with four equal sides and four square corners"
+    ],
+    "explanation": "Oval matches the clue “a rounded shape like the outline of an egg”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-4-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “a rounded shape like the outline of an egg” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "circle — a flat shape with three straight sides",
+      "triangle — a flat shape with four equal sides and four square corners",
+      "oval — a rounded shape like the outline of an egg",
+      "square — a round shape with no corners"
+    ],
+    "explanation": "Oval matches the clue “a rounded shape like the outline of an egg”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-5-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the colour of a ripe strawberry?",
+    "correctIndex": 1,
+    "options": [
+      "yellow",
+      "red",
+      "blue",
+      "green"
+    ],
+    "explanation": "Red matches the clue “the colour of a ripe strawberry”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-5-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “red” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "the colour of a ripe lemon's peel",
+      "the usual colour of a clear midday sky",
+      "the colour of a ripe strawberry",
+      "the usual colour of fresh grass"
+    ],
+    "explanation": "Red matches the clue “the colour of a ripe strawberry”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-5-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “the colour of a ripe strawberry” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "yellow — the usual colour of a clear midday sky",
+      "blue — the usual colour of fresh grass",
+      "green — the colour of a ripe lemon's peel",
+      "red — the colour of a ripe strawberry"
+    ],
+    "explanation": "Red matches the clue “the colour of a ripe strawberry”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-6-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the colour of a ripe lemon's peel?",
+    "correctIndex": 2,
+    "options": [
+      "red",
+      "blue",
+      "yellow",
+      "green"
+    ],
+    "explanation": "Yellow matches the clue “the colour of a ripe lemon's peel”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-6-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “yellow” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "the colour of a ripe strawberry",
+      "the usual colour of a clear midday sky",
+      "the usual colour of fresh grass",
+      "the colour of a ripe lemon's peel"
+    ],
+    "explanation": "Yellow matches the clue “the colour of a ripe lemon's peel”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-6-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “the colour of a ripe lemon's peel” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "yellow — the colour of a ripe lemon's peel",
+      "red — the usual colour of a clear midday sky",
+      "blue — the usual colour of fresh grass",
+      "green — the colour of a ripe strawberry"
+    ],
+    "explanation": "Yellow matches the clue “the colour of a ripe lemon's peel”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-7-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the usual colour of a clear midday sky?",
+    "correctIndex": 3,
+    "options": [
+      "red",
+      "yellow",
+      "green",
+      "blue"
+    ],
+    "explanation": "Blue matches the clue “the usual colour of a clear midday sky”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-7-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “blue” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "the usual colour of a clear midday sky",
+      "the colour of a ripe strawberry",
+      "the colour of a ripe lemon's peel",
+      "the usual colour of fresh grass"
+    ],
+    "explanation": "Blue matches the clue “the usual colour of a clear midday sky”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-7-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “the usual colour of a clear midday sky” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "red — the colour of a ripe lemon's peel",
+      "blue — the usual colour of a clear midday sky",
+      "yellow — the usual colour of fresh grass",
+      "green — the colour of a ripe strawberry"
+    ],
+    "explanation": "Blue matches the clue “the usual colour of a clear midday sky”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-8-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the usual colour of fresh grass?",
+    "correctIndex": 0,
+    "options": [
+      "green",
+      "red",
+      "yellow",
+      "blue"
+    ],
+    "explanation": "Green matches the clue “the usual colour of fresh grass”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-8-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “green” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "the colour of a ripe strawberry",
+      "the usual colour of fresh grass",
+      "the colour of a ripe lemon's peel",
+      "the usual colour of a clear midday sky"
+    ],
+    "explanation": "Green matches the clue “the usual colour of fresh grass”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-8-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “the usual colour of fresh grass” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "red — the colour of a ripe lemon's peel",
+      "yellow — the usual colour of a clear midday sky",
+      "green — the usual colour of fresh grass",
+      "blue — the colour of a ripe strawberry"
+    ],
+    "explanation": "Green matches the clue “the usual colour of fresh grass”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-9-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: the colour of the peel on a typical ripe orange?",
+    "correctIndex": 1,
+    "options": [
+      "red",
+      "orange",
+      "yellow",
+      "blue"
+    ],
+    "explanation": "Orange matches the clue “the colour of the peel on a typical ripe orange”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-9-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “orange” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "the colour of a ripe strawberry",
+      "the colour of a ripe lemon's peel",
+      "the colour of the peel on a typical ripe orange",
+      "the usual colour of a clear midday sky"
+    ],
+    "explanation": "Orange matches the clue “the colour of the peel on a typical ripe orange”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-9-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “the colour of the peel on a typical ripe orange” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "red — the colour of a ripe lemon's peel",
+      "yellow — the usual colour of a clear midday sky",
+      "blue — the colour of a ripe strawberry",
+      "orange — the colour of the peel on a typical ripe orange"
+    ],
+    "explanation": "Orange matches the clue “the colour of the peel on a typical ripe orange”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-10-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an instrument usually played by striking a stretched surface?",
+    "correctIndex": 2,
+    "options": [
+      "piano",
+      "flute",
+      "drum",
+      "guitar"
+    ],
+    "explanation": "Drum matches the clue “an instrument usually played by striking a stretched surface”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-10-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “drum” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "an instrument with black and white keys",
+      "an instrument played by blowing across an opening",
+      "an instrument with strings that can be strummed",
+      "an instrument usually played by striking a stretched surface"
+    ],
+    "explanation": "Drum matches the clue “an instrument usually played by striking a stretched surface”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-10-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “an instrument usually played by striking a stretched surface” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "drum — an instrument usually played by striking a stretched surface",
+      "piano — an instrument played by blowing across an opening",
+      "flute — an instrument with strings that can be strummed",
+      "guitar — an instrument with black and white keys"
+    ],
+    "explanation": "Drum matches the clue “an instrument usually played by striking a stretched surface”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-11-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an instrument with black and white keys?",
+    "correctIndex": 3,
+    "options": [
+      "drum",
+      "flute",
+      "guitar",
+      "piano"
+    ],
+    "explanation": "Piano matches the clue “an instrument with black and white keys”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-11-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “piano” in Art?",
+    "correctIndex": 0,
+    "options": [
+      "an instrument with black and white keys",
+      "an instrument usually played by striking a stretched surface",
+      "an instrument played by blowing across an opening",
+      "an instrument with strings that can be strummed"
+    ],
+    "explanation": "Piano matches the clue “an instrument with black and white keys”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-11-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “an instrument with black and white keys” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "drum — an instrument played by blowing across an opening",
+      "piano — an instrument with black and white keys",
+      "flute — an instrument with strings that can be strummed",
+      "guitar — an instrument usually played by striking a stretched surface"
+    ],
+    "explanation": "Piano matches the clue “an instrument with black and white keys”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-12-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an instrument played by blowing across an opening?",
+    "correctIndex": 0,
+    "options": [
+      "flute",
+      "drum",
+      "piano",
+      "guitar"
+    ],
+    "explanation": "Flute matches the clue “an instrument played by blowing across an opening”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-12-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “flute” in Art?",
+    "correctIndex": 1,
+    "options": [
+      "an instrument usually played by striking a stretched surface",
+      "an instrument played by blowing across an opening",
+      "an instrument with black and white keys",
+      "an instrument with strings that can be strummed"
+    ],
+    "explanation": "Flute matches the clue “an instrument played by blowing across an opening”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-12-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “an instrument played by blowing across an opening” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "drum — an instrument with black and white keys",
+      "piano — an instrument with strings that can be strummed",
+      "flute — an instrument played by blowing across an opening",
+      "guitar — an instrument usually played by striking a stretched surface"
+    ],
+    "explanation": "Flute matches the clue “an instrument played by blowing across an opening”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-13-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an instrument with strings that can be strummed?",
+    "correctIndex": 1,
+    "options": [
+      "drum",
+      "guitar",
+      "piano",
+      "flute"
+    ],
+    "explanation": "Guitar matches the clue “an instrument with strings that can be strummed”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-13-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “guitar” in Art?",
+    "correctIndex": 2,
+    "options": [
+      "an instrument usually played by striking a stretched surface",
+      "an instrument with black and white keys",
+      "an instrument with strings that can be strummed",
+      "an instrument played by blowing across an opening"
+    ],
+    "explanation": "Guitar matches the clue “an instrument with strings that can be strummed”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-13-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “an instrument with strings that can be strummed” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "drum — an instrument with black and white keys",
+      "piano — an instrument played by blowing across an opening",
+      "flute — an instrument usually played by striking a stretched surface",
+      "guitar — an instrument with strings that can be strummed"
+    ],
+    "explanation": "Guitar matches the clue “an instrument with strings that can be strummed”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "art-0-14-term",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which answer matches this Art clue: an instrument that rattles when moved back and forth?",
+    "correctIndex": 2,
+    "options": [
+      "drum",
+      "piano",
+      "shaker",
+      "flute"
+    ],
+    "explanation": "Shaker matches the clue “an instrument that rattles when moved back and forth”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "art-0-14-clue",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "Which simple clue fits “shaker” in Art?",
+    "correctIndex": 3,
+    "options": [
+      "an instrument usually played by striking a stretched surface",
+      "an instrument with black and white keys",
+      "an instrument played by blowing across an opening",
+      "an instrument that rattles when moved back and forth"
+    ],
+    "explanation": "Shaker matches the clue “an instrument that rattles when moved back and forth”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "art-0-14-pair",
+    "grade": 0,
+    "subject": "Art",
+    "prompt": "You wrote “an instrument that rattles when moved back and forth” in your Art notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "shaker — an instrument that rattles when moved back and forth",
+      "drum — an instrument with black and white keys",
+      "piano — an instrument played by blowing across an opening",
+      "flute — an instrument usually played by striking a stretched surface"
+    ],
+    "explanation": "Shaker matches the clue “an instrument that rattles when moved back and forth”.",
+    "difficulty": "hard"
+  }
+]

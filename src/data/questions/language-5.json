@@ -1,0 +1,677 @@
+[
+  {
+    "id": "language-5-0-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a group of letters added at the start of a word?",
+    "correctIndex": 0,
+    "options": [
+      "prefix",
+      "suffix",
+      "root",
+      "compound"
+    ],
+    "explanation": "Prefix matches the clue “a group of letters added at the start of a word”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-0-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “prefix” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a group of letters added at the end of a word",
+      "a group of letters added at the start of a word",
+      "the core part of a word carrying its basic meaning",
+      "the kind of word formed by joining “sun” and “flower”"
+    ],
+    "explanation": "Prefix matches the clue “a group of letters added at the start of a word”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-0-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “a group of letters added at the start of a word” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "suffix — the core part of a word carrying its basic meaning",
+      "root — the kind of word formed by joining “sun” and “flower”",
+      "prefix — a group of letters added at the start of a word",
+      "compound — a group of letters added at the end of a word"
+    ],
+    "explanation": "Prefix matches the clue “a group of letters added at the start of a word”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-1-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a group of letters added at the end of a word?",
+    "correctIndex": 1,
+    "options": [
+      "prefix",
+      "suffix",
+      "root",
+      "compound"
+    ],
+    "explanation": "Suffix matches the clue “a group of letters added at the end of a word”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-1-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “suffix” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "a group of letters added at the start of a word",
+      "the core part of a word carrying its basic meaning",
+      "a group of letters added at the end of a word",
+      "the kind of word formed by joining “sun” and “flower”"
+    ],
+    "explanation": "Suffix matches the clue “a group of letters added at the end of a word”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-1-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “a group of letters added at the end of a word” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "prefix — the core part of a word carrying its basic meaning",
+      "root — the kind of word formed by joining “sun” and “flower”",
+      "compound — a group of letters added at the start of a word",
+      "suffix — a group of letters added at the end of a word"
+    ],
+    "explanation": "Suffix matches the clue “a group of letters added at the end of a word”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-2-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the core part of a word carrying its basic meaning?",
+    "correctIndex": 2,
+    "options": [
+      "prefix",
+      "suffix",
+      "root",
+      "compound"
+    ],
+    "explanation": "Root matches the clue “the core part of a word carrying its basic meaning”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-2-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “root” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "a group of letters added at the start of a word",
+      "a group of letters added at the end of a word",
+      "the kind of word formed by joining “sun” and “flower”",
+      "the core part of a word carrying its basic meaning"
+    ],
+    "explanation": "Root matches the clue “the core part of a word carrying its basic meaning”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-2-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “the core part of a word carrying its basic meaning” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "root — the core part of a word carrying its basic meaning",
+      "prefix — a group of letters added at the end of a word",
+      "suffix — the kind of word formed by joining “sun” and “flower”",
+      "compound — a group of letters added at the start of a word"
+    ],
+    "explanation": "Root matches the clue “the core part of a word carrying its basic meaning”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-3-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the kind of word formed by joining “sun” and “flower”?",
+    "correctIndex": 3,
+    "options": [
+      "prefix",
+      "suffix",
+      "root",
+      "compound"
+    ],
+    "explanation": "Compound matches the clue “the kind of word formed by joining “sun” and “flower””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-3-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “compound” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the kind of word formed by joining “sun” and “flower”",
+      "a group of letters added at the start of a word",
+      "a group of letters added at the end of a word",
+      "the core part of a word carrying its basic meaning"
+    ],
+    "explanation": "Compound matches the clue “the kind of word formed by joining “sun” and “flower””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-3-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “the kind of word formed by joining “sun” and “flower”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "prefix — a group of letters added at the end of a word",
+      "compound — the kind of word formed by joining “sun” and “flower”",
+      "suffix — the core part of a word carrying its basic meaning",
+      "root — a group of letters added at the start of a word"
+    ],
+    "explanation": "Compound matches the clue “the kind of word formed by joining “sun” and “flower””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-4-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a shortened form such as “doesn't”?",
+    "correctIndex": 0,
+    "options": [
+      "contraction",
+      "prefix",
+      "suffix",
+      "root"
+    ],
+    "explanation": "Contraction matches the clue “a shortened form such as “doesn't””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-4-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “contraction” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a group of letters added at the start of a word",
+      "a shortened form such as “doesn't”",
+      "a group of letters added at the end of a word",
+      "the core part of a word carrying its basic meaning"
+    ],
+    "explanation": "Contraction matches the clue “a shortened form such as “doesn't””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-4-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “a shortened form such as “doesn't”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "prefix — a group of letters added at the end of a word",
+      "suffix — the core part of a word carrying its basic meaning",
+      "contraction — a shortened form such as “doesn't”",
+      "root — a group of letters added at the start of a word"
+    ],
+    "explanation": "Contraction matches the clue “a shortened form such as “doesn't””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-5-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the linking word showing contrast in “Although it rained, we walked”?",
+    "correctIndex": 1,
+    "options": [
+      "therefore",
+      "although",
+      "because",
+      "meanwhile"
+    ],
+    "explanation": "Although matches the clue “the linking word showing contrast in “Although it rained, we walked””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-5-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “although” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "a linking word that signals a result",
+      "a linking word that introduces a reason",
+      "the linking word showing contrast in “Although it rained, we walked”",
+      "a linking word for events happening at the same time"
+    ],
+    "explanation": "Although matches the clue “the linking word showing contrast in “Although it rained, we walked””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-5-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “the linking word showing contrast in “Although it rained, we walked”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "therefore — a linking word that introduces a reason",
+      "because — a linking word for events happening at the same time",
+      "meanwhile — a linking word that signals a result",
+      "although — the linking word showing contrast in “Although it rained, we walked”"
+    ],
+    "explanation": "Although matches the clue “the linking word showing contrast in “Although it rained, we walked””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-6-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a linking word that signals a result?",
+    "correctIndex": 2,
+    "options": [
+      "although",
+      "because",
+      "therefore",
+      "meanwhile"
+    ],
+    "explanation": "Therefore matches the clue “a linking word that signals a result”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-6-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “therefore” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the linking word showing contrast in “Although it rained, we walked”",
+      "a linking word that introduces a reason",
+      "a linking word for events happening at the same time",
+      "a linking word that signals a result"
+    ],
+    "explanation": "Therefore matches the clue “a linking word that signals a result”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-6-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “a linking word that signals a result” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "therefore — a linking word that signals a result",
+      "although — a linking word that introduces a reason",
+      "because — a linking word for events happening at the same time",
+      "meanwhile — the linking word showing contrast in “Although it rained, we walked”"
+    ],
+    "explanation": "Therefore matches the clue “a linking word that signals a result”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-7-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a linking word that introduces a reason?",
+    "correctIndex": 3,
+    "options": [
+      "although",
+      "therefore",
+      "meanwhile",
+      "because"
+    ],
+    "explanation": "Because matches the clue “a linking word that introduces a reason”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-7-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “because” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "a linking word that introduces a reason",
+      "the linking word showing contrast in “Although it rained, we walked”",
+      "a linking word that signals a result",
+      "a linking word for events happening at the same time"
+    ],
+    "explanation": "Because matches the clue “a linking word that introduces a reason”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-7-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “a linking word that introduces a reason” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "although — a linking word that signals a result",
+      "because — a linking word that introduces a reason",
+      "therefore — a linking word for events happening at the same time",
+      "meanwhile — the linking word showing contrast in “Although it rained, we walked”"
+    ],
+    "explanation": "Because matches the clue “a linking word that introduces a reason”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-8-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a linking word for events happening at the same time?",
+    "correctIndex": 0,
+    "options": [
+      "meanwhile",
+      "although",
+      "therefore",
+      "because"
+    ],
+    "explanation": "Meanwhile matches the clue “a linking word for events happening at the same time”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-8-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “meanwhile” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the linking word showing contrast in “Although it rained, we walked”",
+      "a linking word for events happening at the same time",
+      "a linking word that signals a result",
+      "a linking word that introduces a reason"
+    ],
+    "explanation": "Meanwhile matches the clue “a linking word for events happening at the same time”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-8-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “a linking word for events happening at the same time” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "although — a linking word that signals a result",
+      "therefore — a linking word that introduces a reason",
+      "meanwhile — a linking word for events happening at the same time",
+      "because — the linking word showing contrast in “Although it rained, we walked”"
+    ],
+    "explanation": "Meanwhile matches the clue “a linking word for events happening at the same time”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-9-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a linking word that introduces the last step?",
+    "correctIndex": 1,
+    "options": [
+      "although",
+      "finally",
+      "therefore",
+      "because"
+    ],
+    "explanation": "Finally matches the clue “a linking word that introduces the last step”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-9-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “finally” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the linking word showing contrast in “Although it rained, we walked”",
+      "a linking word that signals a result",
+      "a linking word that introduces the last step",
+      "a linking word that introduces a reason"
+    ],
+    "explanation": "Finally matches the clue “a linking word that introduces the last step”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-9-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “a linking word that introduces the last step” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "although — a linking word that signals a result",
+      "therefore — a linking word that introduces a reason",
+      "because — the linking word showing contrast in “Although it rained, we walked”",
+      "finally — a linking word that introduces the last step"
+    ],
+    "explanation": "Finally matches the clue “a linking word that introduces the last step”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-10-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a short retelling of the main points?",
+    "correctIndex": 2,
+    "options": [
+      "inference",
+      "evidence",
+      "summary",
+      "topic sentence"
+    ],
+    "explanation": "Summary matches the clue “a short retelling of the main points”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-10-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “summary” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "a conclusion drawn from clues rather than directly stated",
+      "facts or examples that support a claim",
+      "the sentence that states a paragraph's main idea",
+      "a short retelling of the main points"
+    ],
+    "explanation": "Summary matches the clue “a short retelling of the main points”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-10-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “a short retelling of the main points” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "summary — a short retelling of the main points",
+      "inference — facts or examples that support a claim",
+      "evidence — the sentence that states a paragraph's main idea",
+      "topic sentence — a conclusion drawn from clues rather than directly stated"
+    ],
+    "explanation": "Summary matches the clue “a short retelling of the main points”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-11-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a conclusion drawn from clues rather than directly stated?",
+    "correctIndex": 3,
+    "options": [
+      "summary",
+      "evidence",
+      "topic sentence",
+      "inference"
+    ],
+    "explanation": "Inference matches the clue “a conclusion drawn from clues rather than directly stated”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-11-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “inference” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "a conclusion drawn from clues rather than directly stated",
+      "a short retelling of the main points",
+      "facts or examples that support a claim",
+      "the sentence that states a paragraph's main idea"
+    ],
+    "explanation": "Inference matches the clue “a conclusion drawn from clues rather than directly stated”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-11-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “a conclusion drawn from clues rather than directly stated” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "summary — facts or examples that support a claim",
+      "inference — a conclusion drawn from clues rather than directly stated",
+      "evidence — the sentence that states a paragraph's main idea",
+      "topic sentence — a short retelling of the main points"
+    ],
+    "explanation": "Inference matches the clue “a conclusion drawn from clues rather than directly stated”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-12-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: facts or examples that support a claim?",
+    "correctIndex": 0,
+    "options": [
+      "evidence",
+      "summary",
+      "inference",
+      "topic sentence"
+    ],
+    "explanation": "Evidence matches the clue “facts or examples that support a claim”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-12-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “evidence” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a short retelling of the main points",
+      "facts or examples that support a claim",
+      "a conclusion drawn from clues rather than directly stated",
+      "the sentence that states a paragraph's main idea"
+    ],
+    "explanation": "Evidence matches the clue “facts or examples that support a claim”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-12-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “facts or examples that support a claim” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "summary — a conclusion drawn from clues rather than directly stated",
+      "inference — the sentence that states a paragraph's main idea",
+      "evidence — facts or examples that support a claim",
+      "topic sentence — a short retelling of the main points"
+    ],
+    "explanation": "Evidence matches the clue “facts or examples that support a claim”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-13-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the sentence that states a paragraph's main idea?",
+    "correctIndex": 1,
+    "options": [
+      "summary",
+      "topic sentence",
+      "inference",
+      "evidence"
+    ],
+    "explanation": "Topic sentence matches the clue “the sentence that states a paragraph's main idea”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-13-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “topic sentence” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "a short retelling of the main points",
+      "a conclusion drawn from clues rather than directly stated",
+      "the sentence that states a paragraph's main idea",
+      "facts or examples that support a claim"
+    ],
+    "explanation": "Topic sentence matches the clue “the sentence that states a paragraph's main idea”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-13-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “the sentence that states a paragraph's main idea” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "summary — a conclusion drawn from clues rather than directly stated",
+      "inference — facts or examples that support a claim",
+      "evidence — a short retelling of the main points",
+      "topic sentence — the sentence that states a paragraph's main idea"
+    ],
+    "explanation": "Topic sentence matches the clue “the sentence that states a paragraph's main idea”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-5-14-term",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the alphabetical list of topics and page numbers near a book's end?",
+    "correctIndex": 2,
+    "options": [
+      "summary",
+      "inference",
+      "index",
+      "evidence"
+    ],
+    "explanation": "Index matches the clue “the alphabetical list of topics and page numbers near a book's end”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-5-14-clue",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "Which statement correctly explains “index” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "a short retelling of the main points",
+      "a conclusion drawn from clues rather than directly stated",
+      "facts or examples that support a claim",
+      "the alphabetical list of topics and page numbers near a book's end"
+    ],
+    "explanation": "Index matches the clue “the alphabetical list of topics and page numbers near a book's end”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-5-14-pair",
+    "grade": 5,
+    "subject": "Language",
+    "prompt": "You wrote “the alphabetical list of topics and page numbers near a book's end” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "index — the alphabetical list of topics and page numbers near a book's end",
+      "summary — a conclusion drawn from clues rather than directly stated",
+      "inference — facts or examples that support a claim",
+      "evidence — a short retelling of the main points"
+    ],
+    "explanation": "Index matches the clue “the alphabetical list of topics and page numbers near a book's end”.",
+    "difficulty": "hard"
+  }
+]

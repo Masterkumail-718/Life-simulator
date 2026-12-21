@@ -1,0 +1,677 @@
+[
+  {
+    "id": "language-3-0-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word meaning not happy?",
+    "correctIndex": 0,
+    "options": [
+      "unhappy",
+      "rewrite",
+      "careless",
+      "helpful"
+    ],
+    "explanation": "Unhappy matches the clue “a word meaning not happy”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-0-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “unhappy” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a word meaning write again",
+      "a word meaning not happy",
+      "a word meaning without care",
+      "a word meaning giving help"
+    ],
+    "explanation": "Unhappy matches the clue “a word meaning not happy”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-0-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “a word meaning not happy” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "rewrite — a word meaning without care",
+      "careless — a word meaning giving help",
+      "unhappy — a word meaning not happy",
+      "helpful — a word meaning write again"
+    ],
+    "explanation": "Unhappy matches the clue “a word meaning not happy”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-1-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word meaning write again?",
+    "correctIndex": 1,
+    "options": [
+      "unhappy",
+      "rewrite",
+      "careless",
+      "helpful"
+    ],
+    "explanation": "Rewrite matches the clue “a word meaning write again”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-1-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “rewrite” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "a word meaning not happy",
+      "a word meaning without care",
+      "a word meaning write again",
+      "a word meaning giving help"
+    ],
+    "explanation": "Rewrite matches the clue “a word meaning write again”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-1-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “a word meaning write again” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "unhappy — a word meaning without care",
+      "careless — a word meaning giving help",
+      "helpful — a word meaning not happy",
+      "rewrite — a word meaning write again"
+    ],
+    "explanation": "Rewrite matches the clue “a word meaning write again”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-2-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word meaning without care?",
+    "correctIndex": 2,
+    "options": [
+      "unhappy",
+      "rewrite",
+      "careless",
+      "helpful"
+    ],
+    "explanation": "Careless matches the clue “a word meaning without care”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-2-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “careless” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "a word meaning not happy",
+      "a word meaning write again",
+      "a word meaning giving help",
+      "a word meaning without care"
+    ],
+    "explanation": "Careless matches the clue “a word meaning without care”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-2-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “a word meaning without care” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "careless — a word meaning without care",
+      "unhappy — a word meaning write again",
+      "rewrite — a word meaning giving help",
+      "helpful — a word meaning not happy"
+    ],
+    "explanation": "Careless matches the clue “a word meaning without care”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-3-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word meaning giving help?",
+    "correctIndex": 3,
+    "options": [
+      "unhappy",
+      "rewrite",
+      "careless",
+      "helpful"
+    ],
+    "explanation": "Helpful matches the clue “a word meaning giving help”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-3-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “helpful” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "a word meaning giving help",
+      "a word meaning not happy",
+      "a word meaning write again",
+      "a word meaning without care"
+    ],
+    "explanation": "Helpful matches the clue “a word meaning giving help”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-3-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “a word meaning giving help” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "unhappy — a word meaning write again",
+      "helpful — a word meaning giving help",
+      "rewrite — a word meaning without care",
+      "careless — a word meaning not happy"
+    ],
+    "explanation": "Helpful matches the clue “a word meaning giving help”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-4-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: a word meaning heat beforehand?",
+    "correctIndex": 0,
+    "options": [
+      "preheat",
+      "unhappy",
+      "rewrite",
+      "careless"
+    ],
+    "explanation": "Preheat matches the clue “a word meaning heat beforehand”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-4-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “preheat” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "a word meaning not happy",
+      "a word meaning heat beforehand",
+      "a word meaning write again",
+      "a word meaning without care"
+    ],
+    "explanation": "Preheat matches the clue “a word meaning heat beforehand”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-4-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “a word meaning heat beforehand” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "unhappy — a word meaning write again",
+      "rewrite — a word meaning without care",
+      "preheat — a word meaning heat beforehand",
+      "careless — a word meaning not happy"
+    ],
+    "explanation": "Preheat matches the clue “a word meaning heat beforehand”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-5-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the word type that names a person, place or thing?",
+    "correctIndex": 1,
+    "options": [
+      "verb",
+      "noun",
+      "adjective",
+      "pronoun"
+    ],
+    "explanation": "Noun matches the clue “the word type that names a person, place or thing”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-5-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “noun” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the word type that can show an action",
+      "the word type that describes a noun",
+      "the word type that names a person, place or thing",
+      "the word type that can replace a noun, like “she”"
+    ],
+    "explanation": "Noun matches the clue “the word type that names a person, place or thing”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-5-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the word type that names a person, place or thing” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "verb — the word type that describes a noun",
+      "adjective — the word type that can replace a noun, like “she”",
+      "pronoun — the word type that can show an action",
+      "noun — the word type that names a person, place or thing"
+    ],
+    "explanation": "Noun matches the clue “the word type that names a person, place or thing”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-6-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the word type that can show an action?",
+    "correctIndex": 2,
+    "options": [
+      "noun",
+      "adjective",
+      "verb",
+      "pronoun"
+    ],
+    "explanation": "Verb matches the clue “the word type that can show an action”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-6-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “verb” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the word type that names a person, place or thing",
+      "the word type that describes a noun",
+      "the word type that can replace a noun, like “she”",
+      "the word type that can show an action"
+    ],
+    "explanation": "Verb matches the clue “the word type that can show an action”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-6-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the word type that can show an action” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "verb — the word type that can show an action",
+      "noun — the word type that describes a noun",
+      "adjective — the word type that can replace a noun, like “she”",
+      "pronoun — the word type that names a person, place or thing"
+    ],
+    "explanation": "Verb matches the clue “the word type that can show an action”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-7-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the word type that describes a noun?",
+    "correctIndex": 3,
+    "options": [
+      "noun",
+      "verb",
+      "pronoun",
+      "adjective"
+    ],
+    "explanation": "Adjective matches the clue “the word type that describes a noun”.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-7-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “adjective” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the word type that describes a noun",
+      "the word type that names a person, place or thing",
+      "the word type that can show an action",
+      "the word type that can replace a noun, like “she”"
+    ],
+    "explanation": "Adjective matches the clue “the word type that describes a noun”.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-7-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the word type that describes a noun” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "noun — the word type that can show an action",
+      "adjective — the word type that describes a noun",
+      "verb — the word type that can replace a noun, like “she”",
+      "pronoun — the word type that names a person, place or thing"
+    ],
+    "explanation": "Adjective matches the clue “the word type that describes a noun”.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-8-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the word type that can replace a noun, like “she”?",
+    "correctIndex": 0,
+    "options": [
+      "pronoun",
+      "noun",
+      "verb",
+      "adjective"
+    ],
+    "explanation": "Pronoun matches the clue “the word type that can replace a noun, like “she””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-8-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “pronoun” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the word type that names a person, place or thing",
+      "the word type that can replace a noun, like “she”",
+      "the word type that can show an action",
+      "the word type that describes a noun"
+    ],
+    "explanation": "Pronoun matches the clue “the word type that can replace a noun, like “she””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-8-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the word type that can replace a noun, like “she”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "noun — the word type that can show an action",
+      "verb — the word type that describes a noun",
+      "pronoun — the word type that can replace a noun, like “she”",
+      "adjective — the word type that names a person, place or thing"
+    ],
+    "explanation": "Pronoun matches the clue “the word type that can replace a noun, like “she””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-9-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the word type of “quickly” in “walk quickly”?",
+    "correctIndex": 1,
+    "options": [
+      "noun",
+      "adverb",
+      "verb",
+      "adjective"
+    ],
+    "explanation": "Adverb matches the clue “the word type of “quickly” in “walk quickly””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-9-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “adverb” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the word type that names a person, place or thing",
+      "the word type that can show an action",
+      "the word type of “quickly” in “walk quickly”",
+      "the word type that describes a noun"
+    ],
+    "explanation": "Adverb matches the clue “the word type of “quickly” in “walk quickly””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-9-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the word type of “quickly” in “walk quickly”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "noun — the word type that can show an action",
+      "verb — the word type that describes a noun",
+      "adjective — the word type that names a person, place or thing",
+      "adverb — the word type of “quickly” in “walk quickly”"
+    ],
+    "explanation": "Adverb matches the clue “the word type of “quickly” in “walk quickly””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-10-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the missing word in “The dog wagged ___ tail”?",
+    "correctIndex": 2,
+    "options": [
+      "their",
+      "they're",
+      "its",
+      "isn't"
+    ],
+    "explanation": "Its matches the clue “the missing word in “The dog wagged ___ tail””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-10-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “its” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the missing word in “The children packed ___ bags”",
+      "the short form of “they are”",
+      "the short form of “is not”",
+      "the missing word in “The dog wagged ___ tail”"
+    ],
+    "explanation": "Its matches the clue “the missing word in “The dog wagged ___ tail””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-10-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the missing word in “The dog wagged ___ tail”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "its — the missing word in “The dog wagged ___ tail”",
+      "their — the short form of “they are”",
+      "they're — the short form of “is not”",
+      "isn't — the missing word in “The children packed ___ bags”"
+    ],
+    "explanation": "Its matches the clue “the missing word in “The dog wagged ___ tail””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-11-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the missing word in “The children packed ___ bags”?",
+    "correctIndex": 3,
+    "options": [
+      "its",
+      "they're",
+      "isn't",
+      "their"
+    ],
+    "explanation": "Their matches the clue “the missing word in “The children packed ___ bags””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-11-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “their” in Language?",
+    "correctIndex": 0,
+    "options": [
+      "the missing word in “The children packed ___ bags”",
+      "the missing word in “The dog wagged ___ tail”",
+      "the short form of “they are”",
+      "the short form of “is not”"
+    ],
+    "explanation": "Their matches the clue “the missing word in “The children packed ___ bags””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-11-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the missing word in “The children packed ___ bags”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 1,
+    "options": [
+      "its — the short form of “they are”",
+      "their — the missing word in “The children packed ___ bags”",
+      "they're — the short form of “is not”",
+      "isn't — the missing word in “The dog wagged ___ tail”"
+    ],
+    "explanation": "Their matches the clue “the missing word in “The children packed ___ bags””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-12-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the short form of “they are”?",
+    "correctIndex": 0,
+    "options": [
+      "they're",
+      "its",
+      "their",
+      "isn't"
+    ],
+    "explanation": "They're matches the clue “the short form of “they are””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-12-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “they're” in Language?",
+    "correctIndex": 1,
+    "options": [
+      "the missing word in “The dog wagged ___ tail”",
+      "the short form of “they are”",
+      "the missing word in “The children packed ___ bags”",
+      "the short form of “is not”"
+    ],
+    "explanation": "They're matches the clue “the short form of “they are””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-12-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the short form of “they are”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 2,
+    "options": [
+      "its — the missing word in “The children packed ___ bags”",
+      "their — the short form of “is not”",
+      "they're — the short form of “they are”",
+      "isn't — the missing word in “The dog wagged ___ tail”"
+    ],
+    "explanation": "They're matches the clue “the short form of “they are””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-13-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the short form of “is not”?",
+    "correctIndex": 1,
+    "options": [
+      "its",
+      "isn't",
+      "their",
+      "they're"
+    ],
+    "explanation": "Isn't matches the clue “the short form of “is not””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-13-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “isn't” in Language?",
+    "correctIndex": 2,
+    "options": [
+      "the missing word in “The dog wagged ___ tail”",
+      "the missing word in “The children packed ___ bags”",
+      "the short form of “is not”",
+      "the short form of “they are”"
+    ],
+    "explanation": "Isn't matches the clue “the short form of “is not””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-13-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the short form of “is not”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 3,
+    "options": [
+      "its — the missing word in “The children packed ___ bags”",
+      "their — the short form of “they are”",
+      "they're — the missing word in “The dog wagged ___ tail”",
+      "isn't — the short form of “is not”"
+    ],
+    "explanation": "Isn't matches the clue “the short form of “is not””.",
+    "difficulty": "hard"
+  },
+  {
+    "id": "language-3-14-term",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which answer matches this Language clue: the short form of “we will”?",
+    "correctIndex": 2,
+    "options": [
+      "its",
+      "their",
+      "we'll",
+      "they're"
+    ],
+    "explanation": "We'll matches the clue “the short form of “we will””.",
+    "difficulty": "easy"
+  },
+  {
+    "id": "language-3-14-clue",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "Which glossary clue defines “we'll” in Language?",
+    "correctIndex": 3,
+    "options": [
+      "the missing word in “The dog wagged ___ tail”",
+      "the missing word in “The children packed ___ bags”",
+      "the short form of “they are”",
+      "the short form of “we will”"
+    ],
+    "explanation": "We'll matches the clue “the short form of “we will””.",
+    "difficulty": "medium"
+  },
+  {
+    "id": "language-3-14-pair",
+    "grade": 3,
+    "subject": "Language",
+    "prompt": "You wrote “the short form of “we will”” in your Language notes. Which label and clue are correctly paired?",
+    "correctIndex": 0,
+    "options": [
+      "we'll — the short form of “we will”",
+      "its — the missing word in “The children packed ___ bags”",
+      "their — the short form of “they are”",
+      "they're — the missing word in “The dog wagged ___ tail”"
+    ],
+    "explanation": "We'll matches the clue “the short form of “we will””.",
+    "difficulty": "hard"
+  }
+]

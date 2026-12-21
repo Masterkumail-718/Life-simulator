@@ -11,8 +11,9 @@ export const template=(s:Save)=>schoolTemplates[s.country.schoolTemplate];
 export const courseList=(s:Save)=>courses[s.country.schoolTemplate];
 const points=(n:number)=>Math.round(clamp(n/life.points)*life.points);
 const mean=(a:number[])=>a.reduce((x,y)=>x+y,0)/a.length;
+import { socialMonth,socialState } from './teenLife';
 export function freshTeen(){
- return {grades:subjects.map(()=>Number(g.initial)),trend:subjects.map(()=>0),attendance:Number(life.points),
+ return {...socialState(),grades:subjects.map(()=>Number(g.initial)),trend:subjects.map(()=>0),attendance:Number(life.points),
   focus:[] as number[], homework:false, dropped:false, skipped:-1, warning:false, history:[] as number[],
   teachers:[] as {name:string,trait:number,bond:number,last:number}[], report:[] as number[],term:0,
   finished:false, eligibility:0, score:-1, attempts:0, used:[] as string[], rounds:0, round:[] as string[], answer:-1, notice:''};
@@ -37,7 +38,7 @@ export function grade(s:Save,i:number,luck:number){
  +Math.min(g.maxStudy,h.study)*g.study-a.stress*g.stress-s.sleepDebt/task05.planner.sleepDebtCap*g.debt
  +(t.teachers[i]?.bond??g.bond)*g.teacher+(luck-.5)*g.luck+profile
  +(s.mindProfileState==='supported'?g.support:0)+(t.homework?g.homework:0)
- +(t.focus.length?t.focus.includes(i)?g.focus:g.other:0)-(life.points-t.attendance)*g.absence;
+ +(t.focus.length?t.focus.includes(i)?g.focus:g.other:0)-(life.points-t.attendance)*g.absence-h.phone*c.social.phoneGrade;
  return points(g.inertia*t.grades[i]+(1-g.inertia)*target);
 }
 export function tier(score:number){return 1+e.tiers.filter(n=>score>=n).length}
@@ -69,6 +70,7 @@ export function teenMonth(s:Save){
     t.report=[...grades];t.term++;
   }
  }
+ socialMonth(s);
  if(age===c.final)exam(s);
 }
 export function schedule(s:Save){
@@ -77,7 +79,7 @@ export function schedule(s:Save){
 }
 export function enrol(s:Save){
  const t=s.teen;t.dropped=!t.dropped;
- if(t.dropped){t.homework=false;t.round=[]}
+ if(t.dropped){t.club=-1;t.homework=false;t.round=[]}
  record(s,t.dropped?text.dropped:text.returned,['school']);schedule(s);
 }
 export function skip(s:Save){

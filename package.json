@@ -12,7 +12,8 @@
     "check:names": "node --experimental-strip-types scripts/check-names.mjs",
     "check:questions": "node --experimental-strip-types scripts/check-questions.mjs",
     "check:text": "vitest run --config vitest.config.mts tests/text.test.ts --disableConsoleIntercept",
-    "check:browser": "node scripts/headless-smoke.mjs",
+    "check:browser": "node scripts/teenBrowser.mjs",
+    "smoke:childhood": "node scripts/headless-smoke.mjs",
     "sim": "node --experimental-strip-types scripts/sim.mjs"
   },
   "dependencies": {

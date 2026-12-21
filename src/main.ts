@@ -501,12 +501,26 @@ async function resume() {
       return;
     }
 
+    if(save.teen.story>=0||save.teen.checkup||save.teen.notice){
+      await ensureMain();
+      teenPanel(manager.ui,save,commit,()=>run(resume));
+      return;
+    }
     if (requiresEnding(save)) {
       if (save.child.advanceRemaining) commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
       if(!save.teen.finished){
         await ensureMain();
         teenPanel(manager.ui,save,commit,()=>run(async()=>{
           save!.teen.finished=true;commit(save!);await resume();
+        }));
+        return;
+      }
+      if(!save.teen.graduation){
+        await ensureMain();
+        main?.refresh(save);
+        manager.play('window.wav');
+        teenPanel(manager.ui,save,commit,()=>run(async()=>{
+          save!.teen.graduation=true;commit(save!);await resume();
         }));
         return;
       }

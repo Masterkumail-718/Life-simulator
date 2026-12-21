@@ -1,0 +1,14 @@
+{
+  "lives": 50,
+  "lines": 6883,
+  "duplicates": 26,
+  "repeatPercent": 0.37774226354787155,
+  "stuck": 0,
+  "tiers": [
+    20,
+    17,
+    9,
+    4,
+    0
+  ]
+}

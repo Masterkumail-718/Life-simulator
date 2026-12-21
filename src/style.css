@@ -584,3 +584,6 @@ summary { cursor: pointer; padding-block: 0.8rem; color: var(--forest-deep); fon
 .teen-course :is(strong,progress,p) { grid-column:1/-1; }
 .teen-course progress { width:100%; accent-color:#42887c; }
 .teen-course button { padding-inline:.35rem; }
+.teen-section summary { cursor:pointer; padding:.85rem .3rem; font-weight:600; }
+.teen-section button { margin:.2rem; }
+.segment-phone { background:#746499; }

@@ -1,6 +1,6 @@
-import { task05, type Stats } from '../config';
+import { teens, task05, type Stats } from '../config';
 
-export const plannerCategories = ['sleep', 'daily', 'study', 'family', 'social', 'hobbies', 'rest', 'exercise'] as const;
+export const plannerCategories = ['sleep', 'daily', 'study', 'family', 'social', 'hobbies', 'rest', 'exercise', 'phone'] as const;
 export type PlannerCategory = typeof plannerCategories[number];
 export type FixedBlock = { id: string; hours: number; label: string; locked: true };
 export type PlannerState = { hours: Record<PlannerCategory, number>; fixedBlocks: FixedBlock[]; preset: string };
@@ -93,7 +93,7 @@ export function sleepNeed(age: number) {
 }
 
 export function plannerWarnings(plan: PlannerState, age: number) {
-  const need = sleepNeed(age);
+  const need = sleepNeed(age) + plan.hours.phone * teens.social.phoneSleep;
   return { underSlept: plan.hours.sleep < need, dailyTasksLow: plan.hours.daily < task05.planner.dailyMinimum,
     overpacked: plan.hours.rest < task05.planner.rates.targetRestHours, total: plannerTotal(plan) };
 }
@@ -105,7 +105,7 @@ export function actionPoints(plan: PlannerState): PlannerPoints {
 
 export function plannerMonthlyEffects(plan: PlannerState, age: number, stats: Stats, priorSleepDebt: number, eventStress = 0) {
   const rates = task05.planner.rates;
-  const need = sleepNeed(age);
+  const need = sleepNeed(age) + plan.hours.phone * teens.social.phoneSleep;
   const debt = plan.hours.sleep < need
     ? Math.min(task05.planner.sleepDebtCap, priorSleepDebt + (need - plan.hours.sleep) * task05.planner.rates.sleepDebtPerHour)
     : Math.max(0, priorSleepDebt - (plan.hours.sleep - need) * task05.planner.rates.sleepDebtRecoveryPerHour);
@@ -130,7 +130,7 @@ export function plannerMonthlyEffects(plan: PlannerState, age: number, stats: St
     stress: stressChange,
     smarts: Math.min(rates.passiveEffectCap, studyGain),
     fitness: Math.min(rates.passiveEffectCap, exerciseGain),
-    charisma: Math.min(rates.socialCharismaCap, plan.hours.social * rates.charismaPerSocialHour),
+    charisma: Math.min(rates.socialCharismaCap, plan.hours.social * rates.charismaPerSocialHour + plan.hours.phone * teens.social.phoneCharm),
   };
   const causes = [
     ...(debt > priorSleepDebt ? ['short_on_sleep'] : []),

@@ -1,10 +1,18 @@
 # Task 06
 ## Done
-- A1–A4 • Subject grades, attendance, focus, teachers, reports, finals, second sittings and quizzes.
-## Left
-- Phase B and final verification.
+- A1–A4 • Eight subjects per template, grades, attendance, study focus, teaching staff, reports, finals, retakes, withdrawal and 80 quiz questions.
+- B1–B7 • Eight clubs, cliques, peer choices, phone time, dating, 49 event entries, four jobs, check-ups, graduation and v4 saves.
+- Both phase builds passed. Phase A passed 52 tests and Phase B passed 54. Country, name, question and text checks passed after adapting teen metadata.
+## Left and skipped
+- The single 50-life run had 26 repeats in 6,883 lines (0.38%), zero stuck states and tier counts 20 / 17 / 9 / 4 / 0. Tier five coverage failed.
+- The single Playwright run reached grades at age 13 with zero console errors but timed out before graduation.
+- Narrowed the age button selector and protected sleep for the strongest simulation schedule. Neither adjustment was rechecked because each run was limited to one.
+- Physical devices were outside the requested browser checks. Some UI and test constants remain inline. Some short log messages rely on existing journal suppression rather than alternate wording.
 ## Decisions
-- Created this missing log. Use computing as the elective across templates and local surnames for teachers.
-- Use the last template exam at chapter close, a rolling 24-month average and a foundation route for the lowest tier.
-- Quiz rounds are voluntary and draw across all three bands. Starting a round reserves its five questions.
-- Existing Part 1 sources were uncommitted. Include required project sources in the first commit and leave existing media edits alone.
+- Created this missing log and included the uncommitted source prerequisites in Phase A. Existing media edits stay separate. Used commit-local Codex identity because Git lacked an author.
+- All templates use computing as elective and local teacher surnames. The final template exam uses up to 24 months of marks, with a foundation pathway in tier one.
+- Starting a quiz reserves all five questions. Club and job hours are fixed daily averages. One team and one job at a time.
+- Both dating peers must be 16 or 17. Family responses and licence ages are game approximations, with a default driving age of 18 outside the early-access list.
+- Moves, jobs and driving are lightweight story choices. Money is a local counter. Check-ups are optional and support is player-selected.
+- Keep v3 storage keys so existing slots remain discoverable. Older completed chapters stay completed.
+- Use npm run sim -- --teens for the mixed study schedules. The browser check uses installed Playwright via PLAYWRIGHT_PATH or the desktop runtime. The prior browser script is available through npm run smoke:childhood.

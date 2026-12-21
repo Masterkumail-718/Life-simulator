@@ -1,6 +1,6 @@
 export const worldUi = {
   chapter: {
-    title: 'Chapter one complete',
+    title: 'Next chapter is coming',
     message: 'You have reached adulthood. Take another look at this life or begin a new one.',
     start: 'Start a new life',
     replay: 'Replay this life',
@@ -22,7 +22,7 @@ export const worldUi = {
     invalid: '△ The plan needs a little adjustment',
     hours: {
       sleep: 'Sleep', daily: 'Daily tasks', study: 'Study at home', family: 'Family', social: 'Social',
-      hobbies: 'Hobbies and skills', rest: 'Free time and rest', exercise: 'Exercise',
+      hobbies: 'Hobbies and skills', rest: 'Free time and rest', exercise: 'Exercise', phone: 'Phone time',
     },
   },
   log: {

@@ -42,8 +42,9 @@ if (process.argv[1]?.endsWith('check-questions.mjs')) {
   const {teens:{quiz}}=await import('../src/config.ts');
   const {bank,pairs}=await import('../src/data/teenQuestions.ts');
   const teen=bank(quiz.options,quiz.bands);
-  const banks=[...readBanks(),{subject:'Teens',grade:'secondary',questions:teen}];
-  const {count,errors}=validateBank(banks);
+  const banks=[...readBanks(),...Object.keys(pairs).map(subject=>({subject,grade:'secondary',questions:teen.filter(q=>q.subject===subject).map(q=>({...q,grade:'secondary',difficulty:['easy','medium','hard'][q.band-1]}))}))];
+  const {count,errors}=validateBank(banks,quiz.minimum/Object.keys(pairs).length);
+  errors.push(...validateBank(banks.filter(b=>b.grade!=='secondary')).errors);
   if(teen.length<quiz.minimum || Object.keys(pairs).some(s=>new Set(teen.filter(q=>q.subject===s).map(q=>q.band)).size!==quiz.bands)) errors.push('Incomplete teen bank');
   for(const item of teen) if(!item.explanation?.trim()||!item.explanation.startsWith(item.options[item.correctIndex]+' — ')||!Object.hasOwn(pairs,item.subject)||!Number.isInteger(item.band)||item.band<1||item.band>quiz.bands) errors.push('Invalid teen question '+item.id);
   for(const bank of banks.filter(bank=>bank.subject==='Math')){

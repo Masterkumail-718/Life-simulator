@@ -23,3 +23,19 @@ it('never reuses questions across monthly rounds',()=>{
  expect(new Set(s.teen.used).size).toBe(questions.length);
  expect(s.teen.used.length).toBe(questions.length);
 });
+import {canDate} from '../src/teenLife';
+import {decodeSave} from '../src/life';
+it('limits dating to eligible teenage peers',()=>{
+ expect(canDate(16,17)).toBe(true);
+ for(const [a,b] of [[15,16],[16,19],[17,18],[17,14],[18,17]])expect(canDate(a,b)).toBe(false);
+});
+it('migrates v3 with the original country and timetable and preserves v4 progress',()=>{
+ const s=student(),raw=JSON.parse(JSON.stringify(s));
+ raw.version=3;delete raw.teen;delete raw.planner.hours.phone;
+ const loaded=decodeSave(raw)!;
+ expect(loaded.version).toBe(4);expect(loaded.country.id).toBe(s.country.id);
+ expect(loaded.teen.attendance).toBe(100);expect(loaded.planner.hours.phone).toBe(0);
+ expect(loaded.teen.grades).toHaveLength(8);
+ loaded.teen.focus=[1];loaded.teen.club=2;loaded.teen.eligibility=3;loaded.teen.stage=1;
+ startRound(loaded);expect(decodeSave(JSON.parse(JSON.stringify(loaded)))?.teen).toEqual(loaded.teen);
+});

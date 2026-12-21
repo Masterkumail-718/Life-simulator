@@ -5,6 +5,9 @@ import { schoolCopy as x, displayGrade } from './data/subjects';
 import { prepare, courseList, template, enrol, skip, schedule, questions, available, startRound, answer, exam } from './teen';
 import { buildBond } from './campus';
 
+import {words as w,clubs,circles,jobs,stories} from './data/teenLife';
+import {graduation,candidate,date,tryClub,clubName,checkup,chooseStory} from './teenLife';
+import {record} from './life';
 export function teenPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,done:()=>void,campus?:()=>void){
  const panel=dialog(ui,x.title,'teen-sheet');
  let s=structuredClone(initial),exit=done;
@@ -20,9 +23,32 @@ export function teenPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,done
    return b;
   };
   const close=(label:string)=>button(label,()=>panel.close());
+  const opened=Array.from(panel.querySelectorAll('details'),d=>d.open);
   panel.replaceChildren(element('h2','',x.title));
+  const age=yearsAt(s.ageMonths);
+  const resolve=(label:string,fn:()=>void)=>button(label,()=>{fn();commit(s);panel.close()});
+  if(t.story>=0){
+   const v=stories[t.story];
+   panel.append(line(v.prompt),resolve(v.a,()=>chooseStory(s,true)),resolve(v.b,()=>chooseStory(s,false)));return;
+  }
+  if(t.checkup){
+   panel.append(line(w.help),act(w.accept,()=>checkup(s,true)),resolve(w.later,()=>checkup(s,false)));return;
+  }
+  if(t.diagnosis&&!t.support){
+   panel.append(line(w.means),line(t.diagnosis));
+   for(const option of [w.support,w.quiet,w.decline])panel.append(resolve(option,()=>{
+     t.support=option;
+     if(option!==w.decline)s.mindProfileState='supported';
+     record(s,option,['checkup']);
+   }));
+   return;
+  }
+  if(t.notice&&!campus){panel.append(line(t.notice),resolve(x.continue,()=>t.notice=''));return}
   if(t.notice){panel.append(line(t.notice),act(x.continue,()=>t.notice='',true));return}
   if(yearsAt(s.ageMonths)>=c.final){
+   if(t.finished){
+    panel.replaceChildren(element('h2','',t.dropped||t.score<c.exam.pass?w.finish:w.graduate),...graduation(s).map(line),close(x.continue));return;
+   }
    panel.append(line(template(s).finalExams.at(-1)!.name));
    if(t.dropped)panel.append(line(x.noExam),act(x.return,()=>{enrol(s);exam(s)}));
    else {
@@ -40,7 +66,35 @@ export function teenPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,done
    panel.scrollTop=0;return;
   }
   panel.append(close(x.back));
+  const section=(title:string)=>{
+    const box=element('details','teen-section');box.append(element('summary','',title));panel.append(box);return box;
+  };
+  
+  const friends=section(w.circle+' · '+(t.circle<0?w.pop:circles[t.circle])+' '+Math.round(t.popularity*life.points)+'%');
+  circles.forEach((v,i)=>friends.append(act(v,()=>{t.circle=i},t.circle===i)));
+  if(age>=c.senior){
+   const work=section(w.money+' · '+t.money+' '+s.country.currency.code);
+   if(t.job<0)jobs.forEach((v,i)=>work.append(act(v+' · '+c.social.jobHours+'h',()=>{t.job=i;schedule(s);record(s,v,['work'])})));
+   else work.append(act(w.quit+' · '+jobs[t.job],()=>{t.job=-1;schedule(s);record(s,w.quit,['work'])}));
+   if(t.stage<0||t.stage===3){
+    const p=candidate(s);
+    if(p)friends.append(act(w.notice+' · '+p.name,()=>date(s,'notice')));
+   }else{
+    friends.append(line(t.partner+' · '+w.stages[t.stage]));
+    if(t.lastDate!==s.ageMonths)friends.append(act(w.talk,()=>date(s,'talk')));
+    if(t.stage===0&&t.talks)friends.append(act(w.ask,()=>date(s,'ask')));
+    if(t.stage===1&&t.talks>=c.social.steady)friends.append(act(w.steady,()=>date(s,'steady')));
+    if(t.stage>0)friends.append(act(w.end,()=>date(s,'end')));
+   }
+  }
+  if(t.diagnosis)friends.append(line(t.diagnosis),act(t.support,()=>t.support=''));
   if(t.dropped){panel.append(act(x.return,()=>enrol(s)));return}
+  const team=section(w.clubs+' · '+(t.club<0?c.clubs.hours+'h':clubName(s,t.club)));
+  if(t.club<0)clubs.forEach((_,i)=>{
+    const b=act(w.join+' · '+clubName(s,i),()=>tryClub(s,i));b.disabled=t.tryMonth===s.ageMonths;team.append(b);
+  });
+  else team.append(line(t.highlight||w.none),act(w.leave,()=>{t.club=-1;schedule(s)}));
+  friends.open=!!opened[0];team.open=!!opened[1];
   if(campus)panel.append(button(x.campus,()=>{exit=campus;panel.close()},'quiet-button'));
   panel.append(line(x.attendance+' · '+t.attendance+'%'),act(x.homework+' · '+(t.homework?x.on:x.off)+' · '+g.homeworkHours+'h',()=>{t.homework=!t.homework;schedule(s)},t.homework));
   if(available(s).length>=c.quiz.size)panel.append(act(x.quiz,()=>startRound(s),true));

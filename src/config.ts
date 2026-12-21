@@ -72,7 +72,7 @@ type Tuning = { minAge: number; energyCost: number; changes: Partial<Stats>; cha
 type SocialTuning = Tuning & { closeness: number };
 
 export const life = {
-  version: 3,
+  version: 4,
   storage: 'life.save',
   settingsStorage: 'life.settings',
   legacyMomentsPerYear: 8,
@@ -354,10 +354,10 @@ export const task05 = {
     sleepNeed: { teen: [8, 10], adult: [7, 9], senior: [7, 8] },
     sleepDebtCap: 120,
     presets: {
-      Balanced: { sleep: 9, daily: 3, study: 1, family: 1, social: 1, hobbies: 1, rest: 1.5, exercise: .5 },
-      'Study hard': { sleep: 8, daily: 3, study: 3, family: 1, social: 1, hobbies: 1, rest: 1, exercise: 0 },
-      Social: { sleep: 8, daily: 3, study: 1, family: 2, social: 3, hobbies: 1, rest: 0, exercise: 0 },
-      Rest: { sleep: 9, daily: 3, study: 1, family: 1, social: 1, hobbies: 1, rest: 2, exercise: 0 },
+      Balanced: { phone: 0, sleep: 9, daily: 3, study: 1, family: 1, social: 1, hobbies: 1, rest: 1.5, exercise: .5 },
+      'Study hard': { phone: 0, sleep: 8, daily: 3, study: 3, family: 1, social: 1, hobbies: 1, rest: 1, exercise: 0 },
+      Social: { phone: 0, sleep: 8, daily: 3, study: 1, family: 2, social: 3, hobbies: 1, rest: 0, exercise: 0 },
+      Rest: { phone: 0, sleep: 9, daily: 3, study: 1, family: 1, social: 1, hobbies: 1, rest: 2, exercise: 0 },
     },
     rates: { sleepDebtPerHour: 1, sleepDebtRecoveryPerHour: 0.5, stressPerOverloadHour: 0.008, stressPerDebtHour: 0.00025,
       stressPerAdminHour: 0.012, studyGainPerHour: 0.003, studyDiminishing: 0.18, exerciseFitnessPerHour: 0.002,
@@ -397,6 +397,11 @@ export const task05 = {
 } as const;
 
 export const teens = {
+  clubs:{hours:.75,skill:.9,growth:.005,friend:.08,base:.28,weight:.72,season:.35,award:.04},
+  social:{phoneSleep:.45,phoneGrade:2,phoneCharm:.0015,change:.035,cost:.018,base:.12,weight:.42,looks:.18,reputation:.22,
+    talk:.12,steady:2,interval:2,rare:.06,diagnosis:.16,jobHours:1.5,wage:25,pocket:5,windfall:60,
+    driving:18,early:16,mid:17, initial:.4},
+  sample:{lives:50,profiles:5,low:0.2,high:.94,baseline:.55,absences:2},
   start: task05.planner.unlockAge, senior: 16, ageGap: 2, final: task05.maxAge,
   grade: {difficulties:[3,3,5,4,3,2,1,4], initial:60, base:47, difficulty:4, smarts:24, curiosity:10, study:6, maxStudy:4,
     stress:14, debt:14, teacher:8, luck:12, focus:9, other:-2, maxFocus:2, homework:6,

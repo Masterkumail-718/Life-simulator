@@ -25,6 +25,7 @@ import { countries } from './data/countries';
 import { modifies, traitActionMap, type TraitContext } from './data/traits';
 import { skillForActivity, skillForSocial, skillGain } from './data/skills';
 
+import { blocks as teenBlocks } from './teenLife';
 import { freshTeen, teenMonth, type Teen } from './teen';
 import { teens } from './config';
 import { schoolCopy } from './data/subjects';
@@ -484,9 +485,10 @@ export function syncPlannerSchedule(save: Save, notice = true) {
   const school = save.child.school?.mode === 'home' ? 'Learning at home' : 'School and travel';
   const stage = stageForAge(save.country.schoolTemplate, age);
   const hours = stage?.dailyHours ?? task05.planner.schoolHours;
-  const blocks: FixedBlock[] = save.planner.fixedBlocks.filter((block) => !['school','homework'].includes(block.id));
+  const blocks: FixedBlock[] = save.planner.fixedBlocks.filter((block) => !['school','homework','team','shift'].includes(block.id));
   if (studying) blocks.unshift({ id: 'school', label: school, hours, locked: true });
   if (save.teen.homework && !save.teen.dropped && age < teens.final) blocks.push({id:'homework',hours:teens.grade.homeworkHours,label:schoolCopy.homework,locked:true});
+  blocks.push(...teenBlocks(save));
   const old = save.planner.fixedBlocks;
   if (old.length === blocks.length && old.every((block, i) => block.id === blocks[i].id && block.hours === blocks[i].hours && block.label === blocks[i].label)) return;
   save.planner = withFixedBlocks(save.planner, blocks);
@@ -652,10 +654,10 @@ function write(key: string, value: unknown, storage?: StorageAccess) {
 
 export function decodeSave(raw: unknown): Save | undefined {
   if (!raw || typeof raw !== 'object') return;
-  const save = raw as Partial<Save> & { version?: number; age?: number; momentsLeft?: number; memories?: { id: string }[] };
+  let save = raw as Partial<Save> & { version?: number; age?: number; momentsLeft?: number; memories?: { id: string }[] };
   if (!Number.isSafeInteger(save.seed) || typeof save.settings?.sound !== 'boolean'
     || !Object.hasOwn(life.temperaments, save.temperament ?? '') || !Object.hasOwn(life.minds, save.mind ?? '')
-    || ![1, 2, 3].includes(save.version ?? -1)) return;
+    || ![1, 2, 3, life.version].includes(save.version ?? -1)) return;
 
   const isTask01 = save.version === 1;
   if (isTask01 && !Number.isSafeInteger(save.age)) return;
@@ -664,7 +666,7 @@ export function decodeSave(raw: unknown): Save | undefined {
       + Math.floor((life.legacyMomentsPerYear - (save.momentsLeft ?? life.legacyMomentsPerYear)) / life.legacyMomentsPerYear * life.monthsPerYear)))
     : Number.isSafeInteger(save.ageMonths) && (save.ageMonths ?? -1) >= 0 ? Math.min(save.ageMonths!, task05.dataAgeCap * life.monthsPerYear) : 0;
   const base = createLife(save.seed!, save.settings.sound);
-  const legacy = save.version !== life.version || !save.country || !save.world || !save.planner;
+  const legacy = save.version! < 3 || !save.country || !save.world || !save.planner;
   if (typeof save.name === 'string' && save.name.trim()) base.name = save.name;
   base.temperament = save.temperament!;
   base.mind = save.mind!;
@@ -724,6 +726,7 @@ export function decodeSave(raw: unknown): Save | undefined {
     ? structuredClone(save.languages) : generateLanguages(base.country, (() => { let index = 100; return () => random(base.seed, index++); })());
   base.world = save.world && validWorld(save.world) ? structuredClone(save.world) : worldAtAge(base.seed, ageMonths);
   base.timeScale = save.timeScale === 'year' ? 'year' : 'month';
+  if(save.version===3 && save.planner?.hours) save={...save,planner:{...save.planner,hours:{...save.planner.hours,phone:0}}};
   base.planner = save.planner && validPlanner(save.planner) ? structuredClone(save.planner) : createPlanner(yearsAt(ageMonths));
   syncPlannerSchedule(base, false);
   if (typeof save.plannerNotice === 'boolean') base.plannerNotice = save.plannerNotice;
@@ -750,6 +753,7 @@ export function decodeSave(raw: unknown): Save | undefined {
     }
   }
   if(save.teen?.grades?.length===base.teen.grades.length) base.teen={...base.teen,...structuredClone(save.teen)};
+  if(save.version!==life.version && ageMonths>=endingMonth){base.teen.finished=true;base.teen.graduation=true}
   base.version = life.version;
   if (isTask01 && Array.isArray(save.memories) && save.memories.some((memory) => memory?.id === 'first-rain')) {
     base.flags.firstRain = true;

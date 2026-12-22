@@ -525,7 +525,8 @@ async function resume() {
         return;
       }
       if(!requiresEnding(save)){
-        if(save.university.mode==='choice'||save.university.notice){
+        if(save.university.mode==='choice'||save.university.notice||save.university.queue.length||
+           (save.university.mode==='study'&&save.university.houseDue)||save.university.mode==='graduate'){
           await ensureMain();main?.refresh(save);
           universityPanel(manager.ui,save,commit,()=>run(resume));return;
         }

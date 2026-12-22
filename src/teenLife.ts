@@ -23,15 +23,20 @@ export function blocks(s:Save){
 }
 const peers=(s:Save)=>s.people.filter(p=>p.id.startsWith('school-peer-')||p.id.startsWith('classmate')||p.id==='friend').sort((a,d)=>d.closeness-a.closeness);
 export function canDate(age:number,peer:number){
- return age>=c.senior&&age<c.final&&peer>=c.senior&&peer<c.final&&Math.abs(age-peer)<=c.ageGap;
+ return (age>=c.final&&peer>=c.final)||age>=c.senior&&age<c.final&&peer>=c.senior&&peer<c.final&&Math.abs(age-peer)<=c.ageGap;
 }
 export function candidate(s:Save){
  return peers(s).find(p=>canDate(yearsAt(s.ageMonths),personAge(p,s.ageMonths)));
 }
-export function date(s:Save,action:'notice'|'talk'|'ask'|'steady'|'end'){
+export function date(s:Save,action:'notice'|'talk'|'ask'|'steady'|'end',adult?:{name:string,age:number}){
  const t=s.teen,age=yearsAt(s.ageMonths),p=candidate(s);
  if(action==='notice'){
-  if(!p||![ -1,3 ].includes(t.stage))return;
+  if(![ -1,3 ].includes(t.stage))return;
+  if(adult){
+   if(age<c.final||!canDate(age,adult.age))return;
+   t.partner=adult.name;t.peerAge=adult.age-age;t.stage=0;t.talks=0;return;
+  }
+  if(!p)return;
   t.partner=p.name;t.peerAge=personAge(p,s.ageMonths)-age;t.stage=0;t.talks=0;
   record(s,w.meet+' · '+p.name,['crush']);return;
  }
@@ -75,7 +80,7 @@ export function socialMonth(s:Save){
  const age=yearsAt(s.ageMonths),t=s.teen;
  if(t.job>=0)t.money+=b.wage;
  if(age>=c.final)return;
- if(t.stage>=0&&t.stage<3&&!canDate(age,age+t.peerAge)){t.stage=3;record(s,w.goodbye,['dating'])}
+ if(age<c.final&&t.stage>=0&&t.stage<3&&!canDate(age,age+t.peerAge)){t.stage=3;record(s,w.goodbye,['dating'])}
  if(t.club>=0&&!t.dropped){
   const [ ,skill,stat,show]=clubs[t.club];
   s.skills[skill]=skillGain(s.skills[skill],k.skill);

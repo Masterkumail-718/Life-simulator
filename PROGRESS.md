@@ -23,3 +23,5 @@
 ## Decisions
 - School ends at 18 and the chapter ends at 30. Costs are game estimates with regional bands and approximate currency multipliers. Travel and unpaid costs use a running balance.
 - Each application round allows three majors. A retake starts another round. The last school result supplies the grades-only route.
+- Phase B • Semesters, campus decisions, annual housing, societies, internships, part-time jobs, dating and 42 campus story prompts. The build passed. The remaining childhood assertion expected the old cap and was updated for 30.
+- Two terms per year, five courses per term. Changing majors restarts coursework. Friends and roommates use compact named contact records. Adult partners must both be at least 18.

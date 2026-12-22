@@ -1,4 +1,5 @@
-import {uni as c,life,task05,clamp} from './config';
+import {studentState,studentMonth,courses} from './student';
+import {teens,uni as c,life,task05,clamp} from './config';
 import {record,roll,yearsAt,type Save} from './life';
 import {majors,type Major} from './data/majors';
 import {u} from './data/university';
@@ -7,7 +8,7 @@ import {skillGain} from './data/skills';
 export type Track=keyof typeof c.load;
 type Offer={key:string,result:'admitted'|'waitlisted'|'rejected'|'scholarship',score:number,abroad:boolean,private:boolean};
 export function freshUniversity(){
- return {mode:'choice' as 'choice'|'gap'|'study'|'graduate',major:'',applications:[] as Offer[],retakes:0,
+ return {...studentState(),mode:'choice' as 'choice'|'gap'|'study'|'graduate',major:'',applications:[] as Offer[],retakes:0,
   abroad:false,private:false,scholarship:false,visa:false,family:true,grant:true,loan:false,job:-1,
   months:0,duration:0,housing:0,balance:0,notice:'',gapPaid:0,track:'bachelor' as Track};
 }
@@ -66,6 +67,8 @@ export function beginStudy(s:Save,duration=years(s,major(s))){
  const t=s.university;
  if(t.abroad&&(!t.visa||(!t.scholarship&&budget(s).short))){t.notice=u.need;return false}
  Object.assign(t,{mode:'study',months:0,duration:duration*life.monthsPerYear,applications:[],retakes:0});
+ Object.assign(t,studentState(),{seen:t.seen,friends:t.friends});
+ s.gpa=0;courses(s);
  record(s,u.enrolled+' '+major(s).name,['admission']);schedule(s);return true;
 }
 export function gap(s:Save){
@@ -95,13 +98,14 @@ export function universityMonth(s:Save){
    if(t.months===u.abroadLines.length-1)s.stats.happiness=clamp(s.stats.happiness-f.gapMood);
   }
   t.months++;
-  if(t.months>=t.duration)t.mode='choice';
+  studentMonth(s);
  }
 }
 export function universityBlocks(s:Save){
  const t=s.university;
  if(t.mode!=='study'||yearsAt(s.ageMonths)>=task05.maxAge)return [];
  const blocks:{id:string,label:string,hours:number,locked:true}[]=[{id:'campus',label:u.school,hours:task05.planner.universityHours,locked:true as const}];
+ if(t.society>=0)blocks.push({id:'society',label:u.school,hours:teens.clubs.hours,locked:true});
  if(t.job>=0)blocks.push({id:'student-job',label:u.job,hours:f.jobHours,locked:true});
  return blocks;
 }

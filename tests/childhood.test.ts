@@ -1,5 +1,5 @@
 import { describe as suite, expect, it } from 'vitest';
-import { childhood, life } from '../src/config';
+import { childhood, life, task05 } from '../src/config';
 import { automaticChild, connections, doParent, enroll, giveCare, growLearning, manualMonths, sicknessChance, tickIllness } from '../src/childhood';
 import { routineLines } from '../src/data/journal';
 import { parentActivities } from '../src/data/childhood';
@@ -37,6 +37,8 @@ suite('childhood progression', () => {
       expect(manualMonths(save)).toBe(step);
     }
     save.ageMonths = life.finalAge * life.monthsPerYear;
+    expect(requiresEnding(save)).toBe(false);
+    save.ageMonths = task05.maxAge * life.monthsPerYear;
     expect(requiresEnding(save)).toBe(true);
   });
 

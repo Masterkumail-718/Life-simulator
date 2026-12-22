@@ -62,6 +62,7 @@ export type YearSummary = { stats: Partial<Record<keyof Stats, 'up' | 'down'>>; 
 
 export type Save = {
   university:University;
+  references:number;
   debtTotal:number;
   gpa:number;
   teen: Teen;
@@ -238,7 +239,7 @@ export function createLife(seed: number, sound: boolean, options: { countryId?: 
   const wealthTrait: TraitId = wealthBand === 'poor' ? 'thrifty' : wealthBand === 'rich' ? 'ambitious' : wealthBand === 'middle' ? 'patient' : 'disciplined';
   const initialTraits = addTraitXp(traits, wealthTrait, .5, `wealth:${wealthBand}`);
   const save: Save = {
-    university:freshUniversity(),debtTotal:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
+    university:freshUniversity(),debtTotal:0,references:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
     stats, statBaseline, skills: freshSkills(), traits: initialTraits,
     people: [], feed: [], flags: { firstRain: false, keepPlaying: false }, settings: { sound },
     child: freshChild(), baby: freshBaby(), journal: freshJournal(), pending: [], randomIndex: 10, lastRest: 0, previousAction: '', repeats: 0,
@@ -489,7 +490,7 @@ export function syncPlannerSchedule(save: Save, notice = true) {
   const school = save.child.school?.mode === 'home' ? 'Learning at home' : 'School and travel';
   const stage = stageForAge(save.country.schoolTemplate, age);
   const hours = stage?.dailyHours ?? task05.planner.schoolHours;
-  const blocks: FixedBlock[] = save.planner.fixedBlocks.filter((block) => !['school','homework','team','shift','campus','student-job'].includes(block.id));
+  const blocks: FixedBlock[] = save.planner.fixedBlocks.filter((block) => !['school','homework','team','shift','campus','student-job','society'].includes(block.id));
   if (studying) blocks.unshift({ id: 'school', label: school, hours, locked: true });
   if (save.teen.homework && !save.teen.dropped && age < teens.final) blocks.push({id:'homework',hours:teens.grade.homeworkHours,label:schoolCopy.homework,locked:true});
   blocks.push(...teenBlocks(save),...universityBlocks(save));
@@ -738,6 +739,7 @@ export function decodeSave(raw: unknown): Save | undefined {
   if(save.version===3 && save.planner?.hours) save={...save,planner:{...save.planner,hours:{...save.planner.hours,phone:0}}};
   base.planner = save.planner && validPlanner(save.planner) ? structuredClone(save.planner) : createPlanner(yearsAt(ageMonths));
   if(save.university)base.university={...freshUniversity(),...structuredClone(save.university)};
+  base.references=save.references??0;
   base.debtTotal=Number.isFinite(save.debtTotal)?save.debtTotal!:0;
   base.gpa=Number.isFinite(save.gpa)?save.gpa!:0;
   syncPlannerSchedule(base, false);

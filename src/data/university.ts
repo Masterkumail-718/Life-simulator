@@ -1,4 +1,4 @@
-export const u={
+export const u={career:'Career',
  title:'After school',apply:'University or college',gap:'Gap year or travel',work:'Start working',business:'Start a business',soon:'Coming soon',
  select:'Choose a programme',back:'Back',next:'Continue',close:'Back to life',start:'Enrol',abroad:'Study abroad',private:'Private college',
  retry:'Retake entrance assessment',again:'Explore other majors',wait:'Check waiting list',yes:'On',no:'Off',years:'years',

@@ -379,7 +379,7 @@ export class MainScene implements Scene {
     }, 'nav-side');
     relationships.prepend(picture('bond.png'));
     this.relationshipButton = relationships;
-    this.careerButton = button('Career', () => {
+    this.careerButton = button(universityCopy.career, () => {
       this.options.career();
     }, 'nav-side');
     this.careerButton.prepend(picture('icon_school.png'));
@@ -430,6 +430,8 @@ export class MainScene implements Scene {
       this.plannerButton.hidden = yearsAt(save.ageMonths) < task05.planner.unlockAge;
       this.plannerButton.disabled = infant;
     }
+    const label=this.careerButton?.lastChild;
+    if(label?.nodeType===Node.TEXT_NODE)label.textContent=yearsAt(save.ageMonths)>=life.finalAge?universityCopy.school:universityCopy.career;
     const targets = {
       activities: this.activityButton, relationships: this.relationshipButton, career_school: this.careerButton,
       stats_sheet: this.moreStatsButton, life_log: this.lifeLogButton, time_scale: this.timeScaleButton, planner: this.plannerButton,
@@ -830,6 +832,7 @@ export class PersonProfile implements Scene {
   }
 }
 
+import {u as universityCopy} from './data/university';
 export class EndCard implements Scene {
   readonly name = 'end';
   constructor(private readonly replay: () => void, private readonly start: () => void, private readonly resume: () => void) {}

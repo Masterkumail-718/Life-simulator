@@ -26,3 +26,19 @@ it('raises layoff risk during recessions',()=>{
  const s=worker(),economy=s.world.economies.US;economy.phase='boom';const low=layoffOdds(s,byKey.barista);
  economy.phase='recession';expect(layoffOdds(s,byKey.barista)).toBeGreaterThan(low);
 });
+import {caughtChance,sentence} from '../src/workLife';
+import {decodeSave} from '../src/life';
+it('increases risk with heat and sentence with severity',()=>{
+ expect(caughtChance(1,0)).toBeGreaterThan(caughtChance(0,0));
+ expect(sentence(9)).toBeGreaterThan(sentence(0));
+});
+it('migrates v5 without losing degrees or debt and round-trips employment',()=>{
+ const old=JSON.parse(JSON.stringify(createLife(8,false)));
+ old.version=5;old.debtTotal=132;old.ageMonths=240;old.teen.graduation=true;
+ delete old.work;delete old.cash;
+ const s=decodeSave(old)!;
+ expect(s.version).toBe(6);expect(s.debtTotal).toBe(132);expect(s.cash).toBe(0);expect(s.work.job).toBeNull();
+ hire(s,byKey.barista);s.work.fame=30;s.work.criminalRecord=1;s.work.gig=100;
+ const copy=decodeSave(JSON.parse(JSON.stringify(s)))!;
+ expect(copy.work).toEqual(s.work);expect(copy.work.job!.staff.length).toBeGreaterThanOrEqual(5);
+});

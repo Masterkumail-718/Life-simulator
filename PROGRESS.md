@@ -48,3 +48,12 @@
 - Two locations per country, with capital and regional labels where city names are missing. Faith labels use available festival cues or an interfaith fallback.
 - Pilot requires a master’s and research and university teaching require a PhD. Lawyer is a normal career only. No courtroom flow.
 - A work week has five days. Work is a separate path from full-time study and the player can return to study between jobs.
+- Phase B • Colleagues, adult dating, 77 events, overseas assignments, prison and record consequences, fame, freelance income, age 60 and v6 migration.
+- Final build, 64 unit tests and all seven checks passed. The single 390×844 Playwright run progressed from school through university graduation and five years of employment without console errors.
+- npm run sim -- --careers • 50 lives aged 17–40, all 12 fields entered, zero stuck states, no non-finite cash, 103 repeats among 4,737 lines (2.17%) after stripping month prefixes. Peak ranks 5/6/7/8 occurred in 19/10/9/12 lives.
+## Coverage and limits
+- The simulation deliberately targeted different first fields and varied prior hobby skill. Long tenure favoured high ranks. It is a coverage check, not a population forecast.
+- Founder remains locked for Part 9. The transfer path reuses the study visa probability and culture sequence without permanent relocation. The prison path models time and consequences only.
+- The working path starts after school or university and replaces full-time study. Freelance income rolls on working-path months. A job search can be resumed from Career.
+- Some structural numbers and test labels remain inline. Physical devices and every individual career branch were outside the single browser run.
+- Commits use local Codex identity. No push.

@@ -5,6 +5,7 @@ import {type Save,record,roll,yearsAt} from './life';
 import {schedule} from './teen';
 import {skillGain} from './data/skills';
 import {modifies} from './data/traits';
+import {extras,workplace,prisonMonth,team} from './workLife';
 import {settle} from './money';
 const p=c.performance,m=c.market;
 export type Action=keyof typeof x.actions;
@@ -13,7 +14,7 @@ export type Job={key:string,rank:number,months:number,rankMonths:number,raise:nu
 export function freshWork(){
  return {job:null as Job|null,city:0,marketMonth:-1,list:[] as string[],tried:[] as string[],offer:'',notice:'',action:'' as Action|'',acted:-1,
   history:[] as {key:string,rank:number,from:number,to:number,city:string,reason:string}[],contacts:0,
-  prison:0,criminalRecord:0,heat:0,fame:0,media:0,gig:0,peak:0,statement:{gross:0,net:0,withheld:0,living:0,repayment:0,delta:0}};
+  story:-1,seen:[] as number[],abroad:0,prison:0,criminalRecord:0,heat:0,fame:0,media:0,gig:0,peak:0,statement:{gross:0,net:0,withheld:0,living:0,repayment:0,delta:0}};
 }
 export type Work=ReturnType<typeof freshWork>;
 export const locations=(s:Save)=>cities[s.country.id]??x.local;
@@ -39,13 +40,13 @@ export function eligible(s:Save,r:Career){
 export function listings(s:Save){
  const t=s.work;
  if(t.marketMonth!==s.ageMonths){
-  t.tried=[];t.marketMonth=s.ageMonths;
+  if(t.marketMonth!==-1)t.tried=[];t.marketMonth=s.ageMonths;
   const salt=[s.seed,s.ageMonths,s.country.id,locations(s)[t.city]].join('-');
-  let n=0;for(const ch of salt)n=(Math.imul(n,31)+ch.charCodeAt(0))>>>0;
+  let n=0;for(const ch of salt)n=(Math.imul(n,m.hash)+ch.charCodeAt(0))>>>0;
   const pool=careers.filter(v=>eligible(s,v)&&v.key!==t.job?.key);
   const count=m.min+n%(m.max-m.min+1);t.list=[];
   while(pool.length&&t.list.length<count){
-   n=(Math.imul(n,1664525)+1013904223)>>>0;
+   n=(Math.imul(n,m.factor)+m.offset)>>>0;
    t.list.push(pool.splice(n%pool.length,1)[0].key);
   }
  }
@@ -63,18 +64,19 @@ export function endJob(s:Save,reason:string){
  const t=s.work,j=t.job;if(!j)return;
  t.history.push({key:j.key,rank:j.rank,from:j.started,to:s.ageMonths,city:j.city,reason});
  logWork(s,reason+' '+title(s,byKey[j.key]),'job');
- t.job=null;t.action='';t.marketMonth=-1;schedule(s);
+ t.job=null;t.offer='';t.abroad=0;t.story=-1;t.action='';t.marketMonth=-1;schedule(s);
 }
 export function hire(s:Save,r:Career){
  if(!eligible(s,r))return false;
  const t=s.work;if(t.job)endJob(s,x.quit);
  s.university.mode='work';
- t.job={key:r.key,rank:0,months:0,rankMonths:0,performance:p.inertia,raise:0,trend:0,staff:[],city:locations(s)[t.city],started:s.ageMonths};
+ t.job={key:r.key,rank:0,months:0,rankMonths:0,performance:p.inertia,raise:0,trend:0,staff:team(s),city:locations(s)[t.city],started:s.ageMonths};
  t.peak=Math.max(t.peak,1);t.offer='';t.marketMonth=-1;
  logWork(s,x.hired+' · '+title(s,r),'job');schedule(s);return true;
 }
 export function interview(s:Save,r:Career,answer:number){
  const t=s.work;
+ if(t.job&&t.action!=='apply')return false;
  if(!listings(s).includes(r)||t.tried.includes(r.key)||!eligible(s,r))return false;
  t.tried.push(r.key);
  if(roll(s)<odds(s,r,answer))return hire(s,r);
@@ -83,6 +85,7 @@ export function interview(s:Save,r:Career,answer:number){
 export function act(s:Save,action:Action){
  const t=s.work,j=t.job;if(!j||t.acted===s.ageMonths)return;
  t.acted=s.ageMonths;t.action=action;
+ if(action==='project')t.contacts=clamp(t.contacts+c.team.network*p.quality);
  if(action==='quit')endJob(s,x.quit);
  if(action==='network'){
   t.contacts=clamp(t.contacts+c.team.network);
@@ -107,7 +110,7 @@ export function promote(s:Save,luck:number){
  const [boss,...team]=j.staff;
  const bond=team.reduce((a,v)=>a+v.bond,0)/Math.max(1,team.length);
  const chance=p.promotion+j.performance*p.quality+s.skills[role.skill]/life.points*p.ability+
- (boss?.bond??0)*p.boss+bond*p.team+j.rankMonths*p.tenure;
+ (boss?.bond??0)*p.boss+bond*p.team+j.rankMonths*p.tenure-j.rank*p.rankPenalty;
  if(luck>=chance)return false;
  j.rank++;j.rankMonths=0;s.work.peak=Math.max(s.work.peak,j.rank+1);
  logWork(s,x.promoted+' · '+role.name+' · '+(j.rank+1),'promotion');return true;
@@ -117,6 +120,8 @@ export function layoffOdds(s:Save,r:Career){
 }
 export function workMonth(s:Save){
  const t=s.work,j=t.job,action=t.action;t.action='';t.gig=0;t.media=0;
+ if(t.marketMonth!==s.ageMonths)t.tried=[];
+ if(t.prison){settle(s);prisonMonth(s);return}
  if(j){
   const r=byKey[j.key],a=s.stats;
   const effort=action==='hard'||action==='slack'||action==='project'?p[action]:0;
@@ -126,13 +131,14 @@ export function workMonth(s:Save){
   j.performance=clamp(before*p.inertia+quality*(1-p.inertia));j.trend=Math.sign(j.performance-before);
   a.stress=clamp(a.stress+Math.sign(effort)*p.stressCost);
   if(effort>0)a.energy=clamp(a.energy-p.energyCost);
-  s.skills[r.skill]=skillGain(s.skills[r.skill],p.training*(action==='project'?2:1));
+  s.skills[r.skill]=skillGain(s.skills[r.skill],p.training*(action==='project'?p.projectTraining:1));
   j.months++;j.rankMonths++;
   promote(s,roll(s));
  }
- settle(s);
+ extras(s);settle(s);
  if(j&&roll(s)<layoffOdds(s,byKey[j.key])){endJob(s,x.layoff);t.notice=x.layoff}
- if(!t.offer&&!t.notice&&roll(s)<m.recruit){
+ if(t.job)workplace(s);
+ if(!t.prison&&t.story<0&&!t.offer&&!t.notice&&roll(s)<m.recruit){
   const pool=listings(s).filter(v=>!v.illegal);
   if(pool.length)t.offer=pool[Math.floor(roll(s)*pool.length)].key;
  }

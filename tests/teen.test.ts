@@ -33,7 +33,7 @@ it('migrates v3 with the original country and timetable and preserves v4 progres
  const s=student(),raw=JSON.parse(JSON.stringify(s));
  raw.version=3;delete raw.teen;delete raw.planner.hours.phone;
  const loaded=decodeSave(raw)!;
- expect(loaded.version).toBe(5);expect(loaded.country.id).toBe(s.country.id);
+ expect(loaded.version).toBe(6);expect(loaded.country.id).toBe(s.country.id);
  expect(loaded.teen.attendance).toBe(100);expect(loaded.planner.hours.phone).toBe(0);
  expect(loaded.teen.grades).toHaveLength(8);
  loaded.teen.focus=[1];loaded.teen.club=2;loaded.teen.eligibility=3;loaded.teen.stage=1;

@@ -72,7 +72,7 @@ type Tuning = { minAge: number; energyCost: number; changes: Partial<Stats>; cha
 type SocialTuning = Tuning & { closeness: number };
 
 export const life = {
-  version: 5,
+  version: 6,
   storage: 'life.save',
   settingsStorage: 'life.settings',
   legacyMomentsPerYear: 8,
@@ -325,7 +325,7 @@ export const task04 = {
 } as const;
 
 export const task05 = {
-  maxAge: 30,
+  maxAge: 60,
   dataAgeCap: 120,
   quizMaxGrade: 5,
   birthWeightMode: 'population' as 'population' | 'uniform',
@@ -440,11 +440,11 @@ export const work={
  hours:[40,45,40,35,40,40,35,45,35,30,35,40],days:5,age:18,senior:21,
  risk:[[1,.1,.8],[.45,.6,1],[1,.1,.85],[1.3,.2,.8],[.35,.2,.6],[1,1,.6],[1.15,.7,.55],[.6,1,.85],[1.4,.8,1],[1.25,.2,.65],[.55,.25,.5],[0,.95,1]],
  finance:{living:370,repay:.1,gig:.13,gigChance:.28,gigSkill:35},
- market:{min:5,max:8,skill:5,talent:16,base:.22,ability:.25,gpa:.12,match:.13,refs:.04,contacts:.12,charm:.25,answers:[.12,.04,-.06],recruit:.045,record:.23},
- performance:{base:.3,skill:.23,energy:.27,stress:.22,sleep:.18,inertia:.65,training:.65,hard:.18,project:.12,slack:-.25,stressCost:.045,energyCost:.12,
- promotion:.08,quality:.3,ability:.16,boss:.12,team:.08,tenure:.002,minMonths:9,review:3,raise:.06,bonusCap:.45,
+ market:{hash:31,factor:1664525,offset:1013904223,min:5,max:8,skill:5,talent:16,base:.22,ability:.25,gpa:.12,match:.13,refs:.04,contacts:.12,charm:.25,answers:[.12,.04,-.06],recruit:.045,record:.23},
+ performance:{projectTraining:2,base:.3,skill:.23,energy:.27,stress:.22,sleep:.18,inertia:.65,training:.65,hard:.18,project:.12,slack:-.25,stressCost:.045,energyCost:.12,
+ promotion:.08,quality:.3,ability:.16,boss:.12,team:.08,tenure:.002,rankPenalty:.045,minMonths:12,review:6,raise:.06,bonusCap:.45,
  layoffs:{boom:.0008,normal:.002,slowdown:.007,recession:.018}},
- team:{min:4,max:6,bond:.42,network:.1,rival:.22,friend:.7,spread:35,conflict:.14},
+ team:{rivalDelay:2,min:4,max:6,bond:.42,network:.1,rival:.22,friend:.7,spread:35,conflict:.14},
  event:{interval:4,injury:.007,burnout:.025,stress:.65,impact:.05,transfer:.12,senior:23,min:60},
  crime:{base:.015,heat:.045,weight:.22,severity:.006,sentences:[3,6,9,12,15,18,24,30,36,48],loss:.08,decay:.5,prisonEvery:6},
  fame:{base:.28,growth:.08,loss:.12,pay:.016,viral:15,scandal:12},

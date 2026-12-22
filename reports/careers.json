@@ -1,0 +1,33 @@
+{
+  "lives": 50,
+  "stuck": 0,
+  "lines": 4737,
+  "repeats": 103,
+  "repeatPercent": 2.1743719653789317,
+  "badCash": 0,
+  "fields": [
+    "Technology, engineering and science",
+    "Faith and community",
+    "Trades and manufacturing",
+    "Medicine, health and care",
+    "Business, finance and law",
+    "Education and public service",
+    "Creative",
+    "Agriculture, food and retail",
+    "Self-employed and freelance",
+    "Transport and public safety",
+    "Sports and entertainment",
+    "Crime · illegal"
+  ],
+  "peakRanks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    19,
+    10,
+    9,
+    12
+  ]
+}

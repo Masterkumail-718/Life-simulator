@@ -26,7 +26,7 @@ export const famous=['streamer','influencer','actor','athlete','musician'];
 export const careers=rows.flatMap(([field,skill,list],group)=>list.split('|').map((name,index)=>{
  const key=name.toLowerCase().replaceAll(/[- ]/g,'_'),track=advanced[key],majors=paths[key]?.split(' ')??[];
  const talent=field==='Creative'||field==='Sports and entertainment',illegal=group===c.fields-1;
- const education=track?'higher':majors.length&&!talent?'degree':illegal||talent||['farm','care_worker','waiter','shop_assistant','factory_worker','handyman','farmer','barista','charity_worker'].includes(key)?'none':'school';
+ const education=track?'higher':majors.length&&!talent?'degree':illegal||talent||['care_worker','waiter','shop_assistant','factory_worker','handyman','farmer','barista','charity_worker'].includes(key)?'none':'school';
  const minSkill=talent?c.market.talent:education==='degree'||track?c.market.skill:0;
  const ranks=(Object.keys(titles) as (keyof typeof titles)[]).slice(0,c.minRanks+index%(c.maxRanks-c.minRanks+1));
  const basePay=c.pay[group]+index*c.payStep+(track?c.rankGrowth:0);

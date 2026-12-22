@@ -3,10 +3,11 @@ import {existsSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
-import {uni,life} from '../src/config.ts';
+import {uni,life,work} from '../src/config.ts';
 const require=createRequire(import.meta.url),c=uni.sample;
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||join(homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const executablePath=process.env.CHROME_PATH||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>existsSync(p));
+const careers=process.argv.includes('--careers');
 const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null}});
 let browser;
 try{
@@ -34,13 +35,24 @@ try{
  const until=Date.now()+c.timeout;
  let last='',done=false,grad=false;
  while(Date.now()<until&&!errors.length){
-  const state=await page.evaluate(()=>{
+  const state=await page.evaluate(({careers,months})=>{
+   const save=JSON.parse(localStorage.getItem('life.lives.v3.life-1')||'{}');
+   const working=careers&&save.university?.mode==='work';
+   if(working&&(save.work.job?.months??0)+save.work.history.reduce((n,v)=>n+v.to-v.from,0)>=months)return 'done';
    const panel=[...document.querySelectorAll('dialog[open]')].at(-1);
    if(panel){
     if(panel.inert)return '';
     const buttons=[...panel.querySelectorAll('button:enabled')].filter(v=>v.getClientRects().length);
     const find=name=>buttons.find(b=>b.textContent.trim().startsWith(name));
     const text=panel.innerText;
+    if(careers&&text.includes('Higher study')&&find('Start working')){
+     find('Start working').click();return 'working';
+    }
+    if(working){
+     const list=buttons.filter(v=>v.innerText.includes('hours/week')&&!/thief|ring runner|scammer|smuggler|gang member|burglar|fraudster|hacker for hire|enforcer|crime boss/i.test(v.innerText));
+     const b=find('Ask for guidance')||find('Continue')||find('Pass')||find('Done')||list[0]||find('Back to life')||buttons[0];
+     b?.click();return b?.innerText;
+    }
     const b=find('University or college')||find('Plan your funding')||find('Check waiting list')||
       find('Student loan · Off')||find('Enrol')||find('Retake entrance assessment')||find('History ·')||
       find('Stay with family')||find('Ask for help and spend energy')||find('Done')||find('Continue')||
@@ -50,15 +62,20 @@ try{
     return text.includes('Best course')?'degree':b?.textContent?.trim();
    }
    if(document.querySelector('#ui[inert]'))return '';
+   if(working&&!save.work.job&&!save.work.prison&&!save.child.advanceRemaining){
+    const tab=[...document.querySelectorAll('button')].find(v=>v.textContent.trim()==='Career');
+    if(tab){tab.click();return 'search'}
+   }
    const age=document.querySelector('.nav-age:not(.baby-action):enabled:not([hidden])');
    if(age){age.click();return 'age'}
    return '';
-  });
+  },{careers,months:work.sim.workYears*life.monthsPerYear});
   if(state==='degree')grad=true;
   if(state==='done'){done=true;break}
   if(state)last=state;
   await page.waitForTimeout(c.poll);
  }
  if(!done||!grad||errors.length)throw Error(JSON.stringify({last,grad,errors,screen:(await page.locator('body').innerText()).slice(-380)}));
- console.log('Passed 17 through degree and higher study choice at 390×844. No console errors.');
+ if(careers)console.log('Passed graduation and five years of employment at 390×844, zero console errors.');
+ else console.log('Passed 17 through degree and higher study choice at 390×844. No console errors.');
 }finally{await browser?.close();await server.close()}

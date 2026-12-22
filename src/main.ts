@@ -507,6 +507,9 @@ async function resume() {
       teenPanel(manager.ui,save,commit,()=>run(resume));
       return;
     }
+    if(save.relations.notice||save.relations.need){
+      await ensureMain();relationshipPanel(manager.ui,save,commit,()=>run(resume),true);return;
+    }
     if(save.money.notice||save.money.story>=0||save.money.support){await openMoney();return}
     if (save.ageMonths>=life.finalAge*life.monthsPerYear && !save.flags.keepPlaying) {
       if ((!save.teen.graduation||save.university.mode==='choice'||save.university.mode==='graduate'||requiresEnding(save)) && save.child.advanceRemaining) commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
@@ -588,9 +591,10 @@ async function resume() {
   main?.monthBusy(false);
 }
 
+import {relationshipPanel} from './relationshipPanel';
 async function relationships() {
   if (!save) return;
-  await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id))));
+  await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id)),()=>relationshipPanel(manager.ui,save!,commit,()=>run(resume))));
 }
 
 import {moneyPanel} from './moneyScreen';

@@ -2,7 +2,7 @@ import {clamp, life, teens as c, task04} from './config';
 import {personAge,record,roll,yearsAt,type Save} from './life';
 import {clubs,jobs,licenceAge,sports,stories,words as w} from './data/teenLife';
 import {skillGain} from './data/skills';
-import {modifies} from './data/traits';
+import {meet,actTogether,ask,transition} from './relationships';
 import {friendshipChance,updateBestFriend} from './campus';
 import {courseList,schedule} from './teen';
 const b=c.social,k=c.clubs;
@@ -29,35 +29,14 @@ export function candidate(s:Save){
  return peers(s).find(p=>canDate(yearsAt(s.ageMonths),personAge(p,s.ageMonths)));
 }
 export function date(s:Save,action:'notice'|'talk'|'ask'|'steady'|'end',adult?:{name:string,age:number}){
- const t=s.teen,age=yearsAt(s.ageMonths),p=candidate(s);
+
+ const age=yearsAt(s.ageMonths),p=candidate(s);
  if(action==='notice'){
-  if(![ -1,3 ].includes(t.stage))return;
-  if(adult){
-   if(age<c.final||!canDate(age,adult.age))return;
-   t.partner=adult.name;t.peerAge=adult.age-age;t.stage=0;t.talks=0;return;
-  }
-  if(!p)return;
-  t.partner=p.name;t.peerAge=personAge(p,s.ageMonths)-age;t.stage=0;t.talks=0;
-  record(s,w.meet+' · '+p.name,['crush']);return;
- }
- if(t.stage<0||t.stage===3||!canDate(age,age+t.peerAge))return;
- let line='';
- if(action==='talk' && t.lastDate!==s.ageMonths){
-  t.talks++;t.lastDate=s.ageMonths;t.popularity=clamp(t.popularity+b.cost);line=w.friends;
- }else if(action==='ask'&&t.stage===0&&t.talks){
-  const a=s.stats,chance=modifies(b.base+b.weight*a.charisma+b.looks*a.looks+b.reputation*a.reputation+b.talk*t.talks,'opportunity',s.traits);
-  if(roll(s)<chance){
-   t.stage=1;t.talks=0;line=w.date+' '+w.family[Number(['PK','IN','JP'].includes(s.country.id))];
-   if(!t.firstDate)t.notice=w.first+' · '+line;
-   t.firstDate=true;
-  }else{t.stage=3;line=w.rejected;t.notice=line}
- }else if(action==='steady'&&t.stage===1&&t.talks>=b.steady){t.stage=2;line=w.stages[t.stage]}
- else if(action==='end'&&t.stage>0){
-  t.stage=3;line=w.goodbye;s.stats.happiness=clamp(s.stats.happiness-b.change);
-  if(!t.heartbreak)t.notice=w.heart+' · '+w.ache;
-  t.heartbreak=true;
- }
- if(line)record(s,t.partner+' · '+line,['dating']);
+  if(adult)meet(s,s.work.job?'work':'campus',adult);
+  else if(p&&age<c.final)meet(s,'school',{name:p.name,age:personAge(p,s.ageMonths)});
+ }else if(action==='talk')actTogether(s,'talk');
+ else if(action==='end')transition(s,'ended',w.goodbye);
+ else ask(s);
 }
 export function tryClub(s:Save,i:number){
  const t=s.teen;

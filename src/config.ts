@@ -472,3 +472,16 @@ export const assets={
  minPrice:.5,saleReturn:.92,low:1,high:3,roomOffset:1,carLoan:36,carDeposit:.1,
  sim:{seed:27,wait:200,richShare:.75,years:3}
 } as const;
+
+export const relations={
+ age:16,adult:18,start:13,discoverEnd:22,discovery:.025,notice:.1,orientations:[.76,.86,.98,1],
+ windows:{conservative:4,moderate:7,open:10},routes:{school:.7,campus:.73,work:.68,friends:.74,app:.86,family:.63,chance:.54},
+ culture:.17,charm:.14,appCost:.012,gift:.023,interval:4,history:20,parents:2,sibling:.42,trait:.22,value:.26,
+ income:.52,incomeRange:.85,bond:.42,trust:.52,neglect:.012,grace:2,exit:.16,endChance:.32,
+ effects:{time:[.1,.035],talk:[.065,.07],gift:[.085,.015],help:[.06,.085],argue:[-.12,-.1],sorry:[.04,.085],family:[.075,.05],
+ date:[.11,.04],together:[.075,.065],plan:[.05,.085]},compat:.013,interest:.33,commit:.49,proposal:.56,partnerProposal:.22,
+ marriage:{sizes:[.32,1.2,3],family:[.1,.25,.42,.62,.85],split:.5,separate:.12,cost:.26,counsel:.05,session:1,
+  fair:1,weight:.008,raise:1.1,ill:.12,shock:.13,hurt:.22,cure:.13,year:12,check:6,incident:.24,lowest:.08},
+ friends:{cap:10,decay:.006,close:.68,gain:.14,loan:.18,rival:.2,old:.86,loyal:.001,join:.12,initial:.52},
+ sim:{end:50,measure:40,single:5,divorce:4,seed:27,minimum:50,months:12}
+} as const;

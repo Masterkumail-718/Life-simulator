@@ -75,3 +75,10 @@
 - Use the existing bank loan for vehicle finance. Dorm costs use campus funding. Home moves change the existing header variant.
 - Stocks and company shares stay locked, and dependents cost zero. Some display, test and structural constants remain inline. Physical devices and every asset branch were outside the single walkthrough.
 - Commits use a local Codex identity. No push.
+
+# Task 10
+## Decisions
+- Store attraction as a relative preference because the original life has no player gender field. Discovery is personal and can occur from 13 to 22. The teen peer rule remains in force.
+- Existing school, student and work dating controls share the same partner state. Migration preserves a pre-existing partner and uses a compatible preference.
+## Done
+- Phase A • Partner profile, discovery, meeting routes, introductions, monthly actions and needs.

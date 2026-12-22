@@ -758,13 +758,19 @@ function mood(person: Person) {
   return node;
 }
 
+import {r as relationText} from './data/relationships';
+import {relations as relationConfig} from './config';
 export class RelationshipsScreen implements Scene {
   readonly name = 'relationships';
-  constructor(private readonly save: Save, private readonly back: () => void, private readonly open: (person: Person) => void) {}
+  constructor(private readonly save: Save, private readonly back: () => void, private readonly open: (person: Person) => void, private readonly partners:()=>void) {}
 
   enter(manager: SceneManager) {
     const page = element('section', 'subpage');
     const list = element('div', 'person-list scroll-area');
+    if(yearsAt(this.save.ageMonths)>=relationConfig.age){
+      const p=this.save.relations.partner;
+      list.append(button(p?p.name+' · '+relationText.stages[p.stage]:relationText.meet,this.partners,'button primary'));
+    }
     const school = schoolGroup(this.save);
     const adults = guardians(this.save);
     const everyone = this.save.people.filter((person) => !school.includes(person) || adults.includes(person));

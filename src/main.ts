@@ -356,7 +356,7 @@ function developerMenu() {
       const nextAge = Math.max(0, Math.min(task05.dataAgeCap, Number(age.value)));
       const next = structuredClone(save!);
       next.ageMonths = nextAge * life.monthsPerYear;
-      next.flags.keepPlaying = nextAge > life.finalAge;
+      next.flags.keepPlaying = nextAge > task05.maxAge;
       next.pending = []; next.child.advanceRemaining = 0; next.child.enrollmentNotice = false; delete next.baby.card;
       enroll(next); syncCampus(next); syncPlannerSchedule(next, false);
       next.actionPoints = actionPoints(next.planner);
@@ -506,8 +506,8 @@ async function resume() {
       teenPanel(manager.ui,save,commit,()=>run(resume));
       return;
     }
-    if (requiresEnding(save)) {
-      if (save.child.advanceRemaining) commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
+    if (save.ageMonths>=life.finalAge*life.monthsPerYear && !save.flags.keepPlaying) {
+      if ((!save.teen.graduation||save.university.mode==='choice'||requiresEnding(save)) && save.child.advanceRemaining) commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
       if(!save.teen.finished){
         await ensureMain();
         teenPanel(manager.ui,save,commit,()=>run(async()=>{
@@ -524,6 +524,12 @@ async function resume() {
         }));
         return;
       }
+      if(!requiresEnding(save)){
+        if(save.university.mode==='choice'||save.university.notice){
+          await ensureMain();main?.refresh(save);
+          universityPanel(manager.ui,save,commit,()=>run(resume));return;
+        }
+      }else{
       const completed = save;
       await leave(new EndCard(() => run(() => begin(completed)), () => run(() => begin()), () => run(async () => {
         if (!save) return;
@@ -531,6 +537,7 @@ async function resume() {
         await resume();
       })));
       return;
+      }
     }
 
     if (save.plannerNotice) {
@@ -611,9 +618,13 @@ async function profile(id: PersonId) {
   await leave(screen);
 }
 
+import { universityPanel } from './universityScreen';
 import { teenPanel } from './teenScreen';
 async function career(school = false, person?: PersonId, campus=false) {
-  if(save && !campus && !person && yearsAt(save.ageMonths)>=task05.planner.unlockAge && yearsAt(save.ageMonths)<task05.maxAge){
+  if(save&&yearsAt(save.ageMonths)>=life.finalAge){
+    await ensureMain();universityPanel(manager.ui,save,commit,()=>run(resume));return;
+  }
+  if(save && !campus && !person && yearsAt(save.ageMonths)>=task05.planner.unlockAge && yearsAt(save.ageMonths)<life.finalAge){
     teenPanel(manager.ui,save,commit,()=>run(resume),()=>run(()=>career(true,undefined,true)));
     return;
   }

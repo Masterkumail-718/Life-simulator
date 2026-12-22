@@ -325,7 +325,7 @@ export const task04 = {
 } as const;
 
 export const task05 = {
-  maxAge: 18,
+  maxAge: 30,
   dataAgeCap: 120,
   quizMaxGrade: 5,
   birthWeightMode: 'population' as 'population' | 'uniform',
@@ -402,7 +402,7 @@ export const teens = {
     talk:.12,steady:2,interval:2,rare:.06,diagnosis:.16,jobHours:1.5,wage:25,pocket:5,windfall:60,
     driving:18,early:16,mid:17, initial:.4},
   sample:{lives:50,profiles:5,low:0.2,high:.94,baseline:.55,absences:2},
-  start: task05.planner.unlockAge, senior: 16, ageGap: 2, final: task05.maxAge,
+  start: task05.planner.unlockAge, senior: 16, ageGap: 2, final: life.finalAge,
   grade: {difficulties:[3,3,5,4,3,2,1,4], initial:60, base:47, difficulty:4, smarts:24, curiosity:10, study:6, maxStudy:4,
     stress:14, debt:14, teacher:8, luck:12, focus:9, other:-2, maxFocus:2, homework:6,
     homeworkHours:.75, homeworkCost:.065, profile:2, support:3, inertia:.6,
@@ -413,3 +413,23 @@ export const teens = {
   quiz:{size:5, rounds:2, boost:2, minimum:80, bands:3, options:4},
 } as const;
 
+
+export const uni = {
+ count:40, perField:5, minYears:3, maxYears:5, maxApplications:3, maxTier:5,
+ difficulty:['45555','53443','23443','32543','54544','53343','54454','33433'],
+ minimum:['33344','52432','12232','21422','43443','42232','43342','11221'],
+ weights:[.12,.18,.22,.28,.33], term:6, courses:5, focus:2, starting:60, summer:10,
+ admission:{base:.32,tier:.15,smarts:.2,skill:.15,private:.04,wait:.15,award:.19,
+  examBase:.33,examLuck:.32,retake:.1,visa:.88,aid:.72,waitChance:.48},
+ costs:{family:[0,.12,.34,.65,1],travel:[25,50,95,150,240],tuition:420,living:280,private:1.65,
+  region:[1,.7,.48,.3],abroad:1.6,grant:.4,interest:.004,pay:230,jobHours:2,
+  rent:[.35,1,.8,1.5],relief:.5,gapSkill:1,gapMood:.02,warning:4},
+ study:{study:5,base:45,difficulty:4,smarts:24,skill:.14,stress:14,debt:15,attendance:14,bond:9,
+  luck:16,focus:8,penalty:2,advice:.14,absence:.23,cram:9,help:4,skip:-22,probation:50,
+  classes:[50,60,70,85],gpa:4,skillGain:.8,drift:.009,contact:.12,bondStart:.4,
+  internship:.12,gradeOdds:.55,skillOdds:.3,experience:7,jobSkill:.35,season:.4,
+  social:.04,strain:.07,cheating:.45,caught:-18,cheat:8,friendAge:5,societies:10},
+ higher:{master:[1,2],phd:[3,4,5],medicine:[3],law:[2],education:[1]},
+ load:{bachelor:1,master:1.12,phd:1.28,medicine:1.25,law:1.15,education:1.08},
+ sample:{lives:50,start:17,dropInterval:5,seed:42,width:390,height:844,timeout:240000,poll:100}
+} as const;

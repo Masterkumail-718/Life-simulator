@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run --config vitest.config.mts",
+    "check:majors": "node --experimental-strip-types scripts/check-majors.mjs",
     "check:countries": "node --experimental-strip-types scripts/check-countries.mjs",
     "check:names": "node --experimental-strip-types scripts/check-names.mjs",
     "check:questions": "node --experimental-strip-types scripts/check-questions.mjs",

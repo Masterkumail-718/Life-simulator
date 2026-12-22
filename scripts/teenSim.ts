@@ -1,5 +1,5 @@
 import {life,task05,teens as c} from '../src/config';
-import {createLife,advanceMonth,resolveEvent,endingMonth,syncPlannerSchedule} from '../src/life';
+import {createLife,advanceMonth,resolveEvent,syncPlannerSchedule} from '../src/life';
 import {enroll,autoChoice} from '../src/childhood';
 import {syncCampus} from '../src/campus';
 import {events} from '../src/data/events';
@@ -25,7 +25,7 @@ for(let seed=1;seed<=sample.lives;seed++){
   s.planner=setPlannerHours(s.planner,'sleep',task05.planner.presets.Balanced.sleep);
  }
  const seen=new Set();
- while(s.ageMonths<endingMonth){
+ while(s.ageMonths<life.finalAge*life.monthsPerYear){
   if(!profile&&s.ageMonths%sample.absences===0)skip(s);
   const prev=s.ageMonths;
   s=advanceMonth(s);

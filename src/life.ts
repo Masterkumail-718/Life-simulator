@@ -26,6 +26,7 @@ import { modifies, traitActionMap, type TraitContext } from './data/traits';
 import { skillForActivity, skillForSocial, skillGain } from './data/skills';
 
 import { blocks as teenBlocks } from './teenLife';
+import {freshUniversity,universityMonth,universityBlocks,type University} from './university';
 import { freshTeen, teenMonth, type Teen } from './teen';
 import { teens } from './config';
 import { schoolCopy } from './data/subjects';
@@ -60,6 +61,9 @@ export type YearSnapshot = { stats: Stats; relationships: Record<string, number>
 export type YearSummary = { stats: Partial<Record<keyof Stats, 'up' | 'down'>>; closer: string[]; distant: string[]; milestones: string[] };
 
 export type Save = {
+  university:University;
+  debtTotal:number;
+  gpa:number;
   teen: Teen;
   version: number;
   seed: number;
@@ -103,7 +107,7 @@ export type Save = {
 };
 
 export const statNames = Object.keys(life.initial) as (keyof Stats)[];
-export const endingMonth = life.finalAge * life.monthsPerYear;
+export const endingMonth = task05.maxAge * life.monthsPerYear;
 type ActivityTuning = { minAge: number; energyCost: number; changes: Partial<Stats>; chance?: number };
 type EventTuning = { minAge?: number; weight?: number; changes?: Partial<Stats>; repeatChanges?: Partial<Stats>; closeness?: number };
 
@@ -234,7 +238,7 @@ export function createLife(seed: number, sound: boolean, options: { countryId?: 
   const wealthTrait: TraitId = wealthBand === 'poor' ? 'thrifty' : wealthBand === 'rich' ? 'ambitious' : wealthBand === 'middle' ? 'patient' : 'disciplined';
   const initialTraits = addTraitXp(traits, wealthTrait, .5, `wealth:${wealthBand}`);
   const save: Save = {
-    teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
+    university:freshUniversity(),debtTotal:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
     stats, statBaseline, skills: freshSkills(), traits: initialTraits,
     people: [], feed: [], flags: { firstRain: false, keepPlaying: false }, settings: { sound },
     child: freshChild(), baby: freshBaby(), journal: freshJournal(), pending: [], randomIndex: 10, lastRest: 0, previousAction: '', repeats: 0,
@@ -485,10 +489,10 @@ export function syncPlannerSchedule(save: Save, notice = true) {
   const school = save.child.school?.mode === 'home' ? 'Learning at home' : 'School and travel';
   const stage = stageForAge(save.country.schoolTemplate, age);
   const hours = stage?.dailyHours ?? task05.planner.schoolHours;
-  const blocks: FixedBlock[] = save.planner.fixedBlocks.filter((block) => !['school','homework','team','shift'].includes(block.id));
+  const blocks: FixedBlock[] = save.planner.fixedBlocks.filter((block) => !['school','homework','team','shift','campus','student-job'].includes(block.id));
   if (studying) blocks.unshift({ id: 'school', label: school, hours, locked: true });
   if (save.teen.homework && !save.teen.dropped && age < teens.final) blocks.push({id:'homework',hours:teens.grade.homeworkHours,label:schoolCopy.homework,locked:true});
-  blocks.push(...teenBlocks(save));
+  blocks.push(...teenBlocks(save),...universityBlocks(save));
   const old = save.planner.fixedBlocks;
   if (old.length === blocks.length && old.every((block, i) => block.id === blocks[i].id && block.hours === blocks[i].hours && block.label === blocks[i].label)) return;
   save.planner = withFixedBlocks(save.planner, blocks);
@@ -549,6 +553,11 @@ export function advanceMonth(save: Save): Save {
     applyPlannerGrowth(next);
     next.pendingCauses = [...new Set([...next.pendingCauses, ...effects.causes])].slice(0, 3);
     if (recessionStress > 0 && next.world.calendarMonth === 0) next.pendingCauses = [...new Set([...next.pendingCauses, 'economy_slowdown'])].slice(0, 3);
+  }
+  if(save.ageMonths>=life.finalAge*life.monthsPerYear){
+    universityMonth(next);
+    completeYear(next);
+    return next;
   }
   const draw = roll(next);
   const count = life.eventCounts.findIndex((threshold) => draw < threshold);
@@ -728,6 +737,9 @@ export function decodeSave(raw: unknown): Save | undefined {
   base.timeScale = save.timeScale === 'year' ? 'year' : 'month';
   if(save.version===3 && save.planner?.hours) save={...save,planner:{...save.planner,hours:{...save.planner.hours,phone:0}}};
   base.planner = save.planner && validPlanner(save.planner) ? structuredClone(save.planner) : createPlanner(yearsAt(ageMonths));
+  if(save.university)base.university={...freshUniversity(),...structuredClone(save.university)};
+  base.debtTotal=Number.isFinite(save.debtTotal)?save.debtTotal!:0;
+  base.gpa=Number.isFinite(save.gpa)?save.gpa!:0;
   syncPlannerSchedule(base, false);
   if (typeof save.plannerNotice === 'boolean') base.plannerNotice = save.plannerNotice;
   else delete base.plannerNotice;

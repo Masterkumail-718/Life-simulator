@@ -1,0 +1,69 @@
+import {button,element,dialog,openDialog} from './screens';
+import {type Save,record} from './life';
+import {uni as c,life,clamp} from './config';
+import {majors} from './data/majors';
+import {u} from './data/university';
+import {apply,select,waitlist,method,years,major,beginStudy,gap,budget,travelCost} from './university';
+import {schedule} from './teen';
+export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,done:()=>void){
+ const s=structuredClone(initial),t=s.university,panel=dialog(ui,u.school,'teen-sheet');
+ let view=t.mode==='choice'?'choice':'campus';
+ panel.addEventListener('cancel',e=>e.preventDefault());
+ panel.addEventListener('close',done);
+ const line=(str:string)=>element('p','',str);
+ const money=(n:number)=>n.toLocaleString()+' '+s.country.currency.code;
+ function draw(){
+  panel.replaceChildren();panel.scrollTop=0;
+  const title=(str:string)=>panel.append(element('h2','',str));
+  const add=(label:string,fn:()=>void,primary=false)=>{
+   const btn=button(label,()=>{fn();commit(s);if(panel.open)draw()},primary?'button primary':'quiet-button');
+   panel.append(btn);return btn;
+  };
+  const close=()=>panel.close();
+  const toggle=(label:string,key:'abroad'|'private'|'family'|'grant'|'loan')=>add(label+' · '+(t[key]?u.yes:u.no),()=>t[key]=!t[key]);
+  if(t.notice){
+   title(t.notice);
+   if(t.notice===u.shortage){
+    add(u.aid,()=>{t.balance+=Math.round(budget(s).short*c.costs.relief);t.notice='';record(s,u.aid,['funding']);close()});
+    add(u.cut,()=>{s.stats.happiness=clamp(s.stats.happiness-c.costs.gapMood);t.balance+=budget(s).short;t.notice='';record(s,u.cut,['funding']);close()});
+   }else add(u.next,()=>t.notice='');
+   return;
+  }
+  if(view==='choice'){
+   title(u.title);add(u.apply,()=>view='apply',true);
+   add(u.gap+' · '+money(travelCost(s)*life.monthsPerYear),()=>{gap(s);close()});
+   for(const name of [u.work,u.business])add(name+' · '+u.soon,()=>{}).disabled=true;
+   return;
+  }
+  if(view==='apply'){
+   title(u.select);
+   for(const o of t.applications){
+    const m=majors.find(v=>v.key===o.key)!;
+    panel.append(line([m.name,u.methods[method(s,m)],Math.round(o.score*life.points)+'%',u[o.result]].join(' · ')));
+    if(o.result==='waitlisted')add(u.wait,()=>waitlist(s,o));
+    else if(o.result!=='rejected')add(u.fund+' · '+m.name,()=>{if(select(s,o))view='fund'},true);
+   }
+   add(u.back,()=>view='choice');
+   if(t.applications.length){
+    add(u.retry,()=>{t.retakes++;t.applications=[];record(s,u.retaken,['admission'])});
+    add(u.again,()=>t.applications=[]);
+   }
+   if(t.applications.length<c.maxApplications){
+    toggle(u.abroad,'abroad');toggle(u.private,'private');
+    for(const m of majors)add([m.name,years(s,m)+' '+u.years,u.methods[method(s,m)]].join(' · '),()=>apply(s,m));
+   }
+   return;
+  }
+  if(t.mode==='gap'){title(u.travel);panel.append(line(u.remaining+' · '+(t.duration-t.months)),line(money(t.gapPaid)));add(u.close,close);return}
+  title(major(s).name);
+  const b=budget(s);
+  panel.append(line(u.monthly+' · '+money(b.total)),line(u.tuition+' '+money(b.tuition)+' · '+u.living+' '+money(b.living)),
+    line(u.income+' '+money(b.income)+' · '+u.short+' '+money(b.short)),line(u.debt+' '+money(s.debtTotal)+' · +'+money(b.borrow)));
+  toggle(u.family,'family');toggle(u.grant,'grant').disabled=!b.eligible;toggle(u.loan,'loan');
+  add(u.job+' · '+(t.job>=0?u.yes:u.no),()=>{t.job=t.job<0?0:-1;schedule(s)});
+  if(view==='fund'){
+   add(u.start,()=>{if(beginStudy(s))close()},true);add(u.back,()=>view='apply');
+  }else add(u.close,close);
+ }
+ draw();openDialog(panel);
+}

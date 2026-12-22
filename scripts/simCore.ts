@@ -4,7 +4,7 @@ import { performance } from 'node:perf_hooks';
 import { life, task05 } from '../src/config';
 import { countries } from '../src/data/countries';
 import { events } from '../src/data/events';
-import { createLife, advanceMonth, resolveEvent, activityLock, doActivity, endingMonth, bond } from '../src/life';
+import { createLife, advanceMonth, resolveEvent, activityLock, doActivity, bond } from '../src/life';
 import { createPlanner, setPlannerHours, plannerCategories, constraintsHold } from '../src/sim/planner';
 import { autoChoice, autoplayActivity, automaticChild, parentLock, doParent } from '../src/childhood';
 import { activities } from '../src/data/activities';
@@ -73,7 +73,7 @@ for (let index = 0; index < lives; index++) {
   wealthByRegion.set(country.region, regionBand);
   let hadDebt = false;
 
-  while (save.ageMonths < endingMonth) {
+  while (save.ageMonths < life.finalAge * life.monthsPerYear) {
     const previousTotal = save.journal.total;
     const previousUsed = new Set(save.journal.used);
     if (!automaticChild(save)) {

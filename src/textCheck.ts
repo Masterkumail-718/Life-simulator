@@ -1,4 +1,4 @@
-import { task04 } from './config';
+import { life, task04 } from './config';
 import { activities } from './data/activities';
 import { parentActivities, schoolCopy } from './data/childhood';
 import { teenEvents, teenQuietBands } from './data/teen';
@@ -9,7 +9,7 @@ import { eventOpeners, quietDetails, quietOpeners, routineLines } from './data/j
 import { automaticChild, autoplayActivity } from './childhood';
 import { chooseMoment, openMoment } from './baby';
 import { campusLines, campusLock, doCampus } from './campus';
-import { activityLock, advanceMonth, createLife, doActivity, endingMonth, resolveEvent } from './life';
+import { activityLock, advanceMonth, createLife, doActivity, resolveEvent } from './life';
 import { eventVariants, expandAtoms, quietBands } from './journal';
 
 const normalized = (line: string) => line.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
@@ -99,7 +99,7 @@ export function simulateJournal() {
   let repeats = 0, lines = 0;
   for (let seed = 1; seed <= task04.text.debugLives; seed++) {
     let save = createLife(seed, false);
-    for (let month = 0; month < endingMonth; month++) {
+    for (let month = 0; month < life.finalAge * life.monthsPerYear; month++) {
       if (automaticChild(save)) {
         save = chooseMoment(openMoment(save, month * task04.baby.responseMs));
       } else {

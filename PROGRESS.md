@@ -16,3 +16,10 @@
 - Moves, jobs and driving are lightweight story choices. Money is a local counter. Check-ups are optional and support is player-selected.
 - Keep v3 storage keys so existing slots remain discoverable. Older completed chapters stay completed.
 - Use npm run sim -- --teens for the mixed study schedules. The browser check uses installed Playwright via PLAYWRIGHT_PATH or the desktop runtime. The prior browser script is available through npm run smoke:childhood.
+
+# Task 07
+## Done
+- Phase A • Age 18 choice, admissions, funding, debt, study abroad and gap years.
+## Decisions
+- School ends at 18 and the chapter ends at 30. Costs are game estimates with regional bands and approximate currency multipliers. Travel and unpaid costs use a running balance.
+- Each application round allows three majors. A retake starts another round. The last school result supplies the grades-only route.

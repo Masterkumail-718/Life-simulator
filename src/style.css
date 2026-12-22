@@ -587,3 +587,5 @@ summary { cursor: pointer; padding-block: 0.8rem; color: var(--forest-deep); fon
 .teen-section summary { cursor:pointer; padding:.85rem .3rem; font-weight:600; }
 .teen-section button { margin:.2rem; }
 .segment-phone { background:#746499; }
+.journal-header .life-log-open { flex:0 0 auto; padding-inline:.45rem; }
+.teen-section[open] > p { margin-block:.7rem .3rem; }

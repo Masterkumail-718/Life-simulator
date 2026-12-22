@@ -2,6 +2,7 @@ import {type Save,yearsAt} from './life';
 import {dialog,button,element,openDialog} from './screens';
 import {finance as c,life} from './config';
 import {labels as x} from './data/money';
+import {assetsPanel,moneyChoice} from './assetsScreen';
 import {format,netWorth,summary,borrow,wage,transfer,repay,creditBand,debts} from './money';
 export function moneyPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,done:()=>void){
  const s=structuredClone(initial),m=s.money,panel=dialog(ui,x.title,'teen-sheet');
@@ -16,6 +17,7 @@ export function moneyPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,don
    const b=button(label,()=>{fn();commit(s);if(panel.open)draw()},active?'button primary':'quiet-button');
    panel.append(b);return b;
   };
+  if(moneyChoice(s,panel,()=>{commit(s);panel.close()}))return;
   if(m.notice){panel.append(element('p','',m.notice));add(x.next,()=>{m.notice='';panel.close()},true);return}
   line(teen?x.pocket:x.cash,fmt(teen?s.teen.money:s.cash));line(x.savings,fmt(m.savings));
   if(!teen)line(x.wealth,fmt(netWorth(s)));
@@ -31,6 +33,10 @@ export function moneyPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,don
   const details=element('details','teen-section');details.append(element('summary','',x.report));
   for(const key of Object.keys(m.lines) as (keyof typeof m.lines)[])details.append(element('p','',x.lines[key]+' · '+fmt(m.lines[key])));
   panel.append(details);
+  if(!s.work.prison)assetsPanel(s,panel,name=>{
+   commit(s);draw();
+   panel.querySelectorAll('details').forEach(v=>{if(v.dataset.asset===name)v.open=true});
+  });
   line(x.credit,x.scores[creditBand(s)]);
   for(const debt of debts(s)){
    line(x.loans[debt.type],fmt(debt.balance));

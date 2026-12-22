@@ -27,7 +27,7 @@ it('migrates the v4 school result and round-trips campus progress',()=>{
  raw.ageMonths=216;raw.version=4;raw.teen.eligibility=4;raw.teen.graduation=true;raw.teen.finished=true;
  delete raw.university;delete raw.debtTotal;delete raw.degrees;delete raw.references;
  const s=decodeSave(raw)!;
- expect(s.version).toBe(6);expect(s.teen.eligibility).toBe(4);expect(s.university.mode).toBe('choice');
+ expect(s.version).toBe(7);expect(s.teen.eligibility).toBe(4);expect(s.university.mode).toBe('choice');
  s.university.major=majors[0].key;beginStudy(s);s.debtTotal=210;s.references=1;
  const restored=decodeSave(JSON.parse(JSON.stringify(s)))!;
  expect(restored.university).toEqual(s.university);expect(restored.debtTotal).toBe(210);expect(restored.references).toBe(1);

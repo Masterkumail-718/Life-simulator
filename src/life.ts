@@ -679,7 +679,7 @@ export function decodeSave(raw: unknown): Save | undefined {
   let save = raw as Partial<Save> & { version?: number; age?: number; momentsLeft?: number; memories?: { id: string }[] };
   if (!Number.isSafeInteger(save.seed) || typeof save.settings?.sound !== 'boolean'
     || !Object.hasOwn(life.temperaments, save.temperament ?? '') || !Object.hasOwn(life.minds, save.mind ?? '')
-    || ![1, 2, 3, 4, 5, life.version].includes(save.version ?? -1)) return;
+    || ![1, 2, 3, 4, 5, 6, life.version].includes(save.version ?? -1)) return;
 
   const isTask01 = save.version === 1;
   if (isTask01 && !Number.isSafeInteger(save.age)) return;
@@ -783,7 +783,7 @@ export function decodeSave(raw: unknown): Save | undefined {
     }
   }
   if(save.teen?.grades?.length===base.teen.grades.length) base.teen={...base.teen,...structuredClone(save.teen)};
-  if(save.version!<life.version && ageMonths>=life.finalAge*life.monthsPerYear){
+  if(save.version!<6 && ageMonths>=life.finalAge*life.monthsPerYear){
     if(save.version!<4||base.flags.keepPlaying||ageMonths>life.finalAge*life.monthsPerYear){
       base.teen.finished=true;base.teen.graduation=true;
     }
@@ -792,7 +792,11 @@ export function decodeSave(raw: unknown): Save | undefined {
   }
   syncPlannerSchedule(base,false);
   if(save.money)base.money={...freshMoney(),...structuredClone(save.money)};
-  else base.money.loans.student=loan('student',base.debtTotal);
+  else {
+    base.money.loans.student=loan('student',base.debtTotal);
+    if(base.university.mode==='study')base.money.housing=base.university.housing===1?'dorm':base.university.housing?'rented':'family';
+    base.money.inflation=(base.world.economies[base.country.id]?.inflation??0)/life.points;
+  }
   base.version = life.version;
   if (isTask01 && Array.isArray(save.memories) && save.memories.some((memory) => memory?.id === 'first-rain')) {
     base.flags.firstRain = true;

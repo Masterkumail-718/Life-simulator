@@ -8,7 +8,7 @@ const server = await createServer({
 });
 
 try {
-  await server.ssrLoadModule(process.argv.includes('--careers')?'/scripts/workSim.ts':process.argv.includes('--university')?'/scripts/universitySim.ts':process.argv.includes('--teens')?'/scripts/teenSim.ts':'/scripts/simCore.ts');
+  await server.ssrLoadModule((process.argv.includes('--careers')||process.argv.includes('--money'))?'/scripts/workSim.ts':process.argv.includes('--university')?'/scripts/universitySim.ts':process.argv.includes('--teens')?'/scripts/teenSim.ts':'/scripts/simCore.ts');
 } finally {
   await server.close();
 }

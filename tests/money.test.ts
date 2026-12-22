@@ -29,3 +29,10 @@ it('converts financial balances only once',()=>{
  const s=adult();s.cash=20;s.money.savings=40;s.debtTotal=10;
  convert(s,'JP');convert(s,'JP');expect(s.cash).toBe(3000);expect(s.money.savings).toBe(6000);expect(s.debtTotal).toBe(1500);
 });
+import {decodeSave} from '../src/life';
+it('migrates v6 balances and preserves a v7 asset save',()=>{
+ const raw=JSON.parse(JSON.stringify(adult()));delete raw.money;raw.version=6;raw.cash=400;raw.debtTotal=123;
+ const s=decodeSave(raw)!;expect(s.version).toBe(7);expect(s.cash).toBe(400);expect(s.money.loans.student.balance).toBe(123);
+ s.money.home=32000;s.money.savings=112;s.money.habit=2;
+ expect(decodeSave(JSON.parse(JSON.stringify(s)))!.money).toEqual(s.money);
+});

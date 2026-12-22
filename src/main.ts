@@ -507,7 +507,7 @@ async function resume() {
       teenPanel(manager.ui,save,commit,()=>run(resume));
       return;
     }
-    if(save.money.notice){await openMoney();return}
+    if(save.money.notice||save.money.story>=0||save.money.support){await openMoney();return}
     if (save.ageMonths>=life.finalAge*life.monthsPerYear && !save.flags.keepPlaying) {
       if ((!save.teen.graduation||save.university.mode==='choice'||save.university.mode==='graduate'||requiresEnding(save)) && save.child.advanceRemaining) commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
       if(!save.teen.finished){

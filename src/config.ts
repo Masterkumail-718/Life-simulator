@@ -72,7 +72,7 @@ type Tuning = { minAge: number; energyCost: number; changes: Partial<Stats>; cha
 type SocialTuning = Tuning & { closeness: number };
 
 export const life = {
-  version: 6,
+  version: 7,
   storage: 'life.save',
   settingsStorage: 'life.settings',
   legacyMomentsPerYear: 8,
@@ -464,4 +464,11 @@ export const finance={
  trips:[.08,.2,.45,.8,1.3,2],travelChance:.6},
  events:{interval:5,loss:.78,stake:.17,habit:2,stress:.055,strain:.08,impact:.15,bonus:.35,health:6,cut:.07,spike:.12},
  sim:{end:45,tiers:[3,6],rich:240,vehicle:2,loan:5,poor:3,months:4}
+} as const;
+
+export const assets={
+ eventAge:18,older:21,limit:40,discount:.75,scar:3,habitLoss:.09,recovery:2,bonusMonths:3,neutral:1,
+ annual:12,commute:['US','CA','AU','SA','ZA'],drivers:['driver_for_apps','taxi_driver','sales_rep','handyman'],
+ minPrice:.5,saleReturn:.92,low:1,high:3,roomOffset:1,carLoan:36,carDeposit:.1,
+ sim:{seed:27,wait:200,richShare:.75,years:3}
 } as const;

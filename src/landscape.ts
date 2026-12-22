@@ -100,7 +100,7 @@ export class Landscape {
       }
     }
     const house = pick('house');
-    const variant = task05.housingVariants[Math.max(0, Math.min(4, Math.round(save.familyProfile.housingType)))];
+    const variant = task05.housingVariants[Math.max(0, Math.min(4, Math.round(save.money.room>=0?save.money.room:save.familyProfile.housingType)))];
     const x = 239 - variant.width / 2;
     house.rect(x,102,variant.width,27).fill(variant.walls).rect(245,87,6,12).fill(0x7f6459)
       .moveTo(x-8,104).lineTo(239,83).lineTo(x+variant.width+8,104).closePath().fill(variant.roof)

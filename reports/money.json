@@ -1,0 +1,64 @@
+{
+  "lives": 50,
+  "stuck": 0,
+  "lines": 9566,
+  "repeats": 71,
+  "repeatPercent": 0.7422120008362952,
+  "badCash": 0,
+  "savedLow": 25,
+  "richBelow": 4,
+  "netWorthUSD": {
+    "wealth": {
+      "poor": {
+        "n": 10,
+        "min": -42605,
+        "median": 117587,
+        "max": 2818215
+      },
+      "lower_middle": {
+        "n": 10,
+        "min": -353254,
+        "median": 37737,
+        "max": 665395
+      },
+      "middle": {
+        "n": 10,
+        "min": -2250501,
+        "median": 47356,
+        "max": 2734748
+      },
+      "upper_middle": {
+        "n": 10,
+        "min": -6630,
+        "median": 378710,
+        "max": 745299
+      },
+      "rich": {
+        "n": 10,
+        "min": -83585,
+        "median": 568302,
+        "max": 4320330
+      }
+    },
+    "wage": {
+      "high": {
+        "n": 8,
+        "min": -2250501,
+        "median": 2499378,
+        "max": 4320330
+      },
+      "low": {
+        "n": 25,
+        "min": -42605,
+        "median": 31254,
+        "max": 568302
+      },
+      "middle": {
+        "n": 17,
+        "min": -353254,
+        "median": 395995,
+        "max": 1286216
+      }
+    }
+  }
+}

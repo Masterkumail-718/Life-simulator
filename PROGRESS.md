@@ -66,3 +66,12 @@
 - The credit score counts risk points. Misses add points, and six clean months remove one. All rates and restrictions are game approximations.
 ## Done
 - Phase A • Costs, budget, savings, loans, currency conversion and Money panel.
+- Phase B • Homes, mortgages, investment rentals, vehicles, spending, charity, risk and recovery, 45 events and v7 migration. The age cap remains 60.
+- Build passed after restoring the unchanged artwork loader and separating owned assets. All 70 tests and eight checks passed, including 196 country profiles, 143 currencies and the 390×844 first job, rental, bank loan and used car walkthrough.
+- npm run sim -- --money • 50 lives from 17 to 45, zero stuck states or non-finite balances, 71 repeated lines of 9,566 (0.74%). Net worth spread by wealth and wage tier is in reports/money.json.
+## Decisions and limits
+- The sample balances five birth wealth bands and varies spending. All 25 low-wage lives held savings, and four of ten rich births finished below the chosen benchmark of 240 monthly local wages.
+- Savings are separate from cash. Spending shortfalls can accumulate as negative cash, leading to large negative net worth in some runs. No bankruptcy system was added.
+- Use the existing bank loan for vehicle finance. Dorm costs use campus funding. Home moves change the existing header variant.
+- Stocks and company shares stay locked, and dependents cost zero. Some display, test and structural constants remain inline. Physical devices and every asset branch were outside the single walkthrough.
+- Commits use a local Codex identity. No push.

@@ -4,6 +4,8 @@ import {byKey,type Career} from './data/careers';
 import {countryById} from './data/countries';
 import {costs} from './data/costs';
 import {labels as x} from './data/money';
+import {assetMonth} from './ownedAssets';
+import {a} from './data/assets';
 import {budget,travelCost} from './university';
 export type DebtType=keyof typeof c.rates;
 export type Debt={type:DebtType,balance:number,rate:number,minimum:number,term:number};
@@ -22,6 +24,7 @@ export function freshMoney(){
  return {lines:empty(),savings:0,creditScore:0,missed:0,clean:0,notice:'',residence:'',currency:'',rate:1,
   price:1,inflation:0,carried:0,started:false,transfers:0,loanMonth:-1,
   loans:{student:loan('student'),bank:loan('bank'),card:loan('card'),mortgage:loan('mortgage'),investment:loan('investment')},
+  houseIndex:1,rentFactor:1,room:-1,investTier:0,karma:0,spike:0,story:-1,seen:[] as number[],habit:0,support:false,riskMonth:-1,recovery:0,lent:0,
   housing:'family' as 'family'|'dorm'|'rented'|'owned',tier:0,home:0,investment:0,vehicle:0,vehicleValue:0,style:1};
 }
 export type Money=ReturnType<typeof freshMoney>;
@@ -53,7 +56,7 @@ export function convert(s:Save,id:string){
  const fx=(n:number)=>rounded(n*rate);
  s.cash=fx(s.cash);s.debtTotal=fx(s.debtTotal);s.teen.money=fx(s.teen.money);
  s.university.balance=fx(s.university.balance);s.university.gapPaid=fx(s.university.gapPaid);
- for(const k of ['savings','home','investment','vehicleValue','transfers'] as const)m[k]=fx(m[k]);
+ for(const k of ['savings','home','investment','vehicleValue','transfers','lent'] as const)m[k]=fx(m[k]);
  for(const d of debts(s)){d.balance=fx(d.balance);d.minimum=fx(d.minimum)}
  for(const k of Object.keys(m.lines) as (keyof Lines)[])m.lines[k]=fx(m.lines[k]);
  const statement=s.work.statement;
@@ -107,8 +110,8 @@ function service(s:Save,lines:Lines,study:boolean){
  if(missed){
   m.clean=0;m.creditScore=Math.min(c.scoreMax,m.creditScore+1);m.missed++;
   if(m.missed===2)for(const d of debts(s))d.balance=rounded(d.balance*(1+c.fee));
-  if(m.missed===c.seize)seize(s);
-  if(m.missed<=c.seize){m.notice=x.missing[m.missed-1];record(s,m.notice,['debt'])}
+  const seized=m.missed===c.seize?seize(s):false;
+  if(m.missed<=c.seize){m.notice=m.missed===c.seize?(seized?a.secured:a.noAsset):x.missing[m.missed-1];record(s,m.notice,['debt'])}
  }else{
   m.missed=0;
   if(++m.clean>=c.clean){m.clean=0;m.creditScore=Math.max(0,m.creditScore-1)}
@@ -123,7 +126,7 @@ function seize(s:Save){
  else if(m.home){m.home=0;m.housing='family'}
  let credit=amount;
  for(const d of debts(s)){const taken=Math.min(credit,d.balance);credit-=taken;d.balance=rounded(d.balance-taken)}
- s.cash+=credit;
+ s.cash+=credit;return amount>0;
 }
 const incomeKeys=['salary','side','gifts','rental','interest','funding'] as const;
 export function summary(l:Lines){
@@ -137,6 +140,10 @@ export function settle(s:Save){
  const m=s.money,t=s.work,j=t.job,role=j&&byKey[j.key],u=s.university;
  const study=u.mode==='study',gap=u.mode==='gap',l=m.lines=empty();
  const cost=costs[residence(s).id],price=m.price;
+ if(study&&!m.home){
+  m.housing=u.housing===0?'family':u.housing===1?'dorm':'rented';
+  m.room=c.house.room[u.housing===0?0:u.housing===1?1:2];
+ }else if(!study&&m.housing==='dorm'){m.housing='family';m.room=c.house.room[0]}
  if(!m.started){s.cash+=s.teen.money;s.teen.money=0;m.started=true}
  l.interest=interest(s);l.savings=l.interest;m.savings=rounded(m.savings+l.interest);
  if(study){
@@ -149,6 +156,7 @@ export function settle(s:Save){
   l.lifestyle=rounded(cost.unit*price*c.style.price[m.style]);
   if(gap)l.other=travelCost(s);
  }
+ if(!t.prison)assetMonth(s,l);
  if(s.debtTotal!==m.loans.student.balance)m.loans.student=loan('student',s.debtTotal);
  l.tax=tax(s,(role?.illegal?0:l.salary)+l.side+l.rental);
  s.cash=rounded(s.cash+summary(l).delta);

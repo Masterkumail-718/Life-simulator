@@ -1,3 +1,4 @@
+import {workScreen} from './workScreen';
 import {studentPanel,jobsPanel} from './studentScreen';
 import {graduate,higher,summary} from './degree';
 import {grad} from './data/student';
@@ -26,6 +27,7 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
   };
   const close=()=>panel.close();
   const toggle=(label:string,key:'abroad'|'private'|'family'|'grant'|'loan')=>add(label+' · '+(t[key]?u.yes:u.no),()=>t[key]=!t[key]);
+  if(t.mode==='work'){workScreen(s,panel,commit,close);return}
   if(t.mode==='graduate'){
    title(grad.title);for(const row of summary(s))panel.append(line(row.join(' · ')));
    add(u.next,()=>{graduate(s);close()},true);return;
@@ -49,7 +51,8 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
    }
    if(!t.paused)add(u.apply,()=>{t.track='bachelor';view='apply'},true);
    add(u.gap+' · '+money(travelCost(s)*life.monthsPerYear),()=>{gap(s);close()});
-   for(const name of [u.work,u.business])add(name+' · '+u.soon,()=>{}).disabled=true;
+   add(u.work,()=>{t.mode='work';s.child.advanceRemaining=0},true);
+   add(u.business+' · '+u.soon,()=>{}).disabled=true;
    return;
   }
   if(view==='apply'){

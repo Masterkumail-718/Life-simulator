@@ -431,7 +431,7 @@ export class MainScene implements Scene {
       this.plannerButton.disabled = infant;
     }
     const label=this.careerButton?.lastChild;
-    if(label?.nodeType===Node.TEXT_NODE)label.textContent=yearsAt(save.ageMonths)>=life.finalAge?universityCopy.school:universityCopy.career;
+    if(label?.nodeType===Node.TEXT_NODE)label.textContent=yearsAt(save.ageMonths)>=life.finalAge&&save.university.mode!=='work'?universityCopy.school:universityCopy.career;
     const targets = {
       activities: this.activityButton, relationships: this.relationshipButton, career_school: this.careerButton,
       stats_sheet: this.moreStatsButton, life_log: this.lifeLogButton, time_scale: this.timeScaleButton, planner: this.plannerButton,

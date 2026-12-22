@@ -9,7 +9,7 @@ import {skillGain} from './data/skills';
 export type Track=keyof typeof c.load;
 type Offer={key:string,result:'admitted'|'waitlisted'|'rejected'|'scholarship',score:number,abroad:boolean,private:boolean};
 export function freshUniversity(){
- return {...studentState(),mode:'choice' as 'choice'|'gap'|'study'|'graduate',major:'',applications:[] as Offer[],retakes:0,
+ return {...studentState(),mode:'choice' as 'choice'|'gap'|'study'|'graduate'|'work',major:'',applications:[] as Offer[],retakes:0,
   abroad:false,private:false,scholarship:false,visa:false,family:true,grant:true,loan:false,job:-1,
   months:0,duration:0,housing:0,balance:0,notice:'',gapPaid:0,track:'bachelor' as Track};
 }

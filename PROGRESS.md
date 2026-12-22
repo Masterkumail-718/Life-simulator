@@ -39,3 +39,12 @@
 - Degree duration follows the country template with extra time for the hardest majors. Higher-study duration uses prior GPA within the configured range.
 - Reuse the installed Playwright runtime and existing header and birthday sound. Retain earlier checks as smoke:teens and smoke:childhood.
 - Git uses a commit-local Codex identity. No push.
+
+# Task 08
+## Done
+- Phase A • 120 occupations, monthly local listings, interviews, recruitment, work actions, progression, payroll and planner integration.
+## Decisions
+- Use country median annual income (already wage-indexed), marginal brackets and local currency. Negative cash represents a shortfall pending Part 5.
+- Two locations per country, with capital and regional labels where city names are missing. Faith labels use available festival cues or an interfaith fallback.
+- Pilot requires a master’s and research and university teaching require a PhD. Lawyer is a normal career only. No courtroom flow.
+- A work week has five days. Work is a separate path from full-time study and the player can return to study between jobs.

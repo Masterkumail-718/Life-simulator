@@ -433,3 +433,20 @@ export const uni = {
  load:{bachelor:1,master:1.12,phd:1.28,medicine:1.25,law:1.15,education:1.08},
  sample:{lives:50,start:17,dropInterval:5,seed:42,width:390,height:844,timeout:240000,poll:100}
 } as const;
+
+export const work={
+ count:120,fields:12,perField:10,minRanks:5,maxRanks:8,rankGrowth:.19,payStep:.045,
+ pay:[1.22,1.35,1.12,.82,.95,.86,.62,.9,.74,.79,.7,.96],
+ hours:[40,45,40,35,40,40,35,45,35,30,35,40],days:5,age:18,senior:21,
+ risk:[[1,.1,.8],[.45,.6,1],[1,.1,.85],[1.3,.2,.8],[.35,.2,.6],[1,1,.6],[1.15,.7,.55],[.6,1,.85],[1.4,.8,1],[1.25,.2,.65],[.55,.25,.5],[0,.95,1]],
+ finance:{living:370,repay:.1,gig:.13,gigChance:.28,gigSkill:35},
+ market:{min:5,max:8,skill:5,talent:16,base:.22,ability:.25,gpa:.12,match:.13,refs:.04,contacts:.12,charm:.25,answers:[.12,.04,-.06],recruit:.045,record:.23},
+ performance:{base:.3,skill:.23,energy:.27,stress:.22,sleep:.18,inertia:.65,training:.65,hard:.18,project:.12,slack:-.25,stressCost:.045,energyCost:.12,
+ promotion:.08,quality:.3,ability:.16,boss:.12,team:.08,tenure:.002,minMonths:9,review:3,raise:.06,bonusCap:.45,
+ layoffs:{boom:.0008,normal:.002,slowdown:.007,recession:.018}},
+ team:{min:4,max:6,bond:.42,network:.1,rival:.22,friend:.7,spread:35,conflict:.14},
+ event:{interval:4,injury:.007,burnout:.025,stress:.65,impact:.05,transfer:.12,senior:23,min:60},
+ crime:{base:.015,heat:.045,weight:.22,severity:.006,sentences:[3,6,9,12,15,18,24,30,36,48],loss:.08,decay:.5,prisonEvery:6},
+ fame:{base:.28,growth:.08,loss:.12,pay:.016,viral:15,scandal:12},
+ sim:{end:40,workYears:5,seed:82}
+} as const;

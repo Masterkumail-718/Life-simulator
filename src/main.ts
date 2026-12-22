@@ -525,7 +525,7 @@ async function resume() {
         return;
       }
       if(!requiresEnding(save)||save.university.queue.length||save.university.mode==='graduate'){
-        if(save.university.mode==='choice'||save.university.notice||save.university.queue.length||
+        if((save.university.mode==='work'&&(save.work.notice||save.work.offer))||save.university.mode==='choice'||save.university.notice||save.university.queue.length||
            (save.university.mode==='study'&&save.university.houseDue)||save.university.mode==='graduate'){
           await ensureMain();main?.refresh(save);
           if(save.university.mode==='graduate')manager.play(life.audio.birthday);

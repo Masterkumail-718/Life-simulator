@@ -2,7 +2,7 @@ import {type Save} from './life';
 import {button,element} from './screens';
 import {byKey,labels as x,titles,type Career} from './data/careers';
 import {listings,interview,hire,locations,title,act,type Action} from './work';
-import {pay} from './money';
+import {pay,format} from './money';
 import {stories,w} from './data/workStories';
 import {words} from './data/teenLife';
 import {date} from './teenLife';
@@ -11,7 +11,7 @@ import {life,work as c,teens,clamp} from './config';
 export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,done:()=>void){
  const t=s.work;
  let search=!t.job,applying:Career|undefined;
- const currency=(v:number)=>Math.round(v).toLocaleString()+' '+s.country.currency.code;
+ const currency=(v:number)=>format(s,v);
  const text=(v:string)=>panel.append(element('p','',v));
  function draw(){
   panel.replaceChildren(element('h2','',x.career));panel.scrollTop=0;

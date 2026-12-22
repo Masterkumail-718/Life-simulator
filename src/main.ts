@@ -269,6 +269,7 @@ async function ensureMain() {
       manager.play(activity.sound);
       main?.refresh(next);
     },
+    money:()=>run(openMoney),
     planner: () => openFeature('planner', openPlanner),
     lifeLog: () => openFeature('life_log', openLifeLog),
     setTimeScale: (scale) => {
@@ -506,6 +507,7 @@ async function resume() {
       teenPanel(manager.ui,save,commit,()=>run(resume));
       return;
     }
+    if(save.money.notice){await openMoney();return}
     if (save.ageMonths>=life.finalAge*life.monthsPerYear && !save.flags.keepPlaying) {
       if ((!save.teen.graduation||save.university.mode==='choice'||save.university.mode==='graduate'||requiresEnding(save)) && save.child.advanceRemaining) commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
       if(!save.teen.finished){
@@ -591,6 +593,12 @@ async function relationships() {
   await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id))));
 }
 
+import {moneyPanel} from './moneyScreen';
+async function openMoney(){
+  if(!save)return;
+  await ensureMain();
+  moneyPanel(manager.ui,save,commit,()=>run(resume));
+}
 async function openPlanner() {
   if (!save || yearsAt(save.ageMonths) < task05.planner.unlockAge) return resume();
   await leave(new PlannerScreen(save, (next) => commit(next), () => run(resume)));

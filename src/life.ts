@@ -26,6 +26,7 @@ import { modifies, traitActionMap, type TraitContext } from './data/traits';
 import { skillForActivity, skillForSocial, skillGain } from './data/skills';
 
 import { blocks as teenBlocks } from './teenLife';
+import {freshMoney,prices,interest,rounded,loan,type Money} from './money';
 import {freshWork,workBlocks,workMonth,type Work} from './work';
 import {freshUniversity,universityMonth,universityBlocks,type University} from './university';
 import { freshTeen, teenMonth, type Teen } from './teen';
@@ -64,6 +65,7 @@ export type YearSummary = { stats: Partial<Record<keyof Stats, 'up' | 'down'>>; 
 export type Save = {
   degree?:import('./degree').Degree;
   degrees:import('./degree').Degree[];
+  money:Money;
   cash:number;
   work:Work;
   university:University;
@@ -244,7 +246,7 @@ export function createLife(seed: number, sound: boolean, options: { countryId?: 
   const wealthTrait: TraitId = wealthBand === 'poor' ? 'thrifty' : wealthBand === 'rich' ? 'ambitious' : wealthBand === 'middle' ? 'patient' : 'disciplined';
   const initialTraits = addTraitXp(traits, wealthTrait, .5, `wealth:${wealthBand}`);
   const save: Save = {
-    cash:0,work:freshWork(),degrees:[],university:freshUniversity(),debtTotal:0,references:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
+    money:freshMoney(),cash:0,work:freshWork(),degrees:[],university:freshUniversity(),debtTotal:0,references:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
     stats, statBaseline, skills: freshSkills(), traits: initialTraits,
     people: [], feed: [], flags: { firstRain: false, keepPlaying: false }, settings: { sound },
     child: freshChild(), baby: freshBaby(), journal: freshJournal(), pending: [], randomIndex: 10, lastRest: 0, previousAction: '', repeats: 0,
@@ -514,6 +516,10 @@ export function advanceMonth(save: Save): Save {
   }
   next.ageMonths++;
   next.world = advanceWorldMonth(save.world);
+  if(yearsAt(next.ageMonths)>=teens.senior){
+    prices(next);
+    if(yearsAt(save.ageMonths)<life.finalAge)next.money.savings=rounded(next.money.savings+interest(next));
+  }
   next.previousAction = '';
   next.repeats = 0;
   const drift: Partial<Stats> = life.temperaments[save.temperament].drift;
@@ -785,6 +791,8 @@ export function decodeSave(raw: unknown): Save | undefined {
     base.teen.eligibility ||= 1;
   }
   syncPlannerSchedule(base,false);
+  if(save.money)base.money={...freshMoney(),...structuredClone(save.money)};
+  else base.money.loans.student=loan('student',base.debtTotal);
   base.version = life.version;
   if (isTask01 && Array.isArray(save.memories) && save.memories.some((memory) => memory?.id === 'first-rain')) {
     base.flags.firstRain = true;

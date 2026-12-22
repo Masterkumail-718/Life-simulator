@@ -75,7 +75,7 @@ function currencySymbol(code: string) {
     .formatToParts(0).find((part) => part.type === 'currency')?.value ?? code;
 }
 const perUSD: Record<string, number> = {
-  USD: 1, EUR: .92, GBP: .79, CAD: 1.37, AUD: 1.52, NZD: 1.65, CZK: 23, DKK: 6.85, INR: 84, PKR: 278, BDT: 120, CNY: 7.2, JPY: 150,
+  GTQ: 7.75, QAR: 3.64, USD: 1, EUR: .92, GBP: .79, CAD: 1.37, AUD: 1.52, NZD: 1.65, CZK: 23, DKK: 6.85, INR: 84, PKR: 278, BDT: 120, CNY: 7.2, JPY: 150,
   KRW: 1380, RUB: 90, BRL: 5.8, MXN: 17.5, IDR: 16000, VND: 25000, NGN: 1500, EGP: 50, TRY: 35, XOF: 600, XAF: 600,
   XCD: 2.7, XPF: 110, AFN: 70, ALL: 93, DZD: 135, AOA: 900, ARS: 1000, AMD: 390, AZN: 1.7, BSD: 1, BHD: .376,
   BBD: 2, BYN: 3.2, BZD: 2, BTN: 84, BOB: 6.9, BAM: 1.8, BWP: 13.5, BND: 1.35, BGN: 1.8, BIF: 2900, CVE: 100,
@@ -176,7 +176,7 @@ export const countries: Country[] = ids.map((id) => {
   const household = profile.household;
   return {
     id, name: displayName, approx: true, region, populationMillions,
-    currency: { code: currencyCode, symbol: currencySymbol(currencyCode), name: currencyName, perUSD: perUSD[currencyCode] ?? 1 },
+    currency: { code: currencyCode, symbol: currencySymbol(currencyCode), name: currencyName, perUSD: perUSD[currencyCode] },
     wageIndex, medianIncomeUSD: income, costOfLivingIndex: Math.max(.3, Math.min(2, Number((0.35 + wageIndex * 0.14).toFixed(2)))),
     taxProfile: profile.tax, taxBrackets: [{ upTo: income * .35, rate: .05 }, { upTo: income, rate: .12 }, { upTo: income * 2.5, rate: profile.tax === 'high' ? .28 : .22 }, { upTo: null, rate: profile.tax === 'high' ? .38 : .3 }],
     healthcare: profile.healthcare, lifeExpectancy: profile.expectancy, fertilityRate: profile.fertility, urbanShare: profile.urban,

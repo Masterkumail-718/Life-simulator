@@ -49,9 +49,10 @@ export function select(s:Save,o:Offer){
  Object.assign(t,{major:o.key,scholarship:o.result==='scholarship',abroad:o.abroad,private:o.private,visa:o.abroad});
  return true;
 }
+import {residence,moveAbroad,settle} from './money';
 export function unit(s:Save){
  const i=u.regions.findIndex(row=>row.includes(s.country.id));
- return (u.rates[s.country.id]??1)*f.region[i<0?f.region.length-1:i];
+ return residence(s).currency.perUSD*f.region[i<0?f.region.length-1:i];
 }
 export const travelCost=(s:Save)=>Math.round(f.travel[wealth(s)]*unit(s));
 export function budget(s:Save){
@@ -62,12 +63,13 @@ export function budget(s:Save){
  const family=t.family?Math.round(total*f.family[wealth(s)]):0;
  const pay=t.job>=0?Math.round(f.pay*unit(s)):0;
  const income=family+pay+grant,missing=Math.max(0,total-income);
- return {tuition,living,total,income,eligible,borrow:t.loan?missing:0,short:t.loan?0:missing};
+ return {tuition,living,total,income,pay,eligible,borrow:t.loan?missing:0,short:t.loan?0:missing};
 }
 export function beginStudy(s:Save,duration=years(s,major(s))){
  const t=s.university;
  if(t.abroad&&!t.housing)t.housing=1;
  if(t.abroad&&(!t.visa||(!t.scholarship&&budget(s).short))){t.notice=u.need;return false}
+ if(t.abroad)moveAbroad(s);
  Object.assign(t,{mode:'study',months:0,duration:duration*life.monthsPerYear,applications:[],retakes:0});
  Object.assign(t,studentState(),{seen:t.seen,friends:t.friends});
  s.gpa=0;courses(s);
@@ -87,14 +89,14 @@ export function fees(s:Save){
 export function universityMonth(s:Save){
  const t=s.university;
  if(t.mode==='gap'){
-  t.gapPaid+=travelCost(s);t.balance-=travelCost(s);
+  settle(s);t.gapPaid+=travelCost(s);t.balance-=travelCost(s);
   if(t.months%f.warning===0){
    s.skills.creative=skillGain(s.skills.creative,f.gapSkill);s.stats.happiness=clamp(s.stats.happiness+f.gapMood);
    record(s,d.year+' '+yearsAt(s.ageMonths)+' · '+u.gapLines[t.months/f.warning],['travel']);
   }
   if(++t.months>=t.duration)t.mode='choice';
  }else if(t.mode==='study'){
-  fees(s);
+  fees(s);settle(s);
   if(t.abroad&&t.months<u.abroadLines.length){
    record(s,u.abroadLines[t.months],['abroad']);s.stats.curiosity=clamp(s.stats.curiosity+f.gapMood);
    if(t.months===u.abroadLines.length-1)s.stats.happiness=clamp(s.stats.happiness-f.gapMood);

@@ -1,3 +1,4 @@
+import {format} from './money';
 import {uni as c,life} from './config';
 import {type Save,record} from './life';
 import {major,type Track} from './university';
@@ -20,7 +21,7 @@ export function summary(s:Save){
  const friends=[...t.friends,...t.roommates,...s.people.filter(p=>p.schoolSocial?.bonded||p.id==='friend').map(p=>({name:p.name,bond:p.closeness}))];
  const best=friends.sort((a,b)=>b.bond-a.bond)[0];
  return [[grad.degree,grad.tracks[t.track]+' · '+major(s).name],[grad.summary,grad.classes[gradeClass(s.gpa)]],
- [grad.best,t.best],[grad.friend,best?.name??d.none],[grad.highlight,t.highlight||d.none],[grad.debt,s.debtTotal+' '+s.country.currency.code]];
+ [grad.best,t.best],[grad.friend,best?.name??d.none],[grad.highlight,t.highlight||d.none],[grad.debt,format(s,s.debtTotal)]];
 }
 export function higher(s:Save){
  const degree=s.degree;

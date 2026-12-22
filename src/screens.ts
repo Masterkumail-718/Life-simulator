@@ -289,6 +289,7 @@ type MainOptions = {
   storage: () => string;
   manageLives: () => void;
   activity: (activity: Activity) => void;
+  money: () => void;
   planner: () => void;
   lifeLog: () => void;
   setTimeScale: (scale: 'month' | 'year') => void;
@@ -313,6 +314,7 @@ export class MainScene implements Scene {
   private relationshipButton?: HTMLButtonElement;
   private careerButton?: HTMLButtonElement;
   private babyButton?: HTMLButtonElement;
+  private moneyButton?: HTMLButtonElement;
   private plannerButton?: HTMLButtonElement;
   private timeScaleButton?: HTMLButtonElement;
   private moreStatsButton?: HTMLButtonElement;
@@ -361,7 +363,8 @@ export class MainScene implements Scene {
     this.lifeLogButton = button(worldUi.log.title, () => {
       this.options.lifeLog();
     }, 'quiet-button life-log-open');
-    journalHeader.append(this.lifeLogButton);
+    this.moneyButton=button(moneyText.title,()=>this.options.money(),'quiet-button life-log-open');
+    journalHeader.append(this.moneyButton,this.lifeLogButton);
     this.feed.tabIndex = 0;
     this.feed.setAttribute('aria-label', 'Life feed entries');
     journal.append(journalHeader, this.notice, this.feed);
@@ -426,6 +429,7 @@ export class MainScene implements Scene {
       this.timeScaleButton.textContent = worldUi.time[save.timeScale];
       this.timeScaleButton.setAttribute('aria-label', 'Time scale: ' + save.timeScale + '. Switch to ' + (save.timeScale === 'year' ? 'month' : 'year') + ' scale');
     }
+    if(this.moneyButton)this.moneyButton.hidden=yearsAt(save.ageMonths)<finance.unlock;
     if (this.plannerButton) {
       this.plannerButton.hidden = yearsAt(save.ageMonths) < task05.planner.unlockAge;
       this.plannerButton.disabled = infant;
@@ -832,6 +836,8 @@ export class PersonProfile implements Scene {
   }
 }
 
+import {finance} from './config';
+import {labels as moneyText} from './data/money';
 import {u as universityCopy} from './data/university';
 export class EndCard implements Scene {
   readonly name = 'end';

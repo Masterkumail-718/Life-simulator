@@ -4,7 +4,7 @@ import {type Career,byKey,famous} from './data/careers';
 import {stories,w} from './data/workStories';
 import {chooseName,chooseSurname} from './data/names/pools';
 import {endJob,logWork,listings,type Staff} from './work';
-import {wage} from './money';
+import {wage,moveAbroad} from './money';
 import {u} from './data/university';
 const f=c.fame,k=c.crime,r=c.event;
 export function team(s:Save):Staff[]{
@@ -86,7 +86,7 @@ export function respond(s:Save,first:boolean){
  switch(v.key){
   case 'transfer':
    if(first){
-    if(roll(s)<uni.admission.visa){j.city=w.abroad;t.abroad=u.abroadLines.length;j.raise+=r.transfer}
+    if(roll(s)<uni.admission.visa){moveAbroad(s);j.city=w.abroad;t.abroad=u.abroadLines.length;j.raise+=r.transfer}
     else t.notice=w.visa;
    }break;
   case 'headhunter':if(first)t.offer=listings(s).find(role=>!role.illegal)?.key??'';break;

@@ -57,3 +57,12 @@
 - The working path starts after school or university and replaces full-time study. Freelance income rolls on working-path months. A job search can be resumed from Career.
 - Some structural numbers and test labels remain inline. Physical devices and every individual career branch were outside the single browser run.
 - Commits use local Codex identity. No push.
+
+# Task 09
+## Decisions
+- The country cost table uses the existing wage and living indices. Prices begin compounding when Money unlocks at 16. Ten percent of a monthly surplus goes to savings.
+- The existing study and transfer routes have no destination selector. Use the UK as the host, or Canada for UK births. Preserve school templates and birth country separately from financial residence.
+- University living charges include room and board. Student borrowing is deferred during study. The separate campus balance mirrors campus costs and does not count twice in net worth.
+- The credit score counts risk points. Misses add points, and six clean months remove one. All rates and restrictions are game approximations.
+## Done
+- Phase A • Costs, budget, savings, loans, currency conversion and Money panel.

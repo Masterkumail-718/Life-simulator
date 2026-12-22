@@ -1,3 +1,4 @@
+import {format} from './money';
 import {workScreen} from './workScreen';
 import {studentPanel,jobsPanel} from './studentScreen';
 import {graduate,higher,summary} from './degree';
@@ -17,7 +18,7 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
  panel.addEventListener('cancel',e=>e.preventDefault());
  panel.addEventListener('close',done);
  const line=(str:string)=>element('p','',str);
- const money=(n:number)=>n.toLocaleString()+' '+s.country.currency.code;
+ const money=(n:number)=>format(s,n);
  function draw(){
   panel.replaceChildren();panel.scrollTop=0;
   const title=(str:string)=>panel.append(element('h2','',str));
@@ -35,8 +36,8 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
   if(t.notice){
    title(t.notice);
    if(t.notice===u.shortage){
-    add(u.aid,()=>{t.balance+=Math.round(budget(s).short*c.costs.relief);t.notice='';record(s,u.aid,['funding']);close()});
-    add(u.cut,()=>{s.stats.happiness=clamp(s.stats.happiness-c.costs.gapMood);t.balance+=budget(s).short;t.notice='';record(s,u.cut,['funding']);close()});
+    add(u.aid,()=>{const aid=Math.round(budget(s).short*c.costs.relief);t.balance+=aid;s.cash+=aid;s.money.lines.gifts+=aid;t.notice='';record(s,u.aid,['funding']);close()});
+    add(u.cut,()=>{s.stats.happiness=clamp(s.stats.happiness-c.costs.gapMood);t.balance+=budget(s).short;s.cash+=budget(s).short;s.money.lines.gifts+=budget(s).short;t.notice='';record(s,u.cut,['funding']);close()});
    }else add(u.next,()=>t.notice='');
    return;
   }

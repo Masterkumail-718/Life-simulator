@@ -1,0 +1,8 @@
+export const labels={
+ title:'Money',close:'Back to life',pocket:'Pocket money',cash:'Cash',savings:'Savings',wealth:'Net worth',debts:'Debts',credit:'Credit',scores:['Great','Good','Fair','Poor'],
+ summary:'This month',incoming:'Money in',outgoing:'Money out',biggest:'Largest expense',change:'Cash change',save:'Move to savings',withdraw:'Withdraw savings',
+ interest:'Interest',minimum:'Minimum payment',balance:'Balance',borrow:'Take a loan',pay:'Pay down',denied:'Your application was declined. A stronger payment history can help.',
+ converted:'Balances converted',currency:'Currency',report:'Monthly budget',next:'Continue',missing:['Payment missed. Check the amount due.','Late fees added.','New borrowing is suspended.','A lender has started recovery.'],
+ lines:{salary:'Salary',side:'Side income',gifts:'Gifts and support',rental:'Rental income',interest:'Savings interest',funding:'Student borrowing',tax:'Tax',rent:'Rent',mortgage:'Mortgage',food:'Food',utilities:'Utilities',transport:'Transport',health:'Healthcare',lifestyle:'Lifestyle',debt:'Debt payments',savings:'Savings transfer',dependents:'Dependents',study:'Tuition',other:'Other expenses'},
+ loans:{student:'Student loan',bank:'Bank loan',card:'Credit card',mortgage:'Home mortgage',investment:'Rental mortgage'},
+};

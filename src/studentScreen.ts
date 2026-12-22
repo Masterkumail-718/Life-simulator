@@ -1,3 +1,4 @@
+import {format} from './money';
 import {type Save,record,yearsAt} from './life';
 import {element,button} from './screens';
 import {uni as c,teens,life,clamp} from './config';
@@ -28,7 +29,7 @@ export function studentPanel(s:Save,panel:HTMLDialogElement,refresh:()=>void,exi
   d.housing.forEach((v,i)=>{
    if(!i&&t.abroad)return;
    const price=budget({...s,university:{...t,housing:i}}).living;
-   close(v+' · '+price+' '+s.country.currency.code,()=>house(s,i));
+   close(v+' · '+format(s,price),()=>house(s,i));
   });return;
  }
  line([d.year,year(s),d.grade,display(s,s.gpa),d.skip,Math.round(t.attendance*life.points)+'%'].join(' '));

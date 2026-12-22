@@ -450,3 +450,18 @@ export const work={
  fame:{base:.28,growth:.08,loss:.12,pay:.016,viral:15,scandal:12},
  sim:{end:40,workYears:5,seed:82}
 } as const;
+
+export const finance={
+ unlock:16,adult:18,host:'GB',alternative:'CA',city:[.19,.29,.43],food:.115,utilities:.045,transport:.055,health:{free:0,mixed:.024,expensive:.066},
+ overrides:{US:1.12,PK:.92,JP:1.06,GB:1.14,CH:1.23} as Record<string,number>,
+ indexFloor:.7,indexScale:.25,phase:{boom:.6,normal:0,slowdown:-.2,recession:-.45},carry:.88,savingRate:.009,interestShare:.45,priceCap:.08,wageShare:.85,
+ credit:[0,2,4,6],scoreMax:8,clean:6,fee:.025,refuse:3,seize:4,baseOdds:.98,penalty:.108,
+ rates:{student:.048,bank:.09,card:.22,mortgage:.055,investment:.065},terms:{student:120,bank:48,card:24,mortgage:240,investment:240},
+ limit:{bank:6,card:1},reserve:.1,transfer:.2,round:100,annualLog:12,
+ house:{multiple:160,deposit:.2,fees:.035,sale:.04,growth:.018,dip:.008,drop:.035,vacancy:.08,repair:.04,repairShare:.5,room:[0,1,2,4]},
+ car:{prices:[0,.18,3,9,25],running:[0,.005,.065,.09,.21],loss:[0,.012,.009,.015,.022],breakdown:.012,accident:.003,cost:.22,use:.028},
+ style:{price:[.015,.07,.2,.55],mood:[-.002,.001,.004,.008],effect:.003,luxury:.65,hobby:.08,charity:.12,skill:3,spike:.08,fade:.02,
+ trips:[.08,.2,.45,.8,1.3,2],travelChance:.6},
+ events:{interval:5,loss:.78,stake:.17,habit:2,stress:.055,strain:.08,impact:.15,bonus:.35,health:6,cut:.07,spike:.12},
+ sim:{end:45,tiers:[3,6],rich:240,vehicle:2,loan:5,poor:3,months:4}
+} as const;

@@ -1,3 +1,4 @@
+import {format} from './money';
 import { button, dialog, element, openDialog } from './screens';
 import { type Save, yearsAt } from './life';
 import { teens as c, life, clamp } from './config';
@@ -73,7 +74,7 @@ export function teenPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,done
   const friends=section(w.circle+' · '+(t.circle<0?w.pop:circles[t.circle])+' '+Math.round(t.popularity*life.points)+'%');
   circles.forEach((v,i)=>friends.append(act(v,()=>{t.circle=i},t.circle===i)));
   if(age>=c.senior){
-   const work=section(w.money+' · '+t.money+' '+s.country.currency.code);
+   const work=section(w.money+' · '+format(s,t.money));
    if(t.job<0)jobs.forEach((v,i)=>work.append(act(v+' · '+c.social.jobHours+'h',()=>{t.job=i;schedule(s);record(s,v,['work'])})));
    else work.append(act(w.quit+' · '+jobs[t.job],()=>{t.job=-1;schedule(s);record(s,w.quit,['work'])}));
    if(t.stage<0||t.stage===3){

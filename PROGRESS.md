@@ -25,3 +25,17 @@
 - Each application round allows three majors. A retake starts another round. The last school result supplies the grades-only route.
 - Phase B • Semesters, campus decisions, annual housing, societies, internships, part-time jobs, dating and 42 campus story prompts. The build passed. The remaining childhood assertion expected the old cap and was updated for 30.
 - Two terms per year, five courses per term. Changing majors restarts coursework. Friends and roommates use compact named contact records. Adult partners must both be at least 18.
+
+## Task 07 completion
+- Phase C • Graduation summary, degree history, references, debt, higher study, age 30 ending, v5 migration and verification scripts.
+- Final build and 58 tests passed. All six checks passed, including 40 majors and one Playwright run at 390×844 from age 17 through graduation to the higher study choice, with zero console errors.
+- npm run sim -- --university • 50 graduates, 10 withdrawals with re-entry, 63 direct admissions, 95 rejections, 18 waitlists, 16 scholarships. No stuck lives or exact within-life repeats among 3,749 recorded lines. Waitlist decisions also count toward final admission outcomes.
+## Skipped and limits
+- Work and business remain locked as requested. No physical device tests. The single browser route did not exercise every funding, visa or postgraduate branch.
+- Costs and country multipliers are illustrative. Low marks trigger probation and a supported completion class. Funding choices are switches. The abroad path uses the home template.
+- The journal handles repetition. Campus prompts also draw without replacement. Some structural numbers, formatting and verification labels remain inline.
+## Decisions
+- Persist the existing storage keys and migrate the record version. Choosing a gap year after withdrawal ends the paused programme.
+- Degree duration follows the country template with extra time for the hardest majors. Higher-study duration uses prior GPA within the configured range.
+- Reuse the installed Playwright runtime and existing header and birthday sound. Retain earlier checks as smoke:teens and smoke:childhood.
+- Git uses a commit-local Codex identity. No push.

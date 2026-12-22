@@ -72,7 +72,7 @@ type Tuning = { minAge: number; energyCost: number; changes: Partial<Stats>; cha
 type SocialTuning = Tuning & { closeness: number };
 
 export const life = {
-  version: 4,
+  version: 5,
   storage: 'life.save',
   settingsStorage: 'life.settings',
   legacyMomentsPerYear: 8,

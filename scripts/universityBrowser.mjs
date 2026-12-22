@@ -1,0 +1,64 @@
+import {createServer} from 'vite';
+import {existsSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {homedir} from 'node:os';
+import {join} from 'node:path';
+import {uni,life} from '../src/config.ts';
+const require=createRequire(import.meta.url),c=uni.sample;
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||join(homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const executablePath=process.env.CHROME_PATH||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>existsSync(p));
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null}});
+let browser;
+try{
+ await server.listen();
+ browser=await chromium.launch({headless:true,executablePath});
+ const page=await browser.newPage({viewport:{width:c.width,height:c.height}});
+ const errors=[];
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(server.resolvedUrls.local[0]);
+ await page.getByText('Begin a life',{exact:true}).waitFor();
+ await page.evaluate(async({seed,age,month})=>{
+  const {createLife,syncPlannerSchedule}=await import('/src/life.ts');
+  const {Lives}=await import('/src/lives.ts');
+  const {enroll}=await import('/src/childhood.ts');
+  const {syncCampus}=await import('/src/campus.ts');
+  const {createPlanner}=await import('/src/sim/planner.ts');
+  const s=createLife(seed,false,{countryId:'US'});s.ageMonths=age*month;s.timeScale='year';
+  s.planner=createPlanner(age,'Study hard');enroll(s);syncCampus(s);syncPlannerSchedule(s,false);
+  s.child.enrollmentNotice=false;
+  const lives=new Lives();lives.writeSettings({hints:false,reduceMotion:true});lives.create(s);
+ },{seed:c.seed,age:c.start,month:life.monthsPerYear});
+ await page.reload();
+ await page.getByRole('button',{name:'Continue',exact:true}).click();
+ const until=Date.now()+c.timeout;
+ let last='',done=false,grad=false;
+ while(Date.now()<until&&!errors.length){
+  const state=await page.evaluate(()=>{
+   const panel=[...document.querySelectorAll('dialog[open]')].at(-1);
+   if(panel){
+    if(panel.inert)return '';
+    const buttons=[...panel.querySelectorAll('button:enabled')].filter(v=>v.getClientRects().length);
+    const find=name=>buttons.find(b=>b.textContent.trim().startsWith(name));
+    const text=panel.innerText;
+    const b=find('University or college')||find('Plan your funding')||find('Check waiting list')||
+      find('Student loan · Off')||find('Enrol')||find('Retake entrance assessment')||find('History ·')||
+      find('Stay with family')||find('Ask for help and spend energy')||find('Done')||find('Continue')||
+      panel.querySelector('button.primary:enabled')||buttons[0];
+    if(text.includes('Higher study')&&text.includes('After school'))return 'done';
+    b?.click();
+    return text.includes('Best course')?'degree':b?.textContent?.trim();
+   }
+   if(document.querySelector('#ui[inert]'))return '';
+   const age=document.querySelector('.nav-age:not(.baby-action):enabled:not([hidden])');
+   if(age){age.click();return 'age'}
+   return '';
+  });
+  if(state==='degree')grad=true;
+  if(state==='done'){done=true;break}
+  if(state)last=state;
+  await page.waitForTimeout(c.poll);
+ }
+ if(!done||!grad||errors.length)throw Error(JSON.stringify({last,grad,errors,screen:(await page.locator('body').innerText()).slice(-380)}));
+ console.log('Passed 17 through degree and higher study choice at 390×844. No console errors.');
+}finally{await browser?.close();await server.close()}

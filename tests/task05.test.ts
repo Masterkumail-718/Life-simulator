@@ -229,7 +229,7 @@ describe('life actions, migration, and platform settings', () => {
     expect(save.feed[0].causes?.[0].id).toBe('short_on_sleep');
     const v2 = { ...structuredClone(save), version: 2, country: undefined, world: undefined, planner: undefined };
     const migrated = decodeSave(v2)!;
-    expect(migrated.version).toBe(4);
+    expect(migrated.version).toBe(5);
     expect(migrated.name).toBe(save.name);
     expect(migrated.people.map((person) => person.name)).toEqual(save.people.map((person) => person.name));
     const v1 = decodeSave({ version: 1, seed: 7, age: 2, momentsLeft: 4, temperament: 'calm', mind: 'typical', settings: { sound: true } });

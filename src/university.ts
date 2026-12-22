@@ -3,6 +3,7 @@ import {teens,uni as c,life,task05,clamp} from './config';
 import {record,roll,yearsAt,type Save} from './life';
 import {majors,type Major} from './data/majors';
 import {u} from './data/university';
+import {d} from './data/student';
 import {template,schedule} from './teen';
 import {skillGain} from './data/skills';
 export type Track=keyof typeof c.load;
@@ -65,6 +66,7 @@ export function budget(s:Save){
 }
 export function beginStudy(s:Save,duration=years(s,major(s))){
  const t=s.university;
+ if(t.abroad&&!t.housing)t.housing=1;
  if(t.abroad&&(!t.visa||(!t.scholarship&&budget(s).short))){t.notice=u.need;return false}
  Object.assign(t,{mode:'study',months:0,duration:duration*life.monthsPerYear,applications:[],retakes:0});
  Object.assign(t,studentState(),{seen:t.seen,friends:t.friends});
@@ -73,7 +75,7 @@ export function beginStudy(s:Save,duration=years(s,major(s))){
 }
 export function gap(s:Save){
  const t=s.university;
- Object.assign(t,{mode:'gap',months:0,duration:life.monthsPerYear,applications:[],job:-1,abroad:false,private:false});
+ Object.assign(t,{paused:false,mode:'gap',months:0,duration:life.monthsPerYear,applications:[],job:-1,abroad:false,private:false});
  record(s,u.travelled,['travel']);schedule(s);
 }
 export function fees(s:Save){
@@ -88,7 +90,7 @@ export function universityMonth(s:Save){
   t.gapPaid+=travelCost(s);t.balance-=travelCost(s);
   if(t.months%f.warning===0){
    s.skills.creative=skillGain(s.skills.creative,f.gapSkill);s.stats.happiness=clamp(s.stats.happiness+f.gapMood);
-   record(s,u.gapLines[t.months/f.warning],['travel']);
+   record(s,d.year+' '+yearsAt(s.ageMonths)+' · '+u.gapLines[t.months/f.warning],['travel']);
   }
   if(++t.months>=t.duration)t.mode='choice';
  }else if(t.mode==='study'){

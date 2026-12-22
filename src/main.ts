@@ -507,7 +507,7 @@ async function resume() {
       return;
     }
     if (save.ageMonths>=life.finalAge*life.monthsPerYear && !save.flags.keepPlaying) {
-      if ((!save.teen.graduation||save.university.mode==='choice'||requiresEnding(save)) && save.child.advanceRemaining) commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
+      if ((!save.teen.graduation||save.university.mode==='choice'||save.university.mode==='graduate'||requiresEnding(save)) && save.child.advanceRemaining) commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
       if(!save.teen.finished){
         await ensureMain();
         teenPanel(manager.ui,save,commit,()=>run(async()=>{
@@ -524,10 +524,11 @@ async function resume() {
         }));
         return;
       }
-      if(!requiresEnding(save)){
+      if(!requiresEnding(save)||save.university.queue.length||save.university.mode==='graduate'){
         if(save.university.mode==='choice'||save.university.notice||save.university.queue.length||
            (save.university.mode==='study'&&save.university.houseDue)||save.university.mode==='graduate'){
           await ensureMain();main?.refresh(save);
+          if(save.university.mode==='graduate')manager.play(life.audio.birthday);
           universityPanel(manager.ui,save,commit,()=>run(resume));return;
         }
       }else{

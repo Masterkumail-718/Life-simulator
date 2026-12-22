@@ -33,3 +33,9 @@ const situations=[
  ['family','A family emergency interrupts revision.|Someone back home needs help moving.|An unexpected repair worries your family.']
 ];
 export const stories=situations.flatMap(([key,text])=>text.split('|').map(prompt=>({key,prompt})));
+
+export const grad={
+ title:'Graduation day',degree:'Degree',best:'Best course',friend:'Closest friend',highlight:'Society highlight',debt:'Debt left',higher:'Higher study',
+ tracks:{bachelor:'Bachelor’s',master:'Master’s',phd:'PhD',medicine:'Clinical training',law:'Legal practice',education:'Teacher training'},
+ classes:['Pass with support','Pass','Merit','Distinction','High distinction'],awarded:'You graduated in',summary:'Your qualification',
+ };

@@ -1,0 +1,15 @@
+{
+  "lives": 50,
+  "lines": 3749,
+  "repeated": 0,
+  "repeatPercent": 0,
+  "stuck": 0,
+  "outcomes": {
+    "admitted": 63,
+    "rejected": 95,
+    "waitlisted": 18,
+    "scholarship": 16,
+    "dropout": 10,
+    "graduate": 50
+  }
+}

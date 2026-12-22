@@ -1,4 +1,6 @@
 import {studentPanel,jobsPanel} from './studentScreen';
+import {graduate,higher,summary} from './degree';
+import {grad} from './data/student';
 import {d} from './data/student';
 import {pause} from './student';
 import {button,element,dialog,openDialog} from './screens';
@@ -24,6 +26,10 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
   };
   const close=()=>panel.close();
   const toggle=(label:string,key:'abroad'|'private'|'family'|'grant'|'loan')=>add(label+' · '+(t[key]?u.yes:u.no),()=>t[key]=!t[key]);
+  if(t.mode==='graduate'){
+   title(grad.title);for(const row of summary(s))panel.append(line(row.join(' · ')));
+   add(u.next,()=>{graduate(s);close()},true);return;
+  }
   if(t.notice){
    title(t.notice);
    if(t.notice===u.shortage){
@@ -35,7 +41,13 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
   if(view==='choice'){
    title(u.title);
    if(t.paused)add(d.return,()=>{pause(s);close()},true);
-   add(u.apply,()=>view='apply',true);
+   if(!t.paused&&s.degree){
+    panel.append(line(grad.higher+' · '+grad.tracks[s.degree.track]));
+    for(const option of higher(s))add(grad.tracks[option.key]+' · '+option.years+' '+u.years,()=>{
+     t.track=option.key;t.major=s.degree!.major;t.abroad=false;t.private=false;t.scholarship=false;t.duration=option.years*life.monthsPerYear;view='fund';
+    });
+   }
+   if(!t.paused)add(u.apply,()=>{t.track='bachelor';view='apply'},true);
    add(u.gap+' · '+money(travelCost(s)*life.monthsPerYear),()=>{gap(s);close()});
    for(const name of [u.work,u.business])add(name+' · '+u.soon,()=>{}).disabled=true;
    return;
@@ -62,7 +74,7 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
   if(t.mode==='gap'){title(u.travel);panel.append(line(u.remaining+' · '+(t.duration-t.months)),line(money(t.gapPaid)));add(u.close,close);return}
   title(major(s).name);
   if(view==='campus'){
-   if(t.mode==='graduate'){add(u.next,()=>{t.mode='choice';close()});return}
+
    const opened=Array.from(panel.querySelectorAll('details'),a=>a.open);
    studentPanel(s,panel,()=>{
     commit(s);draw();panel.querySelectorAll('details').forEach((v,i)=>v.open=opened[i]||i===selected);
@@ -78,7 +90,7 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
   toggle(u.family,'family');toggle(u.grant,'grant').disabled=!b.eligible;toggle(u.loan,'loan');
   jobsPanel(s,add);
   if(view==='fund'){
-   add(u.start,()=>{if(beginStudy(s))close()},true);add(u.back,()=>view='apply');
+   add(u.start,()=>{if(beginStudy(s,t.track==='bachelor'?undefined:t.duration/life.monthsPerYear))close()},true);add(u.back,()=>view=t.track==='bachelor'?'apply':'choice');
   }else add(u.close,close);
  }
  draw();openDialog(panel);

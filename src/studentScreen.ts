@@ -76,7 +76,7 @@ export function studentPanel(s:Save,panel:HTMLDialogElement,refresh:()=>void,exi
    if(a.stage>0)add(words.end,()=>date(s,'end'));
   }
  });
- group(d.switch,()=>majors.filter(m=>m.key!==t.major&&m.minTier<=s.teen.eligibility).forEach(m=>add(m.name,()=>{
+ if(t.track==='bachelor')group(d.switch,()=>majors.filter(m=>m.key!==t.major&&m.minTier<=s.teen.eligibility).forEach(m=>add(m.name,()=>{
   record(s,d.switch+' · '+m.name,['study']);t.major=m.key;t.months=0;t.termScores=[];t.best='';t.top=-1;t.duration=years(s,m)*life.monthsPerYear;s.gpa=0;courses(s);
  })));
  close(d.drop,()=>pause(s));

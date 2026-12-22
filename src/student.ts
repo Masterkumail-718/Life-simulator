@@ -71,7 +71,7 @@ export function studentMonth(s:Save){
   t.intern=false;
   const accepted=roll(s)<r.internship+s.gpa/points*r.gradeOdds+skill(s,m)*r.skillOdds;
   if(accepted){s.references++;const key=m.skills[0];s.skills[key]=skillGain(s.skills[key],r.experience)}
-  t.notice=accepted?d.accepted:d.declined;record(s,t.notice,['internship']);
+  t.notice=d.year+' '+year(s)+' · '+(accepted?d.accepted:d.declined);record(s,t.notice,['internship']);
  }
  const elapsed=(t.months-1)%c.term;
  t.courses.forEach((v,i)=>v.grade=score((v.grade*elapsed+mark(s,i,roll(s)))/(elapsed+1)));

@@ -4,6 +4,7 @@ import {byKey,type Career} from './data/careers';
 import {countryById} from './data/countries';
 import {costs} from './data/costs';
 import {labels as x} from './data/money';
+import {dependents} from './children';
 import {assetMonth} from './ownedAssets';
 import {a} from './data/assets';
 import {budget,travelCost} from './university';
@@ -158,6 +159,7 @@ export function settle(s:Save){
   l.lifestyle=rounded(cost.unit*price*c.style.price[m.style]);
   if(gap)l.other=travelCost(s);
  }
+ l.dependents=dependents(s);
  if(!t.prison)assetMonth(s,l);
  if(s.debtTotal!==m.loans.student.balance)m.loans.student=loan('student',s.debtTotal);
  const h=s.relations;

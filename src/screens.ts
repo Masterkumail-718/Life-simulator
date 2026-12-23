@@ -760,9 +760,10 @@ function mood(person: Person) {
 
 import {r as relationText} from './data/relationships';
 import {relations as relationConfig} from './config';
+import {childRows} from './childrenPanel';
 export class RelationshipsScreen implements Scene {
   readonly name = 'relationships';
-  constructor(private readonly save: Save, private readonly back: () => void, private readonly open: (person: Person) => void, private readonly partners:()=>void) {}
+  constructor(private readonly save: Save, private readonly back: () => void, private readonly open: (person: Person) => void, private readonly partners:()=>void, private readonly children:(id:number)=>void) {}
 
   enter(manager: SceneManager) {
     const page = element('section', 'subpage');
@@ -771,6 +772,7 @@ export class RelationshipsScreen implements Scene {
       const p=this.save.relations.partner;
       list.append(button(p?p.name+' · '+relationText.stages[p.stage]:relationText.meet,this.partners,'button primary'));
     }
+    childRows(this.save,list,this.children);
     const school = schoolGroup(this.save);
     const adults = guardians(this.save);
     const everyone = this.save.people.filter((person) => !school.includes(person) || adults.includes(person));

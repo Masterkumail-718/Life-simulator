@@ -507,6 +507,11 @@ async function resume() {
       teenPanel(manager.ui,save,commit,()=>run(resume));
       return;
     }
+    if(save.family.naming.length||save.family.notice||save.family.request>=0){
+      await ensureMain();main?.refresh(save);
+      if(save.family.naming.length)manager.play(life.audio.birthday);
+      showChildren(-1);return;
+    }
     if(save.relations.notice||save.relations.need||save.relations.problem||save.relations.proposal||save.relations.card){
       await ensureMain();main?.refresh(save);relationshipPanel(manager.ui,save,commit,()=>run(resume),true);return;
     }
@@ -592,9 +597,11 @@ async function resume() {
 }
 
 import {relationshipPanel} from './relationshipPanel';
+import {childPanel} from './childrenPanel';
+function showChildren(id:number){if(save)childPanel(manager.ui,save,id,commit,()=>run(resume))}
 async function relationships() {
   if (!save) return;
-  await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id)),()=>relationshipPanel(manager.ui,save!,commit,()=>run(resume),false,()=>manager.play(life.audio.birthday))));
+  await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id)),()=>relationshipPanel(manager.ui,save!,commit,()=>run(resume),false,()=>manager.play(life.audio.birthday)),showChildren));
 }
 
 import {moneyPanel} from './moneyScreen';

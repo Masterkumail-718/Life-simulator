@@ -92,3 +92,20 @@
 - Recognition, minimum age, housing and inheritance flags and settlement shares are simplified gameplay rules. Unrecognised unions have a commitment ceremony. Divorce splits positive shared cash and savings plus a fee, leaving titled assets alone.
 - Partner wages join the budget when cohabiting with joint funds. The wedding uses the existing dusk header and birthday sound. Friends use a compact contact record with up to ten active contacts.
 - Some structural and test constants remain inline. Used a commit-local Codex identity and did not push.
+
+# Task 11
+## Done
+- Phase A • Children, conception, pregnancy, adoption, naming, parenting actions, costs, school choices, adulthood and grandchildren.
+## Decisions
+- Adoption uses the country visa tier for a fictional wait and local costs for fees. Age and partner stage gate planned pregnancy. A single player can adopt.
+- Family plans and child actions live in Relationships. Children have independent compact education and skill records. Their birth month uses the current player's age clock.
+- The second parent's trait mix is generated from their name and family seed. Adoption uses independent traits and mind weights.
+## Tests owed
+- Planned and rare pregnancies respect ages, partners, monthly limits and the planning toggle.
+- Pregnancy completes in nine months and handles loss, complication, twins and reload during naming.
+- Adoption fee and wait by country, including single applicants and insufficient funds.
+- Name generation, inherited traits and weighted hidden mind profiles.
+- Parenting action cooldowns, neglected bonds and school, club, phone and strictness effects.
+- Dependents costs by age, home, country, school and wealth.
+- Stage-gated stories, first words and steps, school, university and employment transitions.
+- Leaving home, adult contact, estrangement, reconciliation and grandchild records.

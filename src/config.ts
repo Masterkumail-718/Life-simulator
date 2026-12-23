@@ -485,3 +485,15 @@ export const relations={
  friends:{cap:10,decay:.006,close:.68,gain:.14,loan:.18,rival:.2,old:.86,loyal:.001,join:.12,initial:.52},
  sim:{end:50,measure:40,single:5,divorce:4,seed:27,minimum:50,months:12}
 } as const;
+
+export const legacy={
+ adult:18,child:3,teen:13,school:6,fertility:[[24,.24],[30,.21],[35,.16],[40,.08],[45,.025],[49,.005]],
+ months:9,unplanned:.003,twins:.018,loss:.006,complication:.008,adoption:[6,9,12,15],adoptionFee:1.1,
+ inherit:.32,mindWeight:2.4,bond:.72,decay:.004,grace:2,initial:.55,ability:.3,skill:.7,
+ leave:{early:19,mixed:22,late:25},college:.12,wealth:.07,learning:.38,connection:.16,studyYears:4,
+ job:.6,match:.22,baby:.15,house:.18,fallout:.12,reconcile:.2,estranged:.24,scare:.08,
+ prices:{baby:.13,child:.11,teen:.15,adult:.06},privateFee:.08,club:.018,phone:.012,phones:[10,13,16,18],wealthFees:[.55,.7,.85,1,1.2],
+ effects:{time:[.09,.03,0,.01],teach:[.04,0,.045,.01],discipline:[-.025,-.02,0,.07],play:[.08,.07,.01,0],comfort:[.075,.06,0,.01],gift:[.04,.06,0,0],doctor:[.03,.025,0,0]},
+ doctor:.18,gift:.024,transfer:.08,strict:.012,interval:8,step:12,length:36,firstWord:12,firstStep:15,
+ funeral:.4,tax:0,spouse:.5,guardian:.07,limit:3,history:72,initialGeneration:1,
+} as const;

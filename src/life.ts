@@ -66,7 +66,9 @@ import {homeMonth} from './household';
 import {b as marriageText} from './data/marriage';
 import {relations as relationConfig} from './config';
 import {freshRelations,relationMonth,migratePartner,type Relations} from './relationships';
+import {freshFamily,familyMonth} from './children';
 export type Save = {
+  family:ReturnType<typeof freshFamily>;
   relations:Relations;
   degree?:import('./degree').Degree;
   degrees:import('./degree').Degree[];
@@ -251,7 +253,7 @@ export function createLife(seed: number, sound: boolean, options: { countryId?: 
   const wealthTrait: TraitId = wealthBand === 'poor' ? 'thrifty' : wealthBand === 'rich' ? 'ambitious' : wealthBand === 'middle' ? 'patient' : 'disciplined';
   const initialTraits = addTraitXp(traits, wealthTrait, .5, `wealth:${wealthBand}`);
   const save: Save = {
-    relations:freshRelations(seed),money:freshMoney(),cash:0,work:freshWork(),degrees:[],university:freshUniversity(),debtTotal:0,references:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
+    family:freshFamily(),relations:freshRelations(seed),money:freshMoney(),cash:0,work:freshWork(),degrees:[],university:freshUniversity(),debtTotal:0,references:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
     stats, statBaseline, skills: freshSkills(), traits: initialTraits,
     people: [], feed: [], flags: { firstRain: false, keepPlaying: false }, settings: { sound },
     child: freshChild(), baby: freshBaby(), journal: freshJournal(), pending: [], randomIndex: 10, lastRest: 0, previousAction: '', repeats: 0,
@@ -572,7 +574,7 @@ export function advanceMonth(save: Save): Save {
     next.pendingCauses = [...new Set([...next.pendingCauses, ...effects.causes])].slice(0, 3);
     if (recessionStress > 0 && next.world.calendarMonth === 0) next.pendingCauses = [...new Set([...next.pendingCauses, 'economy_slowdown'])].slice(0, 3);
   }
-  relationMonth(next);homeMonth(next);
+  relationMonth(next);homeMonth(next);familyMonth(next);
   if(save.ageMonths>=life.finalAge*life.monthsPerYear){
     if(next.university.mode==='work')workMonth(next);
     else universityMonth(next);
@@ -808,6 +810,7 @@ export function decodeSave(raw: unknown): Save | undefined {
   if(save.relations)base.relations={...freshRelations(base.seed),...structuredClone(save.relations)};
   else migratePartner(base);
   syncPlannerSchedule(base,false);
+  if(save.family)base.family={...freshFamily(),...structuredClone(save.family)};
   base.version = life.version;
   if (isTask01 && Array.isArray(save.memories) && save.memories.some((memory) => memory?.id === 'first-rain')) {
     base.flags.firstRain = true;

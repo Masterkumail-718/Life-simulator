@@ -58,7 +58,7 @@ export class Landscape {
     this.particles.visible = !this.motion.matches && !document.documentElement.classList.contains('reduce-motion');
     const within = save.ageMonths % life.monthsPerYear;
     this.season = Math.floor(within / (life.monthsPerYear / life.landscape.seasons.length));
-    const time = save.relations.weddingMonth===save.ageMonths?2:save.ageMonths % childhood.header.sky.length;
+    const time = save.family.birth===save.ageMonths?0:save.relations.weddingMonth===save.ageMonths?2:save.ageMonths % childhood.header.sky.length;
     const night = time === 3;
     const [top, bottom] = childhood.header.sky[time];
     const [, haze, field, hills] = life.landscape.seasons[this.season];

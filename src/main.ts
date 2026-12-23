@@ -455,12 +455,13 @@ async function advance(months: number, automatic = false) {
 import {endPanel,treePanel} from './legacyPanel';
 import {closeLife,type Cause} from './legacy';
 import {z as legacyCopy} from './data/legacy';
-async function endLife(cause:Cause,age:number){
+async function endLife(cause:Cause,age:number):Promise<void>{
  if(!save)return;
  const next=structuredClone(save);closeLife(next,cause,age);commit(next);await resume();
 }
-async function resume() {
+async function resume():Promise<void> {
   if (!save) return showStart();
+  if(!save.legacy.ending&&save.ageMonths>=endingMonth)return endLife('age',task05.maxAge);
   if(save.legacy.ending){
    await ensureMain();
    endPanel(manager.ui,save,commit,(next)=>run(async()=>{
@@ -478,6 +479,8 @@ async function resume() {
   }
 
   while (true) {
+    if(save.legacy.ending)return resume();
+    if(save.later.losses.length||save.later.final||save.later.help||save.later.notice){await openHealth(true);return}
     while (save.pending.length) {
       const event = events.find((event) => event.id === save!.pending[0])!;
       if (event.choices && !automaticChild(save)) {
@@ -597,7 +600,7 @@ async function resume() {
       commit({ ...save, child: { ...save.child, advanceRemaining: 0, advanceAuto: false } });
       break;
     }
-    next.child.advanceRemaining--;
+    next.child.advanceRemaining=Math.max(0,next.child.advanceRemaining-1);
     commit(next);
     await ensureMain();
     const birthday = next.ageMonths % life.monthsPerYear === 0 && next.ageMonths <= life.finalAge * life.monthsPerYear;

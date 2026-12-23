@@ -150,3 +150,30 @@
 - Dependence, country flags, gambling synchronisation, relapse and quitting.
 - Social support, loneliness, burnout, counselling and adult mind profile discovery.
 - Age curves and portrait markers change at their configured thresholds.
+
+## Task 12 • Phase B
+Done — Added monthly mortality, 40 sudden causes, family illness and care, grief, funerals, parental inheritance, retirement, pensions, part-time work, 45 senior and 15 midlife events, final choices, life review causes and v9 to v10 migration. Added check:conditions. Final production build passed.
+
+### Decisions
+- Use the existing health, career, budget and planner screens for family care and retirement.
+- Estimate prior work for older saves and initialize new family health records as play continues.
+- Use the existing life closure and heir flow for natural deaths. Severe illness can trigger the final card before old age.
+- Keep chronic conditions under management while temporary conditions can resolve.
+
+### Skipped
+- Deferred runtime verification to Step 10 under the build-only rule. check:text runs Vitest, so it and check:conditions were left unrun.
+
+### Tests owed
+- Load a v9 save and confirm the new defaults, estimated work history and v10 round trip.
+- Check monthly mortality across ages, serious illness, sudden causes and the age cap.
+- Check sudden cause eligibility and repeated causes across generations.
+- Verify parent and partner illness, help requests and care arrangements.
+- Check care hours and charges when sharing care, changing arrangements or losing a relative.
+- Check grief effects, recovery, funeral costs and inheritance paid only once.
+- Verify elective retirement from 50 and forced retirement for poor health.
+- Compare country pension minimums, service years, savings and retirement comfort.
+- Check retired planner availability, job restrictions and part-time income.
+- Check retirement, midlife and senior event gates, repetition and logging.
+- Check that the final card appears once and each choice changes the review.
+- Check death during time advancement, save reload, cause display and heir continuation.
+- Validate condition keys and weights and run the text suite in Step 10.

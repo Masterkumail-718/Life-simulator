@@ -58,8 +58,9 @@ export function closeLife(s:Save,cause:Cause,age:number){
  if(s.legacy.ending)return;
  const info=estate(s),select=(a:string[])=>a[Math.floor(roll(s)*a.length)];
  s.legacy.peak=Math.max(s.legacy.peak,netWorth(s));
+ record(s,z.cause[cause]??z.cause.illness,['loss']);
  const event=select(z.events.filter((_,i)=>i!==c.grief||s.family.children.length));
- s.legacy.ending={...info,cause,age,event,review:!info.heirs.length,opening:select(z.openings),closing:select(z.closings)};
+ s.legacy.ending={...info,cause,age,event,review:!info.heirs.length,opening:select(z.openings),closing:s.later.closing||select(z.closings)};
  s.child.advanceRemaining=0;s.child.advanceAuto=false;record(s,event,['legacy']);
 }
 export const limited=(s:Save)=>!isPaid()&&s.legacy.generation>=freeHeirLimit();
@@ -72,7 +73,7 @@ function adultChild(next:Save,old:Save,kid:Child){
  next.statBaseline={...next.stats};next.traits=structuredClone(kid.traits);next.skills=structuredClone(kid.skills);next.mind=kid.mind;
  next.legacy.education=kid.education;
  const other=kid.parents.find(v=>v!==old.name);
- if(other)addRelative(next,'mother',other,old.relations.partner?.name===other?old.relations.partner.age:age+c.adult,kid.bond);
+ if(other&&!Object.values(old.later.relatives).some(v=>v.name===other&&v.dead))addRelative(next,'mother',other,old.relations.partner?.name===other?old.relations.partner.age:age+c.adult,kid.bond);
  let index=0;
  for(const v of old.family.children.filter(v=>v.alive&&v.id!==kid.id)){
   index++;addRelative(next,index===1?'sibling':('sibling-'+index) as Person['id'],v.name,ageOf(old,v),v.bond);
@@ -116,6 +117,7 @@ export function inherit(old:Save,index:number){
  const chosen=old.legacy.ending?.heirs[index];if(!chosen||limited(old))return;
  const next=createLife(Math.floor(roll(old)*c.seedMax),old.settings.sound,{countryId:residence(old).id,wealthBand:old.wealthBand});
  const kid=chosen.role===z.child?old.family.children[chosen.id]:undefined;
+ next.later.previous=old.legacy.ending!.cause;
  next.settings={...old.settings};next.familyName=old.familyName;
  next.name=chosen.name.endsWith(' '+old.familyName)?chosen.name:chosen.name+' '+old.familyName;
  next.ageMonths=kid?old.ageMonths-kid.birthMonth:chosen.age*life.monthsPerYear;next.world=structuredClone(old.world);

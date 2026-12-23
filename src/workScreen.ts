@@ -3,6 +3,7 @@ import {button,element} from './screens';
 import {byKey,labels as x,titles,type Career} from './data/careers';
 import {listings,interview,hire,locations,title,act,type Action} from './work';
 import {pay,format} from './money';
+import {laterOptions} from './laterPanel';
 import {stories,w} from './data/workStories';
 import {words} from './data/teenLife';
 import {date} from './teenLife';
@@ -52,6 +53,8 @@ export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,
   if(t.criminalRecord)text(w.record+' · '+t.criminalRecord);
   if(j&&byKey[j.key].illegal)text(w.heat+' · '+Math.round(t.heat*life.points)+'%');
   add(x.close,close);
+  laterOptions(s,text,add);
+  if(t.prison||s.later.retired)search=false;
   if(search){
    text(x.hunt+' · '+s.country.name);
    const places=locations(s);

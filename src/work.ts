@@ -32,7 +32,7 @@ export function match(s:Save,r:Career){
 }
 export function eligible(s:Save,r:Career){
  const req=r.requirements;
- if(s.work.prison||r.key==='founder'||yearsAt(s.ageMonths)<Math.max(s.country.legal.workAge,req.minAge))return false;
+ if(s.later.retired||s.work.prison||r.key==='founder'||yearsAt(s.ageMonths)<Math.max(s.country.legal.workAge,req.minAge))return false;
  if(r.talent)return s.skills[r.skill]>=req.minSkill||s.degrees.some(d=>majors.find(v=>v.key===d.major)?.field==='Arts and design');
  if(s.skills[r.skill]<req.minSkill)return false;
  if(req.education==='school')return (!s.teen.dropped&&s.teen.score>=0)||!!s.degree;
@@ -140,7 +140,7 @@ export function workMonth(s:Save){
  extras(s);settle(s);
  if(j&&roll(s)<layoffOdds(s,byKey[j.key])){endJob(s,x.layoff);t.notice=x.layoff}
  if(t.job)workplace(s);
- if(!t.prison&&t.story<0&&!t.offer&&!t.notice&&roll(s)<m.recruit){
+ if(!s.later.retired&&!t.prison&&t.story<0&&!t.offer&&!t.notice&&roll(s)<m.recruit){
   const pool=listings(s).filter(v=>!v.illegal);
   if(pool.length)t.offer=pool[Math.floor(roll(s)*pool.length)].key;
  }

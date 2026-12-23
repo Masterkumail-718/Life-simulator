@@ -4,6 +4,8 @@ import {byKey,type Career} from './data/careers';
 import {countryById} from './data/countries';
 import {costs} from './data/costs';
 import {labels as x} from './data/money';
+import {careCost} from './later';
+import {later} from './config';
 import {dependents} from './children';
 import {assetMonth} from './ownedAssets';
 import {a} from './data/assets';
@@ -56,7 +58,7 @@ export function convert(s:Save,id:string){
  if(from===to)return;
  const fx=(n:number)=>rounded(n*rate);
  if(s.relations.partner)s.relations.partner.income=fx(s.relations.partner.income);
- s.relations.friendDebt=fx(s.relations.friendDebt);
+ s.later.pension=fx(s.later.pension);s.relations.friendDebt=fx(s.relations.friendDebt);
  s.cash=fx(s.cash);s.debtTotal=fx(s.debtTotal);s.teen.money=fx(s.teen.money);
  s.university.balance=fx(s.university.balance);s.university.gapPaid=fx(s.university.gapPaid);
  for(const k of ['savings','home','investment','vehicleValue','transfers','lent'] as const)m[k]=fx(m[k]);
@@ -131,7 +133,7 @@ function seize(s:Save){
  for(const d of debts(s)){const taken=Math.min(credit,d.balance);credit-=taken;d.balance=rounded(d.balance-taken)}
  s.cash+=credit;return amount>0;
 }
-const incomeKeys=['salary','partner','side','gifts','rental','interest','funding'] as const;
+const incomeKeys=['salary','pension','partner','side','gifts','rental','interest','funding'] as const;
 export function summary(l:Lines){
  const income=incomeKeys.reduce((n,k)=>n+l[k],0);
  const expenses=(Object.keys(l) as (keyof Lines)[]).filter(k=>!incomeKeys.some(v=>v===k));
@@ -166,6 +168,8 @@ export function settle(s:Save){
   if(gap)l.other=travelCost(s);
  }
  l.dependents=dependents(s);
+ l.elder=careCost(s);l.pension=s.later.pension;
+ if(s.later.part&&!t.prison)l.side+=rounded(wage(s)*later.pension.part);
  if(!t.prison)assetMonth(s,l);
  if(s.debtTotal!==m.loans.student.balance)m.loans.student=loan('student',s.debtTotal);
  const h=s.relations;
@@ -179,7 +183,7 @@ export function settle(s:Save){
  service(s,l,study);
  const reserve=rounded(Math.max(0,Math.min(s.cash,summary(l).delta*c.reserve)));
  s.cash=rounded(s.cash-reserve);m.savings=rounded(m.savings+reserve);l.savings+=reserve;
- const b=summary(l),gross=l.salary+l.partner+l.side+l.rental+l.gifts;
+ const b=summary(l),gross=l.salary+l.pension+l.partner+l.side+l.rental+l.gifts;
  t.statement={gross,net:gross-l.tax,withheld:l.tax,living:rounded(b.out-l.tax-l.debt-l.mortgage-l.savings),repayment:l.debt+l.mortgage,delta:b.delta};
  s.legacy.peak=Math.max(s.legacy.peak,netWorth(s));
  if(s.ageMonths%c.annualLog===0)record(s,[x.report,x.lines[b.biggest],format(s,l[b.biggest]),x.change,format(s,b.delta)].join(' · '),['budget',b.biggest]);

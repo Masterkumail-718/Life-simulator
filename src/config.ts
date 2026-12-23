@@ -72,7 +72,7 @@ type Tuning = { minAge: number; energyCost: number; changes: Partial<Stats>; cha
 type SocialTuning = Tuning & { closeness: number };
 
 export const life = {
-  version: 9,
+  version: 10,
   storage: 'life.save',
   settingsStorage: 'life.settings',
   legacyMomentsPerYear: 8,
@@ -325,7 +325,7 @@ export const task04 = {
 } as const;
 
 export const task05 = {
-  maxAge: 100,
+  maxAge: 110,
   dataAgeCap: 120,
   quizMaxGrade: 5,
   birthWeightMode: 'population' as 'population' | 'uniform',
@@ -508,4 +508,14 @@ export const healthRules={
  diet:[.8,1,1.35],dietEffect:.004,exercise:[0,.25,.75,1.5],gain:.002,levels:3,
  habits:{growth:.09,quit:.18,relapse:.16,damage:.007,cost:.034,strain:.01,gambling:.18,threshold:.45},
  aging:[[30,.0002],[45,.0005],[60,.001],[75,.002],[90,.004]],soften:.52,ageRates:[1,1.15,.9,.55],layers:[45,60,55,80],step:12,
+} as const;
+
+export const later={
+ cap:110,start:60,old:96,mid:35,senior:60,retire:50,forced:.16,years:35,
+ mortality:[[60,.00055],[65,.001],[70,.0016],[75,.0026],[80,.0048],[85,.009],[90,.016],[95,.03],[100,.055],[105,.105]],
+ reference:78,scale:17,protection:.25,serious:4,severe:.0015,sudden:.000022,work:.45,risk:.5,rare:12,
+ ages:[0,6,13,18,35,50,60,75],weights:[1,.7,.4,.8,1,.7,.7,1.3],jobWeights:[1,1,1,1,1,1.5,1.3,1],countries:[1,1.15,1,1,1.25,1,1,1],
+ family:{ill:.003,ageRisk:.016,healing:.23,decline:.08,surprise:.002,share:.5,care:.38,home:1.5,paid:.19,residential:.34,bond:.015,strain:.012,guilt:.015,grief:6,loss:.03,funeral:[.07,.21,.55],estate:18},
+ pension:{none:0,low:.22,medium:.4,high:.6,min:.12,part:.23,hours:2,comfort:.008,safe:6,free:1},
+ final:{trip:.45,friend:.2,months:3},eventEvery:5,retirementEvery:3,impact:.025
 } as const;

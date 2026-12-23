@@ -2,8 +2,12 @@ import {legacy as c} from '../config';
 export const estates:Record<string,{tax:number,spouse:number,home:boolean}>={
  default:{tax:c.tax,spouse:c.spouse,home:true},GB:{tax:c.sampleTax,spouse:c.spouse,home:true},JP:{tax:c.sampleTax,spouse:c.spouse,home:false}
 };
+import {causeLines,l} from './later';
+import {conditions} from './conditions';
+const causes:Record<string,string>={...causeLines,test:'A peaceful passing',illness:l.illness,age:l.age};
+for(const v of conditions)causes['condition_'+v.key]=l.illness+' · '+v.name;
 export const z={
- end:'End life',title:'Remembering',cause:{test:'A peaceful passing',illness:'After an illness',age:'In later life'},
+ end:'End life',title:'Remembering',cause:causes,
  openings:['Those closest to you gather to remember.','Your story comes to a quiet close.','The people you loved share memories.'],
  closings:['Your stories will be told again.','A familiar kindness carries on.','Small moments become lasting memories.'],
  events:['The will is read in a quiet room.','Two relatives disagree about the estate and take time to listen.','A child keeps a photograph close.','An unexpected gift is found among the letters.','A forgotten debt appears in the papers.','A stranger at the funeral recalls an act of kindness.','An old friend sends a handwritten letter.','A neighbour brings a meal to the family.','A favourite song brings everyone together.','The family shares stories over tea.','A box of childhood drawings is passed around.','Someone plants a tree in your memory.'],

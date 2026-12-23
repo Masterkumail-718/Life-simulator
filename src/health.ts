@@ -133,7 +133,7 @@ export function healthMonth(s:Save){
  let cost=0;
  w.conditions=w.conditions.filter(v=>{
   const d=conditionByKey[v.key];
-  if(d.habit&&!w[d.habit].dependence||d.duration&&--v.left<0||v.managed&&d.treated&&!d.habit&&roll(s)<c.manageable){
+  if(d.habit&&!w[d.habit].dependence||d.duration&&--v.left<0||d.duration&&v.managed&&d.treated&&!d.habit&&roll(s)<c.manageable){
    if(v.known)record(s,h.better+' '+d.name,['recovery']);return false;
   }
   if(!v.managed&&v.severity<c.limit&&d.complications&&roll(s)<c.complicate){v.severity++;if(v.known)record(s,h.worse+' '+d.name,['health'])}

@@ -1,3 +1,4 @@
+import {familyCard,laterOptions} from './laterPanel';
 import {button,element,dialog,openDialog} from './screens';
 import {type Save,yearsAt} from './life';
 import {healthRules as c,life} from './config';
@@ -18,6 +19,7 @@ export function healthPanel(ui:HTMLElement,original:Save,commit:(s:Save)=>void,d
    const b=button(name,()=>{fn();commit(s);if(panel.open)draw()},selected?'button primary':'quiet-button');panel.append(b);return b;
   };
   const finish=()=>{if(auto)panel.close()};
+  if(familyCard(s,line,add,finish))return;
   if(w.assessed){
    line(words.means);line(s.teen.diagnosis);
    for(const v of [words.support,words.quiet,words.decline])add(v,()=>{
@@ -30,6 +32,7 @@ export function healthPanel(ui:HTMLElement,original:Save,commit:(s:Save)=>void,d
   line(w.conditions.length?h.active:h.clear);
   for(const v of w.conditions)line([v.known?conditionByKey[v.key].name:h.hidden,h.severity+' '+v.severity,
    conditionByKey[v.key].duration?Math.max(1,v.left)+' '+h.months:h.chronic,v.managed?h.managed:''].filter(Boolean).join(' · '));
+  laterOptions(s,line,add);
   line(h.mental+' · '+h.burn+' '+pct(w.burnout)+' · '+h.alone+' '+pct(w.loneliness));
   for(const key of Object.keys(c.actions) as (keyof typeof c.actions)[]){
    if(key==='assess'&&(yearsAt(s.ageMonths)<c.adult||s.mindProfileState==='supported'))continue;

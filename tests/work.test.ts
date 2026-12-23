@@ -37,7 +37,7 @@ it('migrates v5 without losing degrees or debt and round-trips employment',()=>{
  old.version=5;old.debtTotal=132;old.ageMonths=240;old.teen.graduation=true;
  delete old.work;delete old.cash;
  const s=decodeSave(old)!;
- expect(s.version).toBe(7);expect(s.debtTotal).toBe(132);expect(s.cash).toBe(0);expect(s.work.job).toBeNull();
+ expect(s.version).toBe(8);expect(s.debtTotal).toBe(132);expect(s.cash).toBe(0);expect(s.work.job).toBeNull();
  hire(s,byKey.barista);s.work.fame=30;s.work.criminalRecord=1;s.work.gig=100;
  const copy=decodeSave(JSON.parse(JSON.stringify(s)))!;
  expect(copy.work).toEqual(s.work);expect(copy.work.job!.staff.length).toBeGreaterThanOrEqual(5);

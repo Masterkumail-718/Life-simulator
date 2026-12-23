@@ -82,3 +82,13 @@
 - Existing school, student and work dating controls share the same partner state. Migration preserves a pre-existing partner and uses a compatible preference.
 ## Done
 - Phase A • Partner profile, discovery, meeting routes, introductions, monthly actions and needs.
+- Phase B • Proposals, wedding and commitment ceremonies, household settings, planner chores, partner careers, in-laws, counselling, separation, divorce, friend circles, 57 stories, v8 saves and a widowhood hook.
+- Production build passed after correcting an import. All 76 unit tests and nine checks passed. One 390×844 Playwright walk covered meeting, dating, engagement, wedding and resolving a relationship discussion with no console errors.
+## Left and skipped
+- The single simulation recorded 459 repeated lines of 11,697 (3.92%, target below 3%). Adjusted job and promotion descriptions to include team, tenure or pay, and limited rivalry notices to new conflicts. Type-check passed. The requested one-run limit leaves the revised repetition rate unverified.
+- The sample reached all six stages with zero stuck states and no dangling records detected. The 50 scripted lives reached 50, with 80% marrying, 20% divorcing, 20% never marrying and 2.72 close friends on average at 40. These are scripted coverage scenarios, not population estimates.
+- The browser used a funded adult test life. No physical device test. Widowhood is reserved for Part 8.
+## Decisions
+- Recognition, minimum age, housing and inheritance flags and settlement shares are simplified gameplay rules. Unrecognised unions have a commitment ceremony. Divorce splits positive shared cash and savings plus a fee, leaving titled assets alone.
+- Partner wages join the budget when cohabiting with joint funds. The wedding uses the existing dusk header and birthday sound. Friends use a compact contact record with up to ten active contacts.
+- Some structural and test constants remain inline. Used a commit-local Codex identity and did not push.

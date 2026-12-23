@@ -45,7 +45,7 @@ export function tax(s:Save,gross:number){
  return Math.round(total);
 }
 export const debts=(s:Save)=>Object.values(s.money.loans).filter(v=>v.balance>0);
-export const netWorth=(s:Save)=>rounded(s.cash+s.money.savings+s.money.home+s.money.investment+s.money.vehicleValue-
+export const netWorth=(s:Save)=>rounded(s.cash-s.relations.friendDebt+s.money.savings+s.money.home+s.money.investment+s.money.vehicleValue-
  debts(s).filter(v=>v.type!=='student').reduce((n,v)=>n+v.balance,0)-s.debtTotal);
 export function convert(s:Save,id:string){
  const country=countryById(id);if(!country)return;
@@ -54,6 +54,8 @@ export function convert(s:Save,id:string){
  m.residence=id;m.rate=country.currency.perUSD;m.currency=to;
  if(from===to)return;
  const fx=(n:number)=>rounded(n*rate);
+ if(s.relations.partner)s.relations.partner.income=fx(s.relations.partner.income);
+ s.relations.friendDebt=fx(s.relations.friendDebt);
  s.cash=fx(s.cash);s.debtTotal=fx(s.debtTotal);s.teen.money=fx(s.teen.money);
  s.university.balance=fx(s.university.balance);s.university.gapPaid=fx(s.university.gapPaid);
  for(const k of ['savings','home','investment','vehicleValue','transfers','lent'] as const)m[k]=fx(m[k]);
@@ -128,7 +130,7 @@ function seize(s:Save){
  for(const d of debts(s)){const taken=Math.min(credit,d.balance);credit-=taken;d.balance=rounded(d.balance-taken)}
  s.cash+=credit;return amount>0;
 }
-const incomeKeys=['salary','side','gifts','rental','interest','funding'] as const;
+const incomeKeys=['salary','partner','side','gifts','rental','interest','funding'] as const;
 export function summary(l:Lines){
  const income=incomeKeys.reduce((n,k)=>n+l[k],0);
  const expenses=(Object.keys(l) as (keyof Lines)[]).filter(k=>!incomeKeys.some(v=>v===k));
@@ -158,12 +160,15 @@ export function settle(s:Save){
  }
  if(!t.prison)assetMonth(s,l);
  if(s.debtTotal!==m.loans.student.balance)m.loans.student=loan('student',s.debtTotal);
- l.tax=tax(s,(role?.illegal?0:l.salary)+l.side+l.rental);
+ const h=s.relations;
+ if(h.living&&h.joint&&h.partner&&!h.separated)l.partner=h.partner.income;
+ if(h.spareRoom>0){l.rent=0;h.spareRoom--}
+ l.tax=tax(s,l.partner)+tax(s,(role?.illegal?0:l.salary)+l.side+l.rental);
  s.cash=rounded(s.cash+summary(l).delta);
  service(s,l,study);
  const reserve=rounded(Math.max(0,Math.min(s.cash,summary(l).delta*c.reserve)));
  s.cash=rounded(s.cash-reserve);m.savings=rounded(m.savings+reserve);l.savings+=reserve;
- const b=summary(l),gross=l.salary+l.side+l.rental+l.gifts;
+ const b=summary(l),gross=l.salary+l.partner+l.side+l.rental+l.gifts;
  t.statement={gross,net:gross-l.tax,withheld:l.tax,living:rounded(b.out-l.tax-l.debt-l.mortgage-l.savings),repayment:l.debt+l.mortgage,delta:b.delta};
  if(s.ageMonths%c.annualLog===0)record(s,[x.report,x.lines[b.biggest],format(s,l[b.biggest]),x.change,format(s,b.delta)].join(' · '),['budget',b.biggest]);
 }

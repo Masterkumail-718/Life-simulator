@@ -1,12 +1,13 @@
 import {life,clamp,work as c,task05} from './config';
-import {byKey,careers,cities,labels as x,type Career} from './data/careers';
+import {byKey,careers,cities,labels as x,titles,type Career} from './data/careers';
+import {w} from './data/workStories';
 import {majors} from './data/majors';
 import {type Save,record,roll,yearsAt} from './life';
 import {schedule} from './teen';
 import {skillGain} from './data/skills';
 import {modifies} from './data/traits';
 import {extras,workplace,prisonMonth,team} from './workLife';
-import {settle} from './money';
+import {settle,format,pay} from './money';
 const p=c.performance,m=c.market;
 export type Action=keyof typeof x.actions;
 export type Staff={name:string,trait:string,bond:number,age:number,last:number};
@@ -63,7 +64,7 @@ export function logWork(s:Save,text:string,cause:string){
 export function endJob(s:Save,reason:string){
  const t=s.work,j=t.job;if(!j)return;
  t.history.push({key:j.key,rank:j.rank,from:j.started,to:s.ageMonths,city:j.city,reason});
- logWork(s,reason+' '+title(s,byKey[j.key]),'job');
+ logWork(s,[reason,title(s,byKey[j.key]),j.city,w.tenure,j.months].join(' · '),'job');
  t.job=null;t.offer='';t.abroad=0;t.story=-1;t.action='';t.marketMonth=-1;schedule(s);
 }
 export function hire(s:Save,r:Career){
@@ -72,7 +73,8 @@ export function hire(s:Save,r:Career){
  s.university.mode='work';
  t.job={key:r.key,rank:0,months:0,rankMonths:0,performance:p.inertia,raise:0,trend:0,staff:team(s),city:locations(s)[t.city],started:s.ageMonths};
  t.peak=Math.max(t.peak,1);t.offer='';t.marketMonth=-1;
- logWork(s,x.hired+' · '+title(s,r),'job');schedule(s);return true;
+ const returning=t.history.some(previous=>previous.key===r.key);
+ logWork(s,[(returning?w.returnJob:x.hired)+' '+title(s,r),t.job.city,w.reportsTo+' '+t.job.staff[0].name].join(' · '),'job');schedule(s);return true;
 }
 export function interview(s:Save,r:Career,answer:number){
  const t=s.work;
@@ -113,7 +115,7 @@ export function promote(s:Save,luck:number){
  (boss?.bond??0)*p.boss+bond*p.team+j.rankMonths*p.tenure-j.rank*p.rankPenalty;
  if(luck>=chance)return false;
  j.rank++;j.rankMonths=0;s.work.peak=Math.max(s.work.peak,j.rank+1);
- logWork(s,x.promoted+' · '+role.name+' · '+(j.rank+1),'promotion');return true;
+ logWork(s,[x.promoted,titles[role.ranks[j.rank]]+' '+role.name,x.pay+' '+format(s,pay(s,role,j.rank,j.raise)),boss?.name].filter(Boolean).join(' · '),'promotion');return true;
 }
 export function layoffOdds(s:Save,r:Career){
  return p.layoffs[s.world.economies[s.country.id]?.phase??'normal']*r.risk.layoff;

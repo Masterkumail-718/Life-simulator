@@ -1,0 +1,20 @@
+{
+  "lives": 50,
+  "stuck": 0,
+  "dangling": 0,
+  "lines": 11697,
+  "repeats": 459,
+  "repeatPercent": 3.9240830982303154,
+  "stages": [
+    "met",
+    "dating",
+    "partner",
+    "engaged",
+    "married",
+    "ended"
+  ],
+  "married": 80,
+  "divorced": 20,
+  "neverMarried": 20,
+  "closeFriendsAt40": 2.72
+}

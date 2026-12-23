@@ -45,8 +45,8 @@ export function workplace(s:Save){
  const role=byKey[j.key];
  if(j.months%life.monthsPerYear===0)for(const person of j.staff)person.age++;
  if(j.performance<c.team.bond&&roll(s)<c.team.conflict){
-  const peer=j.staff[1];peer.bond=clamp(peer.bond-c.team.conflict);
-  if(peer.bond<=c.team.rival)logWork(s,peer.name+' · '+w.rivalry,'conflict');
+  const peer=j.staff[1],previous=peer.bond;peer.bond=clamp(peer.bond-c.team.conflict);
+  if(previous>c.team.rival&&peer.bond<=c.team.rival)logWork(s,peer.name+' · '+w.rivalry,'conflict');
  }
  if(role.illegal){
   t.heat=clamp(t.heat+k.heat);

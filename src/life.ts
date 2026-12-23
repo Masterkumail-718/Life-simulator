@@ -62,6 +62,9 @@ export type FamilyProfile = {
 export type YearSnapshot = { stats: Stats; relationships: Record<string, number>; milestones: string[] };
 export type YearSummary = { stats: Partial<Record<keyof Stats, 'up' | 'down'>>; closer: string[]; distant: string[]; milestones: string[] };
 
+import {homeMonth} from './household';
+import {b as marriageText} from './data/marriage';
+import {relations as relationConfig} from './config';
 import {freshRelations,relationMonth,migratePartner,type Relations} from './relationships';
 export type Save = {
   relations:Relations;
@@ -499,9 +502,10 @@ export function syncPlannerSchedule(save: Save, notice = true) {
   const school = save.child.school?.mode === 'home' ? 'Learning at home' : 'School and travel';
   const stage = stageForAge(save.country.schoolTemplate, age);
   const hours = stage?.dailyHours ?? task05.planner.schoolHours;
-  const blocks: FixedBlock[] = save.planner.fixedBlocks.filter((block) => !['school','homework','team','shift','campus','student-job','society','employment'].includes(block.id));
+  const blocks: FixedBlock[] = save.planner.fixedBlocks.filter((block) => !['school','homework','team','shift','campus','student-job','society','employment','counsel'].includes(block.id));
   if (studying) blocks.unshift({ id: 'school', label: school, hours, locked: true });
   if (save.teen.homework && !save.teen.dropped && age < teens.final) blocks.push({id:'homework',hours:teens.grade.homeworkHours,label:schoolCopy.homework,locked:true});
+  if(save.relations.session===save.ageMonths)blocks.push({id:'counsel',hours:relationConfig.marriage.session,label:marriageText.counsel,locked:true});
   blocks.push(...teenBlocks(save),...universityBlocks(save),...workBlocks(save));
   const old = save.planner.fixedBlocks;
   if (old.length === blocks.length && old.every((block, i) => block.id === blocks[i].id && block.hours === blocks[i].hours && block.label === blocks[i].label)) return;
@@ -568,7 +572,7 @@ export function advanceMonth(save: Save): Save {
     next.pendingCauses = [...new Set([...next.pendingCauses, ...effects.causes])].slice(0, 3);
     if (recessionStress > 0 && next.world.calendarMonth === 0) next.pendingCauses = [...new Set([...next.pendingCauses, 'economy_slowdown'])].slice(0, 3);
   }
-  relationMonth(next);
+  relationMonth(next);homeMonth(next);
   if(save.ageMonths>=life.finalAge*life.monthsPerYear){
     if(next.university.mode==='work')workMonth(next);
     else universityMonth(next);
@@ -682,7 +686,7 @@ export function decodeSave(raw: unknown): Save | undefined {
   let save = raw as Partial<Save> & { version?: number; age?: number; momentsLeft?: number; memories?: { id: string }[] };
   if (!Number.isSafeInteger(save.seed) || typeof save.settings?.sound !== 'boolean'
     || !Object.hasOwn(life.temperaments, save.temperament ?? '') || !Object.hasOwn(life.minds, save.mind ?? '')
-    || ![1, 2, 3, 4, 5, 6, life.version].includes(save.version ?? -1)) return;
+    || ![1, 2, 3, 4, 5, 6, 7, life.version].includes(save.version ?? -1)) return;
 
   const isTask01 = save.version === 1;
   if (isTask01 && !Number.isSafeInteger(save.age)) return;
@@ -752,6 +756,7 @@ export function decodeSave(raw: unknown): Save | undefined {
   base.world = save.world && validWorld(save.world) ? structuredClone(save.world) : worldAtAge(base.seed, ageMonths);
   base.timeScale = save.timeScale === 'year' ? 'year' : 'month';
   if(save.version===3 && save.planner?.hours) save={...save,planner:{...save.planner,hours:{...save.planner.hours,phone:0}}};
+  if(save.version!<life.version&&save.planner?.hours)save={...save,planner:{...save.planner,hours:{...save.planner.hours,chores:0}}};
   base.planner = save.planner && validPlanner(save.planner) ? structuredClone(save.planner) : createPlanner(yearsAt(ageMonths));
   if(save.work)base.work={...freshWork(),...structuredClone(save.work)};
   if(Number.isFinite(save.cash))base.cash=save.cash!;
@@ -794,7 +799,7 @@ export function decodeSave(raw: unknown): Save | undefined {
     base.teen.eligibility ||= 1;
   }
   syncPlannerSchedule(base,false);
-  if(save.money)base.money={...freshMoney(),...structuredClone(save.money)};
+  if(save.money)base.money={...freshMoney(),...structuredClone(save.money),lines:{...base.money.lines,...save.money.lines}};
   else {
     base.money.loans.student=loan('student',base.debtTotal);
     if(base.university.mode==='study')base.money.housing=base.university.housing===1?'dorm':base.university.housing?'rented':'family';
@@ -802,6 +807,7 @@ export function decodeSave(raw: unknown): Save | undefined {
   }
   if(save.relations)base.relations={...freshRelations(base.seed),...structuredClone(save.relations)};
   else migratePartner(base);
+  syncPlannerSchedule(base,false);
   base.version = life.version;
   if (isTask01 && Array.isArray(save.memories) && save.memories.some((memory) => memory?.id === 'first-rain')) {
     base.flags.firstRain = true;

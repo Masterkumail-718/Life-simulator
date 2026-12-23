@@ -72,7 +72,7 @@ type Tuning = { minAge: number; energyCost: number; changes: Partial<Stats>; cha
 type SocialTuning = Tuning & { closeness: number };
 
 export const life = {
-  version: 7,
+  version: 8,
   storage: 'life.save',
   settingsStorage: 'life.settings',
   legacyMomentsPerYear: 8,
@@ -354,10 +354,10 @@ export const task05 = {
     sleepNeed: { teen: [8, 10], adult: [7, 9], senior: [7, 8] },
     sleepDebtCap: 120,
     presets: {
-      Balanced: { phone: 0, sleep: 9, daily: 3, study: 1, family: 1, social: 1, hobbies: 1, rest: 1.5, exercise: .5 },
-      'Study hard': { phone: 0, sleep: 8, daily: 3, study: 3, family: 1, social: 1, hobbies: 1, rest: 1, exercise: 0 },
-      Social: { phone: 0, sleep: 8, daily: 3, study: 1, family: 2, social: 3, hobbies: 1, rest: 0, exercise: 0 },
-      Rest: { phone: 0, sleep: 9, daily: 3, study: 1, family: 1, social: 1, hobbies: 1, rest: 2, exercise: 0 },
+      Balanced: { chores: 0, phone: 0, sleep: 9, daily: 3, study: 1, family: 1, social: 1, hobbies: 1, rest: 1.5, exercise: .5 },
+      'Study hard': { chores: 0, phone: 0, sleep: 8, daily: 3, study: 3, family: 1, social: 1, hobbies: 1, rest: 1, exercise: 0 },
+      Social: { chores: 0, phone: 0, sleep: 8, daily: 3, study: 1, family: 2, social: 3, hobbies: 1, rest: 0, exercise: 0 },
+      Rest: { chores: 0, phone: 0, sleep: 9, daily: 3, study: 1, family: 1, social: 1, hobbies: 1, rest: 2, exercise: 0 },
     },
     rates: { sleepDebtPerHour: 1, sleepDebtRecoveryPerHour: 0.5, stressPerOverloadHour: 0.008, stressPerDebtHour: 0.00025,
       stressPerAdminHour: 0.012, studyGainPerHour: 0.003, studyDiminishing: 0.18, exerciseFitnessPerHour: 0.002,

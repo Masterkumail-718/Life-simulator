@@ -22,7 +22,7 @@ export const worldUi = {
     invalid: '△ The plan needs a little adjustment',
     hours: {
       sleep: 'Sleep', daily: 'Daily tasks', study: 'Study at home', family: 'Family', social: 'Social',
-      hobbies: 'Hobbies and skills', rest: 'Free time and rest', exercise: 'Exercise', phone: 'Phone time',
+      hobbies: 'Hobbies and skills', rest: 'Free time and rest', exercise: 'Exercise', phone: 'Phone time', chores:'Household chores',
     },
   },
   log: {

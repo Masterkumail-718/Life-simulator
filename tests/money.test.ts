@@ -32,7 +32,7 @@ it('converts financial balances only once',()=>{
 import {decodeSave} from '../src/life';
 it('migrates v6 balances and preserves a v7 asset save',()=>{
  const raw=JSON.parse(JSON.stringify(adult()));delete raw.money;raw.version=6;raw.cash=400;raw.debtTotal=123;
- const s=decodeSave(raw)!;expect(s.version).toBe(7);expect(s.cash).toBe(400);expect(s.money.loans.student.balance).toBe(123);
+ const s=decodeSave(raw)!;expect(s.version).toBe(8);expect(s.cash).toBe(400);expect(s.money.loans.student.balance).toBe(123);
  s.money.home=32000;s.money.savings=112;s.money.habit=2;
  expect(decodeSave(JSON.parse(JSON.stringify(s)))!.money).toEqual(s.money);
 });

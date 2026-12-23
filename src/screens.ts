@@ -892,6 +892,7 @@ export class PlannerScreen implements Scene {
       { id: 'social', label: 'Social', hours: plan.hours.social },
       { id: 'hobbies', label: 'Hobbies', hours: plan.hours.hobbies },
       { id: 'rest', label: 'Free time', hours: plan.hours.rest },
+      { id:'chores',label:worldUi.planner.hours.chores,hours:plan.hours.chores },
       { id: 'phone', label: worldUi.planner.hours.phone, hours: plan.hours.phone },
       { id: 'exercise', label: 'Exercise', hours: plan.hours.exercise },
     ];

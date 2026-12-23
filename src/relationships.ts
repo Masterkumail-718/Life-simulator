@@ -1,3 +1,5 @@
+import {household,endUnion,resetUnion} from './household';
+import {b} from './data/marriage';
 import {clamp,relations as c,task05,life} from './config';
 import {type Save,yearsAt,record,roll} from './life';
 import {chooseName,chooseSurname} from './data/names/pools';
@@ -12,7 +14,7 @@ export type Partner={name:string,age:number,country:string,culture:string,traits
 const orientation=(n:number)=>c.orientations.findIndex(v=>n<v);
 export function freshRelations(seed:number){
  const random=(n:number)=>Math.abs(Math.sin(seed+n)*life.points)%1;
- return {orientation:orientation(random(1)),discovered:false,noticed:null as boolean|null,
+ return {...household(),orientation:orientation(random(1)),discovered:false,noticed:null as boolean|null,
   trait:r.traits[Math.floor(random(2)*r.traits.length)],values:r.values[Math.floor(random(3)*r.values.length)],
   partner:null as Partner|null,pending:null as Partner|null,history:[] as {month:number,name:string,stage:Stage,cause:string}[],
   met:-1,acted:-1,notice:'',need:false,delay:-1};
@@ -62,8 +64,9 @@ export function transition(s:Save,next:Stage,cause:string){
  const h=s.relations,p=h.partner;
  if(!p||!transitions[p.stage].includes(next)||next!=='ended'&&!peer(yearsAt(s.ageMonths),p.age))return false;
  if(['married','engaged'].includes(next)&&Math.min(yearsAt(s.ageMonths),p.age)<Math.max(c.adult,residence(s).legal.marriageAgeMin))return false;
+ if(next==='ended'&&p.stage==='married'&&cause!==b.widow)endUnion(s);
  p.stage=next;p.last=s.ageMonths;note(s,p,cause);
- if(next==='ended'){h.partner=null;h.need=false;h.pending=null;h.notice=r.closed}
+ if(next==='ended'){if(!s.teen.heartbreak){s.teen.heartbreak=true;s.stats.happiness=clamp(s.stats.happiness-c.neglect)}resetUnion(s);h.partner=null;h.need=false;h.pending=null;h.notice=b.after}
  sync(s);return true;
 }
 export function accept(s:Save,answer:'yes'|'later'|'no'){
@@ -71,7 +74,7 @@ export function accept(s:Save,answer:'yes'|'later'|'no'){
  if(answer==='later'){h.delay=s.ageMonths;h.notice=r.wait;return}
  h.pending=null;
  if(answer==='no'||!peer(yearsAt(s.ageMonths),p.age)){h.notice=p.route==='family'?r.respect:r.closed;return}
- h.partner=p;h.noticed=p.same;note(s,p,r.routes[p.route]);sync(s);
+ h.friends=h.friends.filter(v=>v.name!==p.name);h.partner=p;h.noticed=p.same;note(s,p,r.routes[p.route]);sync(s);
 }
 export function meet(s:Save,route:Route,person?:{name:string,age:number}){
  const h=s.relations;
@@ -106,7 +109,7 @@ export function actTogether(s:Save,key:Action){
 }
 export function ask(s:Save){
  const p=s.relations.partner;if(!p)return;
- if(p.stage==='met'&&p.bond>=c.interest){transition(s,'dating',r.first);s.relations.notice=r.dating}
+ if(p.stage==='met'&&p.bond>=c.interest){transition(s,'dating',r.first);s.relations.notice=r.dating;s.teen.firstDate=true}
  else if(p.stage==='dating'&&p.bond>=c.commit&&p.trust>=c.commit)transition(s,'partner',r.trusted);
  else s.relations.notice=r.slow;
 }

@@ -35,6 +35,7 @@ export const stories=[...fieldLines.flatMap((text,group)=>text.split('|').map((p
  ...famous.flatMap(role=>['viral','scandal','burnout'].map((key,i)=>({key,group:-1,role,age:c.age,rank:0,
  prompt:role+' · '+['A clip goes viral overnight.','An old post provokes a backlash.','Constant public attention wears you down.'][i]})))];
 export const w={
+ returnJob:'You joined a new team as',review:'Your manager recognised your work',tenure:'Months in this role',reportsTo:'Reporting to',
  boss:'Manager',peer:'Colleague',friend:'Friend',rival:'Rival',traits:['Patient','Ambitious','Reserved','Practical','Outgoing','Direct'],
  chat:'Get to know',date:'Notice a crush',break:'Part ways',rivalry:'A disagreement has strained your working relationship.',
  help:'Ask the team for support',rest:'Take time to regroup',accept:'Accept the transfer',decline:'Stay here',talk:'Take the call',ignore:'Decline politely',

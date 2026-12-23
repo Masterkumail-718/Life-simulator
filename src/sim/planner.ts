@@ -1,6 +1,6 @@
 import { teens, task05, type Stats } from '../config';
 
-export const plannerCategories = ['sleep', 'daily', 'study', 'family', 'social', 'hobbies', 'rest', 'exercise', 'phone'] as const;
+export const plannerCategories = ['sleep', 'daily', 'study', 'family', 'social', 'hobbies', 'rest', 'exercise', 'phone', 'chores'] as const;
 export type PlannerCategory = typeof plannerCategories[number];
 export type FixedBlock = { id: string; hours: number; label: string; locked: true };
 export type PlannerState = { hours: Record<PlannerCategory, number>; fixedBlocks: FixedBlock[]; preset: string };

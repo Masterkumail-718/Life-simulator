@@ -1,3 +1,4 @@
+import {businessWorth,convertFirms} from './business';
 import {healthRules,legacy as inheritance,finance as c,life} from './config';
 import {type Save,record,roll,yearsAt} from './life';
 import {byKey,type Career} from './data/careers';
@@ -48,7 +49,7 @@ export function tax(s:Save,gross:number){
  return Math.round(total);
 }
 export const debts=(s:Save)=>Object.values(s.money.loans).filter(v=>v.balance>0);
-export const netWorth=(s:Save)=>rounded(s.cash-s.relations.friendDebt+s.money.savings+s.money.home+s.money.investment+s.money.vehicleValue-
+export const netWorth=(s:Save)=>rounded(businessWorth(s)+s.cash-s.relations.friendDebt+s.money.savings+s.money.home+s.money.investment+s.money.vehicleValue-
  debts(s).filter(v=>v.type!=='student').reduce((n,v)=>n+v.balance,0)-s.debtTotal);
 export function convert(s:Save,id:string){
  const country=countryById(id);if(!country)return;
@@ -57,6 +58,7 @@ export function convert(s:Save,id:string){
  m.residence=id;m.rate=country.currency.perUSD;m.currency=to;
  if(from===to)return;
  const fx=(n:number)=>rounded(n*rate);
+ convertFirms(s,fx);
  if(s.relations.partner)s.relations.partner.income=fx(s.relations.partner.income);
  s.later.pension=fx(s.later.pension);s.relations.friendDebt=fx(s.relations.friendDebt);
  s.cash=fx(s.cash);s.debtTotal=fx(s.debtTotal);s.teen.money=fx(s.teen.money);

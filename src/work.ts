@@ -2,6 +2,7 @@ import {life,clamp,work as c,task05} from './config';
 import {byKey,careers,cities,labels as x,titles,type Career} from './data/careers';
 import {w} from './data/workStories';
 import {majors} from './data/majors';
+import {venture} from './config';
 import {type Save,record,roll,yearsAt} from './life';
 import {schedule} from './teen';
 import {skillGain} from './data/skills';
@@ -32,7 +33,8 @@ export function match(s:Save,r:Career){
 }
 export function eligible(s:Save,r:Career){
  const req=r.requirements;
- if(s.later.retired||s.work.prison||r.key==='founder'||yearsAt(s.ageMonths)<Math.max(s.country.legal.workAge,req.minAge))return false;
+ if(r.key==='founder')return !s.work.prison&&yearsAt(s.ageMonths)>=venture.age&&s.firms.length<venture.limit;
+ if(s.later.retired||s.work.prison||yearsAt(s.ageMonths)<Math.max(s.country.legal.workAge,req.minAge))return false;
  if(r.talent)return s.skills[r.skill]>=req.minSkill||s.degrees.some(d=>majors.find(v=>v.key===d.major)?.field==='Arts and design');
  if(s.skills[r.skill]<req.minSkill)return false;
  if(req.education==='school')return (!s.teen.dropped&&s.teen.score>=0)||!!s.degree;
@@ -44,7 +46,7 @@ export function listings(s:Save){
   if(t.marketMonth!==-1)t.tried=[];t.marketMonth=s.ageMonths;
   const salt=[s.seed,s.ageMonths,s.country.id,locations(s)[t.city]].join('-');
   let n=0;for(const ch of salt)n=(Math.imul(n,m.hash)+ch.charCodeAt(0))>>>0;
-  const pool=careers.filter(v=>eligible(s,v)&&v.key!==t.job?.key);
+  const pool=careers.filter(v=>v.key!=='founder'&&eligible(s,v)&&v.key!==t.job?.key);
   const count=m.min+n%(m.max-m.min+1);t.list=[];
   while(pool.length&&t.list.length<count){
    n=(Math.imul(n,m.factor)+m.offset)>>>0;

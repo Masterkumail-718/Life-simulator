@@ -1,3 +1,4 @@
+import {ventures} from './businessPanel';
 import {type Save} from './life';
 import {button,element} from './screens';
 import {byKey,labels as x,titles,type Career} from './data/careers';
@@ -9,7 +10,8 @@ import {words} from './data/teenLife';
 import {date} from './teenLife';
 import {respond,replies} from './workLife';
 import {life,work as c,teens,clamp} from './config';
-export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,done:()=>void){
+export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,done:()=>void,founder=false){
+ const business=ventures(s,panel,founder);
  const t=s.work;
  let search=!t.job,applying:Career|undefined;
  const currency=(v:number)=>format(s,v);
@@ -39,6 +41,7 @@ export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,
    x.answers.forEach((v,i)=>add(v,()=>{search=!interview(s,applying!,i);applying=undefined}));
    add(x.back,()=>applying=undefined);return;
   }
+  if(business(text,add))return;
   const j=t.job,b=t.statement;
   if(j){
    const r=byKey[j.key];
@@ -62,7 +65,7 @@ export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,
    const list=listings(s);
    for(const r of list)add((r.illegal?w.criminal+' · ':'')+title(s,r)+' · '+currency(pay(s,r))+' · '+r.hours+' '+x.hours,()=>applying=r).disabled=t.tried.includes(r.key);
    if(list.every(r=>t.tried.includes(r.key)))text(x.empty);
-   text(x.founder);
+
    if(j)add(x.back,()=>search=false);
    else add(x.study,()=>{s.university.mode='choice';close()});
   }else if(j){

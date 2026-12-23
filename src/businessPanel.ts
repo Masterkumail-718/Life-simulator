@@ -1,0 +1,67 @@
+import {type Save,yearsAt,syncPlannerSchedule} from './life';
+import {venture as c,life} from './config';
+import {b,businessTypes as types,groups} from './data/businessTypes';
+import {type Firm,quote,start,financeFirm,respond,hireStaff,hours,sell,value} from './business';
+import {wage,format} from './money';
+export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
+ let view=initial?'types':'',id=0,tier=c.normal,name='',error='',f:Firm;
+ const fmt=(n:number)=>format(s,n),pct=(n:number)=>Math.round(n*life.points)+'%';
+ return (text:(v:string)=>void,add:(label:string,fn:()=>void)=>HTMLButtonElement)=>{
+  if(yearsAt(s.ageMonths)<c.age)return false;
+  const row=(...args:(string|number)[])=>text(args.join(' · '));
+  if(!view){
+   row(b.title,b.founder);
+   for(const firm of s.firms)add([firm.name,types[firm.id].name,fmt(firm.profit),b.trend[firm.trend+1],b.alerts,firm.alerts.length,b.open].join(' · '),()=>{f=firm;view='open'});
+   add(b.start,()=>view='types').disabled=s.firms.length>=c.limit;return false;
+  }
+  add(b.back,()=>{view=view==='fund'?'types':'';error=''});
+  row(b.money,fmt(s.cash));if(error)text(error);
+  if(view==='types'){
+   groups.forEach((g,i)=>{text(g);types.forEach((v,j)=>{if(v.group===i)add(v.name+' · '+fmt(quote(s,j,tier).cost),()=>{id=j;view='fund';name=''})})});
+   return true;
+  }
+  if(view==='fund'){
+   const q=quote(s,id,tier),input=document.createElement('input');
+   input.placeholder=b.name;input.maxLength=c.name;input.value=name;input.oninput=()=>name=input.value;
+   text(types[id].name);panel.append(input);
+   add(b.tiers[tier],()=>tier=(tier+1)%c.tiers.length);
+   row(b.cost,fmt(q.cost),b.wait,q.wait);
+   b.fund.forEach((label,i)=>add([label,fmt(q.cost*(i?1-c.seed:1)),i===2?b.share+' '+pct(c.stake):''].join(' '),()=>{
+    if(!start(s,id,tier,name,i)){error=b.denied;return}
+    f=s.firms[s.firms.length-1];view='open';error='';
+   }));return true;
+  }
+  const t=types[f.id],unit=wage(s)*f.size*c.tiers[f.tier];
+  row(f.name,t.name,b.tiers[f.tier],b.level,f.size,b.hours,hours(f).toFixed(1));
+  row(b.money,fmt(f.cash),b.debt,fmt(f.bank.balance));
+  if(f.wait)row(b.wait,f.wait);
+  if(f.event)text(f.event);
+  if(f.alerts.length)text(f.alerts.join(' · '));
+  row(b.sales,fmt(f.revenue),b.profit,fmt(f.profit),b.trend[f.trend+1]);
+  row(b.rent,fmt(f.rent),b.power,fmt(f.utilities),b.pay,fmt(f.pay),b.goods,fmt(f.goods),b.payment,fmt(f.payment));
+  row(b.share,pct(f.stake),b.payout,fmt(f.payout),b.stock,pct(f.supply),b.rep,pct(f.rep),b.mood,pct(f.mood));
+  const spend=(label:string,n:number,fn:()=>void)=>{add(label+' · '+fmt(n),()=>{f.cash-=n;fn();syncPlannerSchedule(s)}).disabled=f.cash<n};
+  add(b.price+' · '+pct(c.price[f.price]),()=>f.price=(f.price+1)%c.price.length);
+  add(b.pay+' · '+pct(c.wages[f.wages]),()=>f.wages=(f.wages+1)%c.wages.length);
+  if(!f.ads)add(b.ads+' · '+fmt(unit*c.marketing),()=>f.ads=true);
+  if(f.supply<1)spend(b.restock,unit*c.units*(1-f.supply),()=>f.supply=1);
+  if(f.size<c.capacity)spend(b.expand,unit*c.expansion,()=>f.size++);
+  if(f.systems<c.levels)spend(b.systems+' · '+f.systems,unit*c.system,()=>f.systems++);
+  if(!f.bank.balance)add(b.loan+' · '+fmt(unit),()=>error=financeFirm(s,f,unit)?'':b.denied);
+  if(f.invest||f.partner)add((f.invest?b.invest:b.partner)+' · '+pct(c.units)+' · '+fmt(unit),()=>{f.stake+=c.units;f.cash+=unit;f.invest=f.partner=false}).disabled=f.stake+c.units>=1;
+  add(b.inject+' · '+fmt(unit*c.units),()=>{s.cash-=unit*c.units;f.cash+=unit*c.units}).disabled=s.cash<unit*c.units;
+  spend(b.draw,unit*c.units,()=>s.cash+=unit*c.units);
+  add(b.sell+' · '+fmt(value(f)),()=>{
+   if(f.stake&&!f.offer&&f.average<=0){error=b.veto;return}
+   sell(s,f);view='';error='';
+  }).disabled=f.cash<f.bank.balance&&value(f)<=0;
+  row(b.team,f.staff.length,t.slots*f.size);
+  add(b.hire+' · '+fmt(wage(s)*c.worker*c.wages[f.wages]),()=>hireStaff(s,f)).disabled=f.staff.length>=t.slots*f.size;
+  f.staff.forEach((w,i)=>{
+   row(w.name,w.trait,fmt(w.wage*c.wages[f.wages]*(w.manager?c.premium:1)),b.stats,pct(w.skill),pct(w.loyalty),pct(w.performance));
+   if(f.issue===i)text(f.problem);
+   if(!w.manager&&w.skill>=c.manager)add(b.manager+' · '+pct(c.premium),()=>{for(const v of f.staff)v.manager=v===w;syncPlannerSchedule(s)});
+   b.responses.forEach((v,j)=>{if(j===2||f.issue===i)add(v,()=>{respond(f,i,j);syncPlannerSchedule(s)})});
+  });return true;
+ };
+}

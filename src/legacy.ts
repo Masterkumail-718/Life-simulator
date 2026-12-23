@@ -2,6 +2,7 @@ import {legacy as c,life} from './config';
 import {type Person,type Save,createLife,yearsAt,personAge,record,roll,syncPlannerSchedule} from './life';
 import {isSibling} from './data/family';
 import {type Child,ageOf,newborn} from './children';
+import {value} from './business';
 import {z,estates} from './data/legacy';
 import {y} from './data/children';
 import {format,netWorth,residence,rounded,wage} from './money';
@@ -124,6 +125,10 @@ export function inherit(old:Save,index:number){
  next.timeScale=old.timeScale;next.people=[];next.feed=[];next.journal=freshJournal();next.legacy.generation=old.legacy.generation+1;
  next.legacy.tree=tree(old).filter(v=>v.name!==chosen.name&&v.generation<=old.legacy.generation+1);
  next.cash=chosen.amount;next.money.home=chosen.home;next.money.price=old.money.price;next.money.houseIndex=old.money.houseIndex;
+ for(const firm of old.firms){
+  const price=value(firm);
+  if(price>0&&price<=next.cash){next.firms.push(structuredClone(firm));next.cash=rounded(next.cash-price)}
+ }
  if(chosen.home){next.money.housing='owned';next.money.tier=old.money.tier}
  if(kid)adultChild(next,old,kid);
  else if(chosen.role===z.spouse&&old.relations.partner){

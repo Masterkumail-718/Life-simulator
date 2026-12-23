@@ -7,13 +7,14 @@ import {d} from './data/student';
 import {pause} from './student';
 import {button,element,dialog,openDialog} from './screens';
 import {type Save,record} from './life';
-import {uni as c,life,clamp} from './config';
+import {uni as c,life,clamp,venture} from './config';
 import {majors} from './data/majors';
 import {u} from './data/university';
 import {apply,select,waitlist,method,years,major,beginStudy,gap,budget,travelCost} from './university';
 
 export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,done:()=>void){
  const s=structuredClone(initial),t=s.university,panel=dialog(ui,u.school,'teen-sheet');
+ let founder=false;
  let view=t.mode==='choice'?'choice':'campus';
  panel.addEventListener('cancel',e=>e.preventDefault());
  panel.addEventListener('close',done);
@@ -28,7 +29,7 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
   };
   const close=()=>panel.close();
   const toggle=(label:string,key:'abroad'|'private'|'family'|'grant'|'loan')=>add(label+' · '+(t[key]?u.yes:u.no),()=>t[key]=!t[key]);
-  if(t.mode==='work'){workScreen(s,panel,commit,close);return}
+  if(t.mode==='work'){workScreen(s,panel,commit,close,founder);return}
   if(t.mode==='graduate'){
    title(grad.title);for(const row of summary(s))panel.append(line(row.join(' · ')));
    add(u.next,()=>{graduate(s);close()},true);return;
@@ -53,7 +54,7 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
    if(!t.paused)add(u.apply,()=>{t.track='bachelor';view='apply'},true);
    add(u.gap+' · '+money(travelCost(s)*life.monthsPerYear),()=>{gap(s);close()});
    add(u.work,()=>{t.mode='work';s.child.advanceRemaining=0},true);
-   add(u.business+' · '+u.soon,()=>{}).disabled=true;
+   add(u.business,()=>{t.mode='work';s.child.advanceRemaining=0;founder=true}).disabled=s.ageMonths<venture.age*life.monthsPerYear;
    return;
   }
   if(view==='apply'){

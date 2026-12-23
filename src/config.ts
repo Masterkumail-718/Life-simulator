@@ -519,3 +519,11 @@ export const later={
  pension:{none:0,low:.22,medium:.4,high:.6,min:.12,part:.23,hours:2,comfort:.008,safe:6,free:1},
  final:{trip:.45,friend:.2,months:3},eventEvery:5,retirementEvery:3,impact:.025
 } as const;
+
+export const venture={
+ age:18,limit:3,tiers:[.8,1,1.35],wait:.65,start:[2,1,2.8,5],fixed:[.44,.25,.38,.72],demand:[2.3,1.7,2.4,3.2],margin:[.63,.85,.79,.66],slots:[4,3,5,7],risk:[.25,.2,.28,.3],supply:[.28,.08,.12,.3],step:.09,
+ reserve:.35,stake:.35,seed:.65,price:[.8,1,1.25],normal:1,elasticity:1.2,worker:.32,wages:[.85,1,1.35],manager:.72,premium:1.6,training:.12,loyalty:.65,quality:.52,staff:.52,skill:.18,base:.55,drift:.05,
+ marketing:.14,boost:.3,expansion:2,capacity:3,system:.6,levels:3,hours:3,floor:.5,relief:1.4,auto:.45,units:.15,utilities:.2,low:.32,critical:.12,
+ multiple:10,smooth:.25,pressure:.2,damage:.08,loss:.35,good:.4,penalty:.06,credit:2,history:8,offer:1.25,turnover:.22,name:36,split:4,
+ cycle:{boom:1.18,normal:1,slowdown:.92,recession:.8}
+};

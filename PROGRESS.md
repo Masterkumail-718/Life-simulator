@@ -177,3 +177,36 @@ Done — Added monthly mortality, 40 sudden causes, family illness and care, gri
 - Check that the final card appears once and each choice changes the review.
 - Check death during time advancement, save reload, cause display and heir continuation.
 - Validate condition keys and weights and run the text suite in Step 10.
+
+## Task 13 — Businesses and stocks
+Done — Phase A (8c69ada) added founder entry from school and Career, 16 business types in four groups, staff, funding, operations, attention and planner costs, 52 business events, sale, bankruptcy and estate integration. Phase B (1b8347c) added 30 companies across eight sectors, two indexes, three savings funds, 60-month charts, trading, dividends, tax, net worth, 22 company events plus market and trading stories, paid news, and save v11. Both phase builds and the final production build passed. Added check:market and check:business.
+
+### Decisions
+- Founder opens the ownership tools instead of a salaried vacancy. Ownership and trading start at 18. A player can run up to three firms.
+- Startup prices use local wages and living costs. Urban share determines opening delays. Business bank debt uses the existing loan terms and credit approval with its own ledger.
+- A selected heir receives whole firms within their cash entitlement. Remaining value and stock positions settle in cash under existing estate rules.
+- The market uses a common USD basis with local display and settlement. Country tax profiles determine the flat gains rate, defaulting to zero. Recessions and booms use the existing economic cycle.
+- Company and business event pools use bounded recent lists. The paid stub controls only market news, rumours and explanations.
+
+### Skipped
+- Runtime verification and both data validators await Step 10 under the build-only instruction. check:text invokes Vitest and was also deferred.
+
+### Tests owed
+- Validate 16 business types, four groups, 30 stocks, sector assignments and unique tickers.
+- Check the age gate and both founder entry points on free and paid lives.
+- Check startup costs, names and delays across countries and city tiers.
+- Verify own funds, loan rejection and approval, investor payouts and vetoes.
+- Balance monthly revenue, payroll, supplies, utilities, advertising, debt service and owner transfers.
+- Check hiring, wages, staff traits, trouble responses, dismissals and turnover.
+- Check ignored alerts, manager premiums, systems and the minimum planner hours.
+- Check expansion, event gates, recent history, cause logs and competitor pressure.
+- Check sale proceeds and bankruptcy debt, credit and reputation effects.
+- Verify estate shares and firm transfer without double counting.
+- Check market cycle changes, sector trends, actual events and both index returns.
+- Verify steady fund growth and rolling 60-month histories.
+- Check fees, basis, partial sales, dividends and country gains taxes across currency changes.
+- Check portfolio and net worth totals with properties and business equity.
+- Verify free trading with hidden news and paid access to causes and rumours.
+- Check panic sales and overtrading effects on habits, stress, sleep and relationships.
+- Load v10 and round-trip v11 businesses, staff, alerts, positions, histories and news.
+- Run text validation and the deferred gameplay suite in Step 10.

@@ -133,3 +133,20 @@
 ## Skipped
 - No tests, simulation or Playwright per the brief. The existing check:text command directly runs Vitest tests/text.test.ts, so it was deferred under the no-tests instruction.
 - Natural mortality and clinical follow-up are reserved for Part 8. No purchase integration. No push.
+
+# Task 12
+## Decisions
+- Use the existing childhood sickness system alongside persistent conditions. Severity, costs, habits and age weights are game balancing data.
+- Health uses the existing planner exercise hours, gambling state and support cards. Adults pay local healthcare rates. Children have family support.
+- Age layers are symbolic markers beside the name. Habit restrictions are conservative fictional country settings.
+## Done
+- Phase A • 50 conditions, medical choices, diet, activity, dependence and recovery, loneliness, burnout, adult assessment and aging.
+## Tests owed
+- Condition key uniqueness, severity, age and trigger weights including job and habit gates.
+- Condition progression, diagnosis, recovery, complications and monthly action cooldown.
+- Pregnancy complication uses the shared engine and both sickness sources update the icon.
+- Local health costs, treatment charges and food spending reconcile with the budget.
+- Diet and exercise choices respect planner hours and affect aging.
+- Dependence, country flags, gambling synchronisation, relapse and quitting.
+- Social support, loneliness, burnout, counselling and adult mind profile discovery.
+- Age curves and portrait markers change at their configured thresholds.

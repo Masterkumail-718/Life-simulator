@@ -269,6 +269,7 @@ async function ensureMain() {
       manager.play(activity.sound);
       main?.refresh(next);
     },
+    health:()=>run(()=>openHealth(false)),
     money:()=>run(openMoney),
     planner: () => openFeature('planner', openPlanner),
     lifeLog: () => openFeature('life_log', openLifeLog),
@@ -525,6 +526,7 @@ async function resume() {
       teenPanel(manager.ui,save,commit,()=>run(resume));
       return;
     }
+    if(save.wellness.notice||save.wellness.assessed){await openHealth(true);return}
     if(save.family.naming.length||save.family.notice||save.family.request>=0){
       await ensureMain();main?.refresh(save);
       if(save.family.naming.length)manager.play(life.audio.birthday);
@@ -623,6 +625,11 @@ async function relationships() {
 }
 
 import {moneyPanel} from './moneyScreen';
+import {healthPanel} from './healthPanel';
+async function openHealth(auto:boolean){
+ if(!save)return;
+ await ensureMain();healthPanel(manager.ui,save,commit,()=>run(resume),auto);
+}
 async function openMoney(){
   if(!save)return;
   await ensureMain();

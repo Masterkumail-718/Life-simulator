@@ -497,3 +497,15 @@ export const legacy={
  doctor:.18,gift:.024,transfer:.08,strict:.012,interval:8,step:12,length:36,firstWord:12,firstStep:15,
  sampleTax:.08,precision:100,grief:2,tiers:5,seedMax:2147483647,guardianAge:40,funeral:.4,tax:0,spouse:.5,guardian:.07,limit:3,history:72,initialGeneration:1,
 } as const;
+
+export const healthRules={
+ adult:18,teen:13,limit:5,ageWeights:[[1.2,1,.8,.72,.65,.8,1,1.1],[.2,.6,1,1,.9,.8,1,1.2],[.04,.07,.12,.25,.55,1.5,2.4,3.1],[0,.15,.8,1,1,.85,.75,.6]],
+ severity:['1212232322','2312323322','2323443432','4345343453','2333433323'],duration:[1,2,3,5,7],
+ effect:[.003,.009,.005,.002,.001],cost:.002,care:{free:0,mixed:.5,expensive:1},chance:.026,country:.38,
+ maxActive:4,job:.8,stress:.3,habit:.45,sleep:.4,low:.7,complicate:.016,manageable:.055,relief:.35,treatment:.66,plan:.55,
+ actions:{rest:0,doctor:.025,treatment:.038,plan:.009,ignore:0,counsel:.03,assess:.02},
+ energy:.13,calm:.08,diagnosis:.004,profile:.012,support:.018,drain:.024,lonely:.026,burn:.035,high:.69,close:.58,links:3,
+ diet:[.8,1,1.35],dietEffect:.004,exercise:[0,.25,.75,1.5],gain:.002,levels:3,
+ habits:{growth:.09,quit:.18,relapse:.16,damage:.007,cost:.034,strain:.01,gambling:.18,threshold:.45},
+ aging:[[30,.0002],[45,.0005],[60,.001],[75,.002],[90,.004]],soften:.52,ageRates:[1,1.15,.9,.55],layers:[45,60,55,80],step:12,
+} as const;

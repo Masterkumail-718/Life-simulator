@@ -1,3 +1,4 @@
+import {condition} from './health';
 import {legacy as c,clamp,life,task05} from './config';
 import {type Person,type Save,record,roll,yearsAt} from './life';
 import {createTraits,traits} from './data/traits';
@@ -110,7 +111,7 @@ export function familyMonth(s:Save){
  else if(f.pregnancy){
   if(roll(s)<c.loss){f.pregnancy=0;f.notice=y.loss;record(s,y.loss,['loss'])}
   else if(!--f.pregnancy)arrive(s,false);
-  else if(!f.complication&&roll(s)<c.complication){f.complication=true;f.notice=y.care;record(s,y.care,['pregnancy'])}
+  else if(!f.complication&&roll(s)<c.complication){f.complication=true;condition(s,'pregnancy_complication',true);f.notice=y.care;record(s,y.care,['pregnancy'])}
   else if(f.pregnancy%3===1){f.notice=y.pregnancy[Math.floor((c.months-f.pregnancy)/3)];record(s,f.notice,['pregnancy'])}
  }else if(ready(s)&&couple(s)&&fertility(s)&&roll(s)<c.unplanned)start(s,true);
  for(const v of f.children){

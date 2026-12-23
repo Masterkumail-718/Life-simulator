@@ -289,6 +289,7 @@ type MainOptions = {
   storage: () => string;
   manageLives: () => void;
   activity: (activity: Activity) => void;
+  health: () => void;
   money: () => void;
   planner: () => void;
   lifeLog: () => void;
@@ -317,6 +318,7 @@ export class MainScene implements Scene {
   private moneyButton?: HTMLButtonElement;
   private plannerButton?: HTMLButtonElement;
   private timeScaleButton?: HTMLButtonElement;
+  private ageLayers=element('span','age-layers');
   private moreStatsButton?: HTMLButtonElement;
   private lifeLogButton?: HTMLButtonElement;
   private notice = element('div', 'storage-note');
@@ -338,7 +340,7 @@ export class MainScene implements Scene {
     const page = element('section', 'main-page');
     const header = element('header', 'main-header');
     const identity = element('div', 'identity');
-    identity.append(element('h1', '', this.save.name), this.age);
+    identity.append(element('h1', '', this.save.name), this.age,this.ageLayers);
     this.timeScaleButton = button(worldUi.time.month, () => {
       const next = this.save.timeScale === 'month' ? 'year' : 'month';
       const hint = this.options.featureOpen('time_scale');
@@ -356,7 +358,7 @@ export class MainScene implements Scene {
       this.openStats(manager.ui);
       if (hint) this.showHint(manager.ui, hint);
     }, 'quiet-button more-stats');
-    stats.append(this.stats, this.moreStatsButton);
+    stats.append(this.stats, this.moreStatsButton,button(healthText.title,this.options.health,'quiet-button more-stats'));
     const journal = element('section', 'journal');
     const journalHeader = element('header', 'journal-header');
     journalHeader.append(element('h2', '', 'Life feed'));
@@ -410,7 +412,9 @@ export class MainScene implements Scene {
     statNames.slice(0, 4).forEach((name, index) => updateMeter(this.meters[index], save.stats[name]));
     updateMeter(this.bondMeter, bond(save));
     const health = this.meters[0];
-    const sickness = save.child.sick;
+    this.ageLayers.textContent=save.wellness.layers.map(i=>healthText.symbols[i]).join(' ');
+    this.ageLayers.ariaLabel=save.wellness.layers.map(i=>healthText.layers[i]).join(', ');
+    const sickness = save.child.sick??(save.wellness.conditions.length?{severity:save.wellness.conditions.some(v=>v.severity>=3)?'moderate':'mild'}:undefined);
     health.classList.toggle('has-sickness', Boolean(sickness));
     if (sickness) {
       this.illnessIcon.classList.toggle('moderate', sickness.severity === 'moderate');
@@ -527,6 +531,7 @@ export class MainScene implements Scene {
   }
 
   private openIllness() {
+    if(!this.save.child.sick)return this.options.health();
     if (!this.save.child.sick || !this.ui) return;
     const [title, hint] = illnesses[this.save.child.sick.id];
     const panel = dialog(this.ui, title);
@@ -761,6 +766,7 @@ function mood(person: Person) {
 import {r as relationText} from './data/relationships';
 import {relations as relationConfig} from './config';
 import {z as legacyCopy} from './data/legacy';
+import {h as healthText} from './data/conditions';
 import {childRows} from './childrenPanel';
 export class RelationshipsScreen implements Scene {
   readonly name = 'relationships';

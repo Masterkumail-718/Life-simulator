@@ -1,4 +1,4 @@
-import {legacy as inheritance,finance as c,life} from './config';
+import {healthRules,legacy as inheritance,finance as c,life} from './config';
 import {type Save,record,roll,yearsAt} from './life';
 import {byKey,type Career} from './data/careers';
 import {countryById} from './data/countries';
@@ -171,6 +171,9 @@ export function settle(s:Save){
  const h=s.relations;
  if(h.living&&h.joint&&h.partner&&!h.separated)l.partner=h.partner.income;
  if(h.spareRoom>0){l.rent=0;h.spareRoom--}
+ l.food=rounded(l.food*healthRules.diet[s.wellness.diet]);
+ l.health=rounded(l.health+s.wellness.monthly);
+ l.other=rounded(l.other+s.wellness.habitCost);
  l.tax=tax(s,l.partner)+tax(s,(role?.illegal?0:l.salary)+l.side+l.rental);
  s.cash=rounded(s.cash+summary(l).delta);
  service(s,l,study);

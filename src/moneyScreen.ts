@@ -35,7 +35,7 @@ export function moneyPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,don
   panel.append(details);
   if(!s.work.prison)assetsPanel(s,panel,name=>{
    commit(s);draw();
-   panel.querySelectorAll('details').forEach(v=>{if(v.dataset.asset===name)v.open=true});
+   panel.querySelectorAll('details').forEach(v=>{if(v.dataset.asset===name){v.open=true;v.scrollIntoView({block:"start"})}});
   });
   line(x.credit,x.scores[creditBand(s)]);
   for(const debt of debts(s)){

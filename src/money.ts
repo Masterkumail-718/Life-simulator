@@ -1,3 +1,4 @@
+import {portfolio} from './market';
 import {businessWorth,convertFirms} from './business';
 import {healthRules,legacy as inheritance,finance as c,life} from './config';
 import {type Save,record,roll,yearsAt} from './life';
@@ -49,7 +50,7 @@ export function tax(s:Save,gross:number){
  return Math.round(total);
 }
 export const debts=(s:Save)=>Object.values(s.money.loans).filter(v=>v.balance>0);
-export const netWorth=(s:Save)=>rounded(businessWorth(s)+s.cash-s.relations.friendDebt+s.money.savings+s.money.home+s.money.investment+s.money.vehicleValue-
+export const netWorth=(s:Save)=>rounded(portfolio(s)+businessWorth(s)+s.cash-s.relations.friendDebt+s.money.savings+s.money.home+s.money.investment+s.money.vehicleValue-
  debts(s).filter(v=>v.type!=='student').reduce((n,v)=>n+v.balance,0)-s.debtTotal);
 export function convert(s:Save,id:string){
  const country=countryById(id);if(!country)return;

@@ -8,6 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run --config vitest.config.mts",
+    "check:business": "node --experimental-strip-types scripts/check-enterprise.mjs business",
+    "check:market": "node --experimental-strip-types scripts/check-enterprise.mjs market",
     "check:conditions": "node --experimental-strip-types scripts/check-conditions.mjs",
     "check:relationships": "node --experimental-strip-types scripts/check-relationships.mjs",
     "check:money": "node --experimental-strip-types scripts/check-money.mjs",

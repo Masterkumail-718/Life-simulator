@@ -51,6 +51,7 @@ export function respond(f:Firm,i:number,action:number){
  if(action===3){w.wage*=1+c.training;w.loyalty=clamp(w.loyalty+c.training)}
  if(action===4)f.ignored++;
  if(f.issue===i)f.issue=-1;
+ if(action===4)f.mood=clamp(f.mood-c.damage);
 }
 export function sell(s:Save,f:Firm){
  s.cash+=value(f);s.firms.splice(s.firms.indexOf(f),1);log(s,f,b.sold);syncPlannerSchedule(s);
@@ -76,8 +77,11 @@ export function businessMonth(s:Save){
   if(f.wait>0){f.wait--;continue}
   const t=types[f.id],unit=wage(s)*c.tiers[f.tier]*f.size;
   f.offer=f.partner=f.invest=false;f.event='';
+  if(f.ignored&&f.staff.length&&roll(s)<c.turnover*f.ignored){
+   respond(f,Math.floor(roll(s)*f.staff.length),2);log(s,f,b.quit);
+  }
   f.ignored=f.alerts.length&&(f.issue>=0||f.cash<unit*c.low||f.supply<c.low||f.mood<c.low)?f.ignored+1:0;
-  if(f.issue>=0&&roll(s)<c.turnover*f.ignored){respond(f,f.issue,2);log(s,f,b.quit)}
+  if(f.issue>=0&&f.ignored)f.cash-=unit*c.penalty*f.ignored;
   const risk=t.risk*hours(f)/c.hours;
   const shock=roll(s)<risk?event(s,f):0;
   if(f.issue<0&&f.staff.length&&roll(s)<risk){

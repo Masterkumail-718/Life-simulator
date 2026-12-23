@@ -4,7 +4,7 @@ export const a={
  deposit:'Deposit',costs:'Purchase costs',monthly:'Monthly payment',term:'months',property:'Rental property',value:'Value',mortgage:'Mortgage',rate:'Annual rate',
  vehicles:'Vehicles',cars:['No vehicle','Bike','Used car','New car','Luxury car'],carLoan:'Finance',cash:'Buy outright',sellCar:'Sell vehicle',upkeep:'Running costs',
  lifestyle:'Lifestyle',levels:['Frugal','Normal','Comfortable','Lavish'],trips:'Travel',destinations:['Lakeside weekend','Nearby city','Coastal stay','Mountain retreat','Island holiday','Overseas tour'],
- hobby:'Take a creative class',luxury:'Buy a luxury item',charity:'Give to charity',karma:'Karma',locked:'Markets coming soon',markets:'Stocks and company shares',
+ hobby:'Take a creative class',luxury:'Buy a luxury item',charity:'Give to charity',karma:'Karma',
  shortage:'You need more cash for this purchase.',refused:'Your application was declined. You can try again next month.',trip:'A detour leads to an unexpected friendship.',
  empty:'The rental stands empty this month.',repair:'A repair used part of your rental income.',breakdown:'Your vehicle needs repairs.',accident:'A minor accident brings an unexpected expense.',
  risk:'Gambling risk',gamble:'Risk losing money',warning:'Losses are more likely than gains. Repeated gambling can strain relationships and create debt.',

@@ -72,7 +72,7 @@ type Tuning = { minAge: number; energyCost: number; changes: Partial<Stats>; cha
 type SocialTuning = Tuning & { closeness: number };
 
 export const life = {
-  version: 10,
+  version: 11,
   storage: 'life.save',
   settingsStorage: 'life.settings',
   legacyMomentsPerYear: 8,
@@ -524,6 +524,15 @@ export const venture={
  age:18,limit:3,tiers:[.8,1,1.35],wait:.65,start:[2,1,2.8,5],fixed:[.44,.25,.38,.72],demand:[2.3,1.7,2.4,3.2],margin:[.63,.85,.79,.66],slots:[4,3,5,7],risk:[.25,.2,.28,.3],supply:[.28,.08,.12,.3],step:.09,
  reserve:.35,stake:.35,seed:.65,price:[.8,1,1.25],normal:1,elasticity:1.2,worker:.32,wages:[.85,1,1.35],manager:.72,premium:1.6,training:.12,loyalty:.65,quality:.52,staff:.52,skill:.18,base:.55,drift:.05,
  marketing:.14,boost:.3,expansion:2,capacity:3,system:.6,levels:3,hours:3,floor:.5,relief:1.4,auto:.45,units:.15,utilities:.2,low:.32,critical:.12,
- multiple:10,smooth:.25,pressure:.2,damage:.08,loss:.35,good:.4,penalty:.06,credit:2,history:8,offer:1.25,turnover:.22,name:36,split:4,
+ multiple:10,smooth:.25,pressure:.2,damage:.08,loss:.35,good:.4,penalty:.06,credit:2,history:12,offer:1.25,turnover:.22,name:36,split:4,
  cycle:{boom:1.18,normal:1,slowdown:.92,recession:.8}
+};
+
+export const exchange={
+ companies:30,sectors:8,history:60,feed:32,window:12,age:18,price:12,increment:3,size:[1,2,3],volatility:[.09,.07,.055],yield:[.012,.024,.036],
+ performance:.004,pipeline:.15,risk:.035,lead:.45,random:.5,event:.085,rumour:.09,sectorMove:.023,margin:.006,drift:.002,
+ cycle:{boom:.018,normal:.002,slowdown:-.005,recession:-.018},shock:{boom:.08,normal:0,slowdown:-.035,recession:-.17},
+ min:.05,ceiling:1000000,safe:[.001,.0018,.0024],fund:50,fee:.003,tax:{low:0,medium:.1,high:.18},defaultTax:0,
+ impact:[.1,-.2,.13,.06,.11,-.12,-.09,.05,.07,-.08,.04,-.045,.08,-.06,.1,-.07,.14,-.1,.07,-.06,.05,-.13],
+ cut:.5,step:.04,decay:.85,chart:[300,90],trades:5,loss:.15,stress:.04,sleep:.5,strain:.025,double:2,lots:[1,5,10,50],events:3
 };

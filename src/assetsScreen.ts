@@ -1,3 +1,4 @@
+import {investments} from './marketPanel';
 import {element,button} from './screens';
 import {type Save} from './life';
 import {finance as c,assets,life} from './config';
@@ -60,5 +61,5 @@ export function assetsPanel(s:Save,panel:HTMLDialogElement,refresh:(name:string)
   if(m.habit)story.add(a.seek,()=>recover(s,true));
   story.add(a.gamble,()=>risk(s)).disabled=!!m.recovery||m.riskMonth===s.ageMonths;
  }
- const markets=section(a.markets);markets.add(a.locked,()=>{}).disabled=true;
+ investments(s,panel,refresh);
 }

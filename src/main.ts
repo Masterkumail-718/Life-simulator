@@ -63,7 +63,7 @@ function commit(next: Save) {
 function schedule() {
   window.clearTimeout(timer);
   scheduleBaby();
-  if (!main || !save || busy || paused || save.baby.card || (!automaticChild(save) && !autoplay) || save.pending.length) return;
+  if (!main || !save || save.legacy.ending || busy || paused || save.baby.card || (!automaticChild(save) && !autoplay) || save.pending.length) return;
   timer = window.setTimeout(() => {
     if (document.hidden || manager.ui.querySelector('dialog[open]')) {
       schedule();
@@ -78,7 +78,7 @@ function schedule() {
 
 function scheduleBaby() {
   window.clearTimeout(babyTimer);
-  if (!main || !save || !automaticChild(save) || paused || busy || save.baby.card || save.pending.length) return;
+  if (!main || !save || save.legacy.ending || !automaticChild(save) || paused || busy || save.baby.card || save.pending.length) return;
   if (babyDue === undefined) {
     const delay = momentDelay(frequency, Math.random());
     if (delay === undefined) return;
@@ -352,6 +352,7 @@ function developerMenu() {
   }, 'quiet-button');
   panel.append(paid);
   if (save) {
+    panel.append(button(legacyCopy.end,()=>closeDialog(panel,()=>run(()=>endLife('test',yearsAt(save!.ageMonths)))),'quiet-button'));
     const age = field('Jump to age', number(yearsAt(save.ageMonths), 0, task05.dataAgeCap) as HTMLInputElement);
     panel.append(button('Jump', () => {
       const nextAge = Math.max(0, Math.min(task05.dataAgeCap, Number(age.value)));
@@ -450,8 +451,25 @@ async function advance(months: number, automatic = false) {
   await resume();
 }
 
+import {endPanel,treePanel} from './legacyPanel';
+import {closeLife,type Cause} from './legacy';
+import {z as legacyCopy} from './data/legacy';
+async function endLife(cause:Cause,age:number){
+ if(!save)return;
+ const next=structuredClone(save);closeLife(next,cause,age);commit(next);await resume();
+}
 async function resume() {
   if (!save) return showStart();
+  if(save.legacy.ending){
+   await ensureMain();
+   endPanel(manager.ui,save,commit,(next)=>run(async()=>{
+    if(!next)return begin();
+    main=undefined;paused=false;autoplay=false;speed=childhood.speeds[0];
+    enroll(next);syncCampus(next);syncPlannerSchedule(next,false);next.actionPoints=actionPoints(next.planner);
+    commit(next);await resume();
+   }));
+   return;
+  }
   if (save.baby.card) {
     await ensureMain();
     presentMoment();
@@ -601,7 +619,7 @@ import {childPanel} from './childrenPanel';
 function showChildren(id:number){if(save)childPanel(manager.ui,save,id,commit,()=>run(resume))}
 async function relationships() {
   if (!save) return;
-  await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id)),()=>relationshipPanel(manager.ui,save!,commit,()=>run(resume),false,()=>manager.play(life.audio.birthday)),showChildren));
+  await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id)),()=>relationshipPanel(manager.ui,save!,commit,()=>run(resume),false,()=>manager.play(life.audio.birthday)),showChildren,()=>treePanel(manager.ui,save!,()=>run(resume))));
 }
 
 import {moneyPanel} from './moneyScreen';

@@ -1,4 +1,4 @@
-import {finance as c,life} from './config';
+import {legacy as inheritance,finance as c,life} from './config';
 import {type Save,record,roll,yearsAt} from './life';
 import {byKey,type Career} from './data/careers';
 import {countryById} from './data/countries';
@@ -139,6 +139,12 @@ export function summary(l:Lines){
  const biggest=expenses.reduce((a,b)=>l[a]>l[b]?a:b);
  return {income:rounded(income),out:rounded(out),delta:rounded(income-out),biggest};
 }
+export function guardianMonth(s:Save){
+ if(yearsAt(s.ageMonths)>=inheritance.adult){s.legacy.guardian='';return}
+ const m=s.money,l=m.lines=empty();
+ l.dependents=rounded(wage(s)*inheritance.guardian*residence(s).costOfLivingIndex);
+ l.gifts=l.dependents;
+}
 export function settle(s:Save){
  const m=s.money,t=s.work,j=t.job,role=j&&byKey[j.key],u=s.university;
  const study=u.mode==='study',gap=u.mode==='gap',l=m.lines=empty();
@@ -172,5 +178,6 @@ export function settle(s:Save){
  s.cash=rounded(s.cash-reserve);m.savings=rounded(m.savings+reserve);l.savings+=reserve;
  const b=summary(l),gross=l.salary+l.partner+l.side+l.rental+l.gifts;
  t.statement={gross,net:gross-l.tax,withheld:l.tax,living:rounded(b.out-l.tax-l.debt-l.mortgage-l.savings),repayment:l.debt+l.mortgage,delta:b.delta};
+ s.legacy.peak=Math.max(s.legacy.peak,netWorth(s));
  if(s.ageMonths%c.annualLog===0)record(s,[x.report,x.lines[b.biggest],format(s,l[b.biggest]),x.change,format(s,b.delta)].join(' · '),['budget',b.biggest]);
 }

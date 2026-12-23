@@ -72,7 +72,7 @@ type Tuning = { minAge: number; energyCost: number; changes: Partial<Stats>; cha
 type SocialTuning = Tuning & { closeness: number };
 
 export const life = {
-  version: 8,
+  version: 9,
   storage: 'life.save',
   settingsStorage: 'life.settings',
   legacyMomentsPerYear: 8,
@@ -325,7 +325,7 @@ export const task04 = {
 } as const;
 
 export const task05 = {
-  maxAge: 60,
+  maxAge: 100,
   dataAgeCap: 120,
   quizMaxGrade: 5,
   birthWeightMode: 'population' as 'population' | 'uniform',
@@ -495,5 +495,5 @@ export const legacy={
  prices:{baby:.13,child:.11,teen:.15,adult:.06},privateFee:.08,club:.018,phone:.012,phones:[10,13,16,18],wealthFees:[.55,.7,.85,1,1.2],
  effects:{time:[.09,.03,0,.01],teach:[.04,0,.045,.01],discipline:[-.025,-.02,0,.07],play:[.08,.07,.01,0],comfort:[.075,.06,0,.01],gift:[.04,.06,0,0],doctor:[.03,.025,0,0]},
  doctor:.18,gift:.024,transfer:.08,strict:.012,interval:8,step:12,length:36,firstWord:12,firstStep:15,
- funeral:.4,tax:0,spouse:.5,guardian:.07,limit:3,history:72,initialGeneration:1,
+ sampleTax:.08,precision:100,grief:2,tiers:5,seedMax:2147483647,guardianAge:40,funeral:.4,tax:0,spouse:.5,guardian:.07,limit:3,history:72,initialGeneration:1,
 } as const;

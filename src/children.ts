@@ -73,7 +73,8 @@ export function care(s:Save,v:Child,key:keyof typeof c.effects){
 }
 function story(s:Save,v:Child,key:string){
  const pool=parenting[v.stage][key];if(!pool)return;
- const line=pick(s,pool.filter(text=>!v.seen.includes(text)));
+ const options=pool.filter(text=>!v.seen.includes(text));
+ const line=key==='school'&&v.stage==='adult'?pool[v.education===4?1:0]:options.length?pick(s,options):undefined;
  if(!line)return;
  v.seen.push(line);record(s,v.name+' '+line,['parenting',key]);
  if(key==='sick')v.health=clamp(v.health-c.scare);

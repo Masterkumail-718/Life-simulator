@@ -26,7 +26,7 @@ import { modifies, traitActionMap, type TraitContext } from './data/traits';
 import { skillForActivity, skillForSocial, skillGain } from './data/skills';
 
 import { blocks as teenBlocks } from './teenLife';
-import {freshMoney,prices,interest,rounded,loan,type Money} from './money';
+import {guardianMonth,freshMoney,prices,interest,rounded,loan,type Money} from './money';
 import {freshWork,workBlocks,workMonth,type Work} from './work';
 import {freshUniversity,universityMonth,universityBlocks,type University} from './university';
 import { freshTeen, teenMonth, type Teen } from './teen';
@@ -43,6 +43,7 @@ export type Person = {
   actions: Partial<Record<SocialAction['id'], number>>;
   schoolSocial?: SchoolSocial;
   job?: string;
+  kin?:'niece'|'nephew';
   gender?: 'male' | 'female' | 'neutral';
   oftenHome?: boolean;
   inheritedStats?: Stats;
@@ -67,7 +68,11 @@ import {b as marriageText} from './data/marriage';
 import {relations as relationConfig} from './config';
 import {freshRelations,relationMonth,migratePartner,type Relations} from './relationships';
 import {freshFamily,familyMonth} from './children';
+import {tags as legacyTags} from './data/legacy';
+import {legacy as familyRules} from './config';
+import {freshLegacy} from './legacy';
 export type Save = {
+  legacy:ReturnType<typeof freshLegacy>;
   family:ReturnType<typeof freshFamily>;
   relations:Relations;
   degree?:import('./degree').Degree;
@@ -253,7 +258,7 @@ export function createLife(seed: number, sound: boolean, options: { countryId?: 
   const wealthTrait: TraitId = wealthBand === 'poor' ? 'thrifty' : wealthBand === 'rich' ? 'ambitious' : wealthBand === 'middle' ? 'patient' : 'disciplined';
   const initialTraits = addTraitXp(traits, wealthTrait, .5, `wealth:${wealthBand}`);
   const save: Save = {
-    family:freshFamily(),relations:freshRelations(seed),money:freshMoney(),cash:0,work:freshWork(),degrees:[],university:freshUniversity(),debtTotal:0,references:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
+    legacy:freshLegacy(),family:freshFamily(),relations:freshRelations(seed),money:freshMoney(),cash:0,work:freshWork(),degrees:[],university:freshUniversity(),debtTotal:0,references:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
     stats, statBaseline, skills: freshSkills(), traits: initialTraits,
     people: [], feed: [], flags: { firstRain: false, keepPlaying: false }, settings: { sound },
     child: freshChild(), baby: freshBaby(), journal: freshJournal(), pending: [], randomIndex: 10, lastRest: 0, previousAction: '', repeats: 0,
@@ -516,7 +521,7 @@ export function syncPlannerSchedule(save: Save, notice = true) {
 }
 
 export function advanceMonth(save: Save): Save {
-  if (save.pending.length || save.baby.card || save.ageMonths >= task05.dataAgeCap * life.monthsPerYear || requiresEnding(save)) return save;
+  if (save.legacy.ending || save.pending.length || save.baby.card || save.ageMonths >= task05.dataAgeCap * life.monthsPerYear || requiresEnding(save)) return save;
   const next = structuredClone(save);
   if (save.ageMonths >= endingMonth) {
     next.ageMonths++;
@@ -524,6 +529,7 @@ export function advanceMonth(save: Save): Save {
   }
   next.ageMonths++;
   next.world = advanceWorldMonth(save.world);
+  if(next.legacy.guardian)guardianMonth(next);
   if(yearsAt(next.ageMonths)>=teens.senior){
     prices(next);
     if(yearsAt(save.ageMonths)<life.finalAge)next.money.savings=rounded(next.money.savings+interest(next));
@@ -688,7 +694,7 @@ export function decodeSave(raw: unknown): Save | undefined {
   let save = raw as Partial<Save> & { version?: number; age?: number; momentsLeft?: number; memories?: { id: string }[] };
   if (!Number.isSafeInteger(save.seed) || typeof save.settings?.sound !== 'boolean'
     || !Object.hasOwn(life.temperaments, save.temperament ?? '') || !Object.hasOwn(life.minds, save.mind ?? '')
-    || ![1, 2, 3, 4, 5, 6, 7, life.version].includes(save.version ?? -1)) return;
+    || ![1, 2, 3, 4, 5, 6, 7, 8, life.version].includes(save.version ?? -1)) return;
 
   const isTask01 = save.version === 1;
   if (isTask01 && !Number.isSafeInteger(save.age)) return;
@@ -758,7 +764,7 @@ export function decodeSave(raw: unknown): Save | undefined {
   base.world = save.world && validWorld(save.world) ? structuredClone(save.world) : worldAtAge(base.seed, ageMonths);
   base.timeScale = save.timeScale === 'year' ? 'year' : 'month';
   if(save.version===3 && save.planner?.hours) save={...save,planner:{...save.planner,hours:{...save.planner.hours,phone:0}}};
-  if(save.version!<life.version&&save.planner?.hours)save={...save,planner:{...save.planner,hours:{...save.planner.hours,chores:0}}};
+  if(save.version!<8&&save.planner?.hours)save={...save,planner:{...save.planner,hours:{...save.planner.hours,chores:0}}};
   base.planner = save.planner && validPlanner(save.planner) ? structuredClone(save.planner) : createPlanner(yearsAt(ageMonths));
   if(save.work)base.work={...freshWork(),...structuredClone(save.work)};
   if(Number.isFinite(save.cash))base.cash=save.cash!;
@@ -811,12 +817,23 @@ export function decodeSave(raw: unknown): Save | undefined {
   else migratePartner(base);
   syncPlannerSchedule(base,false);
   if(save.family)base.family={...freshFamily(),...structuredClone(save.family)};
+  if(save.legacy)base.legacy={...freshLegacy(),...structuredClone(save.legacy)};
+  else {
+    base.legacy=freshLegacy();
+    for(const entry of [...base.feed].reverse()){
+      const cause=entry.causes?.find(v=>Object.hasOwn(legacyTags,v.id))?.id;
+      if(!cause||cause==='job'&&base.legacy.firstJob)continue;
+      if(cause==='job')base.legacy.firstJob=true;
+      base.legacy.timeline.push({month:entry.month,text:entry.text,tag:legacyTags[cause]});
+    }
+    base.legacy.timeline=base.legacy.timeline.slice(-familyRules.history);
+  }
   base.version = life.version;
   if (isTask01 && Array.isArray(save.memories) && save.memories.some((memory) => memory?.id === 'first-rain')) {
     base.flags.firstRain = true;
     if (!base.feed.some((entry) => entry.text.includes('rain'))) record(base, events.find((event) => event.scene === 'first-rain')!.text);
   }
-  if (!base.people.length) addPerson(base, 'mother');
+  if (!base.people.length&&base.legacy.generation===1) addPerson(base, 'mother');
   if (isTask01 && Number.isFinite((save.stats as (Stats & { bond?: number }) | undefined)?.bond)) {
     const guardian = base.people.find((person) => ['mother', 'father', 'grandparent'].includes(person.id));
     if (guardian) guardian.closeness = clamp((save.stats as Stats & { bond: number }).bond);

@@ -109,3 +109,27 @@
 - Dependents costs by age, home, country, school and wealth.
 - Stage-gated stories, first words and steps, school, university and employment transitions.
 - Leaving home, adult contact, estrangement, reconciliation and grandchild records.
+- Estate assets minus loans, fees and funeral costs equal net distributable value.
+- Spouse and child shares, rounding and the in-kind home sum to the estate without double counting.
+- Country tax overrides and commitment ceremony inheritance flags.
+- Dev End life freezes time, closes pending turns and persists review state.
+- Child-first heir order and fallback sibling, spouse, niece, nephew and no-heir review.
+- Heir exact age, inherited traits, mind, stats, education, school, work, relatives and children.
+- Underage surviving parent or closest guardian, monthly costs and release at 18.
+- Original calendar and slot persist with no extra slot on heir selection.
+- Three free generations, entitlement stub and paid continuation.
+- Milestone retention, year labels, review peaks and family tree across multiple handoffs.
+- Legacy events, age gates and no-repeat windows.
+- Save v8 to v9 migration and round-trip of every family and legacy field.
+- Text validation, full playthrough, save size, long simulation and regression checks in Task 14.
+## Done
+- Phase B • End life dev action, estate and heirs, same-slot continuation, guardians, death card, four-part review, family tree, generation gate, v9 migration and age cap 100.
+- Phase A, Phase B and final production builds all passed.
+## Decisions
+- Use fictional inheritance rules. The default tax is zero. The oldest eligible child gets the home in kind if the children's allocation covers it. Otherwise its equity is liquidated. Estate deficits do not pass to heirs.
+- Count the original life as generation one. The paid stub only changes the developer entitlement. Guardian costs are matched by guardian support.
+- A child’s education level and job field seed a representative major and role. Full childhood transcripts and work history are not simulated. Fallback relatives use generated stats where detailed records are absent.
+- Earlier saves reconstruct available milestones from retained feed entries. Some structural and display constants remain inline.
+## Skipped
+- No tests, simulation or Playwright per the brief. The existing check:text command directly runs Vitest tests/text.test.ts, so it was deferred under the no-tests instruction.
+- Natural mortality and clinical follow-up are reserved for Part 8. No purchase integration. No push.

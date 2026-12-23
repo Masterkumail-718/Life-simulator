@@ -24,7 +24,7 @@ export type FamilyId = keyof typeof family;
 export type CampusId = `school-peer-${number}-${number}` | `school-teacher-${number}`;
 export type SiblingId = `sibling-${number}`;
 export type PersonId = FamilyId | CampusId | SiblingId;
-export const isExtraSibling = (id: string): id is SiblingId => /^sibling-[2-4]$/.test(id);
+export const isExtraSibling = (id: string): id is SiblingId => /^sibling-(?:[2-9]|[1-9]\d+)$/.test(id);
 export const isSibling = (id: string) => id === 'sibling' || id === 'baby' || isExtraSibling(id);
 export const isCampus = (id: string): id is CampusId => /^school-(peer-\d+-\d+|teacher-\d+)$/.test(id);
 export const roleFor = (id: PersonId) => isExtraSibling(id) ? family.sibling : isCampus(id)

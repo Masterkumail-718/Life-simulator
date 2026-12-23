@@ -8,3 +8,8 @@ export function freeHeirLimit() { return task05.freeHeirs; }
 export function stockNewsAllowed() { return isPaid(); }
 export function businessAllowed() { return true; }
 export function canCreateLife(currentLives: number) { return currentLives < slotLimit(); }
+
+export function requestMoreGenerations(){
+ setPaid(true);
+ return isPaid();
+}

@@ -760,10 +760,11 @@ function mood(person: Person) {
 
 import {r as relationText} from './data/relationships';
 import {relations as relationConfig} from './config';
+import {z as legacyCopy} from './data/legacy';
 import {childRows} from './childrenPanel';
 export class RelationshipsScreen implements Scene {
   readonly name = 'relationships';
-  constructor(private readonly save: Save, private readonly back: () => void, private readonly open: (person: Person) => void, private readonly partners:()=>void, private readonly children:(id:number)=>void) {}
+  constructor(private readonly save: Save, private readonly back: () => void, private readonly open: (person: Person) => void, private readonly partners:()=>void, private readonly children:(id:number)=>void, private readonly tree:()=>void) {}
 
   enter(manager: SceneManager) {
     const page = element('section', 'subpage');
@@ -772,6 +773,8 @@ export class RelationshipsScreen implements Scene {
       const p=this.save.relations.partner;
       list.append(button(p?p.name+' · '+relationText.stages[p.stage]:relationText.meet,this.partners,'button primary'));
     }
+    list.append(button(legacyCopy.tree,this.tree,'quiet-button'));
+    if(this.save.legacy.guardian)list.append(element('p','',legacyCopy.guardian+' · '+this.save.legacy.guardian));
     childRows(this.save,list,this.children);
     const school = schoolGroup(this.save);
     const adults = guardians(this.save);

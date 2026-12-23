@@ -25,6 +25,8 @@ export function lineId(line: string) {
   return (hash >>> 0).toString(36);
 }
 
+import {tags} from './data/legacy';
+import {legacy as legacyConfig} from './config';
 export function appendLine(save: Save, text: string, id = lineId(text), causes: string[] = []) {
   const recent = save.feed.slice(0, task04.text.recent);
   if (recent.some((entry) => (entry.id ?? lineId(entry.text)) === id || entry.text === text)) return false;
@@ -34,6 +36,12 @@ export function appendLine(save: Save, text: string, id = lineId(text), causes: 
     if (save.journal.used.length > task04.text.used) save.journal.used.shift();
   }
   save.journal.total++;
+  const milestone=causes.find(key=>Object.hasOwn(tags,key));
+  if(milestone&&save.legacy&&!(milestone==='job'&&save.legacy.firstJob)){
+   if(milestone==='job')save.legacy.firstJob=true;
+   save.legacy.timeline.push({month:save.ageMonths,text,tag:tags[milestone]});
+   if(save.legacy.timeline.length>legacyConfig.history)save.legacy.timeline.splice(1,1);
+  }
   save.feed.unshift({ month: save.ageMonths, text, id, ...(causes.length ? { causes: [...new Set(causes)].slice(0, 3).map((cause) => ({ id: cause })) } : {}) });
   if (save.feed.length > task04.text.feed) archiveLines(save.journal, save.feed.splice(task04.text.feed));
   return true;

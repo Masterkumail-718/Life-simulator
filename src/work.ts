@@ -2,7 +2,8 @@ import {life,clamp,work as c,task05} from './config';
 import {byKey,careers,cities,labels as x,titles,type Career} from './data/careers';
 import {w} from './data/workStories';
 import {majors} from './data/majors';
-import {venture} from './config';
+import {impact,fields} from './worldLife';
+import {finale,venture} from './config';
 import {type Save,record,roll,yearsAt} from './life';
 import {schedule} from './teen';
 import {skillGain} from './data/skills';
@@ -47,7 +48,10 @@ export function listings(s:Save){
   const salt=[s.seed,s.ageMonths,s.country.id,locations(s)[t.city]].join('-');
   let n=0;for(const ch of salt)n=(Math.imul(n,m.hash)+ch.charCodeAt(0))>>>0;
   const pool=careers.filter(v=>v.key!=='founder'&&eligible(s,v)&&v.key!==t.job?.key);
-  const count=m.min+n%(m.max-m.min+1);t.list=[];
+  if((impact(s,'jobs')<0||s.world.economies[s.country.id]?.phase==='recession')&&pool.some(v=>v.illegal)&&roll(s)<finale.tempt){
+   const i=pool.findIndex(v=>v.illegal);t.list=[pool.splice(i,1)[0].key];
+  }else t.list=[];
+  const count=m.min+n%(m.max-m.min+1);
   while(pool.length&&t.list.length<count){
    n=(Math.imul(n,m.factor)+m.offset)>>>0;
    t.list.push(pool.splice(n%pool.length,1)[0].key);
@@ -56,7 +60,7 @@ export function listings(s:Save){
  return t.list.map(k=>byKey[k]);
 }
 export function odds(s:Save,r:Career,answer:number){
- return clamp(modifies(m.base+s.skills[r.skill]/life.points*m.ability+s.gpa/life.points*m.gpa+
+ return clamp(impact(s,"jobs")+(fields.some((k,i)=>k===r.skill&&s.extra.levels[i]>=finale.milestone)?finale.job:0)+modifies(m.base+s.skills[r.skill]/life.points*m.ability+s.gpa/life.points*m.gpa+
   (match(s,r)?m.match:0)+s.references*m.refs+s.work.contacts*m.contacts+s.stats.charisma*m.charm+
   m.answers[answer]-(s.work.criminalRecord&&!r.illegal?m.record:0),'opportunity',s.traits));
 }
@@ -120,7 +124,7 @@ export function promote(s:Save,luck:number){
  logWork(s,[x.promoted,titles[role.ranks[j.rank]]+' '+role.name,x.pay+' '+format(s,pay(s,role,j.rank,j.raise)),boss?.name].filter(Boolean).join(' · '),'promotion');return true;
 }
 export function layoffOdds(s:Save,r:Career){
- return p.layoffs[s.world.economies[s.country.id]?.phase??'normal']*r.risk.layoff;
+ return Math.max(0,-impact(s,"jobs")*finale.job+p.layoffs[s.world.economies[s.country.id]?.phase??'normal']*r.risk.layoff);
 }
 export function workMonth(s:Save){
  const t=s.work,j=t.job,action=t.action;t.action='';t.gig=0;t.media=0;

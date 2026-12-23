@@ -54,7 +54,7 @@ export function unit(s:Save){
  const i=u.regions.findIndex(row=>row.includes(s.country.id));
  return residence(s).currency.perUSD*f.region[i<0?f.region.length-1:i];
 }
-export const travelCost=(s:Save)=>Math.round(f.travel[wealth(s)]*unit(s));
+export const travelCost=(s:Save)=>Math.round(f.travel[wealth(s)]*unit(s)*(s.work.criminalRecord?1+recordCost.travel:1));
 export function budget(s:Save){
  const t=s.university,rate=unit(s)*(t.abroad?f.abroad:1);
  const tuition=Math.round(rate*f.tuition*(t.private?f.private:1)),living=Math.round(rate*f.living*f.rent[t.housing]);
@@ -113,3 +113,4 @@ export function universityBlocks(s:Save){
  if(t.job>=0)blocks.push({id:'student-job',label:u.job,hours:f.jobHours,locked:true});
  return blocks;
 }
+import {finale as recordCost} from './config';

@@ -1,3 +1,4 @@
+import {extra as extras} from './data/worldEvents';
 import {ventures} from './businessPanel';
 import {type Save} from './life';
 import {button,element} from './screens';
@@ -51,6 +52,8 @@ export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,
   }
   text([x.cash,currency(s.cash),x.balance,currency(b.delta)].join(' · '));
   text([x.income,currency(b.net),x.tax,currency(b.withheld),x.living,currency(b.living),x.debt,currency(b.repayment)].join(' · '));
+  if(s.extra.followers)text(extras.followers+' · '+s.extra.followers);
+  if(s.extra.era&&!t.gig)add(extras.jobs[s.extra.era],()=>{t.gig=Math.round(pay(s,byKey['streamer'])*s.extra.era/life.monthsPerYear)});
   if(t.fame||t.media)text([w.fame,Math.round(t.fame),w.media,currency(t.media)].join(' · '));
   if(t.gig)text(w.gig+' · '+currency(t.gig));
   if(t.criminalRecord)text(w.record+' · '+t.criminalRecord);

@@ -33,7 +33,7 @@ export function available(s:Save,route:Route){
 }
 export function odds(s:Save,route:Route){
  if(!available(s,route))return 0;
- return clamp(c.routes[route]+s.stats.charisma*c.charm+(route==='family'&&residence(s).norms.marriageNorm!=='free_choice'?c.culture:0));
+ return clamp(c.routes[route]-(s.work.criminalRecord?recordCost.record:0)+s.stats.charisma*c.charm+(route==='family'&&residence(s).norms.marriageNorm!=='free_choice'?c.culture:0));
 }
 export function profile(s:Save,route:Route,person?:{name:string,age:number}):Partner{
  const h=s.relations,a=residence(s),age=yearsAt(s.ageMonths),window=c.windows[a.norms.datingOpenness];
@@ -147,3 +147,4 @@ export function need(s:Save,listen:boolean){
  else p.trust=clamp(p.trust+c.compat);
  h.need=false;
 }
+import {finale as recordCost} from './config';

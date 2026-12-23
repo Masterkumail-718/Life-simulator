@@ -93,6 +93,10 @@ export function closeHeader(panel: HTMLDialogElement, title: string) {
   return header;
 }
 
+import {extra as copy,worldEvents} from './data/worldEvents';
+import {adoptPet,petAct,practice} from './worldLife';
+import {finale} from './config';
+import {format as displayMoney,wage as monthlyWage} from './money';
 export type SettingsOptions = {
   sound: boolean;
   hasSave: boolean;
@@ -288,6 +292,7 @@ type MainOptions = {
   baby: () => void;
   storage: () => string;
   manageLives: () => void;
+  updateExtra:(s:Save)=>void;
   activity: (activity: Activity) => void;
   health: () => void;
   money: () => void;
@@ -374,7 +379,7 @@ export class MainScene implements Scene {
     footer.setAttribute('aria-label', 'Life actions');
     const activity = button('Activities', () => {
       const hint = this.options.featureOpen('activities');
-      showActivities(manager.ui, this.save, this.options.activity, this.options.parent);
+      showActivities(manager.ui, this.save, this.options.activity, this.options.parent,this.options.updateExtra);
       if (hint) this.showHint(manager.ui, hint);
     }, 'nav-side');
     this.activityButton = activity;
@@ -412,7 +417,7 @@ export class MainScene implements Scene {
     statNames.slice(0, 4).forEach((name, index) => updateMeter(this.meters[index], save.stats[name]));
     updateMeter(this.bondMeter, bond(save));
     const health = this.meters[0];
-    this.ageLayers.textContent=save.wellness.layers.map(i=>healthText.symbols[i]).join(' ');
+    this.ageLayers.textContent=(save.extra.left?'⚠ '+worldEvents[save.extra.event].title+' ':'')+save.wellness.layers.map(i=>healthText.symbols[i]).join(' ');
     this.ageLayers.ariaLabel=save.wellness.layers.map(i=>healthText.layers[i]).join(', ');
     const sickness = save.child.sick??(save.wellness.conditions.length?{severity:save.wellness.conditions.some(v=>v.severity>=3)?'moderate':'mild'}:undefined);
     health.classList.toggle('has-sickness', Boolean(sickness));
@@ -639,7 +644,7 @@ export function actionRow(label: string, cost: string, reason: string, act: () =
 
 class ActivitiesSheet {
   constructor(private readonly save: Save, private readonly apply: (activity: Activity) => void,
-    private readonly parent: (id: Person['id'], activity: ParentActivity) => void) {}
+    private readonly parent: (id: Person['id'], activity: ParentActivity) => void,private update:(s:Save)=>void) {}
 
   open(ui: HTMLElement) {
     const panel = dialog(ui, 'Activities', 'activity-sheet');
@@ -654,6 +659,21 @@ class ActivitiesSheet {
     const select = (index: number) => {
       if (index === selectedIndex) return;
       const content = element('div', 'activity-content');
+      const s=this.save,p=s.extra.pet,age=yearsAt(s.ageMonths);
+      const group=(name:string)=>{const d=element('details','activity-group');d.append(element('summary','',name));content.append(d);return d};
+      const act=(d:HTMLElement,label:string,fn:()=>void,disabled=false)=>{
+       const btn=button(label,()=>{fn();closeDialog(panel);this.update(s)},'quiet-button');btn.disabled=disabled;d.append(btn)
+      };
+      if(p||age>=finale.adopt){
+       const d=group(copy.pets);
+       if(p){
+        d.append(element('p','',[p.name,copy.types[p.type],yearsAt(p.age),copy.health,Math.round(p.health*life.points),copy.bond,Math.round(p.bond*life.points)].join(' · ')));
+        copy.actions.forEach((v,i)=>act(d,v+(i===3?' · '+displayMoney(s,monthlyWage(s)*finale.vet):''),()=>petAct(s,i),p.lost||p.last===s.ageMonths||i===3&&s.cash<monthlyWage(s)*finale.vet));
+       }else copy.types.forEach((v,i)=>act(d,copy.adopt+' · '+v,()=>adoptPet(s,i)));
+      }
+      if(age>=finale.practice){
+       const d=group(copy.hobbies);copy.skills.forEach((v,i)=>act(d,v+' · '+s.extra.levels[i],()=>practice(s,i),s.extra.practice===s.ageMonths));
+      }
       if (selectedIndex !== undefined) content.dataset.direction = index > selectedIndex ? 'forward' : 'backward';
       selectedIndex = index;
       buttons.forEach((item, position) => item.setAttribute('aria-pressed', String(position === index)));
@@ -702,8 +722,8 @@ class ActivitiesSheet {
 }
 
 function showActivities(ui: HTMLElement, save: Save, apply: (activity: Activity) => void,
-  parent: (id: Person['id'], activity: ParentActivity) => void) {
-  new ActivitiesSheet(save, apply, parent).open(ui);
+  parent: (id: Person['id'], activity: ParentActivity) => void,update:(s:Save)=>void) {
+  new ActivitiesSheet(save, apply, parent,update).open(ui);
 }
 
 function parentRows(save: Save, person: Person, apply: (activity: ParentActivity) => void) {

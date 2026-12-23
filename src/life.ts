@@ -72,10 +72,12 @@ import {tags as legacyTags} from './data/legacy';
 import {legacy as familyRules} from './config';
 import {freshLegacy} from './legacy';
 import {freshHealth,healthMonth} from './health';
+import {freshExtra,worldMonth,birthPet} from './worldLife';
 import {freshMarket,marketMonth} from './market';
 import {type Firm,businessBlocks,businessMonth} from './business';
 import {freshLater,laterBlocks,laterMonth} from './later';
 export type Save = {
+  extra:ReturnType<typeof freshExtra>;
   market:ReturnType<typeof freshMarket>;
   firms:Firm[];
   later:ReturnType<typeof freshLater>;
@@ -266,7 +268,7 @@ export function createLife(seed: number, sound: boolean, options: { countryId?: 
   const wealthTrait: TraitId = wealthBand === 'poor' ? 'thrifty' : wealthBand === 'rich' ? 'ambitious' : wealthBand === 'middle' ? 'patient' : 'disciplined';
   const initialTraits = addTraitXp(traits, wealthTrait, .5, `wealth:${wealthBand}`);
   const save: Save = {
-    market:freshMarket(),firms:[],later:freshLater(),wellness:freshHealth(),legacy:freshLegacy(),family:freshFamily(),relations:freshRelations(seed),money:freshMoney(),cash:0,work:freshWork(),degrees:[],university:freshUniversity(),debtTotal:0,references:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
+    extra:freshExtra(),market:freshMarket(),firms:[],later:freshLater(),wellness:freshHealth(),legacy:freshLegacy(),family:freshFamily(),relations:freshRelations(seed),money:freshMoney(),cash:0,work:freshWork(),degrees:[],university:freshUniversity(),debtTotal:0,references:0,gpa:0,teen:freshTeen(), version: life.version, seed, temperament, mind, mindProfileState: 'unnoticed', name: combineName(givenName, familyName), ageMonths: 0,
     stats, statBaseline, skills: freshSkills(), traits: initialTraits,
     people: [], feed: [], flags: { firstRain: false, keepPlaying: false }, settings: { sound },
     child: freshChild(), baby: freshBaby(), journal: freshJournal(), pending: [], randomIndex: 10, lastRest: 0, previousAction: '', repeats: 0,
@@ -291,6 +293,7 @@ export function createLife(seed: number, sound: boolean, options: { countryId?: 
   let favouriteDraw = -43;
   updateFavourites(save, () => random(seed, favouriteDraw--));
   record(save, feedText.born, ['wealth_health_baseline']);
+  birthPet(save);
   return save;
 }
 
@@ -588,7 +591,7 @@ export function advanceMonth(save: Save): Save {
     next.pendingCauses = [...new Set([...next.pendingCauses, ...effects.causes])].slice(0, 3);
     if (recessionStress > 0 && next.world.calendarMonth === 0) next.pendingCauses = [...new Set([...next.pendingCauses, 'economy_slowdown'])].slice(0, 3);
   }
-  relationMonth(next);homeMonth(next);familyMonth(next);healthMonth(next);businessMonth(next);marketMonth(next);
+  worldMonth(next);relationMonth(next);homeMonth(next);familyMonth(next);healthMonth(next);businessMonth(next);marketMonth(next);
   if(save.ageMonths>=life.finalAge*life.monthsPerYear){
     if(next.university.mode==='work')workMonth(next);
     else universityMonth(next);
@@ -839,6 +842,7 @@ export function decodeSave(raw: unknown): Save | undefined {
     base.legacy.timeline=base.legacy.timeline.slice(-familyRules.history);
   }
   if(save.wellness)base.wellness={...freshHealth(),...structuredClone(save.wellness)};
+  base.extra=save.extra?structuredClone(save.extra):freshExtra();
   base.market=save.market?structuredClone(save.market):freshMarket();
   base.firms=structuredClone(save.firms??[]);
   if(save.later)base.later={...freshLater(),...structuredClone(save.later)};

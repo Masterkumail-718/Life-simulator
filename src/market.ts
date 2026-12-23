@@ -1,3 +1,4 @@
+import {impact} from './worldLife';
 import {exchange as c,life,task05,clamp} from './config';
 import {companies,funds,events,m,sectors} from './data/market';
 import {type Save,record,roll,yearsAt} from './life';
@@ -53,7 +54,7 @@ function move(s:Save,q:Quote,i:number,delta:number){
 export function marketMonth(s:Save){
  if(yearsAt(s.ageMonths)<c.age)return;
  const t=s.market,phase=s.world.economies[residence(s).id]?.phase??'normal';
- const shift=phase!==t.phase,cycle=c.cycle[phase]+(shift?c.shock[phase]:0);
+ const shift=phase!==t.phase,cycle=impact(s,"moves")+c.cycle[phase]+(shift?c.shock[phase]:0);
  const post=(ticker:string,headline:string,cause:string,rumour=false)=>{
   t.news.unshift({ticker,headline,cause,month:s.ageMonths,rumour});t.news.length=Math.min(c.feed,t.news.length);
  };

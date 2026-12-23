@@ -536,3 +536,10 @@ export const exchange={
  impact:[.1,-.2,.13,.06,.11,-.12,-.09,.05,.07,-.08,.04,-.045,.08,-.06,.1,-.07,.14,-.1,.07,-.06,.05,-.13],
  cut:.5,step:.04,decay:.85,chart:[300,90],trades:5,loss:.15,stress:.04,sleep:.5,strain:.025,double:2,lots:[1,5,10,50],events:3
 };
+
+export const finale={
+ chance:.023,duration:[9,6,10,3,12,5],jobs:[-.15,-.09,-.1,-.04,.16,-.05],prices:[.002,.005,.007,.003,.001,.009],moves:[-.025,-.012,-.018,-.009,.022,-.014],risk:[.1,.8,.3,.6,0,.1],weight:.45,eras:[0,20,40,60],drift:.0001,window:12,
+ fame:.18,deal:.45,hit:12,burn:.08,followers:110,record:.12,travel:.25,tempt:.16,
+ pet:[.19,.27,.36,.43,.55],ages:[14,17,10,5,9],ill:.01,lost:.002,damage:.16,vet:.06,bond:.08,joy:.025,
+ gain:6,milestone:36,job:.05,gig:.12,friend:.16,adopt:13,practice:6
+};

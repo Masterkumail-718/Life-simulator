@@ -261,6 +261,7 @@ async function ensureMain() {
       main?.updateAuto();
       schedule();
     },
+    updateExtra:(s)=>{commit(s);main?.refresh(s);if(s.extra.card)run(resume)},
     activity: (activity) => {
       if (busy || !save) return;
       const next = doActivity(save, activity);
@@ -461,6 +462,14 @@ async function endLife(cause:Cause,age:number):Promise<void>{
 }
 async function resume():Promise<void> {
   if (!save) return showStart();
+  if(save.extra.card&&!save.legacy.ending){
+   const s=save,panel=dialog(manager.ui,newsCopy.news,'teen-sheet');
+   const done=()=>{s.extra.card='';s.extra.news=false;commit(s);closeDialog(panel,()=>run(resume))};
+   panel.oncancel=e=>e.preventDefault();
+   panel.append(element('p','',s.extra.card),button(newsCopy.next,done));
+   if(s.extra.news&&yearsAt(s.ageMonths)>=life.finalAge&&!s.work.prison&&!s.work.criminalRecord)panel.append(button(newsCopy.move,()=>{moveAbroad(s);done()}));
+   openDialog(panel);return;
+  }
   if(!save.legacy.ending&&save.ageMonths>=endingMonth)return endLife('age',task05.maxAge);
   if(save.legacy.ending){
    await ensureMain();
@@ -627,6 +636,8 @@ async function relationships() {
   await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id)),()=>relationshipPanel(manager.ui,save!,commit,()=>run(resume),false,()=>manager.play(life.audio.birthday)),showChildren,()=>treePanel(manager.ui,save!,()=>run(resume))));
 }
 
+import {extra as newsCopy} from './data/worldEvents';
+import {moveAbroad} from './money';
 import {moneyPanel} from './moneyScreen';
 import {healthPanel} from './healthPanel';
 async function openHealth(auto:boolean){

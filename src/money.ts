@@ -1,3 +1,5 @@
+import {impact} from './worldLife';
+import {finale} from './config';
 import {portfolio} from './market';
 import {businessWorth,convertFirms} from './business';
 import {healthRules,legacy as inheritance,finance as c,life} from './config';
@@ -78,7 +80,8 @@ export function prices(s:Save){
  if(!e)return;
  const target=Math.max(0,e.inflation+c.phase[e.phase])/life.points;
  m.inflation=Math.min(c.priceCap,m.inflation*c.carry+target*(1-c.carry));
- m.price*=1+m.inflation/life.monthsPerYear;
+ m.price*=1+m.inflation/life.monthsPerYear+impact(s,'prices')+s.extra.era*finale.drift;
+ m.rentFactor*=1+impact(s,'prices');
 }
 export function interest(s:Save){
  return rounded(s.money.savings*(c.savingRate+s.money.inflation*c.interestShare)/life.monthsPerYear);

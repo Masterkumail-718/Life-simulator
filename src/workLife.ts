@@ -6,6 +6,8 @@ import {chooseName,chooseSurname} from './data/names/pools';
 import {endJob,logWork,listings,type Staff} from './work';
 import {wage,moveAbroad} from './money';
 import {u} from './data/university';
+import {spotlight} from './worldLife';
+import {finale} from './config';
 const f=c.fame,k=c.crime,r=c.event;
 export function team(s:Save):Staff[]{
  const n=c.team.min+Math.floor(roll(s)*(c.team.max-c.team.min+1)),pool=s.country.namePool;
@@ -33,11 +35,12 @@ export function prisonMonth(s:Save){
 export function extras(s:Save){
  const t=s.work,j=t.job;
  if(t.prison)return;
+ if(s.extra.levels.some(n=>n>=finale.milestone)&&roll(s)<finale.gig)t.gig=Math.round(wage(s)*finale.gig);
  if(Math.max(s.skills.creative,s.skills.performance)>=c.finance.gigSkill&&roll(s)<c.finance.gigChance)t.gig=Math.round(wage(s)*c.finance.gig);
  if(!j)return;
  if(famous.includes(j.key)){
   t.fame=clamp((t.fame+f.base+f.growth*j.performance*(life.points-t.fame))/life.points)*life.points;
-  t.media=Math.round(wage(s)*t.fame*f.pay);
+  t.media=Math.round(wage(s)*t.fame*f.pay);spotlight(s,j.key);
  }
 }
 export function workplace(s:Save){

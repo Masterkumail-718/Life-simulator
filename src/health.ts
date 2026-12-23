@@ -1,5 +1,6 @@
 import {healthRules as c,life,task05,clamp} from './config';
 import {type Save,record,roll,yearsAt} from './life';
+import {impact as impactWorld} from './worldLife';
 import {conditions,conditionByKey,flags,habits,h,type Habit} from './data/conditions';
 import {words} from './data/teenLife';
 import {residence,wage,rounded} from './money';
@@ -116,7 +117,7 @@ export function healthMonth(s:Save){
   (['looks','fitness','energy','smarts'] as const).forEach((stat,i)=>a[stat]=clamp(a[stat]-loss*c.ageRates[i]));
   a.energy=Math.min(a.energy,1-loss*life.points*c.ageRates[2]);
  }
- const risk=1+(1-a.health)*c.low+a.stress*c.stress+debt*c.sleep+load*c.habit;
+ const risk=1+impactWorld(s,'risk')+(1-a.health)*c.low+a.stress*c.stress+debt*c.sleep+load*c.habit;
  if(w.conditions.length<c.maxActive&&roll(s)<c.chance*risk){
   const stage=task05.lifeStages.findIndex(v=>age>=v.start&&age<=v.end);
   const job=s.work.job?byKey[s.work.job.key].risk.injury:0;

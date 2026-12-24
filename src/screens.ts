@@ -286,6 +286,7 @@ function dateLabel(month: number) {
   return rest ? 'Month ' + rest : (month ? 'Birthday' : 'Birth');
 }
 
+import {shell} from './ui/shell';
 type MainOptions = {
   settings: () => SettingsOptions;
   age: () => void;
@@ -330,6 +331,7 @@ export class MainScene implements Scene {
   private healthButton?:HTMLButtonElement;
   private moneyButton?: HTMLButtonElement;
   private plannerButton?: HTMLButtonElement;
+  private redraw?:(s:Save)=>void;
   private timeScaleButton?: HTMLButtonElement;
   private ageLayers=element('span','age-layers');
   private moreStatsButton?: HTMLButtonElement;
@@ -409,7 +411,9 @@ export class MainScene implements Scene {
     footer.append(activity, this.advance, this.babyButton, relationships, this.careerButton, this.plannerButton);
     this.illustration.setAttribute('aria-hidden', 'true');
     journalHeader.append(this.controls);
-    page.append(header, this.illustration, stats, journal, footer);
+    this.redraw=shell(page,[this.illustration,journal,this.advance,this.babyButton,this.controls,this.timeScaleButton,this.notice],{
+      ...this.options,me:()=>this.openStats(manager.ui),settings:()=>showSettings(manager.ui,this.options.settings()),activities:()=>activity.click()
+    } as unknown as Record<string,()=>void>,ageLabel);
     manager.ui.append(page);
     this.refresh(this.save);
     await this.art.enter(manager, this.illustration);
@@ -517,6 +521,7 @@ export class MainScene implements Scene {
       }
       fragment.append(archive);
     }
+    this.redraw?.(save);
     this.feed.replaceChildren(fragment);
     this.feed.scrollTop = 0;
     this.advance.disabled = Boolean(save.pending.length) || yearsAt(save.ageMonths) >= task05.dataAgeCap;

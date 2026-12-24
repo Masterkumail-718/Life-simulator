@@ -1,8 +1,11 @@
-import { childhood, task05 } from '../config';
+import {release} from '../data/worldEvents';
+import { finance, childhood, task05 } from '../config';
 
-export type FeatureId = 'activities' | 'relationships' | 'career_school' | 'planner' | 'stats_sheet' | 'life_log' | 'time_scale';
+export type FeatureId = 'health' | 'money' | 'activities' | 'relationships' | 'career_school' | 'planner' | 'stats_sheet' | 'life_log' | 'time_scale';
 export type Feature = { id: FeatureId; minAge: number; target: string; hint: string };
 export const featureRegistry: Record<FeatureId, Feature> = {
+  health:{id:'health',minAge:0,target:'Health',hint:release.health},
+  money:{id:'money',minAge:finance.unlock,target:'Money',hint:release.money},
   activities: { id: 'activities', minAge: childhood.autoAge, target: 'Activities button', hint: 'Choose a small activity to shape your day.' },
   relationships: { id: 'relationships', minAge: childhood.autoAge, target: 'Relationships button', hint: 'People grow closer when you make time for them.' },
   career_school: { id: 'career_school', minAge: childhood.school.firstAge, target: 'Career button', hint: 'School grows with you, one year at a time.' },

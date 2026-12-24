@@ -139,8 +139,25 @@ function run(task: () => Promise<void>) {
   }).finally(() => { busy = false; schedule(); });
 }
 
+function downloadSave(){
+ const data=save??lives.list()[0]?.save;if(!data)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=release.file;a.click();setTimeout(()=>URL.revokeObjectURL(url));
+}
 function settings(fromMain = false): SettingsOptions {
   return {
+    exportSave:downloadSave,
+    importSave:async file=>{
+     if(lives.full)return release.full;
+     try{
+      const raw=JSON.parse(await file.text());
+      if(!Number.isSafeInteger(raw.version)||raw.version===life.version&&(!raw.world||!raw.market||!raw.stats||!Number.isSafeInteger(raw.ageMonths)))return release.failed;
+      const next=decodeSave(raw);
+      if(!next||!next.market.quotes.every(q=>Number.isFinite(q.price)&&q.price>0&&Array.isArray(q.history))||!Array.isArray(next.extra.levels)||!Array.isArray(next.firms))return release.failed;
+      if(!lives.create(next))return release.full;
+      return storageMessage(lives)||release.success;
+     }catch{return release.failed}
+    },
     sound, hasSave: lives.size > 0, autoplay, frequency,
     accessibility: {
       textSize: lives.settings.textSize, highContrast: lives.settings.highContrast, colourBlindSafe: lives.settings.colourBlindSafe,
@@ -270,8 +287,8 @@ async function ensureMain() {
       manager.play(activity.sound);
       main?.refresh(next);
     },
-    health:()=>run(()=>openHealth(false)),
-    money:()=>run(openMoney),
+    health:()=>openFeature("health",()=>openHealth(false)),
+    money:()=>openFeature("money",openMoney),
     planner: () => openFeature('planner', openPlanner),
     lifeLog: () => openFeature('life_log', openLifeLog),
     setTimeScale: (scale) => {
@@ -354,7 +371,12 @@ function developerMenu() {
   }, 'quiet-button');
   panel.append(paid);
   if (save) {
-    panel.append(button(legacyCopy.end,()=>closeDialog(panel,()=>run(()=>endLife('test',yearsAt(save!.ageMonths)))),'quiet-button'));
+    const cash=field(release.cash,number(save.cash,0,Number.MAX_SAFE_INTEGER));
+    const world=field(release.event,select(worldEvents.map((v,i)=>({value:String(i),label:v.title})),'0'));
+    const cause=field(release.cause,select(Object.entries(legacyCopy.cause).map(([value,label])=>({value,label})),'test'));
+    panel.append(button(release.cash,()=>{if(Number.isFinite(+cash.value))commit({...save!,cash:Math.max(0,+cash.value)})}),button(release.dump,downloadSave),
+     button(release.event,()=>{triggerWorld(save!,+world.value);commit(save!);closeDialog(panel,()=>run(resume))}));
+    panel.append(button(legacyCopy.end,()=>closeDialog(panel,()=>run(()=>endLife(cause.value as Cause,yearsAt(save!.ageMonths)))),'quiet-button'));
     const age = field('Jump to age', number(yearsAt(save.ageMonths), 0, task05.dataAgeCap) as HTMLInputElement);
     panel.append(button('Jump', () => {
       const nextAge = Math.max(0, Math.min(task05.dataAgeCap, Number(age.value)));
@@ -636,18 +658,20 @@ async function relationships() {
   await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id)),()=>relationshipPanel(manager.ui,save!,commit,()=>run(resume),false,()=>manager.play(life.audio.birthday)),showChildren,()=>treePanel(manager.ui,save!,()=>run(resume))));
 }
 
-import {extra as newsCopy} from './data/worldEvents';
+import {decodeSave} from './life';
+import {triggerWorld} from './worldLife';
+import {release,worldEvents,extra as newsCopy} from './data/worldEvents';
 import {moveAbroad} from './money';
-import {moneyPanel} from './moneyScreen';
-import {healthPanel} from './healthPanel';
+
+
 async function openHealth(auto:boolean){
  if(!save)return;
- await ensureMain();healthPanel(manager.ui,save,commit,()=>run(resume),auto);
+ const {healthPanel}=await import('./healthPanel');await ensureMain();healthPanel(manager.ui,save,commit,()=>run(resume),auto);
 }
 async function openMoney(){
   if(!save)return;
   await ensureMain();
-  moneyPanel(manager.ui,save,commit,()=>run(resume));
+  const {moneyPanel}=await import("./moneyScreen");moneyPanel(manager.ui,save,commit,()=>run(resume));
 }
 async function openPlanner() {
   if (!save || yearsAt(save.ageMonths) < task05.planner.unlockAge) return resume();

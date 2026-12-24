@@ -93,12 +93,14 @@ export function closeHeader(panel: HTMLDialogElement, title: string) {
   return header;
 }
 
-import {extra as copy,worldEvents} from './data/worldEvents';
+import {release,extra as copy,worldEvents} from './data/worldEvents';
 import {adoptPet,petAct,practice} from './worldLife';
 import {finale} from './config';
 import {format as displayMoney,wage as monthlyWage} from './money';
 export type SettingsOptions = {
   sound: boolean;
+  exportSave:()=>void;
+  importSave:(file:File)=>Promise<string>;
   hasSave: boolean;
   toggle: (value: boolean) => void;
   menu?: () => void;
@@ -151,6 +153,11 @@ export function showSettings(ui: HTMLElement, options: SettingsOptions) {
   prompt.addEventListener('change', () => options.setFrequency(prompt.value as Frequency));
   promptLabel.append(prompt);
   panel.append(closeHeader(panel, 'Settings'), audio, autoplay, promptLabel);
+  const picker=element('input',''),status=element('p','');
+  picker.type='file';picker.accept='.json,application/json';picker.hidden=true;status.role='status';
+  picker.onchange=async()=>{if(picker.files?.length)status.textContent=await options.importSave(picker.files[0]);picker.value=''};
+  if(options.hasSave)panel.append(button(release.export,options.exportSave));
+  panel.append(picker,button(release.import,()=>picker.click()),status);
   if (options.switchLife) panel.append(button('Switch life', () => closeDialog(panel, options.switchLife)));
   if (options.menu) panel.append(button('Main menu', () => closeDialog(panel, options.menu)));
   const accessibility = element('section', 'settings-accessibility');
@@ -320,6 +327,7 @@ export class MainScene implements Scene {
   private relationshipButton?: HTMLButtonElement;
   private careerButton?: HTMLButtonElement;
   private babyButton?: HTMLButtonElement;
+  private healthButton?:HTMLButtonElement;
   private moneyButton?: HTMLButtonElement;
   private plannerButton?: HTMLButtonElement;
   private timeScaleButton?: HTMLButtonElement;
@@ -363,7 +371,7 @@ export class MainScene implements Scene {
       this.openStats(manager.ui);
       if (hint) this.showHint(manager.ui, hint);
     }, 'quiet-button more-stats');
-    stats.append(this.stats, this.moreStatsButton,button(healthText.title,this.options.health,'quiet-button more-stats'));
+    stats.append(this.stats, this.moreStatsButton,this.healthButton=button(healthText.title,this.options.health,'quiet-button more-stats'));
     const journal = element('section', 'journal');
     const journalHeader = element('header', 'journal-header');
     journalHeader.append(element('h2', '', 'Life feed'));
@@ -446,6 +454,7 @@ export class MainScene implements Scene {
     const label=this.careerButton?.lastChild;
     if(label?.nodeType===Node.TEXT_NODE)label.textContent=yearsAt(save.ageMonths)>=life.finalAge&&save.university.mode!=='work'?universityCopy.school:universityCopy.career;
     const targets = {
+      health:this.healthButton,money:this.moneyButton,
       activities: this.activityButton, relationships: this.relationshipButton, career_school: this.careerButton,
       stats_sheet: this.moreStatsButton, life_log: this.lifeLogButton, time_scale: this.timeScaleButton, planner: this.plannerButton,
     };

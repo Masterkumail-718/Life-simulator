@@ -32,6 +32,9 @@ export function laterOptions(s:Save,line:Line,add:Add){
   line([l.years,Math.floor(t.worked/life.monthsPerYear),l.pension,format(s,t.pension)].join(' · '));
   if(!s.work.prison)add(t.part?l.leave:l.part,()=>{t.part=!t.part;refresh(s)});
  }
+ }
+export function careOptions(s:Save,line:Line,add:Add){
+ const t=s.later;
  for(const id of ['mother','father']){
   const v=t.relatives[id];
   if(v&&!v.dead&&v.care>=0)add(v.name+' · '+l.careOptions[v.care],()=>t.help=id);

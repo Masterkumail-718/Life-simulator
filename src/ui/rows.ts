@@ -5,6 +5,7 @@ import {byKey} from '../data/careers';
 import {title} from '../work';
 import {tabs,phrases as p,titles,notes,copy} from '../data/interface';
 import {extra} from '../data/worldEvents';
+import {figure} from './cards';
 import {paths} from './icons';
 export type Tab=keyof typeof tabs;
 export type Actions=Record<string,()=>void>;
@@ -16,12 +17,12 @@ const student=(s:Save)=>!!s.child.school&&!adult(s),work=(s:Save)=>adult(s)&&s.u
 export const jobTitle=(s:Save)=>s.later.retired?p.retired:s.work.job?title(s,byKey[s.work.job.key]):s.university.mode==='study'?p.study:adult(s)?s.firms[0]?.name||p.job:s.child.school?schoolGradeName(s):p.child;
 const cash=(s:Save)=>format(s,adult(s)?s.cash:s.teen.money);
 function add(tab:Tab,key:string,action:string,unlocked:Row['unlocked'],description:Read=()=>notes[key],group='',icon=key,label=titles[key],badge:Read=()=>''){
- rows.push({key,tab,group,icon,category:paths[icon].split('/')[0],title:label,description,badge,unlocked,open:a=>a[action]()});
+ rows.push({key,tab,group,icon,category:paths[icon].split('/')[0],title:label,description:s=>tab==="money"?figure(s,key)??description(s):description(s),badge,unlocked,open:a=>key==='daily_plan'?a[action]():a['row:'+key]()});
 }
 for(const k of ['school','quiz'])add('career',k,'career',student);
 add('career','university','career',adult);
 add('career','job','career',s=>!!s.work.job,s=>jobTitle(s)+' · '+p.rank+' '+((s.work.job?.rank??0)+1));
-add('career','job_search','career',s=>adult(s)&&!s.later.retired);
+add('career','job_search','career',s=>work(s)&&!s.later.retired&&!s.work.prison);
 add('career','skills','skills',manual);
 add('career','businesses','career',work,s=>s.firms.map(f=>f.name).join(', ')||notes.businesses,'','businesses',titles.businesses,s=>s.firms.some(f=>f.alerts.length)?p.busy:'');
 add('career','higher_study','career',s=>!!s.degree);
@@ -41,7 +42,7 @@ add('activities','daily_plan','planner',s=>age(s)>=task05.planner.unlockAge);
 for(const [i,line] of ['play_toys play_games','study_focus practice','exercise diet doctor habits rest taste','social_hangout parents','','trips','pets'].entries()){
  for(const key of line.split(' ').filter(Boolean)){
   const icon=({rest:'energy',taste:'diet',parents:'family'} as Record<string,string>)[key]||key;
-  add('activities',key,key,s=>manual(s)&&(key!=='pets'||!!s.extra.pet||age(s)>=finale.adopt),undefined,p.group[i],icon);
+  add('activities',key,key,s=>manual(s)&&(!['diet','exercise'].includes(key)||age(s)>=13)&&(key!=='habits'||adult(s))&&(key!=='pets'||!!s.extra.pet||age(s)>=finale.adopt),undefined,p.group[i],icon);
  }
  if(i===4)Object.keys(paths).filter(k=>k.startsWith('hobby_')).forEach((k,j)=>add('activities',k,'hobbies',s=>age(s)>=finale.practice,s=>extra.skills[j]+' · '+s.extra.levels[j]+'/'+life.points,p.group[i],k,extra.skills[j]));
 }

@@ -4,6 +4,7 @@ import {finance,task05,life} from '../config';
 import {format} from '../money';
 import {tabs,copy} from '../data/interface';
 import {rows,summary,type Tab,type Actions} from './rows';
+import {dashboard} from './cards';
 import {tile} from './icons';
 import {totalFixedHours} from '../sim/planner';
 function node<K extends keyof HTMLElementTagNameMap>(tag:K,cls='',text=''){
@@ -22,14 +23,14 @@ export function theme(value?:string){
 }
 theme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>theme());
 export function shell(page:HTMLElement,parts:HTMLElement[],actions:Actions,age:(month:number)=>string){
- const [art,journal,advance,baby,controls,unit,notice]=parts;
+ const [,journal,advance,baby,controls,unit,notice]=parts;
  const top=node('header','slim'),portrait=btn(copy.me,actions.me,'portrait'),photo=new Image();
  photo.src=import.meta.env.BASE_URL+'assets/ui/life_portrait.png';photo.alt='';photo.onerror=()=>photo.hidden=true;
  const info=node('span'),vitals=node('div','vitals'),ring=btn(copy.planner,actions.planner,'ring'),gear=btn(copy.settings,actions.settings);
  portrait.append(photo,info);gear.append(tile('settings'));top.append(portrait,vitals,ring,gear);
  const dock=node('nav','dock'),scroll=node('section','topics scroll-area'),float=node('div','float'),home=node('div','homeFeed');
- const title=node('h2','feed-heading',copy.feed);journal.querySelector('header')?.remove();
- home.append(art,title,journal);float.append(controls,baby,advance,unit);
+ journal.querySelector('header')?.remove();
+ home.append(journal);float.append(controls,baby,advance,unit);
  page.className='paper-shell';page.replaceChildren(top,notice,home,scroll,float,dock);
  const folded=new Set<string>(),seen=new Set<string>(),pulsed=new Set<string>();
  function render(s:Save){
@@ -41,7 +42,7 @@ export function shell(page:HTMLElement,parts:HTMLElement[],actions:Actions,age:(
   vitals.firstElementChild?.prepend(tile('energy'));
   if(ageNow>=finance.unlock)vitals.append(node('strong','',format(s,ageNow<finance.adult?s.teen.money:s.cash)));
   ring.hidden=ageNow<task05.planner.unlockAge;ring.style.setProperty('--fixed',totalFixedHours(s.planner.fixedBlocks)/task05.planner.hoursPerDay+'turn');ring.textContent=String(task05.planner.hoursPerDay);
-  unit.prepend(tile('toggle_time'));advance.replaceChildren(tile('age_up'),node('span','','AGE UP'));
+  unit.replaceChildren(tile('toggle_time'),document.createTextNode(s.timeScale==='year'?'Year':'Month'));advance.replaceChildren(tile('age_up'),node('span','','AGE UP'));
   float.classList.toggle('infant',babyMode);home.hidden=active!=='life';scroll.hidden=!home.hidden;
   const available=rows.filter(r=>r.unlocked(s)),id=(k:string)=>'life.row.'+s.seed+'.'+k;
   const fresh=(k:string)=>{try{return !seen.has(k)&&!localStorage.getItem(id(k))}catch{return !seen.has(k)}};
@@ -53,7 +54,7 @@ export function shell(page:HTMLElement,parts:HTMLElement[],actions:Actions,age:(
    dock.append(b);
   }
   if(!home.hidden)return;
-  const card=node('article','summaryCard');card.append(node('h2','',tabs[active]),node('p','',summary(s,active)));scroll.replaceChildren(card);
+  const card=node('article','summaryCard');card.append(node('h2','',tabs[active]),node('p','',summary(s,active)));scroll.replaceChildren(card);dashboard(s,active,card,actions);
   const groups=new Map<string,HTMLElement>();
   for(const row of available.filter(r=>r.tab===active)){
    let parent:HTMLElement=scroll;

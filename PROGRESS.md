@@ -263,3 +263,11 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 - Shared panels cover school and quizzes, university and higher study, jobs, founder and retirement (Career), savings, loans and tax or pension (Money), properties (Housing), family, partner, friends, children, classmates, tree and dating (People), health actions (Health), play, learn, parents, hobbies, pets and exploration (Activities). Trips uses Explore. A further selection may be needed in these panels.
 - The browser check uses an isolated adult fixture. It does not verify every age gate, shortcut or visual detail. Final energy icon and pulse adjustments were build checked only.
 
+
+## Task 17 - Playtest fixes
+- Done - Updated floating controls, age feed, mobile layout, text sizing, icon transparency, theme colors, pay display, relationship lists and row navigation.
+- Done - Added Career and Money summaries, quick actions and housing, vehicle and property cards.
+- Decision - Reuse the existing game actions and deeper panels behind titled row views to preserve rules.
+- Decision - Use residence currency for monthly pay and the existing autoplay setting for Auto/Hold.
+- Checks - All three part builds passed. One mobile Playwright run produced Life, Career and Money screenshots in screenshots/fixes, left unviewed.
+- Left - Final run output truncated. Verify every row title, ten menu cycles with one Month toggle, console errors and visual contrast by hand. Some secondary links open shared panels.

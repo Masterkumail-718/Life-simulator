@@ -5,7 +5,7 @@ import { campusStatus, campusTeacher, schoolGroup } from './campus';
 import { hints } from './data/campus';
 import { babyAction } from './baby';
 import type { Frequency } from './data/baby';
-import { childhood, life, task04, task05 } from './config';
+import { life, task04, task05 } from './config';
 import { activities, categories, type Activity } from './data/activities';
 import type { LifeEvent } from './data/events';
 import { canTarget, roleFor, socialActions, type SocialAction } from './data/family';
@@ -296,7 +296,9 @@ function dateLabel(month: number) {
 }
 
 import {meTabs,phrases,copy as uiWords} from './data/interface';
-import {jobTitle} from './ui/rows';
+import {detail} from './ui/detail';
+import {childPanel} from './childrenPanel';
+import {rows,jobTitle} from './ui/rows';
 import {tile} from './ui/icons';
 import {residence} from './money';
 import {a as assetsCopy} from './data/assets';
@@ -442,8 +444,14 @@ export class MainScene implements Scene {
       observer.observe(manager.ui,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),life.timing.birth);
       this.options.money();
     };
+    const routes:Record<string,()=>void>={};
+    for(const row of rows)routes['row:'+row.key]=()=>detail(manager.ui,this.save,row,{career:this.options.career,relationships:this.options.relationships,tree:this.options.relationships,partners:this.options.relationships,parents:activityTab(5)},this.options.updateExtra,this.options.activity,id=>childPanel(manager.ui,this.save,id,this.options.updateExtra,()=>this.refresh(this.save)));
+    for(const label of ['Save','Withdraw','Borrow','Repay']){
+      const key=['Save','Withdraw'].includes(label)?'savings':'debts';
+      routes['quick:'+label]=()=>detail(manager.ui,this.save,{...rows.find(r=>r.key===key)!,title:label},{},this.options.updateExtra,this.options.activity,()=>{},label);
+    }
     this.redraw=shell(page,[this.illustration,journal,this.advance,this.babyButton,this.controls,this.timeScaleButton,this.notice],{
-      ...this.options,me:()=>this.openStats(manager.ui),skills:()=>this.openStats(manager.ui,1),
+      ...this.options,...routes,me:()=>this.openStats(manager.ui),skills:()=>this.openStats(manager.ui,1),
       settings:()=>{
         showSettings(manager.ui,this.options.settings());
         if(import.meta.env.DEV&&this.options.versionTap)manager.ui.querySelector('dialog[open]')?.append(button('v0.1.0',this.options.versionTap,'version-number'));
@@ -458,7 +466,7 @@ export class MainScene implements Scene {
     } as unknown as Record<string,()=>void>,ageLabel);
     manager.ui.append(page);
     this.refresh(this.save);
-    await this.art.enter(manager, this.illustration);
+
   }
 
   activate() { this.ambience.start(this.options.settings().sound); }
@@ -525,12 +533,15 @@ export class MainScene implements Scene {
       list.push(entry);
       byAge.set(age, list);
     }
-    for (const key of Object.keys(save.yearSummaries)) if (!byAge.has(Number(key))) byAge.set(Number(key), []);
-    for (const [age, entries] of [...byAge].sort((a, b) => a[0] - b[0])) {
+    for (const key of [...Object.keys(save.yearSummaries),...Object.keys(save.journal.earlier)]) if (!byAge.has(Number(key))) byAge.set(Number(key), []);
+    for (const [age, entries] of [...byAge].sort((a, b) => b[0] - a[0])) {
+      const earlier=save.journal.earlier[age];
+      if(!entries.length&&!earlier&&!save.yearSummaries[String(age)]?.milestones.length)continue;
       const group = element('section', 'feed-group');
       const heading = element('header', 'feed-age');
       heading.append(element('h3', '', save.timeScale === 'year' ? 'Age ' + age + ' · ' + worldUi.time.summary : 'Age ' + age));
       group.append(heading);
+      if(!entries.length)group.append(element('p','',earlier?.glimpse||save.yearSummaries[String(age)]?.milestones.join(' · ')));
       if (save.timeScale === 'year') {
         const summary = save.yearSummaries[String(age)];
         if (summary) {
@@ -580,15 +591,15 @@ export class MainScene implements Scene {
 
   updateAuto() {
     const auto = this.options.auto();
-    const active = automaticChild(this.save) || this.options.settings().autoplay;
-    this.controls.hidden = !active;
-    if (!active) return;
-    const pause = button(auto.paused ? 'Resume' : 'Pause', this.options.pause, 'auto-button');
-    this.controls.replaceChildren(pause, ...childhood.speeds.map((speed) => {
-      const node = button(speed + '×', () => this.options.speed(speed), 'auto-button speed');
-      node.setAttribute('aria-pressed', String(speed === auto.speed));
-      return node;
-    }));
+    const infant=automaticChild(this.save);
+    const settings=this.options.settings();
+    const active=!auto.paused&&(infant||settings.autoplay);
+    const control=button(active?'Auto':'Hold',()=>{
+      if(infant)this.options.pause();
+      else settings.toggleAutoplay(!active);
+    },'auto-button');
+    control.setAttribute('aria-pressed',String(active));
+    this.controls.replaceChildren(control);
   }
 
   private openIllness() {
@@ -612,7 +623,7 @@ export class MainScene implements Scene {
   }
 
   resize(width: number, height: number) { this.art.resize(width, height); }
-  frame(seconds: number) { this.art.frame(seconds); }
+
   exit() {
     this.ambience.destroy();
     return this.art.exit();
@@ -873,11 +884,13 @@ export class RelationshipsScreen implements Scene {
     childRows(this.save,list,this.children);
     const school = schoolGroup(this.save);
     const adults = guardians(this.save);
+    const displayed=new Set<string>();
     const everyone = this.save.people.filter((person) => !school.includes(person) || adults.includes(person));
     for (const [heading, members] of [['Family and friends', everyone], ['School', school]] as const) {
       if (!members.length) continue;
       list.append(element('h2', 'relationship-section', heading));
       for (const person of members) {
+        if(displayed.has(person.name))continue;displayed.add(person.name);
       const card = button('', () => this.open(person), 'person-card');
       card.setAttribute('aria-label', person.name + ', ' + roleFor(person.id).role);
       const portrait = picture(roleFor(person.id).portrait);
@@ -968,7 +981,7 @@ export class PlannerScreen implements Scene {
   private pointEstimate = element('p', 'career-summary');
   constructor(private save: Save, private readonly update: (save: Save) => void, private readonly back: () => void) {}
   enter(manager: SceneManager) {
-    this.page.append(pageHeader(worldUi.planner.title, 'Back to life', this.back), this.content);
+    this.page.append(pageHeader(uiWords.planner, 'Back to life', this.back), this.content);
     manager.ui.append(this.page);
     this.content.append(this.overview, this.presets);
     this.buildControls();

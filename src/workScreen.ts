@@ -1,10 +1,11 @@
 import {extra as extras} from './data/worldEvents';
+import {jobMoney} from './ui/salary';
 import {introduce} from './sim/features';
 import {b as firmLabels} from './data/businessTypes';
 import {ventures} from './businessPanel';
 import {type Save} from './life';
 import {button,element} from './screens';
-import {byKey,labels as x,titles,type Career} from './data/careers';
+import {famous,byKey,labels as x,titles,type Career} from './data/careers';
 import {listings,interview,hire,locations,title,act,type Action} from './work';
 import {pay,format} from './money';
 import {laterOptions} from './laterPanel';
@@ -49,14 +50,14 @@ export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,
   if(j){
    const r=byKey[j.key];
    text([title(s,r),titles[r.ranks[j.rank]],j.city].join(' · '));
-   text([x.pay,currency(pay(s,r,j.rank,j.raise)),r.hours,x.hours].join(' · '));
-   text([x.performance,Math.round(j.performance*life.points)+'%',x.trends[j.trend+1],x.skillNames[r.skill],Math.round(s.skills[r.skill])].join(' '));
+   text([x.pay,jobMoney(s,pay(s,r,j.rank,j.raise)),r.hours+" hours a week"].join(' · '));
+   text([x.performance,Math.round(j.performance*life.points)+'%',x.trends[j.trend+1]].join(' '));
   }
   text([x.cash,currency(s.cash),x.balance,currency(b.delta)].join(' · '));
-  text([x.income,currency(b.net),x.tax,currency(b.withheld),x.living,currency(b.living),x.debt,currency(b.repayment)].join(' · '));
-  if(s.extra.followers)text(extras.followers+' · '+s.extra.followers);
+  
+  if(j&&famous.includes(j.key)&&s.extra.followers)text(extras.followers+' · '+s.extra.followers);
   if(s.extra.era&&!t.gig)add(extras.jobs[s.extra.era],()=>{t.gig=Math.round(pay(s,byKey['streamer'])*s.extra.era/life.monthsPerYear)});
-  if(t.fame||t.media)text([w.fame,Math.round(t.fame),w.media,currency(t.media)].join(' · '));
+  if(j&&famous.includes(j.key))text([w.fame,Math.round(t.fame),w.media,currency(t.media)].join(' · '));
   if(t.gig)text(w.gig+' · '+currency(t.gig));
   if(t.criminalRecord)text(w.record+' · '+t.criminalRecord);
   if(j&&byKey[j.key].illegal)text(w.heat+' · '+Math.round(t.heat*life.points)+'%');
@@ -68,7 +69,7 @@ export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,
    const places=locations(s);
    add(x.where+' · '+places[t.city],()=>{t.city=(t.city+1)%places.length;t.marketMonth=-1});
    const list=listings(s);
-   for(const r of list)add((r.illegal?w.criminal+' · ':'')+title(s,r)+' · '+currency(pay(s,r))+' · '+r.hours+' '+x.hours,()=>applying=r).disabled=t.tried.includes(r.key);
+   for(const r of list)add((r.illegal?w.criminal+' · ':'')+title(s,r)+' · '+jobMoney(s,pay(s,r))+' · '+r.hours+' hours a week',()=>applying=r).disabled=t.tried.includes(r.key);
    if(list.every(r=>t.tried.includes(r.key)))text(x.empty);
 
    if(j)add(x.back,()=>search=false);

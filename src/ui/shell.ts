@@ -71,7 +71,7 @@ export function shell(page:HTMLElement,parts:HTMLElement[],actions:Actions,age:(
    if(badge)b.append(node('span','badge',badge));
    b.append(node('span','arrow',copy.next));parent.append(b);
   }
-  if(scroll.children.length===1)scroll.append(node('p','',copy.empty));
+  if(scroll.children.length===1&&!summary(s,active))scroll.append(node('p','',copy.empty));
  }
  return render;
 }

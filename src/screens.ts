@@ -286,6 +286,12 @@ function dateLabel(month: number) {
   return rest ? 'Month ' + rest : (month ? 'Birthday' : 'Birth');
 }
 
+import {meTabs,phrases,copy as uiWords} from './data/interface';
+import {jobTitle} from './ui/rows';
+import {tile} from './ui/icons';
+import {residence} from './money';
+import {a as assetsCopy} from './data/assets';
+import {m as marketCopy} from './data/market';
 import {shell} from './ui/shell';
 type MainOptions = {
   settings: () => SettingsOptions;
@@ -411,8 +417,30 @@ export class MainScene implements Scene {
     footer.append(activity, this.advance, this.babyButton, relationships, this.careerButton, this.plannerButton);
     this.illustration.setAttribute('aria-hidden', 'true');
     journalHeader.append(this.controls);
+    const activityTab=(index:number,detail?:string)=>()=>{
+      activity.click();
+      const panel=manager.ui.querySelector('.activity-sheet');
+      panel?.querySelectorAll<HTMLButtonElement>('button.category')[index]?.click();
+      if(detail)for(const d of panel?.querySelectorAll('details')??[])if(d.querySelector('summary')?.textContent===detail){d.open=true;d.scrollIntoView({block:'start'})}
+    };
+    const moneySection=(name:string)=>()=>{
+      const observer=new MutationObserver(()=>{
+        const d=Array.from(manager.ui.querySelectorAll('details')).find(v=>v.dataset.asset===name);
+        if(d){observer.disconnect();d.open=true;d.scrollIntoView({block:'start'})}
+      });
+      observer.observe(manager.ui,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),life.timing.birth);
+      this.options.money();
+    };
     this.redraw=shell(page,[this.illustration,journal,this.advance,this.babyButton,this.controls,this.timeScaleButton,this.notice],{
-      ...this.options,me:()=>this.openStats(manager.ui),settings:()=>showSettings(manager.ui,this.options.settings()),activities:()=>activity.click()
+      ...this.options,me:()=>this.openStats(manager.ui),skills:()=>this.openStats(manager.ui,1),
+      settings:()=>showSettings(manager.ui,this.options.settings()),activities:()=>activity.click(),
+      play_toys:activityTab(0),play_games:activityTab(0),trips:activityTab(1),taste:activityTab(2),rest:activityTab(3),
+      practice:activityTab(4),study_focus:activityTab(4),parents:activityTab(5),pets:activityTab(0,copy.pets),hobbies:activityTab(4,copy.hobbies),
+      partners:this.options.relationships,tree:this.options.relationships,social_hangout:this.options.relationships,
+      classmates:()=>this.save.work.job||this.save.university.mode==='study'?this.options.career():this.options.relationships(),
+      exercise:this.options.health,diet:this.options.health,doctor:this.options.health,habits:this.options.health,
+      home:moneySection(assetsCopy.housing),properties:moneySection(assetsCopy.housing),vehicles:moneySection(assetsCopy.vehicles),
+      investments:moneySection(marketCopy.title),lifestyle:moneySection(assetsCopy.lifestyle),debts:this.options.money,taxes_pension:this.options.money
     } as unknown as Record<string,()=>void>,ageLabel);
     manager.ui.append(page);
     this.refresh(this.save);
@@ -586,8 +614,8 @@ export class MainScene implements Scene {
     return row;
   }
 
-  private openStats(ui: HTMLElement) {
-    const panel = dialog(ui, 'Your stats and skills');
+  private openStats(ui: HTMLElement,initial=0) {
+    const panel = dialog(ui,uiWords.me,'teen-sheet');
     panel.append(closeHeader(panel, worldUi.profile.stats));
     const statNamesList = statNames.map((name) => {
       const label = statDisplay[name];
@@ -610,7 +638,20 @@ export class MainScene implements Scene {
     for (const language of this.save.languages) {
       languages.append(meter(languageName(language.id) + (language.role === 'mother' ? ' · ' + worldUi.profile.firstLanguage : ''), language.fluency / life.points));
     }
-    panel.append(languages);
+    const head=element('section','me-head'),photo=picture('life_portrait.png'),s=this.save;
+    const month=s.world.calendarMonth-s.ageMonths;
+    const date=new Date(s.world.gameYear,month,1).toLocaleDateString('en',{month:'long',year:'numeric'});
+    head.append(photo,element('h2','',s.name),element('p','',[...new Set([s.country.name,residence(s).name])].join(' · ')),element('p','',[ageLabel(s.ageMonths),phrases.born+' '+date,jobTitle(s)].join(' · ')));
+    const nav=element('div','me-tabs'),body=element('div','me-body');
+    const traitsPanel=panel.querySelector('.trait-words')!;
+    const choose=(i:number)=>{
+      if(i>=3){closeDialog(panel,i===3?this.options.health:this.options.lifeLog);return}
+      nav.querySelectorAll('button').forEach((b,j)=>b.ariaPressed=String(i===j));
+      body.replaceChildren(...(i===0?[stats]:i===1?[skillList,element('h3','',worldUi.profile.languages),languages]:[traitsPanel]));
+    };
+    meTabs.forEach((label,i)=>{const b=button(label,()=>choose(i));if(i===3)b.prepend(tile(s.child.sick||s.wellness.conditions.length?'sickness':'health'));nav.append(b)});
+    panel.replaceChildren(closeHeader(panel,uiWords.me),head,nav,body);
+    choose(initial);
     openDialog(panel);
   }
 

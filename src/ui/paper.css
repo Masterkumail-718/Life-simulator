@@ -50,3 +50,13 @@ html.high-contrast[data-theme=dark]{--ink:white;--muted-ink:white;--surface:blac
 @media(prefers-reduced-motion:reduce){:root{--slide:0s;--rise:0s;--fade-tab:0s}}
 html.reduce-motion .paper-shell *,html.reduce-motion .sheet{animation:none!important;transition:none!important}
 
+
+.me-head{text-align:center}.me-head img{width:86px;height:86px;border-radius:50%;object-fit:cover;background:var(--family)}
+.me-head p{margin:.2rem 0;font-size:.86rem}
+.me-tabs{display:flex;overflow-x:auto;gap:.25rem}
+.me-tabs button{flex:none;padding:.4rem .6rem;background:var(--surface-quiet);color:var(--ink);border:0;border-radius:.75rem}
+.me-tabs [aria-pressed=true]{background:var(--accent);color:var(--accent-text)}
+.me-tabs .tile{display:inline-flex;vertical-align:middle;width:26px;height:26px}
+.me-body{overflow:auto;max-height:44dvh}
+#ui .topics,#ui .homeFeed{pointer-events:auto}
+

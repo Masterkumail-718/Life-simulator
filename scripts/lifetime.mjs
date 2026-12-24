@@ -1,0 +1,73 @@
+import {createServer} from 'vite';
+import {existsSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {homedir} from 'node:os';
+import {join} from 'node:path';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||join(homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const executablePath=process.env.CHROME_PATH||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>existsSync(p));
+const server=await createServer({server:{host:'127.0.0.1',port:0,hmr:false,watch:null}});
+let browser;
+try{
+ await server.listen();browser=await chromium.launch({headless:true,executablePath});
+ const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(server.resolvedUrls.local[0]);
+ const click=name=>page.getByRole('button',{name,exact:true}).last().click();
+ await click('Begin a life');
+ await page.waitForFunction(()=>!Array.from(document.querySelectorAll('button')).some(b=>b.textContent==='Begin a life'));
+ await page.locator('button.version-number:visible').last().waitFor();
+ await page.getByRole('button',{name:'Settings',exact:true}).last().waitFor();
+ await page.waitForFunction(()=>Object.keys(localStorage).some(k=>{
+  try{const r=JSON.parse(localStorage.getItem(k));return r?.ageMonths>0||r?.save?.ageMonths>0}catch{return false}
+ }),null,{timeout:20000});
+ await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
+ await click('Settings');
+ const [download]=await Promise.all([page.waitForEvent('download'),click('Export save')]);
+ const {readFile}=await import('node:fs/promises');
+ const raw=JSON.parse(await readFile(await download.path(),'utf8'));
+ if(!raw.version||raw.ageMonths<1)throw Error('Birth autoplay or export');
+ await page.keyboard.press('Escape');
+ await page.evaluate(()=>{
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  const version=document.querySelector('button.version-number');
+  for(let i=0;i<7;i++)version.click();
+  if(!document.querySelector('dialog[open]')?.textContent.includes('Jump'))throw Error('Dev menu');
+ });
+ const labels=await page.evaluate(async()=>{
+  const load=name=>import('/src/'+name+'.ts');
+  const [life,child,quiz,scenes,career,teen,school,work,roles,relations,home,family,later,legacy,end,data]=await Promise.all(['life','childhood','quiz','screens','careerScreens','teen','teenLife','work','data/careers','relationships','household','children','later','legacy','legacyPanel','data/legacy'].map(load));
+  const assert=(ok,step)=>{if(!ok)throw Error(step)};
+  const ui=document.createElement('main');document.body.append(ui);
+  const manager={ui,play:()=>{}},noop=()=>{};
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  let s=life.createLife(14002,false,{countryId:'US'});
+  const age=n=>{s.ageMonths=n*12;life.syncPlannerSchedule(s,false)};
+  age(6);child.enroll(s);s.stats.energy=1;
+  const bank=await quiz.loadGrade(s.child.school.grade);
+  const subject=Object.keys(s.child.school.levels).find(k=>!quiz.quizLock(s,k,bank));
+  assert(subject,'Quiz subject');s=quiz.startQuiz(s,subject,bank);
+  new career.QuizScreen(s,bank,noop,noop,noop).enter(manager);
+  assert(ui.querySelector('.quiz-prompt'),'Quiz');
+  for(const id of s.child.attempt.ids)s=quiz.answerQuiz(s,0);
+  s=quiz.finishQuiz(s,bank);assert(!s.child.attempt,'Quiz result');
+  ui.replaceChildren();age(13);new scenes.PlannerScreen(s,noop,noop).enter(manager);
+  assert(ui.querySelector('input[type=range]'),'Planner');
+  ui.replaceChildren();age(18);teen.prepare(s);teen.exam(s);assert(school.graduation(s).length,'Graduation');
+  assert(roles.careers.some(r=>!r.illegal&&r.key!=='founder'&&work.hire(s,r)),'First job');
+  age(26);s.cash=1000000;const p=relations.profile(s,'friends',{name:'Ari',age:26});p.stage='engaged';p.bond=1;s.relations.partner=p;
+  assert(home.wedding(s),'Marriage');
+  age(28);s.family.children.push(family.newborn(s));assert(s.family.children.length,'Child');
+  age(65);later.retire(s);assert(s.later.retired,'Retirement');
+  age(83);legacy.closeLife(s,'age',83);
+  assert(s.legacy.ending.heirs.length,'Heirs');
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  end.endPanel(ui,s,noop,noop);return {heirs:data.z.heirs,review:data.z.review,title:data.z.time};
+ });
+ await click(labels.heirs);await click(labels.review);
+ await page.getByText(labels.title,{exact:true}).last().waitFor();
+ await page.screenshot({path:'life-review.png'});
+ if(errors.length)throw Error(errors.join('\n'));
+ console.log('390 × 844 lifetime flow passed, zero console errors');
+}finally{await browser?.close();await server.close()}

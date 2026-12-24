@@ -1,3 +1,4 @@
+import {introduce} from './sim/features';
 import {type Save,yearsAt} from './life';
 import {exchange as c,life} from './config';
 import {m,sectors,companies} from './data/market';
@@ -8,7 +9,7 @@ import {element,button} from './screens';
 export function investments(s:Save,panel:HTMLDialogElement,refresh:(name:string)=>void){
  if(yearsAt(s.ageMonths)<c.age)return;
  const t=s.market,box=element('details','teen-section'),paid=stockNewsAllowed();
- box.dataset.asset=m.title;box.append(element('summary','',m.title));panel.append(box);
+ box.dataset.asset=m.title;const summary=element('summary','',m.title);box.append(summary);introduce(summary,s.featureSeen,'investments');panel.append(box);
  const line=(...items:(string|number)[])=>box.append(element('p','',items.join(' · ')));
  const action=(label:string,fn:()=>void)=>{
   const btn=button(label,()=>{fn();refresh(m.title)},'quiet-button');box.append(btn);return btn;

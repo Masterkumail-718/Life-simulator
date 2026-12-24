@@ -28,7 +28,7 @@ export function loan(type:DebtType,balance=0):Debt{
  return {type,balance,rate,term,minimum:mortgagePayment(balance,rate,term)};
 }
 export function freshMoney(){
- return {lines:empty(),savings:0,creditScore:0,missed:0,clean:0,notice:'',residence:'',currency:'',rate:1,
+ return {lines:empty(),arrears:0,savings:0,creditScore:0,missed:0,clean:0,notice:'',residence:'',currency:'',rate:1,
   price:1,inflation:0,carried:0,started:false,transfers:0,loanMonth:-1,
   loans:{student:loan('student'),bank:loan('bank'),card:loan('card'),mortgage:loan('mortgage'),investment:loan('investment')},
   houseIndex:1,rentFactor:1,room:-1,investTier:0,karma:0,spike:0,story:-1,seen:[] as number[],habit:0,support:false,riskMonth:-1,recovery:0,lent:0,
@@ -52,7 +52,7 @@ export function tax(s:Save,gross:number){
  return Math.round(total);
 }
 export const debts=(s:Save)=>Object.values(s.money.loans).filter(v=>v.balance>0);
-export const netWorth=(s:Save)=>rounded(portfolio(s)+businessWorth(s)+s.cash-s.relations.friendDebt+s.money.savings+s.money.home+s.money.investment+s.money.vehicleValue-
+export const netWorth=(s:Save)=>rounded(portfolio(s)+businessWorth(s)+s.cash-(s.money.arrears??0)-s.relations.friendDebt+s.money.savings+s.money.home+s.money.investment+s.money.vehicleValue-
  debts(s).filter(v=>v.type!=='student').reduce((n,v)=>n+v.balance,0)-s.debtTotal);
 export function convert(s:Save,id:string){
  const country=countryById(id);if(!country)return;
@@ -61,7 +61,7 @@ export function convert(s:Save,id:string){
  m.residence=id;m.rate=country.currency.perUSD;m.currency=to;
  if(from===to)return;
  const fx=(n:number)=>rounded(n*rate);
- convertFirms(s,fx);
+ convertFirms(s,fx);m.arrears=fx(m.arrears??0);
  if(s.relations.partner)s.relations.partner.income=fx(s.relations.partner.income);
  s.later.pension=fx(s.later.pension);s.relations.friendDebt=fx(s.relations.friendDebt);
  s.cash=fx(s.cash);s.debtTotal=fx(s.debtTotal);s.teen.money=fx(s.teen.money);
@@ -193,4 +193,17 @@ export function settle(s:Save){
  t.statement={gross,net:gross-l.tax,withheld:l.tax,living:rounded(b.out-l.tax-l.debt-l.mortgage-l.savings),repayment:l.debt+l.mortgage,delta:b.delta};
  s.legacy.peak=Math.max(s.legacy.peak,netWorth(s));
  if(s.ageMonths%c.annualLog===0)record(s,[x.report,x.lines[b.biggest],format(s,l[b.biggest]),x.change,format(s,b.delta)].join(' · '),['budget',b.biggest]);
+}
+
+export function clearShortfall(s:Save){
+ const m=s.money;
+ if(s.cash<0){
+  const savings=Math.min(-s.cash,m.savings);
+  m.savings=rounded(m.savings-savings);
+  m.arrears=rounded((m.arrears??0)-s.cash-savings);
+  s.cash=0;
+ }else if(m.arrears){
+  const paid=Math.min(s.cash,m.arrears);
+  s.cash=rounded(s.cash-paid);m.arrears=rounded(m.arrears-paid);
+ }
 }

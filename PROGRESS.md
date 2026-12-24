@@ -100,28 +100,28 @@
 - Adoption uses the country visa tier for a fictional wait and local costs for fees. Age and partner stage gate planned pregnancy. A single player can adopt.
 - Family plans and child actions live in Relationships. Children have independent compact education and skill records. Their birth month uses the current player's age clock.
 - The second parent's trait mix is generated from their name and family seed. Adoption uses independent traits and mind weights.
-## Tests owed
-- Planned and rare pregnancies respect ages, partners, monthly limits and the planning toggle.
-- Pregnancy completes in nine months and handles loss, complication, twins and reload during naming.
-- Adoption fee and wait by country, including single applicants and insufficient funds.
-- Name generation, inherited traits and weighted hidden mind profiles.
-- Parenting action cooldowns, neglected bonds and school, club, phone and strictness effects.
-- Dependents costs by age, home, country, school and wealth.
-- Stage-gated stories, first words and steps, school, university and employment transitions.
-- Leaving home, adult contact, estrangement, reconciliation and grandchild records.
-- Estate assets minus loans, fees and funeral costs equal net distributable value.
-- Spouse and child shares, rounding and the in-kind home sum to the estate without double counting.
-- Country tax overrides and commitment ceremony inheritance flags.
-- Dev End life freezes time, closes pending turns and persists review state.
-- Child-first heir order and fallback sibling, spouse, niece, nephew and no-heir review.
-- Heir exact age, inherited traits, mind, stats, education, school, work, relatives and children.
-- Underage surviving parent or closest guardian, monthly costs and release at 18.
-- Original calendar and slot persist with no extra slot on heir selection.
-- Three free generations, entitlement stub and paid continuation.
-- Milestone retention, year labels, review peaks and family tree across multiple handoffs.
-- Legacy events, age gates and no-repeat windows.
-- Save v8 to v9 migration and round-trip of every family and legacy field.
-- Text validation, full playthrough, save size, long simulation and regression checks in Task 14.
+## Coverage map for Task 14
+- [T2] Planned and rare pregnancies respect ages, partners, monthly limits and the planning toggle.
+- [T2] Pregnancy completes in nine months and handles loss, complication, twins and reload during naming.
+- [T2] Adoption fee and wait by country, including single applicants and insufficient funds.
+- [T2] Name generation, inherited traits and weighted hidden mind profiles.
+- [T2] Parenting action cooldowns, neglected bonds and school, club, phone and strictness effects.
+- [T2] Dependents costs by age, home, country, school and wealth.
+- [T2] Stage-gated stories, first words and steps, school, university and employment transitions.
+- [T2] Leaving home, adult contact, estrangement, reconciliation and grandchild records.
+- [T1, T2] Estate assets minus loans, fees and funeral costs equal net distributable value.
+- [T1, T2] Spouse and child shares, rounding and the in-kind home sum to the estate without double counting.
+- [T1, T2] Country tax overrides and commitment ceremony inheritance flags.
+- [T3] Dev End life freezes time, closes pending turns and persists review state.
+- [T2, T3] Child-first heir order and fallback sibling, spouse, niece, nephew and no-heir review.
+- [T2, T3] Heir exact age, inherited traits, mind, stats, education, school, work, relatives and children.
+- [T2] Underage surviving parent or closest guardian, monthly costs and release at 18.
+- [T2, T3] Original calendar and slot persist with no extra slot on heir selection.
+- [T3] Three free generations, entitlement stub and paid continuation.
+- [T2, T3] Milestone retention, year labels, review peaks and family tree across multiple handoffs.
+- [T2] Legacy events, age gates and no-repeat windows.
+- [T1, T2, T3] Save v8 to v9 migration and round-trip of every family and legacy field.
+- [T3, data] Text validation, full playthrough, save size, long simulation and regression checks in Task 14.
 ## Done
 - Phase B • End life dev action, estate and heirs, same-slot continuation, guardians, death card, four-part review, family tree, generation gate, v9 migration and age cap 100.
 - Phase A, Phase B and final production builds all passed.
@@ -141,15 +141,15 @@
 - Age layers are symbolic markers beside the name. Habit restrictions are conservative fictional country settings.
 ## Done
 - Phase A • 50 conditions, medical choices, diet, activity, dependence and recovery, loneliness, burnout, adult assessment and aging.
-## Tests owed
-- Condition key uniqueness, severity, age and trigger weights including job and habit gates.
-- Condition progression, diagnosis, recovery, complications and monthly action cooldown.
-- Pregnancy complication uses the shared engine and both sickness sources update the icon.
-- Local health costs, treatment charges and food spending reconcile with the budget.
-- Diet and exercise choices respect planner hours and affect aging.
-- Dependence, country flags, gambling synchronisation, relapse and quitting.
-- Social support, loneliness, burnout, counselling and adult mind profile discovery.
-- Age curves and portrait markers change at their configured thresholds.
+## Coverage map for Task 14
+- [T2, data] Condition key uniqueness, severity, age and trigger weights including job and habit gates.
+- [T2] Condition progression, diagnosis, recovery, complications and monthly action cooldown.
+- [T2] Pregnancy complication uses the shared engine and both sickness sources update the icon.
+- [T1, T2] Local health costs, treatment charges and food spending reconcile with the budget.
+- [T2] Diet and exercise choices respect planner hours and affect aging.
+- [T2] Dependence, country flags, gambling synchronisation, relapse and quitting.
+- [T2] Social support, loneliness, burnout, counselling and adult mind profile discovery.
+- [T2, T3] Age curves and portrait markers change at their configured thresholds.
 
 ## Task 12 • Phase B
 Done — Added monthly mortality, 40 sudden causes, family illness and care, grief, funerals, parental inheritance, retirement, pensions, part-time work, 45 senior and 15 midlife events, final choices, life review causes and v9 to v10 migration. Added check:conditions. Final production build passed.
@@ -163,20 +163,20 @@ Done — Added monthly mortality, 40 sudden causes, family illness and care, gri
 ### Skipped
 - Deferred runtime verification to Step 10 under the build-only rule. check:text runs Vitest, so it and check:conditions were left unrun.
 
-### Tests owed
-- Load a v9 save and confirm the new defaults, estimated work history and v10 round trip.
-- Check monthly mortality across ages, serious illness, sudden causes and the age cap.
-- Check sudden cause eligibility and repeated causes across generations.
-- Verify parent and partner illness, help requests and care arrangements.
-- Check care hours and charges when sharing care, changing arrangements or losing a relative.
-- Check grief effects, recovery, funeral costs and inheritance paid only once.
-- Verify elective retirement from 50 and forced retirement for poor health.
-- Compare country pension minimums, service years, savings and retirement comfort.
-- Check retired planner availability, job restrictions and part-time income.
-- Check retirement, midlife and senior event gates, repetition and logging.
-- Check that the final card appears once and each choice changes the review.
-- Check death during time advancement, save reload, cause display and heir continuation.
-- Validate condition keys and weights and run the text suite in Step 10.
+### Coverage map for Task 14
+- [T2, T3] Load a v9 save and confirm the new defaults, estimated work history and v10 round trip.
+- [T2] Check monthly mortality across ages, serious illness, sudden causes and the age cap.
+- [T2] Check sudden cause eligibility and repeated causes across generations.
+- [T2] Verify parent and partner illness, help requests and care arrangements.
+- [T2] Check care hours and charges when sharing care, changing arrangements or losing a relative.
+- [T2, T3] Check grief effects, recovery, funeral costs and inheritance paid only once.
+- [T2, T3] Verify elective retirement from 50 and forced retirement for poor health.
+- [T2, T3] Compare country pension minimums, service years, savings and retirement comfort.
+- [T2, T3] Check retired planner availability, job restrictions and part-time income.
+- [T2, T3] Check retirement, midlife and senior event gates, repetition and logging.
+- [T2, T3] Check that the final card appears once and each choice changes the review.
+- [T2, T3] Check death during time advancement, save reload, cause display and heir continuation.
+- [data] Validate condition keys and weights and run the text suite in Step 10.
 
 ## Task 13 — Businesses and stocks
 Done — Phase A (8c69ada) added founder entry from school and Career, 16 business types in four groups, staff, funding, operations, attention and planner costs, 52 business events, sale, bankruptcy and estate integration. Phase B (1b8347c) added 30 companies across eight sectors, two indexes, three savings funds, 60-month charts, trading, dividends, tax, net worth, 22 company events plus market and trading stories, paid news, and save v11. Both phase builds and the final production build passed. Added check:market and check:business.
@@ -191,22 +191,63 @@ Done — Phase A (8c69ada) added founder entry from school and Career, 16 busine
 ### Skipped
 - Runtime verification and both data validators await Step 10 under the build-only instruction. check:text invokes Vitest and was also deferred.
 
-### Tests owed
-- Validate 16 business types, four groups, 30 stocks, sector assignments and unique tickers.
-- Check the age gate and both founder entry points on free and paid lives.
-- Check startup costs, names and delays across countries and city tiers.
-- Verify own funds, loan rejection and approval, investor payouts and vetoes.
-- Balance monthly revenue, payroll, supplies, utilities, advertising, debt service and owner transfers.
-- Check hiring, wages, staff traits, trouble responses, dismissals and turnover.
-- Check ignored alerts, manager premiums, systems and the minimum planner hours.
-- Check expansion, event gates, recent history, cause logs and competitor pressure.
-- Check sale proceeds and bankruptcy debt, credit and reputation effects.
-- Verify estate shares and firm transfer without double counting.
-- Check market cycle changes, sector trends, actual events and both index returns.
-- Verify steady fund growth and rolling 60-month histories.
-- Check fees, basis, partial sales, dividends and country gains taxes across currency changes.
-- Check portfolio and net worth totals with properties and business equity.
-- Verify free trading with hidden news and paid access to causes and rumours.
-- Check panic sales and overtrading effects on habits, stress, sleep and relationships.
-- Load v10 and round-trip v11 businesses, staff, alerts, positions, histories and news.
-- Run text validation and the deferred gameplay suite in Step 10.
+### Coverage map for Task 14
+- [data] Validate 16 business types, four groups, 30 stocks, sector assignments and unique tickers.
+- [T2, T3] Check the age gate and both founder entry points on free and paid lives.
+- [T2] Check startup costs, names and delays across countries and city tiers.
+- [T1, T2] Verify own funds, loan rejection and approval, investor payouts and vetoes.
+- [T2] Balance monthly revenue, payroll, supplies, utilities, advertising, debt service and owner transfers.
+- [T2] Check hiring, wages, staff traits, trouble responses, dismissals and turnover.
+- [T2] Check ignored alerts, manager premiums, systems and the minimum planner hours.
+- [T2] Check expansion, event gates, recent history, cause logs and competitor pressure.
+- [T2] Check sale proceeds and bankruptcy debt, credit and reputation effects.
+- [T1, T2] Verify estate shares and firm transfer without double counting.
+- [T2] Check market cycle changes, sector trends, actual events and both index returns.
+- [T2] Verify steady fund growth and rolling 60-month histories.
+- [T1, T2] Check fees, basis, partial sales, dividends and country gains taxes across currency changes.
+- [T2] Check portfolio and net worth totals with properties and business equity.
+- [T2, T3] Verify free trading with hidden news and paid access to causes and rumours.
+- [T2] Check panic sales and overtrading effects on habits, stress, sleep and relationships.
+- [T2] Load v10 and round-trip v11 businesses, staff, alerts, positions, histories and news.
+- [data] Run text validation and the deferred gameplay suite in Step 10.
+
+# Task 14 — World, polish and smart tests
+
+## Done
+- Phase A added 30 country-weighted events, a news card and badge, economic and health effects, era work, five fame paths with eight story beats each, pets and eight hobby tracks. Criminal records affect travel, relationships and hiring.
+- Phase B added local JSON transfer, optional Capacitor setup, RELEASE.md and SOUNDS.md. Extended the existing version-tap menu, feature registry, accessibility CSS and lazy panel loading. Existing slot limits, quota warnings, question-bank loading, log compression and year mode remain in use.
+- Phase C added test:fast, test:sim, test:e2e and test:all. Each phase built successfully. All ten requested check scripts passed once.
+- First pass found an interest rounding assertion and 51 lives with unpaid cash deficits. Savings now absorb shortfalls before unpaid bills accrue. The Money panel shows arrears and net worth subtracts them. Adjusted illness, mortality and early retirement after only 1.7% held steady work by 35. The failing file and ten failing seeds passed on targeted rerun.
+
+## Decisions
+- Retain v11 with defaults for extra state. Use country urbanisation and a deterministic country weight for exposure. Era careers are side jobs. Skill tracks feed existing broad career skills.
+- Keep the existing four text sizes, including the extra-large option. Added first-open hints to main tabs and selected feature rows. Nested actions are not all individually badged.
+- Use optional local Capacitor tooling to keep web dependencies unchanged. Native sync, device builds and Xcode were not run. Original audio licences require confirmation.
+- T1 means fast math and schema coverage. T2 means monthly invariant sampling. T3 means browser flow. Data means a related validator. Earlier coverage maps group scenarios by nearest tier, not exhaustive assertions. Specific branches such as paid entitlements, all disease variants, every heir fallback and exact historical save versions remain unverified.
+- T1 passed 12 cases. T2 ran two full fixed-seed sets plus the targeted rerun. Each had 20 lives per country across India, Brazil and the US. Five round trips compared serialized state. Repetition counts exact feed lines within the prior 12 entries. Stable means holding one job for at least 12 months at age 35.
+- T3 used one 390 × 844 Playwright session. Start, birth, auto-play, Settings, export and developer access used the app. Later stages used accelerated in-page fixtures and game functions, including rendered quiz, planner, heir and review screens. Zero console errors. One screenshot saved as life-review.png.
+
+## Final simulation before the last hiring adjustment
+| Lives | Repeat | Avg months | Death ages | Stable | Married | Children | Business | Crime | Failures |
+|---|---|---|---|---|---|---|---|---|---|
+|60|0.00%|863|11–91|51.7%|63.3%|53.3%|36.7%|1.7%|0|
+
+| Starting band | Minimum net USD | Maximum net USD |
+|---|---:|---:|
+|Poor|−10,395,151|5,334,506|
+|Middle|−5,844,714|13,423,953|
+|Rich|−6,676,374|22,165,074|
+
+| Career field | Share | Career field | Share |
+|---|---:|---|---:|
+|Technology, engineering and science|1.7%|Medicine, health and care|13.3%|
+|Business, finance and law|8.3%|Creative|23.3%|
+|Education and public service|18.3%|Trades and manufacturing|26.7%|
+|Agriculture, food and retail|35%|Transport and public safety|23.3%|
+|Sports and entertainment|13.3%|Self-employed and freelance|23.3%|
+|Faith and community|23.3%|Crime|1.7%|
+
+## Remaining
+- The last measured stable employment rate was below 55–65%. Raised baseline interview odds and reduced layoffs after that run. Built successfully but did not run a third full simulation. Large negative wealth tails need further balancing.
+- Year mode reduces age presses. A 4–6 hour real playthrough has not been timed. The scripted simulation samples systems and does not prove every UI path, native save transfer or accessibility setting.
+- No store submission or Xcode activity.

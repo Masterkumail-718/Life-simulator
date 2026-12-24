@@ -136,7 +136,7 @@ function story(s:Save,age:number){
 export function laterMonth(s:Save){
  const t=s.later,age=yearsAt(s.ageMonths);
  if(s.work.job)t.worked++;
- if(!t.retired&&s.work.job&&s.stats.health<c.forced)retire(s,true);
+ if(!t.retired&&s.work.job&&s.stats.health<c.forced&&(age>=c.retire||s.wellness.conditions.some(v=>v.severity>c.serious)))retire(s,true);
  if(t.retired){
   const elapsed=s.ageMonths-t.retiredAt;
   if(elapsed>0&&elapsed<=life.monthsPerYear&&elapsed%c.retirementEvery===0)record(s,l.early[elapsed/c.retirementEvery-1],['retirement']);

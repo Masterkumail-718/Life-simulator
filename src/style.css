@@ -594,3 +594,6 @@ html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{an
 html.high-contrast dialog{color:var(--ink);background:var(--surface)}
 html.colour-blind-safe button[aria-pressed=true]::before{content:"✓ "}
 
+
+.feature-new::after{content:'New';width:auto;height:auto;border-radius:.35rem;padding:0 .22rem;color:var(--surface);background:var(--ink);font-size:.6rem;line-height:1.25;pointer-events:none}
+

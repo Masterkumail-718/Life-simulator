@@ -440,10 +440,10 @@ export const work={
  hours:[40,45,40,35,40,40,35,45,35,30,35,40],days:5,age:18,senior:21,
  risk:[[1,.1,.8],[.45,.6,1],[1,.1,.85],[1.3,.2,.8],[.35,.2,.6],[1,1,.6],[1.15,.7,.55],[.6,1,.85],[1.4,.8,1],[1.25,.2,.65],[.55,.25,.5],[0,.95,1]],
  finance:{living:370,repay:.1,gig:.13,gigChance:.28,gigSkill:35},
- market:{hash:31,factor:1664525,offset:1013904223,min:5,max:8,skill:5,talent:16,base:.22,ability:.25,gpa:.12,match:.13,refs:.04,contacts:.12,charm:.25,answers:[.12,.04,-.06],recruit:.045,record:.23},
+ market:{hash:31,factor:1664525,offset:1013904223,min:5,max:8,skill:5,talent:16,base:.25,ability:.25,gpa:.12,match:.13,refs:.04,contacts:.12,charm:.25,answers:[.12,.04,-.06],recruit:.045,record:.23},
  performance:{projectTraining:2,base:.3,skill:.23,energy:.27,stress:.22,sleep:.18,inertia:.65,training:.65,hard:.18,project:.12,slack:-.25,stressCost:.045,energyCost:.12,
  promotion:.08,quality:.3,ability:.16,boss:.12,team:.08,tenure:.002,rankPenalty:.045,minMonths:12,review:6,raise:.06,bonusCap:.45,
- layoffs:{boom:.0008,normal:.002,slowdown:.007,recession:.018}},
+ layoffs:{boom:.0015,normal:.006,slowdown:.012,recession:.025}},
  team:{rivalDelay:2,min:4,max:6,bond:.42,network:.1,rival:.22,friend:.7,spread:35,conflict:.14},
  event:{interval:4,injury:.007,burnout:.025,stress:.65,impact:.05,transfer:.12,senior:23,min:60},
  crime:{base:.015,heat:.045,weight:.22,severity:.006,sentences:[3,6,9,12,15,18,24,30,36,48],loss:.08,decay:.5,prisonEvery:6},
@@ -501,7 +501,7 @@ export const legacy={
 export const healthRules={
  adult:18,teen:13,limit:5,ageWeights:[[1.2,1,.8,.72,.65,.8,1,1.1],[.2,.6,1,1,.9,.8,1,1.2],[.04,.07,.12,.25,.55,1.5,2.4,3.1],[0,.15,.8,1,1,.85,.75,.6]],
  severity:['1212232322','2312323322','2323443432','4345343453','2333433323'],duration:[1,2,3,5,7],
- effect:[.003,.009,.005,.002,.001],cost:.002,care:{free:0,mixed:.5,expensive:1},chance:.026,country:.38,
+ effect:[.003,.009,.005,.002,.001],cost:.002,care:{free:0,mixed:.5,expensive:1},chance:.014,country:.38,
  maxActive:4,job:.8,stress:.3,habit:.45,sleep:.4,low:.7,complicate:.016,manageable:.055,relief:.35,treatment:.66,plan:.55,
  actions:{rest:0,doctor:.025,treatment:.038,plan:.009,ignore:0,counsel:.03,assess:.02},
  energy:.13,calm:.08,diagnosis:.004,profile:.012,support:.018,drain:.024,lonely:.026,burn:.035,high:.69,close:.58,links:3,
@@ -511,9 +511,9 @@ export const healthRules={
 } as const;
 
 export const later={
- cap:110,start:60,old:96,mid:35,senior:60,retire:50,forced:.16,years:35,
+ cap:110,start:60,old:96,mid:35,senior:60,retire:50,forced:.12,years:35,
  mortality:[[60,.00055],[65,.001],[70,.0016],[75,.0026],[80,.0048],[85,.009],[90,.016],[95,.03],[100,.055],[105,.105]],
- reference:78,scale:17,protection:.25,serious:4,severe:.0015,sudden:.000022,work:.45,risk:.5,rare:12,
+ reference:78,scale:17,protection:.25,serious:4,severe:.00023,sudden:.000022,work:.45,risk:.5,rare:12,
  ages:[0,6,13,18,35,50,60,75],weights:[1,.7,.4,.8,1,.7,.7,1.3],jobWeights:[1,1,1,1,1,1.5,1.3,1],countries:[1,1.15,1,1,1.25,1,1,1],
  family:{ill:.003,ageRisk:.016,healing:.23,decline:.08,surprise:.002,share:.5,care:.38,home:1.5,paid:.19,residential:.34,bond:.015,strain:.012,guilt:.015,grief:6,loss:.03,funeral:[.07,.21,.55],estate:18},
  pension:{none:0,low:.22,medium:.4,high:.6,min:.12,part:.23,hours:2,comfort:.008,safe:6,free:1},

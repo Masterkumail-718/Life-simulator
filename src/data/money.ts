@@ -6,3 +6,4 @@ export const labels={
  lines:{pension:'Pension',elder:'Family care',partner:'Partner income',salary:'Salary',side:'Side income',gifts:'Gifts and support',rental:'Rental income',interest:'Savings interest',funding:'Student borrowing',tax:'Tax',rent:'Rent',mortgage:'Mortgage',food:'Food',utilities:'Utilities',transport:'Transport',health:'Healthcare',lifestyle:'Lifestyle',debt:'Debt payments',savings:'Savings transfer',dependents:'Dependents',study:'Tuition',other:'Other expenses'},
  loans:{student:'Student loan',bank:'Bank loan',card:'Credit card',mortgage:'Home mortgage',investment:'Rental mortgage'},
 };
+export const overdue='Unpaid bills';

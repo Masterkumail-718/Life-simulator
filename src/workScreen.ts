@@ -1,4 +1,6 @@
 import {extra as extras} from './data/worldEvents';
+import {introduce} from './sim/features';
+import {b as firmLabels} from './data/businessTypes';
 import {ventures} from './businessPanel';
 import {type Save} from './life';
 import {button,element} from './screens';
@@ -21,7 +23,7 @@ export function workScreen(s:Save,panel:HTMLDialogElement,commit:(s:Save)=>void,
   panel.replaceChildren(element('h2','',x.career));panel.scrollTop=0;
   const add=(name:string,fn:()=>void,primary=false)=>{
    const b=button(name,()=>{fn();commit(s);if(panel.open)draw()},primary?'button primary':'quiet-button');
-   panel.append(b);return b;
+   panel.append(b);if(name===firmLabels.start)introduce(b,s.featureSeen,'founder');return b;
   };
   const close=()=>{commit(s);done()};
   if(s.teen.notice){text(s.teen.notice);add(x.next,()=>s.teen.notice='');return}

@@ -17,7 +17,7 @@ import { skillLabels, skills } from './data/skills';
 import { describeCause } from './data/causes';
 import { languageName } from './data/culture';
 import { worldUi } from './data/worldUi';
-import { featureRegistry, type FeatureId } from './sim/features';
+import { introduce,featureRegistry, type FeatureId } from './sim/features';
 import { Landscape } from './landscape';
 import { LandscapeAudio } from './landscapeAudio';
 import { asset, type Scene, type SceneManager } from './manager';
@@ -459,7 +459,7 @@ export class MainScene implements Scene {
       stats_sheet: this.moreStatsButton, life_log: this.lifeLogButton, time_scale: this.timeScaleButton, planner: this.plannerButton,
     };
     const hintsEnabled = this.options.settings().accessibility.hints;
-    for (const id of Object.keys(targets) as FeatureId[]) {
+    for (const id of Object.keys(targets) as (keyof typeof targets)[]) {
       targets[id]?.classList.toggle('feature-new', hintsEnabled && yearsAt(save.ageMonths) >= featureRegistry[id].minAge && !save.featureSeen[id]);
     }
     this.updateStorage();
@@ -669,7 +669,7 @@ class ActivitiesSheet {
       if (index === selectedIndex) return;
       const content = element('div', 'activity-content');
       const s=this.save,p=s.extra.pet,age=yearsAt(s.ageMonths);
-      const group=(name:string)=>{const d=element('details','activity-group');d.append(element('summary','',name));content.append(d);return d};
+      const group=(name:string)=>{const d=element('details','activity-group');const title=element('summary','',name);d.append(title);introduce(title,s.featureSeen,name===copy.pets?'pets':'hobbies');content.append(d);return d};
       const act=(d:HTMLElement,label:string,fn:()=>void,disabled=false)=>{
        const btn=button(label,()=>{fn();closeDialog(panel);this.update(s)},'quiet-button');btn.disabled=disabled;d.append(btn)
       };

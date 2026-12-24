@@ -72,6 +72,7 @@ import {tags as legacyTags} from './data/legacy';
 import {legacy as familyRules} from './config';
 import {freshLegacy} from './legacy';
 import {freshHealth,healthMonth} from './health';
+import {clearShortfall} from './money';
 import {freshExtra,worldMonth,birthPet} from './worldLife';
 import {freshMarket,marketMonth} from './market';
 import {type Firm,businessBlocks,businessMonth} from './business';
@@ -596,7 +597,7 @@ export function advanceMonth(save: Save): Save {
     if(next.university.mode==='work')workMonth(next);
     else universityMonth(next);
     completeYear(next);
-    laterMonth(next);
+    clearShortfall(next);laterMonth(next);
     return next;
   }
   const draw = roll(next);
@@ -616,7 +617,7 @@ export function advanceMonth(save: Save): Save {
   teenMonth(next);
   if (!next.pending.length && next.feed[0]?.month !== next.ageMonths) quietLine(next, roll(next));
   completeYear(next);
-  laterMonth(next);
+  clearShortfall(next);laterMonth(next);
   return next;
 }
 
@@ -680,7 +681,7 @@ export function resolveEvent(save: Save, event: LifeEvent, choice?: number): Sav
     const text = chooseLine(next, variants, roll(next));
     if (text) record(next, text);
   }
-  next.pending.shift();
+  next.pending.shift();clearShortfall(next);
   completeYear(next);
   return next;
 }
@@ -799,7 +800,7 @@ export function decodeSave(raw: unknown): Save | undefined {
   base.mindProfileState = ['unnoticed', 'suspected', 'assessed', 'diagnosed', 'supported'].includes(save.mindProfileState ?? '') ? save.mindProfileState! : 'unnoticed';
   base.featureSeen = {};
   if (save.featureSeen && typeof save.featureSeen === 'object') {
-    for (const id of ['activities','relationships','career_school','planner','stats_sheet','life_log','time_scale'] as const) {
+    for (const id of ['activities','relationships','career_school','planner','stats_sheet','life_log','time_scale','health','money','pets','hobbies','investments','founder'] as const) {
       if (save.featureSeen[id] === true) base.featureSeen[id] = true;
     }
   }

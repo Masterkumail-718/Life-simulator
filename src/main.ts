@@ -50,6 +50,7 @@ function tapVersion() {
 }
 
 function applyAccessibility() {
+  document.documentElement.dataset.hints=lives.settings.hints?'on':'off';
   applyAccessibilitySettings(document.documentElement, lives.settings);
 }
 applyAccessibility();
@@ -154,6 +155,12 @@ function settings(fromMain = false): SettingsOptions {
       if(!Number.isSafeInteger(raw.version)||raw.version===life.version&&(!raw.world||!raw.market||!raw.stats||!Number.isSafeInteger(raw.ageMonths)))return release.failed;
       const next=decodeSave(raw);
       if(!next||!next.market.quotes.every(q=>Number.isFinite(q.price)&&q.price>0&&Array.isArray(q.history))||!Array.isArray(next.extra.levels)||!Array.isArray(next.firms))return release.failed;
+      const t=next.market,a=next.extra;
+      if(t.states.length!==exchange.companies||t.quotes.length!==exchange.companies+exchange.safe.length+2||
+       !Array.isArray(t.news)||!Array.isArray(t.recent)||!Array.isArray(t.trends)||
+       !t.quotes.every(q=>Number.isSafeInteger(q.count)&&q.count>=0&&Number.isFinite(q.basis)&&q.history.length<=exchange.history&&q.history.every(n=>Number.isFinite(n)&&n>0))||
+       a.levels.length!==newsCopy.skills.length||a.left&&!worldEvents[a.event]||
+       next.firms.length>venture.limit||next.firms.some(f=>!Array.isArray(f.staff)||!Array.isArray(f.alerts)||!Number.isFinite(f.bank.balance)||!Number.isSafeInteger(f.id)||f.id<0||f.id>=venture.start.length*venture.split))return release.failed;
       if(!lives.create(next))return release.full;
       return storageMessage(lives)||release.success;
      }catch{return release.failed}
@@ -658,6 +665,7 @@ async function relationships() {
   await leave(new RelationshipsScreen(save, () => run(resume), (person) => run(() => profile(person.id)),()=>relationshipPanel(manager.ui,save!,commit,()=>run(resume),false,()=>manager.play(life.audio.birthday)),showChildren,()=>treePanel(manager.ui,save!,()=>run(resume))));
 }
 
+import {exchange,venture} from './config';
 import {decodeSave} from './life';
 import {triggerWorld} from './worldLife';
 import {release,worldEvents,extra as newsCopy} from './data/worldEvents';

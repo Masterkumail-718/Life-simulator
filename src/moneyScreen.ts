@@ -2,6 +2,7 @@ import {type Save,yearsAt} from './life';
 import {dialog,button,element,openDialog} from './screens';
 import {finance as c,life} from './config';
 import {labels as x} from './data/money';
+import {overdue} from './data/money';
 import {assetsPanel,moneyChoice} from './assetsScreen';
 import {format,netWorth,summary,borrow,wage,transfer,repay,creditBand,debts} from './money';
 export function moneyPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,done:()=>void){
@@ -20,6 +21,7 @@ export function moneyPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,don
   if(moneyChoice(s,panel,()=>{commit(s);panel.close()}))return;
   if(m.notice){panel.append(element('p','',m.notice));add(x.next,()=>{m.notice='';panel.close()},true);return}
   line(teen?x.pocket:x.cash,fmt(teen?s.teen.money:s.cash));line(x.savings,fmt(m.savings));
+  if(m.arrears)line(overdue,fmt(m.arrears));
   if(!teen)line(x.wealth,fmt(netWorth(s)));
   add(x.close,()=>panel.close(),true);
   const amount=Math.round((teen?s.teen.money:s.cash)*c.transfer);

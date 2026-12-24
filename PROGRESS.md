@@ -251,3 +251,15 @@ Done — Phase A (8c69ada) added founder entry from school and Career, 16 busine
 - The last measured stable employment rate was below 55–65%. Raised baseline interview odds and reduced layoffs after that run. Built successfully but did not run a third full simulation. Large negative wealth tails need further balancing.
 - Year mode reduces age presses. A 4–6 hour real playthrough has not been timed. The scripted simulation samples systems and does not prove every UI path, native save transfer or accessibility setting.
 - No store submission or Xcode activity.
+
+## Task 15 — Interface redesign
+Added the five-tab paper shell, summary cards, grouped rows, floating controls, Me, theme settings, illustrated events, quiz styling and expandable feed entries. All 80 icons and 24 event files are present. The single 390 × 844 browser pass visited every tab, Me, Settings, Planner, year mode, dark mode and a forced event without console errors. Eleven unreviewed screenshots are in screenshots/ui/. Unit tests and simulation were skipped as requested.
+
+### Decisions
+- Theme and row discovery use separate browser preferences. Existing feed records derive categories from causes. Game rules and save version are unchanged.
+- Me shows birth month and year because the game records no exact day. Health and Life Log open their existing panels.
+- Before Money unlocks the tab shows an introduction. Teen pocket money and savings keep their original age gate. The four existing accessibility sizes remain available.
+- Chips require actual cost or risk metadata. Handmade milestone scenes remain in use.
+- Shared panels cover school and quizzes, university and higher study, jobs, founder and retirement (Career), savings, loans and tax or pension (Money), properties (Housing), family, partner, friends, children, classmates, tree and dating (People), health actions (Health), play, learn, parents, hobbies, pets and exploration (Activities). Trips uses Explore. A further selection may be needed in these panels.
+- The browser check uses an isolated adult fixture. It does not verify every age gate, shortcut or visual detail. Final energy icon and pulse adjustments were build checked only.
+

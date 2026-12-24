@@ -31,13 +31,14 @@ export function shell(page:HTMLElement,parts:HTMLElement[],actions:Actions,age:(
  const title=node('h2','feed-heading',copy.feed);journal.querySelector('header')?.remove();
  home.append(art,title,journal);float.append(controls,baby,advance,unit);
  page.className='paper-shell';page.replaceChildren(top,notice,home,scroll,float,dock);
- const folded=new Set<string>(),seen=new Set<string>();
+ const folded=new Set<string>(),seen=new Set<string>(),pulsed=new Set<string>();
  function render(s:Save){
   if(owner!==s.seed){owner=s.seed;active='life'}
   const ageNow=yearsAt(s.ageMonths),babyMode=automaticChild(s);
   info.replaceChildren(node('strong','',s.name),node('small','',age(s.ageMonths)));
   const progress=node('progress');progress.max=1;progress.value=s.stats.energy;
   vitals.replaceChildren(node('small','',copy.energy+' '+Math.round(s.stats.energy*life.points)),progress);
+  vitals.firstElementChild?.prepend(tile('energy'));
   if(ageNow>=finance.unlock)vitals.append(node('strong','',format(s,ageNow<finance.adult?s.teen.money:s.cash)));
   ring.hidden=ageNow<task05.planner.unlockAge;ring.style.setProperty('--fixed',totalFixedHours(s.planner.fixedBlocks)/task05.planner.hoursPerDay+'turn');ring.textContent=String(task05.planner.hoursPerDay);
   unit.prepend(tile('toggle_time'));advance.replaceChildren(tile('age_up'),node('span','','AGE UP'));
@@ -68,7 +69,10 @@ export function shell(page:HTMLElement,parts:HTMLElement[],actions:Actions,age:(
    const body=node('span','topic-body');body.append(node('strong','',row.title),node('small','',row.description(s)));
    b.append(tile(row.icon,row.category),body);
    const badge=fresh(row.key)?copy.fresh:row.badge(s);
-   if(badge)b.append(node('span','badge',badge));
+   if(badge){
+    b.append(node('span',pulsed.has(row.key)?'badge':'badge first',badge));
+    pulsed.add(row.key);
+   }
    b.append(node('span','arrow',copy.next));parent.append(b);
   }
   if(scroll.children.length===1&&!summary(s,active))scroll.append(node('p','',copy.empty));

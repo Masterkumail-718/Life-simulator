@@ -88,3 +88,13 @@ html[data-theme=dark] :is(.sheet,.subpage,.life-card,.year-summary-card,.teen-se
 html[data-theme=dark] .button.primary{background:var(--accent);color:var(--accent-text)}
 html[data-theme=dark] .start-page{color:#273d30}
 
+
+.vitals small{display:flex;align-items:center;gap:.2rem}
+.vitals small .tile{width:1rem;height:1rem;border-radius:.3rem}
+.vitals progress{accent-color:var(--accent)}
+.paper-shell .badge{animation:none}
+.paper-shell .badge.first{animation:pop var(--slide)}
+.slim .portrait{min-height:var(--tap)}
+.infant .baby-action{font-size:.68rem}
+@media(prefers-reduced-motion:reduce){.sheet,.sheet *,.paper-shell *{animation:none!important;transition:none!important}}
+

@@ -3,16 +3,16 @@ import {type Save,record,roll,yearsAt} from './life';
 import {impact as impactWorld} from './worldLife';
 import {conditions,conditionByKey,flags,habits,h,type Habit} from './data/conditions';
 import {words} from './data/teenLife';
-import {residence,wage,rounded} from './money';
+import {residence,wage,rounded,format} from './money';
 import {byKey} from './data/careers';
 import {pick} from './relationships';
 import {setPlannerHours} from './sim/planner';
 import {schedule} from './teen';
-type Case={key:string,severity:number,left:number,known:boolean,managed:boolean};
+type Case={key:string,severity:number,left:number,known:boolean,managed:boolean,specialistMonths?:number,autoRenew?:boolean,renewalPending?:boolean};
 type Action=keyof typeof c.actions;
 const habit=()=>({active:false,dependence:0,quitting:false,last:-1});
 export function freshHealth(){
- return {conditions:[] as Case[],acted:-1,action:'' as Action|'',notice:'',diet:1,burnout:0,loneliness:0,monthly:0,habitCost:0,
+ return {conditions:[] as Case[],acted:-1,action:'' as Action|'specialist'|'',notice:'',diet:1,burnout:0,loneliness:0,monthly:0,habitCost:0,
   smoking:habit(),drugs:habit(),gambling:habit(),alcohol:habit(),layers:[] as number[],assessed:false};
 }
 export function permitted(s:Save,key:Habit){
@@ -39,6 +39,52 @@ export function condition(s:Save,key:string,known=false){
  record(s,known?h.found+' '+d.name:pick(s,h.onset),['health']);
 }
 export const healthCost=(s:Save,key:Action)=>yearsAt(s.ageMonths)<c.adult?0:rounded(wage(s)*c.actions[key]*c.care[residence(s).healthcare]);
+export function specialistOffer(s:Save,v:Case){
+ const d=conditionByKey[v.key];
+ if(!v.known||!d||(d.duration&&Math.max(d.severity,v.severity)<2))return;
+ const temporary=d.duration>0&&d.treated&&!d.habit;
+ return {name:d.name,temporary,cost:rounded(wage(s)*c.specialist.wageShare)};
+}
+export function specialistCare(s:Save,key:string){
+ const w=s.wellness,v=w.conditions.find(item=>item.key===key);
+ if(!v||v.specialistMonths||w.acted===s.ageMonths)return;
+ const offer=specialistOffer(s,v);
+ if(!offer)return;
+ if(s.cash<offer.cost){w.notice=h.need;return}
+ w.acted=s.ageMonths;w.action='specialist';
+ applySpecialistCare(s,v,offer,false);
+}
+export function renewSpecialistCare(s:Save){
+ for(const v of s.wellness.conditions){
+  if(!v.autoRenew||v.specialistMonths||conditionByKey[v.key].duration)continue;
+  const offer=specialistOffer(s,v);
+  if(!offer)continue;
+  if(s.cash<offer.cost){
+   if(!v.renewalPending)record(s,offer.name+' · Specialist care paused due to low cash. Retrying next month.',['health']);
+   v.renewalPending=true;
+   continue;
+  }
+  applySpecialistCare(s,v,offer,true);
+ }
+}
+function applySpecialistCare(s:Save,v:Case,offer:NonNullable<ReturnType<typeof specialistOffer>>,renewal:boolean){
+ const w=s.wellness;
+ v.renewalPending=false;
+ s.cash=rounded(s.cash-offer.cost);
+ s.money.lines.health=rounded(s.money.lines.health+offer.cost);
+ const before=s.stats.health;
+ s.stats.health=clamp(before+c.specialist.healthGain);
+ if(offer.temporary)w.conditions=w.conditions.filter(item=>item!==v);
+ else{
+  v.managed=true;
+  if(conditionByKey[v.key].treated)v.severity=1;
+  v.specialistMonths=c.specialist.months;
+ }
+ const outcome=offer.temporary?'Recovered.':'Symptoms managed. The condition remains.';
+ const message=(renewal?'Specialist care renewed · '+format(s,offer.cost):'Specialist care')+' · '+offer.name+' · '+outcome+' Health +'+Math.round((s.stats.health-before)*life.points);
+ if(!renewal)w.notice=message;
+ record(s,message,['health']);
+}
 export function healthAction(s:Save,key:Action){
  const w=s.wellness,cost=healthCost(s,key);
  if(w.acted===s.ageMonths)return;
@@ -138,7 +184,8 @@ export function healthMonth(s:Save){
    if(v.known)record(s,h.better+' '+d.name,['recovery']);return false;
   }
   if(!v.managed&&v.severity<c.limit&&d.complications&&roll(s)<c.complicate){v.severity++;if(v.known)record(s,h.worse+' '+d.name,['health'])}
-  const impact=v.severity/d.severity*(v.managed?c.relief:1);
+  const impact=v.severity/d.severity*(v.managed?c.relief:1)*(v.specialistMonths?c.specialist.impact:1);
+  if(v.specialistMonths)v.specialistMonths--;
   (['health','energy','happiness','fitness','looks'] as const).forEach((key,i)=>a[key]=clamp(a[key]-d.effects[i]*impact));
   cost+=d.cost*impact;return true;
  });

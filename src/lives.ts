@@ -26,6 +26,9 @@ const preferences: GlobalSettings = { sound: life.defaultSound, autoplay: childh
 
 export class Lives {
   private slots = new Map<string, Slot>();
+  private unavailable = new Map<string, {id:string; lastPlayed:number}>();
+  readonly recoveryNotes:string[]=[];
+  get unavailableCount(){return this.unavailable.size}
   private dirty = new Set<string>();
   private preferences: GlobalSettings = { ...preferences };
   fault?: StorageFault;
@@ -34,15 +37,24 @@ export class Lives {
     const index = this.read<{ id: string; lastPlayed: number }[]>(keys.index);
     const global = this.read<Partial<GlobalSettings>>(keys.settings);
     if (global) this.preferences = this.validate(global);
-    if (Array.isArray(index)) {
-      for (const entry of index.slice(0, keys.limit)) {
+    const entries=Array.isArray(index)?index.slice(0,keys.limit):[];
+    for(let i=1;i<=keys.limit;i++){
+      const id='life-'+i;
+      if(!entries.some(e=>e?.id===id&&Number.isFinite(e.lastPlayed))&&this.read(keys.prefix+id)!==null)entries.push({id,lastPlayed:0});
+    }
+    if (Array.isArray(index)||entries.length) {
+      for (const entry of entries) {
         if (!entry || !this.validId(entry.id) || !Number.isFinite(entry.lastPlayed)) continue;
         const data = this.read<Partial<Save>>(keys.prefix + entry.id);
-        const save = data && decodeSave({ ...data, settings: { sound: this.preferences.sound } });
+        const save = data && this.restore({ ...data, settings: { sound: this.preferences.sound } });
         if (save) this.slots.set(entry.id, { ...entry, save });
+        else {
+          this.unavailable.set(entry.id,{id:entry.id,lastPlayed:entry.lastPlayed});
+          this.recoveryNotes.push((data?.name||entry.id)+' · '+(data?.ageMonths??'?')+' months · '+this.issue);
+        }
       }
     } else {
-      const legacy = decodeSave(this.read(life.storage));
+      const legacy = this.restore(this.read(life.storage));
       if (legacy) {
         const priorSound = this.read<boolean>(life.settingsStorage);
         if (!global) this.preferences = this.validate({
@@ -55,6 +67,13 @@ export class Lives {
         if (typeof oldSound === 'boolean') this.preferences.sound = oldSound;
       }
     }
+  }
+
+  private issue='';
+  private restore(data:unknown) {
+    this.issue='Check save version';
+    try { return decodeSave(data,reason=>this.issue=reason); }
+    catch (error) { this.issue=error instanceof Error?error.message:'Unreadable data';return undefined; }
   }
 
   private validId(id: unknown): id is string {
@@ -92,7 +111,7 @@ export class Lives {
   }
 
   private index() {
-    this.storage().setItem(keys.index, JSON.stringify(this.list().map(({ id, lastPlayed }) => ({ id, lastPlayed }))));
+    this.storage().setItem(keys.index, JSON.stringify([...this.list().map(({ id, lastPlayed }) => ({ id, lastPlayed })),...this.unavailable.values()]));
   }
 
   private flush() {
@@ -107,7 +126,7 @@ export class Lives {
 
   list() { return Array.from(this.slots.values()).sort((a, b) => b.lastPlayed - a.lastPlayed); }
   get settings() { return { ...this.preferences }; }
-  get full() { return !canCreateLife(this.slots.size); }
+  get full() { return !canCreateLife(this.slots.size)||this.slots.size+this.unavailable.size>=keys.limit; }
   get size() { return this.slots.size; }
 
   writeSettings(changes: Partial<GlobalSettings>) {
@@ -120,8 +139,8 @@ export class Lives {
   }
 
   create(save: Save) {
-    if (!canCreateLife(this.slots.size)) return;
-    const id = Array.from({ length: keys.limit }, (_, i) => 'life-' + (i + 1)).find((candidate) => !this.slots.has(candidate))!;
+    if (this.full) return;
+    const id = Array.from({ length: keys.limit }, (_, i) => 'life-' + (i + 1)).find((candidate) => !this.slots.has(candidate)&&!this.unavailable.has(candidate))!;
     const slot = { id, save, lastPlayed: Math.max(this.now(), (this.list()[0]?.lastPlayed ?? 0) + 1) };
     this.slots.set(id, slot);
     this.save(id, save);
@@ -132,7 +151,7 @@ export class Lives {
     const slot = this.slots.get(id);
     if (!slot) return;
     slot.lastPlayed = Math.max(this.now(), (this.list()[0]?.lastPlayed ?? 0) + 1);
-    this.save(id, slot.save);
+    // Opening a life must not replace the original with a migrated copy.
     return structuredClone(slot.save);
   }
 

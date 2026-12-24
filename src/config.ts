@@ -499,6 +499,7 @@ export const legacy={
 } as const;
 
 export const healthRules={
+ specialist:{wageShare:.5,healthGain:.15,months:12,impact:.1},
  adult:18,teen:13,limit:5,ageWeights:[[1.2,1,.8,.72,.65,.8,1,1.1],[.2,.6,1,1,.9,.8,1,1.2],[.04,.07,.12,.25,.55,1.5,2.4,3.1],[0,.15,.8,1,1,.85,.75,.6]],
  severity:['1212232322','2312323322','2323443432','4345343453','2333433323'],duration:[1,2,3,5,7],
  effect:[.003,.009,.005,.002,.001],cost:.002,care:{free:0,mixed:.5,expensive:1},chance:.014,country:.38,

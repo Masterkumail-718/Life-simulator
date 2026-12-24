@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Life">
+  <defs>
+    <clipPath id="horizon"><circle cx="60" cy="60" r="59"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f7a36c"/><stop offset=".53" stop-color="#ffe6ad"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#horizon)">
+    <path fill="url(#sky)" d="M0 0h120v120H0z"/>
+    <circle cx="62" cy="49" r="21" fill="#fff9da"/>
+    <path fill="#d38056" d="M0 39Q23 40 64 62L0 79Z"/>
+    <path fill="#799980" d="M120 33C89 34 80 59 31 63L120 78Z"/>
+    <path fill="#397564" d="M0 48C43 47 57 73 120 64V120H0Z"/>
+    <path fill="#123c36" d="M0 99C32 95 63 59 120 54V120H0Z"/>
+    <path fill="#fff6d9" d="M61 58C42 62 40 66 62 70C83 74 96 80 77 91C65 98 52 104 53 122H22C30 98 60 91 69 85C83 76 52 74 44 69C36 64 47 60 61 58Z"/>
+    <path fill="#fff6d9" d="M63 88C84 86 101 92 110 105L94 115Q91 91 63 91Z"/>
+    <path fill="#123c36" d="M23 28Q30 26 35 30Q38 24 47 24Q39 27 36 35Q31 29 23 28M42 18Q46 17 49 19Q51 15 57 15Q51 18 50 23Q47 19 42 18"/>
+  </g>
+</svg>

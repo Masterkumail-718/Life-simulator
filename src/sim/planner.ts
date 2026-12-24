@@ -12,6 +12,20 @@ const roundHour = (hours: number) => Math.round(hours / task05.planner.hourStep)
 
 export function totalFixedHours(blocks: readonly FixedBlock[]) { return blocks.reduce((sum, block) => sum + block.hours, 0); }
 
+// Game systems may request fractional hours or together exceed a day.
+// Allocate whole planner steps and keep the daily and sleep minimums intact.
+export function fitSchedule(blocks:FixedBlock[]):FixedBlock[]{
+  const {hoursPerDay,dailyMinimum,sleepMinimum,hourStep}=task05.planner;
+  let available=hoursPerDay-dailyMinimum-sleepMinimum;
+  return blocks.map((block,index)=>{
+    const reserve=Math.min(available, (blocks.length-index-1)*hourStep);
+    const requested=Number.isFinite(block.hours)?roundHour(block.hours):0;
+    const hours=Math.min(available-reserve,Math.max(0,requested));
+    available-=hours;
+    return {...block,hours};
+  });
+}
+
 function rebalance(source: Record<PlannerCategory, number>, target: number): Record<PlannerCategory, number> {
   const result = Object.fromEntries(plannerCategories.map((id) => [id, Math.max(minimum(id), Math.max(0, roundHour(source[id] ?? 0)))])) as unknown as Record<PlannerCategory, number>;
   const floors = plannerCategories.reduce((sum, id) => sum + minimum(id), 0);

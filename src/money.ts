@@ -16,6 +16,7 @@ import {a} from './data/assets';
 import {budget,travelCost} from './university';
 export type DebtType=keyof typeof c.rates;
 export type Debt={type:DebtType,balance:number,rate:number,minimum:number,term:number};
+export type Rental={tier:number,value:number,debt:Debt};
 type Lines=Record<keyof typeof x.lines,number>;
 const empty=()=>Object.fromEntries(Object.keys(x.lines).map(k=>[k,0])) as Lines;
 export const rounded=(v:number)=>Math.round(v*c.round)/c.round;
@@ -30,6 +31,7 @@ export function loan(type:DebtType,balance=0):Debt{
 export function freshMoney(){
  return {lines:empty(),arrears:0,savings:0,creditScore:0,missed:0,clean:0,notice:'',residence:'',currency:'',rate:1,
   price:1,inflation:0,carried:0,started:false,transfers:0,loanMonth:-1,
+  rentals:[] as Rental[],
   loans:{student:loan('student'),bank:loan('bank'),card:loan('card'),mortgage:loan('mortgage'),investment:loan('investment')},
   houseIndex:1,rentFactor:1,room:-1,investTier:0,karma:0,spike:0,story:-1,seen:[] as number[],habit:0,support:false,riskMonth:-1,recovery:0,lent:0,
   housing:'family' as 'family'|'dorm'|'rented'|'owned',tier:0,home:0,investment:0,vehicle:0,vehicleValue:0,style:1};
@@ -51,7 +53,22 @@ export function tax(s:Save,gross:number){
  }
  return Math.round(total);
 }
-export const debts=(s:Save)=>Object.values(s.money.loans).filter(v=>v.balance>0);
+export function rentals(m:Money){
+ // Older saves held one property and its loan directly on the money record.
+ m.rentals??=[];
+ if(!m.rentals.length&&m.investment>0){
+  m.rentals.push({tier:m.investTier,value:m.investment,debt:m.loans.investment});
+  m.loans.investment=loan('investment');
+ }
+ return m.rentals;
+}
+export function totalRentals(m:Money){
+ m.investment=rounded(m.rentals.reduce((sum,p)=>sum+p.value,0));
+}
+export function debts(s:Save){
+ const rentalLoans=rentals(s.money).map(p=>p.debt);
+ return [...Object.values(s.money.loans),...rentalLoans].filter(v=>v.balance>0);
+}
 export const netWorth=(s:Save)=>rounded(portfolio(s)+businessWorth(s)+s.cash-(s.money.arrears??0)-s.relations.friendDebt+s.money.savings+s.money.home+s.money.investment+s.money.vehicleValue-
  debts(s).filter(v=>v.type!=='student').reduce((n,v)=>n+v.balance,0)-s.debtTotal);
 export function convert(s:Save,id:string){
@@ -66,7 +83,9 @@ export function convert(s:Save,id:string){
  s.later.pension=fx(s.later.pension);s.relations.friendDebt=fx(s.relations.friendDebt);
  s.cash=fx(s.cash);s.debtTotal=fx(s.debtTotal);s.teen.money=fx(s.teen.money);
  s.university.balance=fx(s.university.balance);s.university.gapPaid=fx(s.university.gapPaid);
- for(const k of ['savings','home','investment','vehicleValue','transfers','lent'] as const)m[k]=fx(m[k]);
+ for(const k of ['savings','home','vehicleValue','transfers','lent'] as const)m[k]=fx(m[k]);
+ for(const p of rentals(m))p.value=fx(p.value);
+ totalRentals(m);
  for(const d of debts(s)){d.balance=fx(d.balance);d.minimum=fx(d.minimum)}
  for(const k of Object.keys(m.lines) as (keyof Lines)[])m.lines[k]=fx(m.lines[k]);
  const statement=s.work.statement;
@@ -131,11 +150,17 @@ function service(s:Save,lines:Lines,study:boolean){
 }
 function seize(s:Save){
  const m=s.money;
- const amount=m.vehicleValue||m.investment||m.home;
- if(m.vehicleValue){m.vehicleValue=0;m.vehicle=0}
- else if(m.investment)m.investment=0;
- else if(m.home){m.home=0;m.housing='family'}
+ const amount=m.vehicleValue||rentals(m)[0]?.value||m.home;
  let credit=amount;
+ if(m.vehicleValue){m.vehicleValue=0;m.vehicle=0}
+ else if(m.investment){
+  const {debt}=m.rentals.shift()!;
+  totalRentals(m);
+  const paid=Math.min(credit,debt.balance);
+  credit=rounded(credit-paid);
+  if(debt.balance>paid)m.loans.investment=loan('investment',rounded(m.loans.investment.balance+debt.balance-paid));
+ }
+ else if(m.home){m.home=0;m.housing='family'}
  for(const d of debts(s)){const taken=Math.min(credit,d.balance);credit-=taken;d.balance=rounded(d.balance-taken)}
  s.cash+=credit;return amount>0;
 }

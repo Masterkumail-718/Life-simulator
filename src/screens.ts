@@ -19,7 +19,6 @@ import { languageName } from './data/culture';
 import { worldUi } from './data/worldUi';
 import { introduce,featureRegistry, type FeatureId } from './sim/features';
 import { Landscape } from './landscape';
-import { LandscapeAudio } from './landscapeAudio';
 import { asset, type Scene, type SceneManager } from './manager';
 
 export function element<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') {
@@ -213,7 +212,10 @@ export class StartScene implements Scene {
 
   enter(manager: SceneManager) {
     const options = this.options;
-    const page = illustratedPage('Life');
+    const logo = new Image();
+    logo.src = import.meta.env.BASE_URL + 'life-logo.svg';
+    logo.alt = 'Life';
+    const page = illustratedPage('Life Simulator', logo);
     const controls = element('div', 'start-controls');
     const hasSave = options.settings().hasSave;
     const begin = button('Begin a life', options.begin, hasSave ? 'button' : 'button primary');
@@ -231,12 +233,17 @@ export class StartScene implements Scene {
   }
 }
 
-function illustratedPage(title: string) {
+function illustratedPage(title: string, logo?: HTMLImageElement) {
   const page = element('section', 'start-page');
   const art = picture('start.png');
   art.className = 'start-art';
   const heading = element('div', 'start-title');
-  heading.append(picture('sun.png'), element('h1', '', title));
+  if (logo) {
+    const brand = element('h1', 'game-brand');
+    brand.setAttribute('aria-label', title);
+    brand.append(logo, element('span', '', 'Simulator'));
+    heading.append(brand);
+  } else heading.append(picture('sun.png'), element('h1', '', title));
   page.append(art, heading);
   return page;
 }
@@ -333,7 +340,6 @@ type MainOptions = {
 export class MainScene implements Scene {
   readonly name = 'main';
   private art = new Landscape();
-  private readonly ambience = new LandscapeAudio();
   private illustration = element('div', 'landscape');
   private age = element('p', 'age-label');
   private stats = element('div', 'stats');
@@ -469,9 +475,7 @@ export class MainScene implements Scene {
 
   }
 
-  activate() { this.ambience.start(this.options.settings().sound); }
 
-  setSoundEnabled(enabled: boolean) { this.ambience.setEnabled(enabled); }
 
   refresh(save: Save, transition?: 'month' | 'birthday') {
     this.save = save;
@@ -519,7 +523,7 @@ export class MainScene implements Scene {
     this.updateStorage();
     this.advance.setAttribute('aria-description', 'Advance ' + (save.timeScale === 'year' ? '12 months' : '1 month'));
     this.updateAuto();
-    this.ambience.update(this.art.setMonth(save));
+    this.art.setMonth(save);
     if (transition) {
       this.illustration.classList.remove('season-change', 'birthday-change');
       void this.illustration.offsetWidth;
@@ -625,7 +629,6 @@ export class MainScene implements Scene {
   resize(width: number, height: number) { this.art.resize(width, height); }
 
   exit() {
-    this.ambience.destroy();
     return this.art.exit();
   }
 

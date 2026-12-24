@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 132" width="660" height="264" role="img" aria-label="Life">
+  <style>svg{color:#123c36}@media(prefers-color-scheme:dark){svg{color:#fff6df}}</style>
+  <g transform="translate(6 6)">
+  <defs>
+    <clipPath id="horizon"><circle cx="60" cy="60" r="59"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f7a36c"/><stop offset=".53" stop-color="#ffe6ad"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#horizon)">
+    <path fill="url(#sky)" d="M0 0h120v120H0z"/>
+    <circle cx="62" cy="49" r="21" fill="#fff9da"/>
+    <path fill="#d38056" d="M0 39Q23 40 64 62L0 79Z"/>
+    <path fill="#799980" d="M120 33C89 34 80 59 31 63L120 78Z"/>
+    <path fill="#397564" d="M0 48C43 47 57 73 120 64V120H0Z"/>
+    <path fill="#123c36" d="M0 99C32 95 63 59 120 54V120H0Z"/>
+    <path fill="#fff6d9" d="M61 58C42 62 40 66 62 70C83 74 96 80 77 91C65 98 52 104 53 122H22C30 98 60 91 69 85C83 76 52 74 44 69C36 64 47 60 61 58Z"/>
+    <path fill="#fff6d9" d="M63 88C84 86 101 92 110 105L94 115Q91 91 63 91Z"/>
+    <path fill="#123c36" d="M23 28Q30 26 35 30Q38 24 47 24Q39 27 36 35Q31 29 23 28M42 18Q46 17 49 19Q51 15 57 15Q51 18 50 23Q47 19 42 18"/>
+  </g>
+  </g>
+  <g transform="translate(13 -3) scale(1.29)">
+  <g fill="currentColor">
+    <path d="M101 26H130V29L121 31V82H133Q142 82 145 66H148L146 86H101V83L109 81V31L101 29Z"/>
+    <path d="M151 46L168 42V81L174 83V86H151V83L157 81V49L151 48Z"/>
+    <path d="M176 44H183V40C183 27 191 19 203 19C211 19 216 23 216 28A5.5 5.5 0 0 1 205 28Q205 22 201 22C196 22 194 28 194 39V44H204V48H194V81L203 83V86H176V83L183 81V48H176Z"/>
+    <path fill-rule="evenodd" d="M239 63H212C212 74 217 81 225 81Q232 81 237 74L240 76Q234 88 221 88C208 88 201 78 201 66C201 52 210 42 222 42Q240 42 239 63ZM212 59H228Q228 46 221 46Q213 46 212 59Z"/>
+  </g>
+  <circle cx="162" cy="29" r="6.5" fill="#ee9257"/>
+
+
+  </g>
+</svg>

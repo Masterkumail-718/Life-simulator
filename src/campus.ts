@@ -81,7 +81,7 @@ export function syncCampus(save: Save) {
   for (const member of save.people) {
     if (moving.has(member.id) && member.schoolSocial?.bonded) member.schoolSocial.alumni = true;
   }
-  save.people = save.people.filter((person) => person.id !== school.teacher && (!moving.has(person.id) || person.schoolSocial?.alumni)
+  save.people = save.people.filter((person) => (person.id !== school.teacher || !(person.id === 'teacher' || person.id.startsWith('school-teacher-'))) && (!moving.has(person.id) || person.schoolSocial?.alumni)
     && !['classmate1','classmate2','classmate3','classmate4'].includes(person.id));
   const keepAlumni = save.people.filter((person) => person.schoolSocial?.alumni)
     .sort((a,b) => b.closeness-a.closeness).slice(0, rules.maxAlumni);

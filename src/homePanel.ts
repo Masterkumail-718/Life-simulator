@@ -38,6 +38,7 @@ export function moments(s:Save,add:Add,line:Line){
  }
  return false;
 }
+import {knownRelatives} from './relationships';
 export function familyPanel(s:Save,add:Add,line:Line){
  const h=s.relations,p=h.partner;if(!p)return;
  line([fields[p.field],format(s,p.income),p.country,p.values].join(' · '));
@@ -57,7 +58,11 @@ export function familyPanel(s:Save,add:Add,line:Line){
    add((h.rights.marriage?b.divorce:b.dissolve)+' · '+format(s,divorceCost(s)),()=>transition(s,'ended',b.divorce));
   }
   line(b.family+' · '+(h.nearby?b.nearby:b.underRoof));
-  p.inLaws.forEach(v=>line([v.role,v.name,percent(v.bond)].join(' · ')));
+ }
+ if(p.stage!=='met'){
+  knownRelatives(p).forEach(v=>line([v.role,v.name,percent(v.bond)].join(' · ')));
+  const next=p.inLaws.find(v=>!v.met);
+  if(next)add('Meet '+p.name+'’s '+next.role.toLowerCase(),()=>{next.met=true});
  }
 }
 export function friendsPanel(s:Save,add:Add,line:Line){

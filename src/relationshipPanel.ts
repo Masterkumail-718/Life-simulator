@@ -1,3 +1,4 @@
+import {helpRows} from './moneyHelp';
 import {moments,familyPanel,friendsPanel} from './homePanel';
 import {element,button,dialog,openDialog} from './screens';
 import {life,relations as c} from './config';
@@ -15,6 +16,7 @@ export function relationshipPanel(ui:HTMLElement,original:Save,commit:(s:Save)=>
   const add=(name:string,fn:()=>void,finish=false)=>{
    const b=button(name,()=>{const previous=h.card;fn();commit(s);if(!previous&&h.card){celebrate();panel.close();return}if(finish&&automatic)panel.close();else draw()},'quiet-button');panel.append(b);return b;
   };
+  if(!automatic)helpRows(s,add,line,false);
   if(h.notice){line(h.notice);add(r.continue,()=>h.notice='',true);return}
   if(moments(s,add,line))return;
   const p=h.partner;

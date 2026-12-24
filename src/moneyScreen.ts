@@ -1,7 +1,9 @@
 import {type Save,yearsAt} from './life';
+import {withdrawalPicker} from './ui/withdraw';
 import {dialog,button,element,openDialog} from './screens';
 import {finance as c,life} from './config';
 import {labels as x} from './data/money';
+import {outOfCash,helpRows} from './moneyHelp';
 import {overdue} from './data/money';
 import {assetsPanel,moneyChoice} from './assetsScreen';
 import {format,netWorth,summary,borrow,wage,transfer,repay,creditBand,debts} from './money';
@@ -18,6 +20,7 @@ export function moneyPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,don
    const b=button(label,()=>{fn();commit(s);if(panel.open)draw()},active?'button primary':'quiet-button');
    panel.append(b);return b;
   };
+  if(outOfCash(s))helpRows(s,add,v=>panel.append(element('p','',v)));
   if(moneyChoice(s,panel,()=>{commit(s);panel.close()}))return;
   if(m.notice){panel.append(element('p','',m.notice));add(x.next,()=>{m.notice='';panel.close()},true);return}
   line(teen?x.pocket:x.cash,fmt(teen?s.teen.money:s.cash));line(x.savings,fmt(m.savings));
@@ -26,7 +29,7 @@ export function moneyPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,don
   add(x.close,()=>panel.close(),true);
   const amount=Math.round((teen?s.teen.money:s.cash)*c.transfer);
   if(amount>0)add(x.save+' · '+fmt(amount),()=>transfer(s,amount));
-  if(m.savings>0)add(x.withdraw,()=>transfer(s,-m.savings));
+  if(m.savings>0)withdrawalPicker(s,add);
   if(teen)return;
   const totals=summary(m.lines);
   panel.append(element('h2','',x.summary));
@@ -47,7 +50,7 @@ export function moneyPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>void,don
   }
   for(const key of ['bank','card'] as const){
    const value=Math.round(wage(s)*c.limit[key]);
-   if(!m.loans[key].balance)add(x.borrow+' · '+x.loans[key]+' · '+fmt(value),()=>borrow(s,key,value));
+   if(!(key==='bank'&&outOfCash(s))&&!m.loans[key].balance)add(x.borrow+' · '+x.loans[key]+' · '+fmt(value),()=>borrow(s,key,value));
   }
   panel.scrollTop=top;
  }

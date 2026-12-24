@@ -7,3 +7,11 @@ export const labels={
  loans:{student:'Student loan',bank:'Bank loan',card:'Credit card',mortgage:'Home mortgage',investment:'Rental mortgage'},
 };
 export const overdue='Unpaid bills';
+
+export const helpText={
+ title:'Money help',zero:'You’re out of cash. You can keep playing or ask for help.',
+ bank:'Apply for a bank loan',existing:'You already have a bank loan.',wait:'You can apply again next month.',blocked:'Catch up on missed payments before applying again.',
+ ask:'Ask for a loan from',none:'No one is available to lend right now. Try building a closer friendship.',
+ due:'Personal loan due in',months:'months',lent:'lent you money',term:'Repay in one year, interest-free',approved:'Loan received',back:'Back to profile',
+ recovery:'A saved activity could not open. Your life is still available. You can export a backup in Settings.'
+};

@@ -145,6 +145,24 @@ button:disabled { cursor: default; color: var(--disabled-ink); }
 @keyframes drift { from { transform: scale(1.015); } to { transform: scale(1.055) translateX(0.6%); } }
 .start-title { margin-top: clamp(1.45rem, 9dvh, 4.9rem); text-align: center; text-shadow: 0 3px 22px #142b24b8; }
 .start-title img { width: 4rem; height: 3rem; object-fit: contain; }
+.start-title h1.game-brand {
+  color-scheme: light;
+  display: grid;
+  justify-items: center;
+  gap: .4em;
+  margin: 0;
+  padding: .85em 1.3em 1em;
+  background: #fff7e7;
+  color: #123c36;
+  border-radius: 1.6em;
+  box-shadow: 0 6px 24px #102b2433;
+  text-shadow: none;
+  font: 700 min(3.6vw, 2.25dvh, 16px)/1.2 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .38em;
+  text-indent: .38em;
+}
+.start-title .game-brand img { width: 17em; height: auto; color-scheme: light; }
 .start-title h1 { font-size: clamp(4.8rem, 21vw, 7rem); line-height: 1; letter-spacing: -0.05em; }
 [data-scene='end'] .start-title h1 { font-size: clamp(2rem, 10vw, 3.4rem); line-height: 1.12; letter-spacing: -0.025em; }
 [data-scene='end'] .start-art { animation: none; }

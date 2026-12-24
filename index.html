@@ -4,16 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#1b2935">
-    <link rel="icon" href="data:,">
-    <title>Life</title>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%life-icon.svg">
+    <title>Life Simulator</title>
   </head>
   <body>
-    <main id="experience" aria-label="Life">
+    <main id="experience" aria-label="Life Simulator">
       <div id="scene" aria-hidden="true"></div>
       <div id="ui"></div>
       <div id="curtain" class="covered" aria-hidden="true"></div>
       <p id="boot" role="status">Loading…</p>
     </main>
+    <script>
+      (() => {
+        const status = document.getElementById('boot');
+        const retry = () => {
+          if (status.hidden || status.querySelector('button')) return;
+          const button = document.createElement('button');
+          button.textContent = 'Reload';
+          button.onclick = () => location.reload();
+          status.textContent = 'Life Simulator is taking longer than expected. Check the game server and try again. ';
+          button.style.pointerEvents = 'auto';
+          status.append(button);
+        };
+        window.addEventListener('error', retry, {once:true});
+        setTimeout(retry, 15000);
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

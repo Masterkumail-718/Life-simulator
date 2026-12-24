@@ -6,6 +6,7 @@ import {healthAction,healthCost,exercise,permitted,changeHabit} from './health';
 import {h,habits,conditionByKey} from './data/conditions';
 import {format} from './money';
 import {words} from './data/teenLife';
+import {specialistOptions} from './ui/specialist';
 export function healthPanel(ui:HTMLElement,original:Save,commit:(s:Save)=>void,done:()=>void,auto=false){
  const s=structuredClone(original),w=s.wellness,panel=dialog(ui,h.title,'teen-sheet');
  panel.addEventListener('close',done);
@@ -32,6 +33,7 @@ export function healthPanel(ui:HTMLElement,original:Save,commit:(s:Save)=>void,d
   line(w.conditions.length?h.active:h.clear);
   for(const v of w.conditions)line([v.known?conditionByKey[v.key].name:h.hidden,h.severity+' '+v.severity,
    conditionByKey[v.key].duration?Math.max(1,v.left)+' '+h.months:h.chronic,v.managed?h.managed:''].filter(Boolean).join(' · '));
+  specialistOptions(s,line,add);
   laterOptions(s,line,add);
   line(h.mental+' · '+h.burn+' '+pct(w.burnout)+' · '+h.alone+' '+pct(w.loneliness));
   for(const key of Object.keys(c.actions) as (keyof typeof c.actions)[]){

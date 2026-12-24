@@ -133,7 +133,9 @@ export function homeMonth(s:Save){
   case 'promotion':p.field=Math.floor(roll(s)*(fields.length-1));p.income=rounded(Math.max(wage(s),p.income*k.raise));break;
   case 'layoff':p.income=0;break;
   case 'health':p.health=clamp(p.health-k.ill);p.income=rounded(p.income*(1-k.ill));break;
-  case 'laws':p.inLaws[0].bond=clamp(p.inLaws[0].bond+(v.text.includes('meal')?k.cure:-k.shock));break;
+  case 'laws':
+   if(v.text.includes('meal')||v.text.includes('visiting'))p.inLaws[0].met=true;
+   p.inLaws[0].bond=clamp(p.inLaws[0].bond+(v.text.includes('meal')?k.cure:-k.shock));break;
   case 'gift':p.bond=clamp(p.bond+k.cure);break;
   case 'betrayal':p.trust=clamp(p.trust-k.hurt);for(const v of p.inLaws)v.bond=clamp(v.bond-k.shock);break;
  }

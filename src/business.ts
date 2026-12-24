@@ -2,7 +2,9 @@ import {venture as c,life,finance,clamp} from './config';
 import {b,businessTypes as types,businessEvents} from './data/businessTypes';
 import {type Save,record,roll,syncPlannerSchedule,yearsAt} from './life';
 import {wage,loan,approval,residence,rounded} from './money';
-type Worker={name:string,trait:string,skill:number,wage:number,loyalty:number,performance:number,manager:boolean};
+export const specialistNames={marketing:'Marketing manager',stock:'Restocking manager',hr:'HR manager'} as const;
+type Specialty=keyof typeof specialistNames;
+type Worker={name:string,trait:string,skill:number,wage:number,loyalty:number,performance:number,manager:boolean,specialty?:Specialty};
 const pick=(s:Save,list:string[])=>list[Math.floor(roll(s)*list.length)];
 export function quote(s:Save,id:number,tier:number){
  const country=residence(s),cost=rounded(wage(s)*types[id].start*c.tiers[tier]*country.costOfLivingIndex);
@@ -12,6 +14,7 @@ function create(s:Save,id:number,tier:number,name:string){
  const {cost,wait}=quote(s,id,tier);
  return {id,tier,name,wait,cash:cost*c.reserve,stake:0,bank:loan('bank'),price:c.normal,wages:c.normal,staff:[] as Worker[],systems:0,size:1,ads:false,pressure:0,
   supply:1,rep:c.base,mood:c.base,profit:0,average:0,trend:0,revenue:0,rent:0,utilities:0,pay:0,goods:0,payment:0,payout:0,rentFactor:1,
+  marketingCost:0,restockCost:0,
   alerts:[] as string[],issue:-1,problem:'',ignored:0,seen:[] as number[],event:'',offer:false,invest:false,partner:false};
 }
 export type Firm=ReturnType<typeof create>;
@@ -19,9 +22,11 @@ const log=(s:Save,f:Firm,line:string)=>record(s,f.name+' · '+line,['business'])
 export const value=(f:Firm)=>rounded(Math.max(0,f.cash+Math.max(0,f.average)*c.multiple*(f.offer?c.offer:1)-f.bank.balance)*(1-f.stake));
 export const businessWorth=(s:Save)=>s.firms.reduce((n,f)=>n+value(f),0);
 const managed=(f:Firm)=>f.staff.some(w=>w.manager&&w.skill>=c.manager);
-export const hours=(f:Firm)=>Math.max(c.floor,c.hours-Number(managed(f))*c.relief-f.systems*c.auto);
+const operatingHours=(f:Firm)=>Math.max(c.floor,c.hours-Number(managed(f))*c.relief-f.systems*c.auto);
+export const hours=(f:Firm)=>specialist(f,'marketing')&&specialist(f,'stock')?0:operatingHours(f);
 export function businessBlocks(s:Save){
- return s.firms.length&&yearsAt(s.ageMonths)>=c.age?[{id:'business',label:b.founder,hours:s.firms.reduce((n,f)=>n+hours(f),0),locked:true as const}]:[];
+ const total=s.firms.reduce((n,f)=>n+hours(f),0);
+ return total>0&&yearsAt(s.ageMonths)>=c.age?[{id:'business',label:b.founder,hours:total,locked:true as const}]:[];
 }
 export function financeFirm(s:Save,f:Firm,amount:number){
  const m=s.money;
@@ -39,9 +44,38 @@ export function start(s:Save,id:number,tier:number,name:string,fund:number){
  if(fund===1)f.cash-=capital;
  s.cash=rounded(s.cash-cost+capital);s.firms.push(f);log(s,f,b.started);syncPlannerSchedule(s);return true;
 }
-export function hireStaff(s:Save,f:Firm){
+export const specialist=(f:Firm,role:Specialty)=>f.staff.find(w=>w.specialty===role);
+export const regularCount=(f:Firm)=>f.staff.filter(w=>!w.specialty).length;
+export const restockCost=(f:Firm,unit:number)=>rounded(unit*c.units*(1-f.supply));
+export function hireStaff(s:Save,f:Firm,specialty?:Specialty){
+ if(specialty?specialist(f,specialty):regularCount(f)>=types[f.id].slots*f.size)return;
  const skill=roll(s);
- f.staff.push({name:pick(s,b.staff),trait:pick(s,b.traits),skill,wage:wage(s)*c.worker,performance:skill,loyalty:c.loyalty,manager:false});
+ f.staff.push({name:pick(s,b.staff),trait:pick(s,b.traits),skill,wage:wage(s)*c.worker,performance:skill,loyalty:c.loyalty,manager:false,specialty});
+ if(specialty==='hr')resolveStaffIssue(s,f);
+ if(specialty)syncPlannerSchedule(s);
+ return f.staff[f.staff.length-1];
+}
+function resolveStaffIssue(s:Save,f:Firm){
+ const hr=specialist(f,'hr'),worker=f.staff[f.issue];
+ if(!hr||!worker)return;
+ respond(f,f.issue,1);
+ f.alerts=f.alerts.filter(alert=>alert!==b.staffIssue);
+ if(!f.alerts.length)f.ignored=0;
+ log(s,f,'HR resolved '+f.problem+' · '+worker.name+' received coaching.');
+}
+function resign(s:Save,f:Firm,index:number){
+ const worker=f.staff[index];
+ respond(f,index,2);
+ log(s,f,worker.name+' resigned.');
+ if(!specialist(f,'hr'))return;
+ const replacement=hireStaff(s,f,worker.specialty);
+ if(!replacement)return;
+ if(worker.manager){
+  replacement.manager=true;
+  replacement.skill=Math.max(replacement.skill,c.manager);
+ }
+ const role=worker.specialty?specialistNames[worker.specialty]:worker.manager?'Manager':'Staff';
+ log(s,f,'HR hired '+replacement.name+' to replace '+worker.name+' · '+role);
 }
 export function respond(f:Firm,i:number,action:number){
  const w=f.staff[i];
@@ -64,7 +98,7 @@ function event(s:Save,f:Firm){
  case 0:f.rentFactor+=c.damage;break;
  case 2:f.supply=0;break;
  case 5:f.pressure+=c.damage;break;
- case 6:respond(f,f.staff.indexOf(f.staff.reduce((a,w)=>a.skill>w.skill?a:w)),2);break;
+ case 6:resign(s,f,f.staff.indexOf(f.staff.reduce((a,w)=>a.skill>w.skill?a:w)));break;
  case 7:f.invest=true;break;
  case 10:f.partner=true;break;
  case 11:f.offer=true;break;
@@ -72,20 +106,38 @@ function event(s:Save,f:Firm){
  }
  return e.good?c.good:-c.loss;
 }
+function refill(f:Firm,unit:number,available:number){
+ if(!specialist(f,'stock')||f.supply>=1)return;
+ const cost=restockCost(f,unit);
+ const paid=Math.min(cost,Math.max(0,rounded(available)));
+ f.supply=paid===cost?1:clamp(f.supply+paid/(unit*c.units));
+ f.restockCost=rounded(f.restockCost+paid);
+}
 export function businessMonth(s:Save){
  for(const f of [...s.firms]){
   if(f.wait>0){f.wait--;continue}
   const t=types[f.id],unit=wage(s)*c.tiers[f.tier]*f.size;
+  const campaign=rounded(unit*c.marketing);
+  f.marketingCost=f.ads?campaign:0;
+  f.restockCost=0;
+  // Clear a previous shortage before deciding whether an alert was ignored.
+  refill(f,unit,f.cash-f.marketingCost);
+  if(f.supply>=c.low&&f.alerts.includes(b.empty)){
+   f.alerts=f.alerts.filter(alert=>alert!==b.empty);
+   if(!f.alerts.length)f.ignored=0;
+  }
   f.offer=f.partner=f.invest=false;f.event='';
+  resolveStaffIssue(s,f);
   if(f.ignored&&f.staff.length&&roll(s)<c.turnover*f.ignored){
-   respond(f,Math.floor(roll(s)*f.staff.length),2);log(s,f,b.quit);
+   resign(s,f,Math.floor(roll(s)*f.staff.length));
   }
   f.ignored=f.alerts.length&&(f.issue>=0||f.cash<unit*c.low||f.supply<c.low||f.mood<c.low)?f.ignored+1:0;
   if(f.issue>=0&&f.ignored)f.cash-=unit*c.penalty*f.ignored;
-  const risk=t.risk*hours(f)/c.hours;
+  const risk=t.risk*operatingHours(f)/c.hours;
   const shock=roll(s)<risk?event(s,f):0;
   if(f.issue<0&&f.staff.length&&roll(s)<risk){
    f.issue=Math.floor(roll(s)*f.staff.length);f.problem=pick(s,b.issues.filter(v=>v!==f.problem));log(s,f,f.problem);
+   resolveStaffIssue(s,f);
   }
   f.pay=0;let quality=c.quality+c.skill*s.skills[t.skill]/life.points;
   for(const w of f.staff){
@@ -94,6 +146,13 @@ export function businessMonth(s:Save){
    w.performance=clamp((w.performance+w.skill*w.loyalty)/2);
    quality+=c.staff*w.performance/f.size;
   }
+  // A supply shock can empty the shelves again before sales.
+  refill(f,unit,f.cash-f.marketingCost-f.restockCost);
+  const skipped:string[]=[];
+  if(specialist(f,'marketing')&&!f.ads){
+   if(f.cash>=rounded(f.restockCost+campaign)){f.marketingCost=campaign;f.ads=true}
+   else skipped.push('Marketing skipped · Low business cash');
+  }
   const price=c.price[f.price],cycle=c.cycle[s.world.economies[residence(s).id]?.phase??'normal'];
   const demand=t.demand*cycle*(1+(1-price)*c.elasticity)*Math.max(c.low,1-f.pressure-f.ignored*c.damage)*(c.base+f.rep);
   f.revenue=rounded(unit*demand*price*Math.min(1,quality)*(1+Number(f.ads)*c.boost)*Math.min(1,f.supply/t.supply)*(1+shock));
@@ -101,12 +160,17 @@ export function businessMonth(s:Save){
   f.rent=unit*t.fixed*f.rentFactor;f.utilities=f.rent*c.utilities;f.goods=f.revenue*(1-t.margin);
   const due=f.bank.balance*(1+f.bank.rate/life.monthsPerYear);
   f.payment=Math.min(due,f.bank.minimum);f.bank.balance=rounded(due-f.payment);
-  const net=f.revenue-f.rent-f.utilities-f.goods-f.pay-f.payment-Number(f.ads)*unit*c.marketing;
+  const operatingNet=f.revenue-f.rent-f.utilities-f.goods-f.pay-f.payment-f.marketingCost;
+  // Replace only what sold, before payouts, morale and low-stock checks.
+  refill(f,unit,f.cash+operatingNet-f.restockCost);
+  if(specialist(f,'stock')&&f.supply<1)skipped.push('Refill limited by business cash');
+  const net=operatingNet-f.restockCost;
   f.ads=false;f.payout=Math.max(0,net*f.stake);f.trend=Math.sign(net-f.payout-f.profit);
   f.profit=rounded(net-f.payout);f.cash=rounded(f.cash+f.profit);f.average+=(f.profit-f.average)*c.smooth;
   f.mood=clamp(f.mood+c.training*(quality-price*c.base-f.ignored*c.damage-(f.supply?0:c.loss)));
   f.rep=clamp(f.rep+(f.mood-f.rep)*c.training);
   f.alerts=[f.issue>=0?b.staffIssue:'',f.cash<unit*c.low?b.poor:'',f.supply<c.low?b.empty:'',f.mood<c.low?b.angry:''].filter(Boolean);
+  f.alerts.push(...skipped);
   if(f.cash<-unit*c.loss){
    s.money.loans.bank=loan('bank',s.money.loans.bank.balance+f.bank.balance-f.cash);
    s.money.creditScore=Math.min(finance.scoreMax,s.money.creditScore+c.credit);
@@ -118,6 +182,7 @@ export function businessMonth(s:Save){
 }
 export function convertFirms(s:Save,fx:(v:number)=>number){
  for(const f of s.firms){
+  f.marketingCost=fx(f.marketingCost??0);f.restockCost=fx(f.restockCost??0);
   for(const k of ['cash','profit','average','revenue','rent','utilities','goods','pay','payment','payout'] as const)f[k]=fx(f[k]);
   f.bank.balance=fx(f.bank.balance);f.bank.minimum=fx(f.bank.minimum);for(const w of f.staff)w.wage=fx(w.wage);
  }

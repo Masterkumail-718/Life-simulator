@@ -2,7 +2,7 @@ import {staffReport} from './ui/staffReport';
 import {type Save,yearsAt,syncPlannerSchedule} from './life';
 import {venture as c,life} from './config';
 import {b,businessTypes as types,groups} from './data/businessTypes';
-import {type Firm,quote,start,financeFirm,respond,hireStaff,hours,sell,value} from './business';
+import {type Firm,quote,start,financeFirm,respond,hireStaff,hours,sell,value,specialistNames,specialist,regularCount,restockCost} from './business';
 import {wage,format} from './money';
 export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
  let view=initial?'types':'',id=0,tier=c.normal,name='',error='',f:Firm;
@@ -49,12 +49,16 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   const alerts=f.alerts.filter(v=>v!==b.staffIssue);if(alerts.length)text(alerts.join(' · '));
   row(b.sales,fmt(f.revenue),b.profit,fmt(f.profit),b.trend[f.trend+1]);
   row(b.rent,fmt(f.rent),b.power,fmt(f.utilities),b.pay,fmt(f.pay),b.goods,fmt(f.goods),b.payment,fmt(f.payment));
+  if(f.marketingCost||f.restockCost)row('Last month',b.ads,fmt(f.marketingCost??0),'Auto restock',fmt(f.restockCost??0));
   row(b.share,pct(f.stake),b.payout,fmt(f.payout),b.stock,pct(f.supply),b.rep,pct(f.rep),b.mood,pct(f.mood));
   const spend=(label:string,n:number,fn:()=>void)=>{add(label+' · '+fmt(n),()=>{f.cash-=n;fn();syncPlannerSchedule(s)}).disabled=f.cash<n};
   add(b.price+' · '+pct(c.price[f.price]),()=>f.price=(f.price+1)%c.price.length);
   add(b.pay+' · '+pct(c.wages[f.wages]),()=>f.wages=(f.wages+1)%c.wages.length);
-  if(!f.ads)add(b.ads+' · '+fmt(unit*c.marketing),()=>f.ads=true);
-  if(f.supply<1)spend(b.restock,unit*c.units*(1-f.supply),()=>f.supply=1);
+  const marketing=specialist(f,'marketing'),stock=specialist(f,'stock');
+  if(marketing)row(specialistNames.marketing,marketing.name,'Auto campaign '+fmt(unit*c.marketing)+'/month');
+  else if(!f.ads)add(b.ads+' · '+fmt(unit*c.marketing),()=>f.ads=true);
+  if(stock)row(specialistNames.stock,stock.name,'Auto refill to 100% before and after sales',f.supply<1?'Cost to fill '+fmt(restockCost(f,unit)):'Full stock');
+  else if(f.supply<1)spend(b.restock,restockCost(f,unit),()=>f.supply=1);
   if(f.size<c.capacity)spend(b.expand,unit*c.expansion,()=>f.size++);
   if(f.systems<c.levels)spend(b.systems+' · '+f.systems,unit*c.system,()=>f.systems++);
   if(!f.bank.balance)add(b.loan+' · '+fmt(unit),()=>error=financeFirm(s,f,unit)?'':b.denied);
@@ -65,12 +69,20 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
    if(f.stake&&!f.offer&&f.average<=0){error=b.veto;return}
    sell(s,f);view='';error='';
   }).disabled=f.cash<f.bank.balance&&value(f)<=0;
-  row(b.team,f.staff.length,t.slots*f.size);
-  add(b.hire+' · '+fmt(wage(s)*c.worker*c.wages[f.wages]),()=>hireStaff(s,f)).disabled=f.staff.length>=t.slots*f.size;
+  const salary=fmt(wage(s)*c.worker*c.wages[f.wages])+'/month';
+  text(marketing&&stock?'No founder hours required.':'Hire marketing and restocking managers to remove founder hours. Wages and task costs come from business cash.');
+  const hr=specialist(f,'hr');
+  if(hr)row('HR manager',hr.name,'Automatically resolves staff issues and replaces employees who quit.');
+  else add('Hire HR manager · '+salary,()=>hireStaff(s,f,'hr'));
+  row(b.team,f.staff.length,'Regular positions '+regularCount(f)+'/'+t.slots*f.size);
+  add(b.hire+' · '+salary,()=>hireStaff(s,f)).disabled=regularCount(f)>=t.slots*f.size;
+  for(const role of ['marketing','stock'] as const){
+   if(!specialist(f,role))add('Hire '+specialistNames[role].toLowerCase()+' · '+salary,()=>hireStaff(s,f,role));
+  }
   f.staff.forEach((w,i)=>{
-   row(w.name,w.trait,fmt(w.wage*c.wages[f.wages]*(w.manager?c.premium:1)),b.stats,pct(w.skill),pct(w.loyalty),pct(w.performance));
+   row(w.specialty?specialistNames[w.specialty]+' · '+w.name:w.name,w.trait,fmt(w.wage*c.wages[f.wages]*(w.manager?c.premium:1)),b.stats,pct(w.skill),pct(w.loyalty),pct(w.performance));
    
-   if(!w.manager&&w.skill>=c.manager)add(b.manager+' · '+pct(c.premium),()=>{for(const v of f.staff)v.manager=v===w;syncPlannerSchedule(s)});
+   if(!w.specialty&&!w.manager&&w.skill>=c.manager)add(b.manager+' · '+pct(c.premium),()=>{for(const v of f.staff)v.manager=v===w;syncPlannerSchedule(s)});
    b.responses.forEach((v,j)=>{if(j===2&&f.issue!==i||j===3&&f.issue===i)add(v,()=>{respond(f,i,j);syncPlannerSchedule(s)})});
   });return true;
  };

@@ -4,7 +4,8 @@ import {type Save} from './life';
 import {finance as c,assets,life} from './config';
 import {a,events} from './data/assets';
 import {labels} from './data/money';
-import {format} from './money';
+import {format,rentals} from './money';
+import {proceeds} from './ownedAssets';
 import {move,purchase,quote,sell,rent,car,carPrice,running,risk,allowed,spend,base,decision,recover,options} from './ownedAssets';
 export function moneyChoice(s:Save,panel:HTMLDialogElement,exit:()=>void){
  const m=s.money;
@@ -29,14 +30,15 @@ export function assetsPanel(s:Save,panel:HTMLDialogElement,refresh:(name:string)
  house.line(a.home[m.housing==='owned'?3:m.housing==='rented'?2:m.housing==='dorm'?1:0]+' · '+a.tier[m.tier]);
  if(m.home)house.add(a.sell+' · '+fmt(m.home),()=>sell(s));
  else if(m.housing==='rented')house.add(a.family,()=>move(s,0,true));
- if(m.investment)house.add(a.sellRental+' · '+fmt(m.investment),()=>sell(s,true));
- if(!m.investment&&s.university.mode!=='study')a.tier.forEach((name,i)=>{
+ rentals(m).forEach((p,i)=>house.add(a.sellRental+' '+(i+1)+' · '+a.tier[p.tier]+' · Net '+fmt(proceeds(p)),()=>sell(s,true,i)));
+ if(s.university.mode!=='study')a.tier.forEach((name,i)=>{
   const extra=!!m.home,q=quote(s,i,extra);
   house.line(name+' · '+fmt(q.value));
   if(!extra)house.add(a.rent+' · '+name+' · '+fmt(rent(s,i)),()=>move(s,i));
   house.line([a.deposit,fmt(q.deposit),a.costs,fmt(q.fees)].join(' · '));
   house.line([a.monthly,fmt(q.monthly),c.terms[q.key],a.term,c.rates[q.key]*life.points+'%'].join(' · '));
   house.add((extra?a.investment:a.buy)+' · '+name,()=>purchase(s,i,extra));
+  if(extra)house.add('Pay in full · '+name+' · '+fmt(q.value+q.fees),()=>purchase(s,i,true,true));
  });
  const cars=section(a.vehicles);
  cars.line(a.cars[m.vehicle]+' · '+fmt(m.vehicleValue));

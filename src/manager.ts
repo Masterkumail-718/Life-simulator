@@ -1,7 +1,6 @@
 import { Howl, Howler } from 'howler';
 import { Application } from 'pixi.js';
 import { Artwork } from './assets';
-import { Soundscape } from './audio';
 import { config, life } from './config';
 import { RainScene } from './scene';
 
@@ -133,7 +132,6 @@ export class SceneManager {
 export class FirstRainScene implements Scene {
   readonly name = 'first-rain';
   private artwork = new Artwork();
-  private audio = new Soundscape();
   private rain?: RainScene;
   private manager?: SceneManager;
   private elapsed = 0;
@@ -145,7 +143,7 @@ export class FirstRainScene implements Scene {
   async enter(manager: SceneManager) {
     this.manager = manager;
     await manager.mountPixi(manager.view);
-    await Promise.all([this.artwork.load(), this.audio.ready]);
+    await this.artwork.load();
     const preferences = document.documentElement.classList;
     const reduceMotion = preferences.contains('reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.rain = new RainScene(this.artwork, reduceMotion, preferences.contains('reduce-flashing'));
@@ -156,7 +154,6 @@ export class FirstRainScene implements Scene {
 
   activate() {
     this.running = true;
-    this.audio.start();
   }
 
   resize(width: number, height: number) {
@@ -172,7 +169,6 @@ export class FirstRainScene implements Scene {
     }
     this.elapsed = Math.min(config.timing.end, this.elapsed + seconds);
     this.rain?.draw(this.elapsed, this.elapsed, false, 1);
-    this.audio.update(this.elapsed);
     if (this.elapsed >= config.timing.end) {
       this.running = false;
       this.complete();
@@ -182,7 +178,6 @@ export class FirstRainScene implements Scene {
   exit() {
     this.manager?.view.removeEventListener('pointerdown', this.tap);
     document.removeEventListener('visibilitychange', this.resetFrame);
-    this.audio.destroy();
     if (this.rain) this.rain.destroy();
     else this.artwork.release();
     Howler.volume(1);
@@ -195,7 +190,6 @@ export class FirstRainScene implements Scene {
       || (event.pointerType === 'mouse' && event.button !== 0)) return;
     const bounds = this.manager!.view.getBoundingClientRect();
     this.rain?.tap(event.clientX - bounds.left, event.clientY - bounds.top, this.elapsed);
-    this.audio.tap();
   };
 }
 

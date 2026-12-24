@@ -3,7 +3,7 @@ import {type Save,record,roll,yearsAt} from './life';
 import {a,events} from './data/assets';
 import {costs} from './data/costs';
 import {labels} from './data/money';
-import {residence,approval,loan,rounded,mortgagePayment,format,type Money} from './money';
+import {residence,approval,loan,rounded,mortgagePayment,format,rentals,totalRentals,type Money,type Rental} from './money';
 import {skillGain} from './data/skills';
 const h=c.house,v=c.car,r=c.events;
 export const base=(s:Save)=>costs[residence(s).id].unit*s.money.price;
@@ -34,21 +34,27 @@ export function quote(s:Save,tier:number,extra=false){
  const value=price(s,tier),deposit=rounded(value*h.deposit),fees=rounded(value*h.fees),key=extra?'investment':'mortgage';
  return {value,deposit,fees,key,monthly:mortgagePayment(value-deposit,c.rates[key],c.terms[key])} as const;
 }
-export function purchase(s:Save,tier:number,extra=false){
+export function purchase(s:Save,tier:number,extra=false,cash=false){
  const m=s.money,q=quote(s,tier,extra);
- if(extra?(!m.home||m.investment):m.home)return;
- if(s.cash<q.deposit+q.fees){m.notice=a.shortage;return}
- if(!financeOK(s)||!debit(s,q.deposit+q.fees))return;
- m.loans[q.key]=loan(q.key,rounded(q.value-q.deposit));
- if(extra){m.investment=q.value;m.investTier=tier;record(s,a.investment+' · '+format(s,q.value),['property'])}
- else{m.home=q.value;m.housing='owned';m.tier=tier;moved(s)}
+ if(extra?!m.home:m.home)return;
+ const upfront=rounded((cash?q.value:q.deposit)+q.fees);
+ if(s.cash<upfront){m.notice=a.shortage;return}
+ if((!cash&&!financeOK(s))||!debit(s,upfront))return;
+ const debt=loan(q.key,cash?0:rounded(q.value-q.deposit));
+ if(extra){
+  rentals(m).push({value:q.value,tier,debt});totalRentals(m);
+  record(s,a.investment+' · '+a.tier[tier]+' · '+format(s,q.value),['property']);
+ }else{m.loans.mortgage=debt;m.home=q.value;m.housing='owned';m.tier=tier;moved(s)}
 }
-export function sell(s:Save,extra=false){
- const m=s.money,key=extra?'investment':'mortgage',value=extra?m.investment:m.home;
- if(!value)return;
- const gain=rounded(value*(1-h.sale)-m.loans[key].balance);
- s.cash=rounded(s.cash+gain);m.loans[key]=loan(key);
- if(extra)m.investment=0;else{m.home=0;m.housing='family';moved(s)}
+export const proceeds=(p:Rental)=>rounded(p.value*(1-h.sale)-p.debt.balance);
+export const rentalIncome=(s:Save,tier:number)=>rounded(base(s)*c.city[tier]);
+export function sell(s:Save,extra=false,index=0){
+ const m=s.money,p=extra?rentals(m)[index]:{value:m.home,tier:m.tier,debt:m.loans.mortgage};
+ if(!p?.value)return;
+ const gain=proceeds(p);
+ s.cash=rounded(s.cash+gain);
+ if(extra){m.rentals.splice(index,1);totalRentals(m)}
+ else{m.loans.mortgage=loan('mortgage');m.home=0;m.housing='family';moved(s)}
  record(s,a.sold+' · '+format(s,gain),['property']);
 }
 export const carPrice=(s:Save,i:number)=>rounded(base(s)*v.prices[i]);
@@ -132,13 +138,16 @@ export function assetMonth(s:Save,l:Money['lines']){
  const m=s.money,unit=base(s),aStats=s.stats;
  const factor=1+(m.inflation+h.growth)/life.monthsPerYear-(roll(s)<h.dip?h.drop:0);
  m.houseIndex=Math.max(cfg.minPrice,m.houseIndex*factor);
- m.home=rounded(m.home*factor);m.investment=rounded(m.investment*factor);
+ m.home=rounded(m.home*factor);
  if(m.housing==='rented'&&s.university.mode!=='study')l.rent=rent(s);
- if(m.investment){
-  if(roll(s)<h.vacancy)m.notice=a.empty+' · '+format(s,unit*c.city[m.investTier]);
-  else l.rental=rounded(unit*c.city[m.investTier]);
-  if(roll(s)<h.repair){m.notice=a.repair+' · '+format(s,unit*c.city[m.investTier]*h.repairShare);l.other+=rounded(unit*c.city[m.investTier]*h.repairShare)}
+ for(const p of rentals(m)){
+  p.value=rounded(p.value*factor);
+  const income=rentalIncome(s,p.tier),repair=rounded(unit*c.city[p.tier]*h.repairShare);
+  if(roll(s)<h.vacancy)m.notice=a.empty+' · '+a.tier[p.tier]+' · '+format(s,income);
+  else l.rental=rounded(l.rental+income);
+  if(roll(s)<h.repair){m.notice=a.repair+' · '+a.tier[p.tier]+' · '+format(s,repair);l.other+=repair}
  }
+ totalRentals(m);
  if(m.vehicle){
   m.vehicleValue=rounded(m.vehicleValue*(1-v.loss[m.vehicle]));
   const useful=cfg.commute.some(id=>id===residence(s).id)||cfg.drivers.some(id=>id===s.work.job?.key);

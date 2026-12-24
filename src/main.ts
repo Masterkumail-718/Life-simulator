@@ -131,10 +131,19 @@ function run(task: () => Promise<void>) {
   void task().catch(async (error) => {
     console.error('Life could not open a scene.', error);
     try {
+      if(save&&activeId&&main&&!save.legacy.ending){
+        paused=true;
+        manager.ui.inert=false;
+        main.monthBusy(false);
+        const panel=dialog(manager.ui,helpText.recovery,'center-sheet');
+        panel.append(element('p','',helpText.recovery),button(helpText.back,()=>panel.close()));
+        openDialog(panel);
+        return;
+      }
       await showStart();
     } catch {
       const boot = document.querySelector<HTMLElement>('#boot')!;
-      boot.textContent = 'Life could not load.';
+      boot.textContent = 'Life Simulator could not load.';
       boot.hidden = false;
     }
   }).finally(() => { busy = false; schedule(); });
@@ -165,7 +174,7 @@ function settings(fromMain = false): SettingsOptions {
       return storageMessage(lives)||release.success;
      }catch{return release.failed}
     },
-    sound, hasSave: lives.size > 0, autoplay, frequency,
+    sound, hasSave: lives.size + lives.unavailableCount > 0, autoplay, frequency,
     accessibility: {
       textSize: lives.settings.textSize, highContrast: lives.settings.highContrast, colourBlindSafe: lives.settings.colourBlindSafe,
       reduceMotion: lives.settings.reduceMotion, reduceFlashing: lives.settings.reduceFlashing, hints: lives.settings.hints,
@@ -174,7 +183,6 @@ function settings(fromMain = false): SettingsOptions {
     toggle: (value) => {
       sound = value;
       manager.mute(!sound);
-      main?.setSoundEnabled(sound);
       lives.writeSettings({ sound });
     },
     toggleAutoplay: (value) => {
@@ -213,7 +221,7 @@ function showStart() {
     versionTap: tapVersion,
     continue: () => run(async () => {
       const slots = lives.list();
-      if (slots.length === 1) await playSlot(slots[0].id);
+      if (slots.length === 1&&!lives.unavailableCount) await playSlot(slots[0].id);
       else await showLives();
     }),
   }));
@@ -226,15 +234,29 @@ function showLives() {
   return leave(new LivesScreen(lives, () => run(showStart), (id) => run(() => playSlot(id)), (id) => lives.remove(id)));
 }
 
+import {outOfCash,showMoneyHelp} from './moneyHelp';
+import {helpText} from './data/money';
 async function playSlot(id: string) {
   const next = lives.load(id);
   if (!next) return showLives();
   activeId = id;
   paused = false;
   speed = childhood.speeds[0];
-  enroll(next);
-  syncCampus(next);
-  commit(next);
+  const adult=yearsAt(next.ageMonths)>=life.finalAge;
+  if(!adult){
+    enroll(next);
+    syncCampus(next);
+  }
+  if(adult)save=next;
+  else commit(next);
+  if(adult&&!next.legacy.ending&&next.ageMonths<endingMonth){
+    await ensureMain();
+    if(outOfCash(next)&&!next.pending.length&&!next.baby.card){
+      paused=true;
+      showMoneyHelp(manager.ui,next,s=>{commit(s);main?.refresh(s)});
+      return;
+    }
+  }
   await resume();
 }
 
@@ -306,7 +328,8 @@ async function ensureMain() {
     featureOpen,
     versionTap: tapVersion,
   });
-  await manager.show(main);
+  try { await manager.show(main); }
+  catch(error){main=undefined;throw error}
 }
 
 function featureOpen(id: FeatureId) {
@@ -472,7 +495,7 @@ function parentAct(id: PersonId, activity: ParentActivity) {
   if (next === save) return;
   const wentToPark = activity.id === 'park' && next.stats.energy < save.stats.energy;
   commit(next);
-  manager.play(wentToPark ? 'swing_creak.m4a' : 'cuddle.wav');
+  if (!wentToPark) manager.play('cuddle.wav');
   main?.refresh(next);
 }
 
@@ -766,7 +789,7 @@ async function init() {
 
 void init().catch((error) => {
   console.error('Life could not start.', error);
-  document.querySelector<HTMLElement>('#boot')!.textContent = 'Life could not load.';
+  document.querySelector<HTMLElement>('#boot')!.textContent = 'Life Simulator could not load.';
 });
 
 if (import.meta.env.DEV) {

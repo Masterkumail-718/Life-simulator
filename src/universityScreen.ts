@@ -1,3 +1,4 @@
+import {helpRows} from './moneyHelp';
 import {format} from './money';
 import {workScreen} from './workScreen';
 import {studentPanel,jobsPanel} from './studentScreen';
@@ -37,6 +38,7 @@ export function universityPanel(ui:HTMLElement,initial:Save,commit:(s:Save)=>voi
   if(t.notice){
    title(t.notice);
    if(t.notice===u.shortage){
+    helpRows(s,add,v=>panel.append(line(v)));
     add(u.aid,()=>{const aid=Math.round(budget(s).short*c.costs.relief);t.balance+=aid;s.cash+=aid;s.money.lines.gifts+=aid;t.notice='';record(s,u.aid,['funding']);close()});
     add(u.cut,()=>{s.stats.happiness=clamp(s.stats.happiness-c.costs.gapMood);t.balance+=budget(s).short;s.cash+=budget(s).short;s.money.lines.gifts+=budget(s).short;t.notice='';record(s,u.cut,['funding']);close()});
    }else add(u.next,()=>t.notice='');

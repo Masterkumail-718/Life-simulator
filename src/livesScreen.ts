@@ -8,6 +8,7 @@ import { isPaid, slotLimit } from './entitlements';
 export function storageMessage(lives: Lives) {
   if (lives.fault === 'quota') return 'Storage is full. This life is safe while this page is open. You can let a life go to make room.';
   if (lives.fault === 'session') return 'Storage is unavailable. This life stays with you while this page is open.';
+  if (lives.unavailableCount) return 'Protected saves · '+lives.recoveryNotes.join(' / ');
   return '';
 }
 

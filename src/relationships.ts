@@ -8,7 +8,12 @@ import {r,transitions,orientations,type Stage} from './data/relationships';
 import {residence,wage,rounded} from './money';
 export type Route=keyof typeof c.routes;
 export type Action=keyof typeof c.effects;
-type Relative={name:string,role:string,bond:number};
+type Relative={name:string,role:string,bond:number,met?:boolean};
+export function knownRelatives(p:Partner|null){
+ return p?.inLaws.filter(v=>v.met).map(v=>({
+  ...v,role:p.stage==='married'?v.role+'-in-law':p.name+'’s '+v.role.toLowerCase()
+ }))??[];
+}
 export type Partner={name:string,age:number,country:string,culture:string,traits:string[],values:string,orientation:number,same:boolean,field:number,income:number,health:number,
  wealth:typeof task05.wealthBands[number],inLaws:Relative[],bond:number,compatibility:number,trust:number,stage:Stage,mood:string,need:string,started:number,last:number,route:Route};
 const orientation=(n:number)=>c.orientations.findIndex(v=>n<v);

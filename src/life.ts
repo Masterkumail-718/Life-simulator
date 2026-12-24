@@ -14,7 +14,7 @@ import type { Country, WealthBand } from './data/countries';
 import { chooseName, chooseSurname, combineName, namePools } from './data/names/pools';
 import { createWorld, advanceWorldMonth, type WorldState } from './sim/world';
 import { chooseBirthCountry, generateLanguages, rollWealth, type LanguageFluency } from './sim/birth';
-import { createPlanner, plannerMonthlyEffects, plannerCategories, constraintsHold, withFixedBlocks, actionPoints, type PlannerState, type PlannerPoints, type FixedBlock } from './sim/planner';
+import { fitSchedule, createPlanner, plannerMonthlyEffects, plannerCategories, constraintsHold, withFixedBlocks, actionPoints, type PlannerState, type PlannerPoints, type FixedBlock } from './sim/planner';
 import { createTraits, addTraitXp, type TraitState, type TraitId } from './data/traits';
 import { freshSkills, type SkillState, type SkillId } from './data/skills';
 import { createStatBaseline, driftStats } from './sim/stats';
@@ -71,8 +71,9 @@ import {freshFamily,familyMonth} from './children';
 import {tags as legacyTags} from './data/legacy';
 import {legacy as familyRules} from './config';
 import {freshLegacy} from './legacy';
-import {freshHealth,healthMonth} from './health';
+import {freshHealth,healthMonth,renewSpecialistCare} from './health';
 import {clearShortfall} from './money';
+import {byKey as jobCatalog} from './data/careers';
 import {freshExtra,worldMonth,birthPet} from './worldLife';
 import {freshMarket,marketMonth} from './market';
 import {type Firm,businessBlocks,businessMonth} from './business';
@@ -526,9 +527,10 @@ export function syncPlannerSchedule(save: Save, notice = true) {
   if (save.teen.homework && !save.teen.dropped && age < teens.final) blocks.push({id:'homework',hours:teens.grade.homeworkHours,label:schoolCopy.homework,locked:true});
   if(save.relations.session===save.ageMonths)blocks.push({id:'counsel',hours:relationConfig.marriage.session,label:marriageText.counsel,locked:true});
   blocks.push(...teenBlocks(save),...universityBlocks(save),...workBlocks(save),...laterBlocks(save),...businessBlocks(save));
+  const fitted=fitSchedule(blocks);
   const old = save.planner.fixedBlocks;
-  if (old.length === blocks.length && old.every((block, i) => block.id === blocks[i].id && block.hours === blocks[i].hours && block.label === blocks[i].label)) return;
-  save.planner = withFixedBlocks(save.planner, blocks);
+  if (old.length === fitted.length && old.every((block, i) => block.id === fitted[i].id && block.hours === fitted[i].hours && block.label === fitted[i].label)) return;
+  save.planner = withFixedBlocks(save.planner, fitted);
   save.plannerNotice = notice && age < life.finalAge;
 }
 
@@ -597,7 +599,7 @@ export function advanceMonth(save: Save): Save {
     if(next.university.mode==='work')workMonth(next);
     else universityMonth(next);
     completeYear(next);
-    clearShortfall(next);laterMonth(next);
+    clearShortfall(next);renewSpecialistCare(next);laterMonth(next);
     return next;
   }
   const draw = roll(next);
@@ -617,7 +619,7 @@ export function advanceMonth(save: Save): Save {
   teenMonth(next);
   if (!next.pending.length && next.feed[0]?.month !== next.ageMonths) quietLine(next, roll(next));
   completeYear(next);
-  clearShortfall(next);laterMonth(next);
+  clearShortfall(next);renewSpecialistCare(next);laterMonth(next);
   return next;
 }
 
@@ -703,7 +705,7 @@ function write(key: string, value: unknown, storage?: StorageAccess) {
   }
 }
 
-export function decodeSave(raw: unknown): Save | undefined {
+export function decodeSave(raw: unknown, invalid?:(reason:string)=>void): Save | undefined {
   if (!raw || typeof raw !== 'object') return;
   let save = raw as Partial<Save> & { version?: number; age?: number; momentsLeft?: number; memories?: { id: string }[] };
   if (!Number.isSafeInteger(save.seed) || typeof save.settings?.sound !== 'boolean'
@@ -739,21 +741,21 @@ export function decodeSave(raw: unknown): Save | undefined {
   base.traits = validTraits(save.traits) ? save.traits : createTraits(save.seed!, save.temperament!);
   if (Array.isArray(save.people) && save.people.length && save.people.every(validPerson)) {
     base.people = structuredClone(save.people);
-  } else if (save.people !== undefined && (!Array.isArray(save.people) || save.people.length)) return;
+  } else if (save.people !== undefined && (!Array.isArray(save.people) || save.people.length)) return invalid?.('Relationship record') as undefined;
   const validFeed = Array.isArray(save.feed) && save.feed.every((entry) => entry && Number.isSafeInteger(entry.month) && typeof entry.text === 'string')
     ? structuredClone(save.feed) : [];
   base.feed = validFeed.slice(0, task04.text.feed);
   base.pending = Array.isArray(save.pending) && save.pending.every((id) => events.some((event) => event.id === id)) ? [...save.pending] : [];
-  if (save.pending !== undefined && (!Array.isArray(save.pending) || save.pending.some((id) => !events.some((event) => event.id === id)))) return;
+  if (save.pending !== undefined && (!Array.isArray(save.pending) || save.pending.some((id) => !events.some((event) => event.id === id)))) return invalid?.('Pending event') as undefined;
   if (typeof save.favoriteFood === 'string') base.favoriteFood = save.favoriteFood;
   base.child = { ...freshChild(), ...(save.child ?? {}) };
   if (base.child.school) base.child.school = { ...base.child.school, schoolType: base.child.school.schoolType ?? (base.child.school.mode === 'home' ? 'homeschool' : 'public') };
   if (base.child.school && (!Number.isSafeInteger(base.child.school.grade) || base.child.school.grade < -1
     || base.child.school.grade > childhood.school.maxGrade
-    || !subjects.every((subject) => Number.isFinite(base.child.school?.levels?.[subject])))) return;
+    || !subjects.every((subject) => Number.isFinite(base.child.school?.levels?.[subject])))) return invalid?.('School record') as undefined;
   if (!Array.isArray(base.child.quizHistory) || !base.child.descriptions || !base.child.parentCooldowns
     || !base.child.homework || !base.child.study || !base.child.milestones || !base.child.quizScores
-    || !Number.isSafeInteger(base.child.advanceRemaining) || base.child.advanceRemaining < 0) return;
+    || !Number.isSafeInteger(base.child.advanceRemaining) || base.child.advanceRemaining < 0) return invalid?.('Childhood timeline') as undefined;
   base.baby = { ...freshBaby(), ...(save.baby ?? {}) };
   base.journal = migrateJournal({ ...base, feed: validFeed, journal: save.journal } as Save);
   const knownCountry = typeof save.country?.id === 'string' ? countries.find((country) => country.id === save.country!.id) : undefined;
@@ -780,7 +782,17 @@ export function decodeSave(raw: unknown): Save | undefined {
   if(save.version===3 && save.planner?.hours) save={...save,planner:{...save.planner,hours:{...save.planner.hours,phone:0}}};
   if(save.version!<8&&save.planner?.hours)save={...save,planner:{...save.planner,hours:{...save.planner.hours,chores:0}}};
   base.planner = save.planner && validPlanner(save.planner) ? structuredClone(save.planner) : createPlanner(yearsAt(ageMonths));
-  if(save.work)base.work={...freshWork(),...structuredClone(save.work)};
+  if(save.work){
+    const work=base.work={...freshWork(),...structuredClone(save.work)};
+    if(work.job&&!Object.hasOwn(jobCatalog,work.job.key)){
+      work.job=null;
+      work.action='';
+      work.story=-1;
+      work.notice='Your previous job is no longer listed. Open Career to choose a new one.';
+    }
+    if(work.offer&&!Object.hasOwn(jobCatalog,work.offer))work.offer='';
+    work.list=work.list.filter(key=>Object.hasOwn(jobCatalog,key));
+  }
   if(Number.isFinite(save.cash))base.cash=save.cash!;
   if(save.university)base.university={...freshUniversity(),...structuredClone(save.university)};
   base.degree=save.degree?structuredClone(save.degree):undefined;

@@ -15,3 +15,14 @@ export const notes:Record<string,string>={
  family:'Visit relatives and see your bonds',partner:'Make time for one another',friends:'Catch up or ask for support',children:'Spend time with your children',classmates_colleagues:'Meet people from school or work',family_tree:'See your family across generations',dating:'Meet someone new',
  daily_plan:'Divide your day between work and play',play_toys:'Pick a favourite toy',play_games:'Choose a playful activity',study_focus:'Build your knowledge',practice:'Develop a skill',exercise:'Plan physical activity',diet:'Choose your eating habits',doctor:'Check symptoms and care options',habits:'Review routines and support',social_hangout:'Visit someone close',trips:'Discover your surroundings',pets:'Adopt or look after a pet',rest:'Recharge your energy',taste:'Try new flavours',parents:'Choose an activity together'
 };
+
+export const settingsCopy={theme:'Dark mode',modes:['System','Light','Dark'],credits:'Credits',team:'Life · Kumail',time:'Time',money:'Money',risk:'Risk',stress:'Stress',energy:'Energy'};
+export const categoriesBySource:Record<string,string>={
+ school:'school',quiz:'school',degree:'school',exam:'school',admission:'school',study:'school',job:'work',career:'work',work:'work',fame:'work',
+ borrowing:'money',money:'money',investment:'money',trading:'money',debt:'money',funding:'money',housing:'home',property:'home',move:'home',
+ family:'family',birth:'family',loss:'family',parent:'family',legacy:'family',wedding:'love',relationship:'love',divorce:'love',friend:'friends',social:'friends',
+ health:'health',illness:'health',recovery:'health',activity:'fun',play:'fun',toy:'fun',travel:'travel',business:'business',economy:'world',world:'world'
+};
+export const newsKeys:Record<string,string>={life:'tab_life',school:'school',work:'job',money:'tab_money',home:'home',family:'family',love:'partner',friends:'friends',health:'health',fun:'tab_activities',travel:'trips',business:'businesses',world:'news'};
+export const newsTitles:Record<string,string>={life:'Life',school:'School',work:'Work',money:'Money',home:'Home',family:'Family',love:'Love',friends:'Friends',health:'Health',fun:'Activities',travel:'Travel',business:'Business',world:'World'};
+export function categoryFor(keys:string[]){for(const k of keys){const id=Object.keys(categoriesBySource).find(n=>k.toLowerCase().includes(n));if(id)return categoriesBySource[id]}return 'life'}

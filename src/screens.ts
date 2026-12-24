@@ -184,7 +184,16 @@ export function showSettings(ui: HTMLElement, options: SettingsOptions) {
     toggle.setAttribute('aria-pressed', String(options.accessibility[key]));
     accessibility.append(toggle);
   }
-  panel.append(accessibility);
+  const mode=element('select','input-select');mode.ariaLabel=settingsCopy.theme;
+  settingsCopy.modes.forEach(label=>{const item=element('option','',label);item.value=label.toLowerCase();mode.append(item)});
+  mode.value=theme();mode.onchange=()=>theme(mode.value);
+  const themeRow=element('label','settings-row',settingsCopy.theme);themeRow.append(mode);
+  const credits=element('details','teen-section');credits.append(element('summary','',settingsCopy.credits),element('p','',settingsCopy.team));
+  panel.append(themeRow,accessibility,credits);
+  const decorate=(el:Element,key:string)=>{el.classList.add('settingsIcon');el.prepend(tile(key))};
+  decorate(themeRow,'dark_mode');decorate(sizeLabel,'text_size');decorate(audio,'sound');
+  accessibility.querySelectorAll('button').forEach((el,i)=>decorate(el,['contrast','contrast','motion','motion','news'][i]));
+  for(const el of panel.querySelectorAll('button'))if(el.textContent===release.export||el.textContent===release.import)decorate(el,el.textContent===release.export?'save_export':'save_import');
   openDialog(panel);
 }
 
@@ -292,7 +301,9 @@ import {tile} from './ui/icons';
 import {residence} from './money';
 import {a as assetsCopy} from './data/assets';
 import {m as marketCopy} from './data/market';
-import {shell} from './ui/shell';
+import {art,eventSeed,option} from './ui/events';
+import {settingsCopy,categoryFor,newsTitles,newsKeys} from './data/interface';
+import {shell,theme} from './ui/shell';
 type MainOptions = {
   settings: () => SettingsOptions;
   age: () => void;
@@ -433,7 +444,10 @@ export class MainScene implements Scene {
     };
     this.redraw=shell(page,[this.illustration,journal,this.advance,this.babyButton,this.controls,this.timeScaleButton,this.notice],{
       ...this.options,me:()=>this.openStats(manager.ui),skills:()=>this.openStats(manager.ui,1),
-      settings:()=>showSettings(manager.ui,this.options.settings()),activities:()=>activity.click(),
+      settings:()=>{
+        showSettings(manager.ui,this.options.settings());
+        if(import.meta.env.DEV&&this.options.versionTap)manager.ui.querySelector('dialog[open]')?.append(button('v0.1.0',this.options.versionTap,'version-number'));
+      },activities:()=>activity.click(),
       play_toys:activityTab(0),play_games:activityTab(0),trips:activityTab(1),taste:activityTab(2),rest:activityTab(3),
       practice:activityTab(4),study_focus:activityTab(4),parents:activityTab(5),pets:activityTab(0,copy.pets),hobbies:activityTab(4,copy.hobbies),
       partners:this.options.relationships,tree:this.options.relationships,social_hangout:this.options.relationships,
@@ -549,7 +563,7 @@ export class MainScene implements Scene {
       }
       fragment.append(archive);
     }
-    this.redraw?.(save);
+    eventSeed(save);this.redraw?.(save);
     this.feed.replaceChildren(fragment);
     this.feed.scrollTop = 0;
     this.advance.disabled = Boolean(save.pending.length) || yearsAt(save.ageMonths) >= task05.dataAgeCap;
@@ -605,13 +619,12 @@ export class MainScene implements Scene {
   }
 
   private feedRow(ui: HTMLElement, entry: Save['feed'][number]) {
-    const row = element('article', 'feed-item');
-    row.append(element('span', 'entry-date', dateLabel(entry.month)));
-    const story = element('div', 'feed-story');
-    story.append(element('p', '', entry.text));
-    if (entry.causes?.length) story.append(button(worldUi.log.why, () => showWhy(ui, entry.causes ?? []), 'why-button'));
-    row.append(story);
-    return row;
+    const category=(entry as {category?:string}).category||categoryFor(entry.causes?.map(c=>c.id)??[]);
+    const card=element('details','newsCard'),heading=element('summary',''),body=element('span','');
+    body.append(element('time','',dateLabel(entry.month)),element('strong','',newsTitles[category]),element('p','',entry.text));
+    heading.append(tile(newsKeys[category]),body);card.append(heading);
+    if(entry.causes?.length)card.append(button(worldUi.log.why,()=>showWhy(ui,entry.causes??[]),'why-button'));
+    return card;
   }
 
   private openStats(ui: HTMLElement,initial=0) {
@@ -813,11 +826,12 @@ export class EventCard {
   constructor(private readonly event: LifeEvent, private readonly resolve: (choice: number) => void) {}
 
   open(ui: HTMLElement) {
-    const panel = dialog(ui, this.event.title, 'center-sheet event-card');
+    const panel = dialog(ui, this.event.title, 'event-card');
     panel.addEventListener('cancel', (event) => event.preventDefault());
-    panel.append(element('h2', '', this.event.title), element('p', '', this.event.text));
+    panel.append(art(this.event),element('h2', '', this.event.title), element('p', '', this.event.text));
     this.event.choices?.forEach((choice, index) => {
-      panel.append(button(choice.label, () => closeDialog(panel, () => this.resolve(index)), 'button primary'));
+      const action=button(choice.label,()=>closeDialog(panel,()=>this.resolve(index)),'button primary');
+      option(action,choice);panel.append(action);
     });
     openDialog(panel);
   }

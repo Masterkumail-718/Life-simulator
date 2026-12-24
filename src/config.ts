@@ -543,3 +543,5 @@ export const finale={
  pet:[.19,.27,.36,.43,.55],ages:[14,17,10,5,9],ill:.01,lost:.002,damage:.16,vet:.06,bond:.08,joy:.025,
  gain:6,milestone:36,job:.05,gig:.12,friend:.16,adopt:13,practice:6
 };
+
+export const interfaceConfig={eventArtPerCategory:2,tabFade:150,rowSlide:200,eventRise:250};

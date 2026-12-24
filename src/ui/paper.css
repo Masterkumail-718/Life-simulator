@@ -142,3 +142,4 @@ html[data-text-size=extra-large]{font-size:145%}
 #ui .homeFeed .newsCard{overflow-wrap:anywhere}
 #ui .detail-page .backRow{position:sticky;top:0;z-index:2}
 
+.actionChip{display:inline-block;margin-inline-start:.5em;padding:.15em .45em;border:1px solid currentColor;border-radius:1em;color:inherit}

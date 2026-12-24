@@ -1,3 +1,4 @@
+import {staffReport} from './ui/staffReport';
 import {type Save,yearsAt,syncPlannerSchedule} from './life';
 import {venture as c,life} from './config';
 import {b,businessTypes as types,groups} from './data/businessTypes';
@@ -35,8 +36,17 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   row(f.name,t.name,b.tiers[f.tier],b.level,f.size,b.hours,hours(f).toFixed(1));
   row(b.money,fmt(f.cash),b.debt,fmt(f.bank.balance));
   if(f.wait)row(b.wait,f.wait);
-  if(f.event)text(f.event);
-  if(f.alerts.length)text(f.alerts.join(' · '));
+  if(f.staff[f.issue]){
+   text(staffReport(f));
+   for(const j of [1,0,2,4]){
+    const action=add(b.responses[j]+' · '+f.staff[f.issue].name,()=>{respond(f,f.issue,j);syncPlannerSchedule(s)});
+    for(const value of [fmt(0),'0 h']){
+     const chip=document.createElement('small');chip.className='actionChip';chip.textContent=value;action.append(chip);
+    }
+   }
+  }
+  if(f.event&&f.event!==f.problem)text(f.event);
+  const alerts=f.alerts.filter(v=>v!==b.staffIssue);if(alerts.length)text(alerts.join(' · '));
   row(b.sales,fmt(f.revenue),b.profit,fmt(f.profit),b.trend[f.trend+1]);
   row(b.rent,fmt(f.rent),b.power,fmt(f.utilities),b.pay,fmt(f.pay),b.goods,fmt(f.goods),b.payment,fmt(f.payment));
   row(b.share,pct(f.stake),b.payout,fmt(f.payout),b.stock,pct(f.supply),b.rep,pct(f.rep),b.mood,pct(f.mood));
@@ -59,9 +69,9 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   add(b.hire+' · '+fmt(wage(s)*c.worker*c.wages[f.wages]),()=>hireStaff(s,f)).disabled=f.staff.length>=t.slots*f.size;
   f.staff.forEach((w,i)=>{
    row(w.name,w.trait,fmt(w.wage*c.wages[f.wages]*(w.manager?c.premium:1)),b.stats,pct(w.skill),pct(w.loyalty),pct(w.performance));
-   if(f.issue===i)text(f.problem);
+   
    if(!w.manager&&w.skill>=c.manager)add(b.manager+' · '+pct(c.premium),()=>{for(const v of f.staff)v.manager=v===w;syncPlannerSchedule(s)});
-   b.responses.forEach((v,j)=>{if(j===2||f.issue===i)add(v,()=>{respond(f,i,j);syncPlannerSchedule(s)})});
+   b.responses.forEach((v,j)=>{if(j===2&&f.issue!==i||j===3&&f.issue===i)add(v,()=>{respond(f,i,j);syncPlannerSchedule(s)})});
   });return true;
  };
 }

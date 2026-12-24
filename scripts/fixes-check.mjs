@@ -16,7 +16,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
 
  const seen=new Set(),expected=new Set();
- for(const age of [52,17,26]){
+ for(const age of [52,17,26,70]){
  await page.goto(server.resolvedUrls.local[0]);
  await page.evaluate(async age=>{
   localStorage.clear();
@@ -45,9 +45,11 @@ try{
   if(age===52&&['Life','Career','Money'].includes(tab)){
    await page.waitForTimeout(300);await page.screenshot({path:'screenshots/fixes/'+tab+'.png'});
   }
-  for(const name of await page.locator('.topic').evaluateAll(bs=>bs.map(b=>b.ariaLabel))){
+  for(const name of await page.locator('.topic:visible').evaluateAll(bs=>bs.map(b=>b.ariaLabel))){
    if(seen.has(name))continue;
-   await page.locator('.topics').getByRole('button',{name,exact:true}).click();
+   console.log(age,tab,name);
+   const row=page.locator('.topics').getByRole('button',{name,exact:true});
+   await row.evaluate(el=>el.scrollIntoView({block:'center'}));await row.click();
    if(name==='Daily plan'){
     await page.getByRole('heading',{name,exact:true}).waitFor();await page.getByRole('button',{name:'Back to life'}).click();await page.locator('.dock').waitFor();
    }else{
@@ -67,4 +69,4 @@ try{
  }
  const missing=[...expected].filter(v=>!seen.has(v));console.log('Checked',seen.size,'missing',missing,'errors',errors);
  if(errors.length||missing.length)process.exitCode=1;
-}finally{await browser?.close();await server.close()}
+}catch(e){console.error(String(e).slice(0,600));process.exitCode=1}finally{await browser?.close();await server.close()}

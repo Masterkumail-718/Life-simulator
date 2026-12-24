@@ -271,3 +271,10 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 - Decision - Use residence currency for monthly pay and the existing autoplay setting for Auto/Hold.
 - Checks - All three part builds passed. One mobile Playwright run produced Life, Career and Money screenshots in screenshots/fixes, left unviewed.
 - Left - Final run output truncated. Verify every row title, ten menu cycles with one Month toggle, console errors and visual contrast by hand. Some secondary links open shared panels.
+
+### Task 17 follow-up
+- Added staff incident explanations, consequences and four existing responses on the business page. Added zero chips for absent costs in tuned event changes.
+- Decision - The save tracks one staff index. Use the next roster member as the other participant in conflict copy, or the owner for solo staff. Preserve promotion in the staff list.
+- Decision - Include a senior profile and compact browser output for coverage.
+- Build passed. One 390 x 844 run checked 49 titles, 10 menu cycles and one toggle with zero errors. Saved three screenshots without viewing.
+- Left - Full problem detail across other event categories and measured contrast remain incomplete. Titles do not verify content isolation on deeper shared pages.

@@ -594,3 +594,15 @@ export const professionRules={
  software:{rank:[0,0,1,1,2,2,3,4],skill:[0,1,2,3,0,1,2,3],need:[0,0,3,4,8,9,12,14],risk:[.02,.03,.04,.06,.08,.05,.09,.08],hours:40,
  multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25],events:[0,0,0,1,1,1,2,2,2,3,3,4],paths:[1,1.07,1.12],injury:.001,stress:.03,burnout:.018,layoff:.011,legal:.002}
 } as const;
+
+export const jobRules={
+ research_scientist:{hours:43,injury:0.002,stress:0.043,burnout:0.022,layoff:0.015,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ it_technician:{hours:40,injury:0.002,stress:0.032,burnout:0.014,layoff:0.009,legal:0.002,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ environmental_scientist:{hours:40,injury:0.007,stress:0.034,burnout:0.016,layoff:0.009,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ lab_scientist:{hours:39,injury:0.005,stress:0.026,burnout:0.011,layoff:0.008,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ cybersecurity_analyst:{hours:40,injury:0.0003,stress:0.052,burnout:0.027,layoff:0.008,legal:0.007,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ data_analyst:{hours:38,injury:0.0002,stress:0.024,burnout:0.012,layoff:0.009,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ electrical_engineer:{hours:41,injury:0.009,stress:0.038,burnout:0.017,layoff:0.004,legal:0.007,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ civil_engineer:{hours:44,injury:0.008,stress:0.041,burnout:0.014,layoff:0.005,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ mechanical_engineer:{hours:42,injury:0.006,stress:0.03,burnout:0.012,layoff:0.006,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+} as const;

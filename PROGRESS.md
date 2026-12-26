@@ -365,3 +365,15 @@ Batch 1 checkpoint - Software developer tasks, paths, workplace and events
 - Existing catalog check passed. Part 5 validation, migration review, simulation and Playwright remain pending.
 - Legal exposure affects reputation. Workplace risk rolls run monthly.
 Show task details on touch screens and apply monthly workplace risks
+
+### Technology and science profiles
+- [x] mechanical_engineer
+- [x] civil_engineer
+- [x] electrical_engineer
+- [x] data_analyst
+- [x] cybersecurity_analyst
+- [x] lab_scientist
+- [x] environmental_scientist
+- [x] it_technician
+- [x] research_scientist
+Batch 1 - Complete technology engineering and science profiles

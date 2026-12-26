@@ -6,5 +6,14 @@ export type Profession={
  tasks:[string,string,keyof Stats,string,string,string][],events:[string,string,string][]
 };
 import {developer} from './careers/technology/software_developer';
-export const professions:Record<string,Profession>={software_developer:developer};
+import {mechanical_engineer} from './careers/technology/mechanical_engineer';
+import {civil_engineer} from './careers/technology/civil_engineer';
+import {electrical_engineer} from './careers/technology/electrical_engineer';
+import {data_analyst} from './careers/technology/data_analyst';
+import {cybersecurity_analyst} from './careers/technology/cybersecurity_analyst';
+import {lab_scientist} from './careers/technology/lab_scientist';
+import {environmental_scientist} from './careers/technology/environmental_scientist';
+import {it_technician} from './careers/technology/it_technician';
+import {research_scientist} from './careers/technology/research_scientist';
+export const professions:Record<string,Profession>={mechanical_engineer,civil_engineer,electrical_engineer,data_analyst,cybersecurity_analyst,lab_scientist,environmental_scientist,it_technician,research_scientist,software_developer:developer};
 export const jobCopy={tasks:'Work tasks',requirements:'Requirements',path:'Career path',people:'Colleagues',history:'Job history',event:'Workplace decision',skill:'Professional skills',time:'AP',performance:'Performance',chance:'Success',risk:'Risk',branch:'Switch track',wait:'Months before switching',hours:'hours per week',next:'Next rank',done:'Resolved',setback:'A setback cost you time.',perk:'Perk',retire:'Retirement',learn:'Skill needed',pay:'Pay multiplier',active:'Current path',fee:'Cash',base:'Entry route',boss:'Reports to',culture:'Culture',clients:'Clients',health:'Health',legal:'Legal risk',injury:'Injury',stress:'Stress',burnout:'Burnout',layoff:'Layoff',notYet:'Not yet eligible',notice:'New workplace decision',safety:'Workplace risks'};

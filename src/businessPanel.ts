@@ -1,3 +1,4 @@
+import {choices} from './firmStories';
 import {councilPanel} from './council';
 import {council} from './data/council';
 import {accounts} from './accounts';
@@ -61,6 +62,7 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   panel.append(info);
   row(b.money,fmt(f.cash),b.debt,fmt(f.bank.balance));
   if(f.wait)row(b.wait,f.wait);
+  if(view==='open')choices(s,f,unit,row,add);
   if(f.stage===g.idea){
    if(!f.planned)add(x.plan,()=>f.planned=true);
    else if(!f.tested)add(x.test,()=>f.tested=true);

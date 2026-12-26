@@ -1,3 +1,4 @@
+import {storyMonth} from './firmStories';
 import {assess,closeBooks} from './accounts';
 import {operate} from './operations';
 import {operations as ops} from './config';
@@ -129,7 +130,7 @@ export function businessMonth(s:Save){
    if(!f.planned||!f.tested||f.wait)continue;
    f.stage=g.startup;f.stageProgress=0;f.complexity=complexity(f);
   }else if(f.wait)continue;
-  buildMonth(s,f);
+  buildMonth(s,f);storyMonth(s,f);
   const t=types[f.id],unit=wage(s)*c.tiers[f.tier]*f.size;
   const campaign=rounded(unit*c.marketing);
   f.marketingCost=f.ads?campaign:0;

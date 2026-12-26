@@ -580,3 +580,5 @@ export const operations={
 export const financeFirmRules={corporate:.15,sales:.012,payroll:.02,stage:.003,royalty:.09,brand:.1,resale:.5,dividend:.1,buyback:.1,crisis:.1,insured:.25,shock:.04,ownerLimit:.49,publicShare:.2} as const;
 
 export const familyFirmRules={training:.2,age:16,smooth:.6,rocky:.25,loss:.25,points:100,ceo:.8,fee:.2} as const;
+
+export const storyRules={chance:.18,window:6,task:.08,reward:.025,delay:.03,response:[.14,.05,0],time:[0,1,2],eventCount:16,path:.04} as const;

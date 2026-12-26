@@ -15,4 +15,8 @@ export const majors=rows.flatMap(([field,skill,names,career],i)=>names.split('|'
  return {field,key,name,difficulty,years,minTier:Number(uni.minimum[i][j]),weight:uni.weights[difficulty-1],
  skills:[skill,skill==='education'?'performance':'education'] as const,careers:[career,key+'_specialist']};
 }));
+for(const [key,name,field] of [['physiotherapy','Physiotherapy','Medicine and health'],['social_work','Social work','Law and society'],['library_science','Library science','Humanities']]){
+ const template=majors.find(v=>v.field===field)!;
+ majors.push({...template,key,name,careers:[key+'_specialist']});
+}
 export type Major=typeof majors[number];

@@ -1,3 +1,4 @@
+import {trainingMonth} from './training';
 import { leisure, clamp, life, type Mood, type Personality, type Stats } from './config';
 import { activities, foods, type Activity } from './data/activities';
 import { events, feedText, type LifeEvent } from './data/events';
@@ -601,7 +602,7 @@ export function advanceMonth(save: Save): Save {
     if(next.university.mode==='work')workMonth(next);
     else universityMonth(next);
     completeYear(next);
-    clearShortfall(next);renewSpecialistCare(next);laterMonth(next);
+    trainingMonth(next);clearShortfall(next);renewSpecialistCare(next);laterMonth(next);
     return next;
   }
   const draw = roll(next);
@@ -621,7 +622,7 @@ export function advanceMonth(save: Save): Save {
   teenMonth(next);
   if (!next.pending.length && next.feed[0]?.month !== next.ageMonths) quietLine(next, roll(next));
   completeYear(next);
-  clearShortfall(next);renewSpecialistCare(next);laterMonth(next);
+  trainingMonth(next);clearShortfall(next);renewSpecialistCare(next);laterMonth(next);
   return next;
 }
 

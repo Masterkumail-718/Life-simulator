@@ -15,6 +15,7 @@ import '../data/activities/childhood';
 import '../data/activities/shared';
 import '../data/activities/young';
 import '../data/activities/adult';
+import {guide} from '../data/programs';
 import {catalog,groups} from '../data/activities/catalog';
 import {available} from '../leisure';
 import {chips} from './leisure';
@@ -27,6 +28,7 @@ function add(tab:Tab,key:string,action:string,unlocked:Row['unlocked'],descripti
  rows.push({key,tab,group,icon,category:(paths[icon]??paths.trips).split('/')[0],title:label,description:s=>tab==="money"?figure(s,key)??description(s):description(s),badge,unlocked,open:a=>key==='daily_plan'?a[action]():a['row:'+key]()});
 }
 for(const k of ['school','quiz'])add('career',k,'career',student);
+add('career','career_guide','career',()=>true,()=>guide.desc,'','skills',guide.title);
 add('career','university','career',adult);
 add('career','job','career',s=>!!s.work.job,s=>jobTitle(s)+' · '+p.rank+' '+((s.work.job?.rank??0)+1));
 add('career','job_search','career',s=>work(s)&&!s.later.retired&&!s.work.prison);

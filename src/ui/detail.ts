@@ -24,6 +24,7 @@ import {permitted,healthAction,healthCost,exercise,changeHabit} from '../health'
 import {interview,listings,title,act,locations} from '../work';
 import {ventures} from '../businessPanel';
 import {leisure} from './leisure';
+import {guidePanel,near} from './guide';
 import {withdrawalPicker} from './withdraw';
 import {specialistOptions} from './specialist';
 import {paths} from './icons';
@@ -140,7 +141,9 @@ export function detail(ui:HTMLElement,s:Save,row:Row,actions:Actions,update:(s:S
    case 'dating':for(const route of Object.keys(relations.routes) as Route[])if(available(s,route))add(r.routes[route],()=>{meet(s,route);update(s);exit(actions.partners)});break;
    case 'retirement':laterOptions(s,line,add);break;
    case 'businesses':business(line,add);break;
+   case 'career_guide':guidePanel(s,panel,line,add);break;
    case 'job_search':{
+    near(s,line);
     const places=locations(s);
     add(jobs.where+' · '+places[s.work.city],()=>{s.work.city=(s.work.city+1)%places.length;s.work.marketMonth=-1});
     for(const role of listings(s)){

@@ -355,3 +355,4 @@ Remaining depth: independent branch ledgers, detailed cross-border tax rules, ne
 ### Decisions
 - Retain legacy career metadata for pay and interview matching. Use structured gates for entry and promotion. Country work-age restrictions remain in force.
 Part 1 - Model alternative career entry and promotion gates
+Part 2 - Add education registry, career guide, route planner and study alongside employment

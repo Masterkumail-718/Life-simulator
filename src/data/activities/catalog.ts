@@ -3,7 +3,7 @@ import type {SkillId} from '../skills';
 export const groups={
  outings:['Outings','trips','happiness','Explore somewhere different'],
  shop:['Shopping','budget','happiness','Look for a good find'],
- nature:['Nature and outdoors','explore','curiosity','Get some fresh air'],
+ nature:['Nature and outdoors','trips','curiosity','Get some fresh air'],
  home:['Home life','home','happiness','Spend time at home'],
  art:['Creative','hobby_art','curiosity','Make something of your own'],
  sport:['Sports and fitness','exercise','fitness','Get moving'],

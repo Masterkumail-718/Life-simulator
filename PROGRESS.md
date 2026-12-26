@@ -290,3 +290,15 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 - Fixed the group-name collision in the row renderer.
 
 - Batch B added. Work activities start at 16 and the night walk starts at 18.
+
+### Task 18 status
+- Batch C added. A, B and C catalog files complete. Skip regeneration on subsequent runs.
+- Decisions: Counts use source batch, including cross-stage entries. Six shared records are separate. Added upper limits to all 19 legacy activities.
+| Batch | Outings | Shopping | Nature | Home | Creative | Sports | Social | Learning | Wellbeing | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| childhood | 6 | 0 | 8 | 18 | 5 | 3 | 6 | 5 | 1 | 52 |
+| young | 12 | 2 | 4 | 6 | 5 | 7 | 5 | 10 | 3 | 54 |
+| adult | 12 | 2 | 3 | 15 | 4 | 4 | 8 | 8 | 4 | 60 |
+| Shared | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 6 |
+- Final build passed. One mobile check failed on startup due to a missing outdoors icon. Replaced it with trips and verified all 172 unique catalog rows load with valid icons via Vite. No screenshots. Next run resume browser verification with scripts/activities-check.mjs.
+- Remaining polish includes person-specific detail pages beyond People category lists, richer individual outcomes, and deeper cultural and stage filters. Existing non-catalog care actions retain their own feedback.

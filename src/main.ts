@@ -1,3 +1,4 @@
+import {legacyResult} from "./ui/leisure";
 import { childhood, life, task04, task05 } from './config';
 import { activities } from './data/activities';
 import { events } from './data/events';
@@ -310,10 +311,12 @@ async function ensureMain() {
     updateExtra:(s)=>{commit(s);main?.refresh(s);if(s.extra.card)run(resume)},
     activity: (activity) => {
       if (busy || !save) return;
+      const previous=save;
       const next = doActivity(save, activity);
       if (next === save) return;
       commit(next);
       manager.play(activity.sound);
+      legacyResult(previous,next,activity.label);
       main?.refresh(next);
     },
     health:()=>openFeature("health",()=>openHealth(false)),

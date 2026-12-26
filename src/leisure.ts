@@ -22,7 +22,7 @@ export function people(s:Save){
  return list;
 }
 export type Companion=ReturnType<typeof people>[number];
-export const price=(s:Save,e:Entry)=>rounded(wage(s)*s.money.price*e.cost*c.wealth[task05.wealthBands.indexOf(s.wealthBand)]);
+export const price=(s:Save,e:Entry)=>rounded(wage(s)*e.cost*c.wealth[task05.wealthBands.indexOf(s.wealthBand)]);
 const wallet=(s:Save)=>yearsAt(s.ageMonths)<life.finalAge?s.teen.money:s.cash;
 export function suitable(e:Entry,p:Companion){
  switch(e.requires){
@@ -30,7 +30,7 @@ export function suitable(e:Entry,p:Companion){
  case 'parent':return ['mother','father'].includes(p.role);
  case 'child':return ['children','niece','nephew'].includes(p.role)&&p.age<life.finalAge;
  case 'partner':return p.kind==='partner'&&p.age>=c.ages.date[0];
- case 'friend':return p.kind==='friends'||p.kind==='classmates_colleagues'&&p.role!=='teacher';
+ case 'friend':return (p.kind==='friends'||p.kind==='classmates_colleagues')&&p.age>=e.minAge&&p.age<=e.maxAge;
  case 'family':return ['family','children','partner'].includes(p.kind);
  default:return e.companion!=='none'&&(p.age>=Math.min(e.minAge,c.ages.young[0])||e.minAge===0);
  }
@@ -66,8 +66,8 @@ export function play(s:Save,e:Entry,p?:Companion){
  change(skillLabels[e.skill],s.skills[e.skill]-old);
  if(old>=c.threshold)notes.push(x.trained);
  }
- const rain=e.flags.outdoors&&s.child.weather?.kind==='rain';
- if(rain)notes.push(x.rain);else if(age<=c.ages.toddler[1])notes.push(x.young);else if(s.stats.stress<.25&&e.group==='rest')notes.push(x.calm);
+ const rain=e.flags.outdoors&&s.child.weather?.kind==='rain'&&s.child.weather.month===s.ageMonths;
+ if(rain)notes.push(x.rain);else if(age<=c.ages.toddler[1])notes.push(x.young);else if(s.stats.stress<c.relaxed&&e.group==='rest')notes.push(x.calm);
  for(const [name,n] of Object.entries(e.stats)){
  const key=name as keyof Stats,old=s.stats[key];
  s.stats[key]=clamp(old+(n+(key===main?c.bonus*(notes.length-(rain?2:0)):0))/life.points);

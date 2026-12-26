@@ -146,7 +146,7 @@ export function workMonth(s:Save){
  }
  extras(s);settle(s);
  if(j&&roll(s)<layoffOdds(s,byKey[j.key])){endJob(s,x.layoff);t.notice=x.layoff}
- if(t.job&&!professions[t.job.key])workplace(s);
+ if(t.job)workplace(s,!!professions[t.job.key]);
  if(!s.later.retired&&!t.prison&&t.story<0&&!t.offer&&!t.notice&&roll(s)<m.recruit){
   const pool=listings(s).filter(v=>!v.illegal);
   if(pool.length)t.offer=pool[Math.floor(roll(s)*pool.length)].key;

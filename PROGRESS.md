@@ -487,3 +487,14 @@ Batch 10 - Complete independent and freelance profiles
 - [x] place_of_worship_caretaker
 - [x] chaplain
 Batch 11 - Complete faith and community profiles
+- [x] petty_thief
+- [x] shoplifter_ring_runner
+- [x] scammer
+- [x] smuggler
+- [x] gang_member
+- [x] burglar
+- [x] fraudster
+- [x] hacker_for_hire
+- [x] enforcer
+- [x] crime_boss
+Batch 12 - Complete crime profiles and preserve heat detention and colleague consequences

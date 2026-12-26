@@ -43,7 +43,7 @@ export function extras(s:Save){
   t.media=Math.round(wage(s)*t.fame*f.pay);spotlight(s,j.key);
  }
 }
-export function workplace(s:Save){
+export function workplace(s:Save,specialist=false){
  const t=s.work,j=t.job;if(!j)return;
  const role=byKey[j.key];
  if(j.months%life.monthsPerYear===0)for(const person of j.staff)person.age++;
@@ -60,6 +60,7 @@ export function workplace(s:Save){
   if(!--t.abroad)s.stats.happiness=clamp(s.stats.happiness-r.impact);
   return;
  }
+ if(specialist)return;
  const injury=roll(s)<role.risk.injury*r.injury;
  const burnout=s.stats.stress>r.stress&&roll(s)<role.risk.burnout*r.burnout;
  if(!injury&&!burnout&&j.months%r.interval)return;

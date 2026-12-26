@@ -596,6 +596,16 @@ export const professionRules={
 } as const;
 
 export const jobRules={
+ crime_boss:{hours:49,injury:0.019,stress:0.086,burnout:0.043,layoff:0.036,legal:0.079,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ enforcer:{hours:31,injury:0.025,stress:0.078,burnout:0.039,layoff:0.033,legal:0.067,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ hacker_for_hire:{hours:33,injury:0.001,stress:0.065,burnout:0.036,layoff:0.032,legal:0.061,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ fraudster:{hours:34,injury:0.002,stress:0.067,burnout:0.031,layoff:0.03,legal:0.058,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ burglar:{hours:26,injury:0.017,stress:0.071,burnout:0.027,layoff:0.028,legal:0.052,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ gang_member:{hours:30,injury:0.022,stress:0.073,burnout:0.032,layoff:0.031,legal:0.048,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ smuggler:{hours:32,injury:0.018,stress:0.068,burnout:0.026,layoff:0.027,legal:0.044,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ scammer:{hours:27,injury:0.002,stress:0.061,burnout:0.023,layoff:0.029,legal:0.039,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ shoplifter_ring_runner:{hours:24,injury:0.008,stress:0.059,burnout:0.021,layoff:0.026,legal:0.033,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ petty_thief:{hours:19,injury:0.006,stress:0.055,burnout:0.018,layoff:0.024,legal:0.027,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  chaplain:{hours:38,injury:0.002,stress:0.047,burnout:0.033,layoff:0.003,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
  place_of_worship_caretaker:{hours:36,injury:0.006,stress:0.026,burnout:0.012,layoff:0.004,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  fundraiser:{hours:39,injury:0.001,stress:0.045,burnout:0.021,layoff:0.008,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},

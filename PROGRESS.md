@@ -421,3 +421,14 @@ Batch 4 - Complete creative profiles
 - [x] school_administrator
 - [x] customs_officer
 Batch 5 - Complete education and public service profiles
+- [x] electrician
+- [x] plumber
+- [x] carpenter
+- [x] welder
+- [x] mechanic
+- [x] factory_worker
+- [x] construction_worker
+- [x] machine_operator
+- [x] tailor
+- [x] site_foreman
+Batch 6 - Complete trades and manufacturing profiles

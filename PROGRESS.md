@@ -323,3 +323,4 @@ Part 5 - Add family council, heir training, estate handover and review score
 Part 6 batch 1 - Food and retail
 Part 6 batch 2 - Services and trades
 Part 6 batch 3 - Tech and creative
+Part 6 batch 4 - Large industries

@@ -354,6 +354,14 @@ function openFeature(id: FeatureId, open: () => Promise<void>) {
   });
 }
 
+import {careerTest as fixture} from './config';
+import {byKey as careerByKey} from './data/careers';
+import {jobCopy as jobText} from './data/professions';
+import {hire as hireFixture} from './work';
+import {tick as tickFixture} from './profession';
+if(import.meta.env.DEV)window.addEventListener('keydown',e=>{
+ if(e.altKey&&e.code==='KeyJ'&&!document.querySelector('dialog[open]'))developerMenu();
+});
 function developerMenu() {
   if (!import.meta.env.DEV) return;
   const panel = dialog(manager.ui, 'Developer tools');
@@ -381,6 +389,22 @@ function developerMenu() {
   };
   const status = element('p', 'menu-note');
   panel.append(status);
+  for(const electric of [false,true])panel.append(button(electric?jobText.jump:jobText.plan,()=>{
+    const next=createLife(fixture.seed,sound);
+    next.ageMonths=(electric?fixture.age:fixture.start)*life.monthsPerYear;
+    next.cash=fixture.reserve;next.university.mode='work';delete next.baby.card;
+    next.pending=[];next.teen.score=life.points;
+    if(electric){
+      next.work.training.earned={electrician:Number.MAX_SAFE_INTEGER,lic_electrician:Number.MAX_SAFE_INTEGER};
+      if(!hireFixture(next,careerByKey.electrician))return;
+      tickFixture(next,next.work.job!);
+    }
+    syncPlannerSchedule(next,false);next.actionPoints=actionPoints(next.planner);
+    closeDialog(panel,()=>run(async()=>{
+      activeId='';save=next;paused=true;
+      if(main)main.refresh(next);else await resume();
+    }));
+  },'quiet-button'));
 
   const country = field('New life country', select(countries.map((item) => ({ value: item.id, label: item.name })), save?.country.id ?? countries[0].id) as HTMLSelectElement);
   const wealth = field('New life family spread', select(task05.wealthBands.map((value) => ({ value, label: value.replace('_', ' ') })), save?.wealthBand ?? 'middle') as HTMLSelectElement);

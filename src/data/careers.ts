@@ -1,3 +1,4 @@
+import {professions} from './professions';
 import {work as c} from '../config';
 const rows=[
  ['Technology, engineering and science','education','Software developer|Mechanical engineer|Civil engineer|Electrical engineer|Data analyst|Cybersecurity analyst|Lab scientist|Environmental scientist|IT technician|Research scientist'],
@@ -32,7 +33,7 @@ export const careers=rows.flatMap(([field,skill,list],group)=>list.split('|').ma
  const basePay=c.pay[group]+index*c.payStep+(track?c.rankGrowth:0);
  const [layoff,injury,burnout]=c.risk[group];
  return {key,name,field,group,index,illegal,talent,skill:field==='Sports and entertainment'&&!['footballer','athlete','coach'].includes(key)?'performance' as const:skill,
-  ranks,basePay,curve:ranks.map((_,i)=>basePay*(1+i*c.rankGrowth)),hours:c.hours[group],
+  ranks,basePay,curve:ranks.map((_,i)=>basePay*(1+i*c.rankGrowth)),hours:professions[key]?.rules.hours??c.hours[group],
   requirements:{education,track,majors,minSkill,minAge:track?c.senior:c.age},risk:{layoff,injury,burnout}};
 }));
 export type Career=typeof careers[number];

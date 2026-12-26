@@ -38,6 +38,7 @@ export function trainingMonth(s:Save){
  if(t.elapsed<v.months){if(t.elapsed%c.term===0)record(s,x.term+' · '+v.name+' · '+t.elapsed,['study']);return}
  if(roll(s)>chances(s,v)){t.elapsed=Math.max(0,v.months-c.term);t.notice=x.fail;return}
  t.earned[v.key]=v.renewal?s.ageMonths+v.renewal:Number.MAX_SAFE_INTEGER;
+ if(v.kind==='specialization'&&v.base?.subjects)t.earned[v.base.subjects[0]+'_specialty']=Number.MAX_SAFE_INTEGER;
  if(v.kind==='specialization'&&v.base?.subjects?.includes('medicine'))t.earned.medical=Number.MAX_SAFE_INTEGER;
  if(v.major&&v.track){
  const m=majors.find(m=>m.key===v.major)!;
@@ -54,6 +55,7 @@ export function options(g:Gate){
  if(g.subjects?.length&&!g.subjects.some(k=>k===v.major||k===major?.field))return false;
  return v.track===(g.key==='doctorate'?'phd':g.key==='professional'&&['medicine','law'].includes(v.major)?v.major:g.key==='professional'?'bachelor':g.key);
  });
+ if(g.key.endsWith('_specialty'))return Object.values(programs).filter(v=>v.kind==='specialization'&&v.base?.subjects?.includes(g.key.slice(0,-10)));
  if(g.key==='medical')return Object.values(programs).filter(v=>v.kind==='specialization'&&v.base?.subjects?.includes('medicine'));
  return programs[g.key]?[programs[g.key]]:[];
 }

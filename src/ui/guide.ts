@@ -1,3 +1,4 @@
+import {jobCopy,professions} from '../data/professions';
 import {qualificationRules as c,life,task05} from '../config';
 import type {Save} from '../life';
 import {programs,guide as x,kinds,type Course} from '../data/programs';
@@ -20,6 +21,8 @@ export function guidePanel(s:Save,panel:HTMLElement,line:(v:string)=>void,add:(n
  const group=(name:string,container:HTMLElement=panel)=>{
  const d=document.createElement('details'),head=document.createElement('summary');head.textContent=name;d.append(head);container.append(d);return d;
  };
+ const earnedCourses=Object.entries(t.earned).filter(([key,end])=>programs[key]&&end>s.ageMonths);
+ if(earnedCourses.length){const box=group(jobCopy.earned);for(const [key,end] of earnedCourses)paragraph(box,programs[key].name+(programs[key].renewal?' · '+(end-s.ageMonths)+' '+x.months:''))}
  if(t.notice)line(t.notice);
  add(x.fund[t.funding],()=>t.funding=(t.funding+1)%x.fund.length);
  if(s.work.job)add(x.pause,()=>endJob(s,x.pause));
@@ -27,7 +30,7 @@ export function guidePanel(s:Save,panel:HTMLElement,line:(v:string)=>void,add:(n
  line([active.name,t.elapsed+'/'+active.months,x.months,x.fee,fmt(fee(s,active)),x.hours,s.planner.hours.study].join(' · '));
  add(x.stop,()=>{t.course='';t.elapsed=0;t.notice=''});
  }
- const paragraph=(d:HTMLElement,value:string)=>{const p=document.createElement('p');p.textContent=value;d.append(p)};
+ function paragraph(d:HTMLElement,value:string){const p=document.createElement('p');p.textContent=value;d.append(p)};
  function course(d:HTMLElement,v:Course){
  const remaining=v.months-(active===v?t.elapsed:0);
  const time=s.work.job||s.planner.hours.study<c.fullHours?remaining*2:remaining;
@@ -67,7 +70,7 @@ export function guidePanel(s:Save,panel:HTMLElement,line:(v:string)=>void,add:(n
  if(!d.open||d.childElementCount>1)return;
  routes(role).forEach((route,i)=>{paragraph(d,x.route+' '+(i+1));route.forEach(g=>step(d,g,role))});
  const ranks=group(x.path,d);
- role.ranks.slice(1).forEach((name,i)=>{paragraph(ranks,name);rankGates(role,i+1).forEach(g=>step(ranks,g,role))});
+ role.ranks.slice(1).forEach((name,i)=>{paragraph(ranks,professions[role.key]?.paths[0].ranks[i+1]??name);rankGates(role,i+1).forEach(g=>step(ranks,g,role))});
  };
  }
  };

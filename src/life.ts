@@ -1,4 +1,4 @@
-import {prepare} from './profession';
+import {migrateCareer,prepare} from './profession';
 import {trainingMonth} from './training';
 import { leisure, clamp, life, type Mood, type Personality, type Stats } from './config';
 import { activities, foods, type Activity } from './data/activities';
@@ -714,7 +714,7 @@ export function decodeSave(raw: unknown, invalid?:(reason:string)=>void): Save |
   let save = raw as Partial<Save> & { version?: number; age?: number; momentsLeft?: number; memories?: { id: string }[] };
   if (!Number.isSafeInteger(save.seed) || typeof save.settings?.sound !== 'boolean'
     || !Object.hasOwn(life.temperaments, save.temperament ?? '') || !Object.hasOwn(life.minds, save.mind ?? '')
-    || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, life.version].includes(save.version ?? -1)) return;
+    || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, life.version].includes(save.version ?? -1)) return;
 
   const isTask01 = save.version === 1;
   if (isTask01 && !Number.isSafeInteger(save.age)) return;
@@ -788,7 +788,7 @@ export function decodeSave(raw: unknown, invalid?:(reason:string)=>void): Save |
   base.planner = save.planner && validPlanner(save.planner) ? structuredClone(save.planner) : createPlanner(yearsAt(ageMonths));
   if(save.work){
     const work=base.work={...freshWork(),...structuredClone(save.work)};
-    if(work.job)prepare(work.job);
+
     if(work.job&&!Object.hasOwn(jobCatalog,work.job.key)){
       work.job=null;
       work.action='';
@@ -802,6 +802,9 @@ export function decodeSave(raw: unknown, invalid?:(reason:string)=>void): Save |
   if(save.university)base.university={...freshUniversity(),...structuredClone(save.university)};
   base.degree=save.degree?structuredClone(save.degree):undefined;
   base.degrees=Array.isArray(save.degrees)?structuredClone(save.degrees):[];
+  if(base.degree&&!base.degrees.some(v=>v.major===base.degree!.major&&v.track===base.degree!.track))base.degrees.push(base.degree);
+  if(save.version!<life.version)migrateCareer(base);
+  if(base.work.job)prepare(base.work.job);
   base.references=save.references??0;
   base.debtTotal=Number.isFinite(save.debtTotal)?save.debtTotal!:0;
   base.gpa=Number.isFinite(save.gpa)?save.gpa!:0;

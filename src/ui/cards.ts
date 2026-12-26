@@ -1,3 +1,4 @@
+import {jobCopy} from '../data/professions';
 import {taskGrid} from './profession';
 import {rankTitle} from '../profession';
 import type {Save} from '../life';
@@ -32,6 +33,7 @@ export function dashboard(s:Save,tab:string,card:HTMLElement,actions:Actions){
   line(x.performance+' '+Math.round(j.performance*100)+'% '+x.trends[j.trend+1]);
   const bar=document.createElement('progress');bar.max=1;bar.value=j.performance;bar.ariaLabel=x.performance;card.append(bar);
   if(famous.includes(j.key))line('Fame '+Math.round(s.work.fame)+' · '+s.extra.followers+' followers');
+  if(r.illegal)line(jobCopy.heat+' '+Math.round(s.work.heat*100)+'%');
   const icons={hard:'job',slack:'energy',project:'practice',network:'tab_people',raise:'tab_money',apply:'job_search',quit:'retirement'};
   const specialist=taskGrid(s,action,()=>(actions.updateExtra as unknown as (v:Save)=>void)(s));
   for(const key of Object.keys(x.actions) as Action[])if(!specialist||!['hard','project','slack'].includes(key))action(x.actions[key],icons[key],()=>{

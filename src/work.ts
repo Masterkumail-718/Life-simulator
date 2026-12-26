@@ -1,5 +1,5 @@
 import {professions} from './data/professions';
-import {workState,prepare,tick,ready} from './profession';
+import {rankTitle,workState,prepare,tick,ready} from './profession';
 import {life,clamp,work as c,task05} from './config';
 import {byKey,careers,cities,labels as x,titles,type Career} from './data/careers';
 import {w} from './data/workStories';
@@ -122,7 +122,7 @@ export function promote(s:Save,luck:number){
  (boss?.bond??0)*p.boss+bond*p.team+j.rankMonths*p.tenure-j.rank*p.rankPenalty;
  if(!ready(j,j.rank+1)||luck>=chance||!rankGates(role,j.rank+1).every(g=>earned(s,g)))return false;
  j.rank++;j.rankMonths=0;s.work.peak=Math.max(s.work.peak,j.rank+1);
- logWork(s,[x.promoted,titles[role.ranks[j.rank]]+' '+role.name,x.pay+' '+format(s,pay(s,role,j.rank,j.raise)),boss?.name].filter(Boolean).join(' · '),'promotion');return true;
+ logWork(s,[x.promoted,rankTitle(j)??(titles[role.ranks[j.rank]]+' '+role.name),x.pay+' '+format(s,pay(s,role,j.rank,j.raise)),boss?.name].filter(Boolean).join(' · '),'promotion');return true;
 }
 export function layoffOdds(s:Save,r:Career){
  return Math.max(0,-impact(s,"jobs")*finale.job+p.layoffs[s.world.economies[s.country.id]?.phase??'normal']*r.risk.layoff+(professions[r.key]?.rules.layoff??0));

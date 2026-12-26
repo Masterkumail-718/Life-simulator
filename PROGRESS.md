@@ -498,3 +498,8 @@ Batch 11 - Complete faith and community profiles
 - [x] enforcer
 - [x] crime_boss
 Batch 12 - Complete crime profiles and preserve heat detention and colleague consequences
+
+### Decisions
+- Use the first branch when migrating unbranched jobs. Preserve rank and credit the corresponding minimum professional skills.
+- Credit historical trade credentials for existing work, leave new optional courses unearned and preserve saved degree history.
+Part 5 - Migrate existing workers and qualifications, improve career task cards and rank requirements

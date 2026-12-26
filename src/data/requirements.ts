@@ -7,6 +7,7 @@ export type Kind='degree'|'program'|'licence'|'certification'|'specialization'|'
 export type Gate={kind:Kind,key:string,min:number,subjects?:string[]};
 export const gate=(kind:Kind,key:string=kind,min:number=1,subjects?:string[]):Gate=>({kind,key,min,subjects});
 export const studyRecord=()=>({earned:{} as Record<string,number>,portfolio:{} as Record<string,number>,flight:0,course:'',elapsed:0,funding:0,notice:'',last:-1});
+export const disciplines:Record<string,string>={doctor:'medicine',dentist:'dentistry',pharmacist:'pharmacy',lawyer:'law',teacher:'education',mechanical_engineer:'Engineering',civil_engineer:'Engineering',electrical_engineer:'Engineering',research_scientist:'Science',lab_scientist:'Science',environmental_scientist:'Science'};
 const professional:Record<string,string>={doctor:'medicine',lawyer:'law',dentist:'dentistry',pharmacist:'pharmacy'};
 const academic:Record<string,string>={
  physiotherapist:'physiotherapy',psychologist:'psychology',architect:'architecture',counsellor:'psychology',hr_officer:'Business',social_worker:'social_work',librarian:'library_science',diplomat:'international_relations',school_administrator:'education',tax_officer:'accounting',civil_servant:'public_administration',paralegal:'legal_studies'
@@ -38,7 +39,7 @@ export function routes(r:Career):Gate[][]{
  if(subjects.length){
  const level=['psychologist','counsellor','librarian'].includes(k)?'master':'bachelor';
  const paths=[[...common,gate('degree',level,1,subjects),...licence]];
- if(['software_developer','data_analyst','cybersecurity_analyst','marketing_manager','consultant'].includes(k))paths.push([...common,gate('skill',r.skill,c.advanced),gate('experience',r.field,c.experience)]);
+ if(['software_developer','data_analyst','cybersecurity_analyst','marketing_manager','consultant'].includes(k))paths.push([...common,gate('skill',k==='software_developer'?'coding':k==='data_analyst'||k==='cybersecurity_analyst'?'technology':'business',c.advanced),gate('experience',r.field,c.experience)]);
  return paths;
  }
  if(vocational.includes(k))return [[...common,gate('program',k),...licence]];
@@ -48,8 +49,9 @@ export function rankGates(r:Career,rank:number):Gate[]{
  const gates=[gate('experience',r.key,rank*work.performance.minMonths/life.monthsPerYear)];
  if(rank>=c.rank){
  if(r.key==='doctor')gates.push(gate('specialization','medical'));
+ else if(disciplines[r.key]&&rank===r.ranks.length-1)gates.push(gate('specialization',disciplines[r.key]+'_specialty'));
  if(r.key==='pilot')gates.push(gate('certification','type_rating'));
- if(r.key==='electrician')gates.push(gate('licence','master_electrician'));
+ if(r.key==='electrician'&&rank===r.ranks.length-1)gates.push(gate('licence','master_electrician'));
  if(r.key==='accountant')gates.push(gate('licence','lic_accountant'));
  }
  return gates;
@@ -71,6 +73,7 @@ export function earned(s:Save,g:Gate):boolean{
  const months=s.work.history.reduce((n,j)=>n+(related(j.key)?j.to-j.from:0),0);
  return months+(s.work.job&&related(s.work.job.key)?s.work.job.months:0)>=Math.round(g.min*life.monthsPerYear);
  }
+ case 'specialization':return !!t.earned[key];
  case 'degree':return s.degrees.some(d=>{
  const major=majors.find(v=>v.key===d.major);
  if(g.subjects?.length&&!g.subjects.some(v=>v===d.major||v===major?.field))return false;

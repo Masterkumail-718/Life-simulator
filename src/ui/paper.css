@@ -169,3 +169,7 @@ html:not(.reduce-motion) .activity-result{animation:activity-up .2s ease-out}
 .firm-summary p:nth-child(2){font-weight:700;color:var(--accent)}
 #ui .detail-page .shortcuts button{min-width:0;overflow-wrap:anywhere}
 #ui .detail-page .activity-result{max-width:90%;position:fixed}
+
+#ui .shortcuts .career-task{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#ui .career-task small{font-size:.77rem;font-weight:400}
+#ui .career-task .stat-chip{padding:.15rem .45rem;background:var(--surface);border:1px solid var(--line);border-radius:1rem;font-size:.74rem}

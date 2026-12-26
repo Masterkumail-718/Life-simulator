@@ -5,9 +5,28 @@ import {rounded,wage} from './money';
 import {chooseLine} from './journal';
 import type {Job} from './work';
 export const workState=()=>({branch:0,switchAt:-1,expertise:[] as number[],decision:-1,seenEvents:[] as number[],speaker:''});
+import {routes,rankGates,studyRecord} from './data/requirements';
+import {byKey} from './data/careers';
+import {programs} from './data/programs';
+export function migrateCareer(s:Save){
+ const t=s.work.training={...studyRecord(),...s.work.training};
+ for(const d of s.degrees)t.earned[d.track+'_'+d.major]=Number.MAX_SAFE_INTEGER;
+ const j=s.work.job;if(!j)return;
+ const v=professions[j.key],role=byKey[j.key];if(!v||!role)return;
+ prepare(j);
+ j.expertise=j.expertise.map(n=>Math.max(n,v.rules.gates[j.rank]));
+ for(const g of [...routes(role)[0],...rankGates(role,j.rank)]){
+  const key=g.key==='medical'?'family_medicine':g.key,p=programs[key];
+  if(!p||!['program','licence','certification','specialization'].includes(g.kind))continue;
+  t.earned[key]??=p.renewal?s.ageMonths+p.renewal:Number.MAX_SAFE_INTEGER;
+  if(g.key==='medical')t.earned.medical=Number.MAX_SAFE_INTEGER;
+ }
+}
 export function prepare(j:Job){
  const v=professions[j.key];if(!v)return;
  if(!j.expertise)Object.assign(j,workState());
+ if(!v.paths[j.branch])j.branch=0;
+ j.rank=Math.max(0,Math.min(j.rank,v.rules.gates.length-1));
  j.expertise=v.skills.map((_,i)=>j.expertise[i]??0);
  j.staff?.forEach((w,i)=>w.trait=i===0?v.boss:v.peers[(i-1)%v.peers.length]);
 }
@@ -46,14 +65,14 @@ export function perform(s:Save,i:number){
  j.expertise[k]=Math.min(life.points,prior+c.growth);
  j.performance=clamp(before+(win?c.performance:-c.loss));
  s.stats[stat]=clamp(old+(win?c.delta:-c.delta));
- const lines=task.slice(3) as string[],result=win?(chooseLine(s,lines,roll(s))??lines.find(line=>line!==s.feed[0]?.text)!) :task[0]+' · '+x.setback;
+ const lines=task.slice(3) as string[],result=win?(chooseLine(s,lines,roll(s))??lines.find(line=>line!==s.feed[0]?.text)!) :[task[0],x.setback,v.skills[k],j.expertise[k]].join(' · ');
  record(s,result,['work']);
  return {story:result,changes:[[x.time,-c.ap],[v.skills[k],j.expertise[k]-prior],[x.performance,(j.performance-before)*life.points],[stat,(s.stats[stat]-old)*life.points]] as [string,number][]};
 }
 export function respond(s:Save,paid:boolean){
  const j=s.work.job;if(!j||j.decision<0)return;
  const cost=paid?rounded(wage(s)*c.fee):0,time=paid?0:c.ap;
- if(s.cash<cost||s.actionPoints.free<time)return;
+ if((paid&&s.cash<cost)||s.actionPoints.free<time)return;
  const outcome=professions[j.key].events[j.decision][paid?2:1];
  s.cash=rounded(s.cash-cost);s.actionPoints.free-=time;
  j.performance=clamp(j.performance+c.performance);

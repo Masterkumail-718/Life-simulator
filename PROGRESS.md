@@ -465,3 +465,14 @@ Batch 8 - Complete transport and public safety profiles
 - [x] model
 - [x] presenter
 Batch 9 - Complete sports and entertainment profiles
+- [x] freelancer
+- [x] content_creator
+- [x] tutor
+- [x] handyman
+- [x] translator
+- [x] event_planner
+- [x] solo_app_developer
+- [x] driver_for_apps
+- [x] photographer_for_hire
+- [x] founder
+Batch 10 - Complete independent and freelance profiles

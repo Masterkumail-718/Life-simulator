@@ -596,6 +596,16 @@ export const professionRules={
 } as const;
 
 export const jobRules={
+ founder:{hours:49,injury:0.001,stress:0.069,burnout:0.038,layoff:0.022,legal:0.009,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ photographer_for_hire:{hours:37,injury:0.003,stress:0.041,burnout:0.019,layoff:0.015,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ driver_for_apps:{hours:39,injury:0.008,stress:0.044,burnout:0.021,layoff:0.013,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ solo_app_developer:{hours:41,injury:0.001,stress:0.047,burnout:0.029,layoff:0.016,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ event_planner:{hours:43,injury:0.005,stress:0.055,burnout:0.026,layoff:0.012,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ translator:{hours:36,injury:0.0004,stress:0.037,burnout:0.018,layoff:0.009,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ handyman:{hours:39,injury:0.012,stress:0.034,burnout:0.014,layoff:0.009,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ tutor:{hours:28,injury:0.0004,stress:0.027,burnout:0.013,layoff:0.01,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ content_creator:{hours:37,injury:0.001,stress:0.045,burnout:0.026,layoff:0.016,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ freelancer:{hours:35,injury:0.0003,stress:0.046,burnout:0.025,layoff:0.019,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  presenter:{hours:39,injury:0.001,stress:0.046,burnout:0.022,layoff:0.012,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
  model:{hours:34,injury:0.005,stress:0.042,burnout:0.022,layoff:0.019,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  dj:{hours:33,injury:0.005,stress:0.048,burnout:0.026,layoff:0.016,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},

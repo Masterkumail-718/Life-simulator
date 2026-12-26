@@ -46,7 +46,8 @@ export function tick(s:Save,j:Job){
  if(roll(s)<r.injury){s.stats.health=clamp(s.stats.health-c.delta);record(s,x.injury+' · '+v.workplace,['work'])}
  if(roll(s)<r.legal){s.stats.reputation=clamp(s.stats.reputation-c.delta);record(s,x.legal+' · '+v.workplace,['work'])}
  if(!j.staff?.length||j.decision>=0||j.months%c.interval)return;
- const available=v.events.map((_,i)=>i).filter(i=>v.rules.events[i]<=j.rank&&!j.seenEvents.includes(i));
+ const stage=byKey[j.key].illegal?Math.max(j.rank,Math.min(s.work.criminalRecord,s.work.history.filter(h=>h.key===j.key).length)):j.rank;
+ const available=v.events.map((_,i)=>i).filter(i=>v.rules.events[i]<=stage&&!j.seenEvents.includes(i));
  if(!available.length){j.seenEvents.pop();return}
  const i=available[Math.floor(roll(s)*available.length)];
  j.decision=i;j.seenEvents.unshift(i);j.seenEvents.length=Math.min(c.window,j.seenEvents.length);

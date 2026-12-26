@@ -37,7 +37,7 @@ export function match(s:Save,r:Career){
 }
 export function eligible(s:Save,r:Career){
  const req=r.requirements;
- if(r.key==='founder')return !s.work.prison&&yearsAt(s.ageMonths)>=venture.age&&s.firms.length<venture.limit;
+ if(r.key==='founder')return !s.later.retired&&!s.work.prison&&yearsAt(s.ageMonths)>=venture.age&&s.firms.length<venture.limit;
  if(s.later.retired||s.work.prison||yearsAt(s.ageMonths)<Math.max(s.country.legal.workAge,req.minAge))return false;
  return routes(r).some(path=>path.every(step=>earned(s,step)));
 }

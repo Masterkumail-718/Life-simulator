@@ -402,7 +402,7 @@ function developerMenu() {
     syncPlannerSchedule(next,false);next.actionPoints=actionPoints(next.planner);
     closeDialog(panel,()=>run(async()=>{
       activeId='';save=next;paused=true;
-      if(main)main.refresh(next);else await resume();
+      if(main)main.refresh(next);else await ensureMain();
     }));
   },'quiet-button'));
 

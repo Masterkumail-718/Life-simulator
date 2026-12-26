@@ -20,6 +20,7 @@
     "check:conditions": "node --experimental-strip-types scripts/check-conditions.mjs",
     "check:relationships": "node --experimental-strip-types scripts/check-relationships.mjs",
     "check:money": "node --experimental-strip-types scripts/check-money.mjs",
+    "sim:careers": "node --experimental-strip-types scripts/sim-careers.mjs",
     "check:careers": "node --experimental-strip-types scripts/check-careers.mjs",
     "check:majors": "node --experimental-strip-types scripts/check-majors.mjs",
     "check:countries": "node --experimental-strip-types scripts/check-countries.mjs",

@@ -3,7 +3,7 @@ import {qualificationRules as c,life,task05} from '../config';
 import type {Save} from '../life';
 import {programs,guide as x,kinds,type Course} from '../data/programs';
 import {careers,fields,type Career} from '../data/careers';
-import {earned,routes,rankGates,type Gate} from '../data/requirements';
+import {disciplines,earned,routes,rankGates,type Gate} from '../data/requirements';
 import {enrollCourse,chances,fee,options} from '../training';
 import {format} from '../money';
 import {endJob} from '../work';
@@ -34,7 +34,8 @@ export function guidePanel(s:Save,panel:HTMLElement,line:(v:string)=>void,add:(n
  function course(d:HTMLElement,v:Course){
  const remaining=v.months-(active===v?t.elapsed:0);
  const time=s.work.job||s.planner.hours.study<c.fullHours?remaining*2:remaining;
- const detail=[v.name,time+' '+x.months,fmt(remaining*fee(s,v)),x.pass+' '+Math.round(chances(s,v)*life.points)+'%',v.paid?x.apprentice:'',v.renewal?x.valid+' '+v.renewal+' '+x.months:''].filter(Boolean).join(' · ');
+ const specialty=v.kind==='specialization'?careers.filter(r=>disciplines[r.key]&&v.base?.subjects?.includes(disciplines[r.key])).map(r=>r.name).join(', '):'';
+ const detail=[v.name,time>=life.monthsPerYear?(time/life.monthsPerYear).toFixed(1)+' '+x.years:time+' '+x.months,specialty?x.path+' · '+specialty:'',fmt(remaining*fee(s,v)),x.pass+' '+Math.round(chances(s,v)*life.points)+'%',v.paid?x.apprentice:'',v.renewal?x.valid+' '+v.renewal+' '+x.months:''].filter(Boolean).join(' · ');
  if(v.base&&!earned(s,v.base)){
  paragraph(d,detail+' · '+x.blocked+' · '+title(v.base));
  for(const prev of options(v.base))course(d,prev);
@@ -68,7 +69,23 @@ export function guidePanel(s:Save,panel:HTMLElement,line:(v:string)=>void,add:(n
  const d=group(role.name,parent);
  d.ontoggle=()=>{
  if(!d.open||d.childElementCount>1)return;
- routes(role).forEach((route,i)=>{paragraph(d,x.route+' '+(i+1));route.forEach(g=>step(d,g,role))});
+ routes(role).forEach((route,i)=>{
+ const todo=new Set<Course>();
+ function plan(g:Gate){
+  if(earned(s,g))return;
+  const choices=options(g);
+  const next=choices.find(v=>v===active)??choices.sort((a,b)=>a.rate*a.months-b.rate*b.months)[0];
+  if(!next||todo.has(next))return;
+  if(next.base)plan(next.base);
+  todo.add(next);
+ }
+ route.forEach(plan);
+ const courses=[...todo],left=(v:Course)=>v.months-(active===v?t.elapsed:0);
+ const months=courses.reduce((sum,v)=>sum+left(v),0)*(s.work.job||s.planner.hours.study<c.fullHours?2:1);
+ const total=courses.reduce((sum,v)=>sum+left(v)*fee(s,v),0);
+ paragraph(d,[x.route+' '+(i+1),months?x.study+' · '+(months/life.monthsPerYear).toFixed(2)+' '+x.years:'',months?x.cost+' · '+fmt(total):''].filter(Boolean).join(' · '));
+ route.forEach(g=>step(d,g,role))
+ });
  const ranks=group(x.path,d);
  role.ranks.slice(1).forEach((name,i)=>{paragraph(ranks,professions[role.key]?.paths[0].ranks[i+1]??name);rankGates(role,i+1).forEach(g=>step(ranks,g,role))});
  };

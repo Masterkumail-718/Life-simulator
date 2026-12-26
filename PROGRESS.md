@@ -503,3 +503,18 @@ Batch 12 - Complete crime profiles and preserve heat detention and colleague con
 - Use the first branch when migrating unbranched jobs. Preserve rank and credit the corresponding minimum professional skills.
 - Credit historical trade credentials for existing work, leave new optional courses unearned and preserve saved degree history.
 Part 5 - Migrate existing workers and qualifications, improve career task cards and rank requirements
+
+### Task 20 final check
+- Done 12/12 fields, 120/120 careers, 960 job tasks, 1,440 decisions and 360 paths. Nothing outstanding on the career list.
+- Build, check:careers including v12 electrician migration, and check:text passed. Text suite repetition 2.93%.
+- Mobile 390x844 passed with zero console errors after bypassing the school exam in the temporary developer fixture. Captures in screenshots/careers. In development press Alt+J to open the developer menu.
+- Decisions. After detention, prior convictions and previous stints can unlock later consequence events. This fixed the initial coverage gap for 10 illegal roles.
+- Simulation uses an adult with strong health and study stats and a large cash reserve, comparing course costs and practising skills. It exercises work months, retraining and rehire, excluding wider life events. First branch varies by country for test coverage. Not an affordability test.
+
+| Country | Reached | Mean qualification years | Mean peak rank | First branch | Invalid | Stuck | Repeated lines |
+|---|---|---|---|---|---|---|---|
+| Ethiopia | 120 | 2.07 | 5.39 | 1 | 0 | 0 | 0.63% |
+| Oman | 120 | 2.07 | 5.41 | 2 | 0 | 0 | 0.55% |
+| Switzerland | 120 | 2.10 | 5.40 | 3 | 0 | 0 | 0.67% |
+
+- All careers reached at least 80% event coverage across the three runs. First manual check recommended with an existing worker, study alongside employment and review the next promotion gates.

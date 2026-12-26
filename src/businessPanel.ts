@@ -1,3 +1,5 @@
+import {councilPanel} from './council';
+import {council} from './data/council';
 import {accounts} from './accounts';
 import {op} from './data/enterprise';
 import {operationsPanel} from './operationsPanel';
@@ -101,6 +103,8 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   if(f.marketingCost||f.restockCost)row('Last month',b.ads,fmt(f.marketingCost??0),'Auto restock',fmt(f.restockCost??0));
   row(b.share,pct(f.stake),b.payout,fmt(f.payout),b.stock,pct(f.supply),b.rep,pct(f.rep),b.mood,pct(f.mood));
   const spend=(label:string,n:number,fn:()=>void)=>{add(label+' · '+fmt(n),()=>{f.cash-=n;fn();syncPlannerSchedule(s)}).disabled=f.cash<n};
+  if(view===council.title){councilPanel(s,f,row,add);return true}
+  if(f.stage>=g.listed)add(council.title,()=>view=council.title);
   if(view===op.accounts){accounts(s,f,row,add,()=>view='');return true}
   add(op.accounts,()=>view=op.accounts);
   if(operationsPanel(s,f,view,unit,row,add,spend))return true;

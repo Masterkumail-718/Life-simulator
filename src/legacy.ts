@@ -2,6 +2,7 @@ import {legacy as c,life} from './config';
 import {type Person,type Save,createLife,yearsAt,personAge,record,roll,syncPlannerSchedule} from './life';
 import {isSibling} from './data/family';
 import {type Child,ageOf,newborn} from './children';
+import {reserved,handover} from './council';
 import {value} from './business';
 import {z,estates} from './data/legacy';
 import {y} from './data/children';
@@ -35,7 +36,7 @@ export function tree(s:Save){
 export function estate(s:Save){
  const rule=estates[residence(s).id]??estates.default;
  const funeral=rounded(wage(s)*c.funeral);
- const gross=Math.max(0,rounded(netWorth(s)-funeral));
+ const gross=Math.max(0,rounded(netWorth(s)-funeral-s.firms.filter(f=>reserved(s,f)).reduce((n,f)=>n+value(f),0)));
  const tax=rounded(gross*rule.tax),estate=rounded(gross-tax);
  const p=s.relations.partner,spouse=p?.stage==='married'&&s.relations.rights.inheritance?p:null;
  const heirs:Heir[]=s.family.children.filter(v=>v.alive).map(v=>({name:v.name,age:ageOf(s,v),role:z.child,id:v.id,amount:0,home:0}));
@@ -126,6 +127,7 @@ export function inherit(old:Save,index:number){
  next.legacy.tree=tree(old).filter(v=>v.name!==chosen.name&&v.generation<=old.legacy.generation+1);
  next.cash=chosen.amount;next.money.home=chosen.home;next.money.price=old.money.price;next.money.houseIndex=old.money.houseIndex;
  for(const firm of old.firms){
+  if(reserved(old,firm)){if(kid&&kid.id===firm.successor)handover(next,firm,chosen.age);continue}
   const price=value(firm);
   if(price>0&&price<=next.cash){next.firms.push(structuredClone(firm));next.cash=rounded(next.cash-price)}
  }

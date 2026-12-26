@@ -1,3 +1,5 @@
+import {legacyScore} from './council';
+import {council} from './data/council';
 import {dialog,openDialog,button,element} from './screens';
 import {type Save,yearsAt} from './life';
 import {life,relations} from './config';
@@ -41,7 +43,7 @@ export function endPanel(ui:HTMLElement,s:Save,commit:(s:Save)=>void,start:(s?:S
   add(z.review,review);
  }
  function review(){
-  clear();e.review=true;commit(s);head(z.time);
+  clear();e.review=true;commit(s);head(z.time);line(council.score,legacyScore(s));
   line(s.name,z.generation,s.legacy.generation);
   for(const v of s.legacy.timeline)line(z.age,yearsAt(v.month),v.tag,v.text);
   if(!s.legacy.timeline.length)line(z.empty);

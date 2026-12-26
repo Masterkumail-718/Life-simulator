@@ -319,3 +319,4 @@ Part 2 - Replace instant expansion with funded projects and milestone outcomes
 - Task 19 supersedes zero-hour delegation. Both managers keep operations automatic with a half-hour oversight floor.
 Part 3 - Connect operating decisions and staffing to business performance
 Part 4 - Add rolling accounts, taxes, group reporting and equity actions
+Part 5 - Add family council, heir training, estate handover and review score

@@ -443,3 +443,14 @@ Batch 6 - Complete trades and manufacturing profiles
 - [x] baker
 - [x] grocer
 Batch 7 - Complete agriculture hospitality food and retail profiles
+- [x] bus_driver
+- [x] taxi_driver
+- [x] truck_driver
+- [x] pilot
+- [x] flight_attendant
+- [x] train_driver
+- [x] soldier
+- [x] police_officer
+- [x] firefighter
+- [x] ship_crew
+Batch 8 - Complete transport and public safety profiles

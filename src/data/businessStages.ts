@@ -11,5 +11,5 @@ export const stages=[
  ['Family dynasty','Complete a generational handover','Family council, succession and heir roles','Succession training','Family disputes','Founder dependence']
 ] as const;
 export const growthText={
- stage:'Stage',progress:'Progress',complexity:'Complexity',entry:'Entry',unlock:'Unlocks',cost:'Costs',risk:'Risk',remove:'Replaces',next:'Next stage',plan:'Write the business plan',test:'Test a prototype',launch:'Launch business',ready:'Ready to launch',down:'Business contracted to',up:'Business grew into',overhead:'Administration',loss:'Consecutive losses',requirements:['Sites','Profitable months','Customers','Systems','Staff quality','Brand','Cash buffer']
+ dev:'Dev · Advance business stage',wallet:'Personal cash',skill:'Staff skill',stage:'Stage',progress:'Progress',complexity:'Complexity',entry:'Entry',unlock:'Unlocks',cost:'Costs',risk:'Risk',remove:'Replaces',next:'Next stage',plan:'Write the business plan',test:'Test a prototype',launch:'Launch business',ready:'Ready to launch',down:'Business contracted to',up:'Business grew into',overhead:'Administration',loss:'Consecutive losses',requirements:['Sites','Profitable months','Customers','Systems','Staff quality','Brand','Cash buffer']
 };

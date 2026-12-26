@@ -325,3 +325,4 @@ Part 6 batch 2 - Services and trades
 Part 6 batch 3 - Tech and creative
 Part 6 batch 4 - Large industries
 Part 6 batch 5 - Generate 160 tasks, 256 sector incidents and 60 late-stage scenarios
+Part 7 - Add business dashboard, separate action screens and change chips

@@ -164,3 +164,8 @@ html[data-text-size=extra-large]{font-size:145%}
 html:not(.reduce-motion) .activity-result{animation:activity-up .2s ease-out}
 @keyframes activity-up{from{translate:0 100%}}
 .together{display:grid;gap:.3rem}.together button{width:100%}
+
+.firm-summary{background:var(--surface);padding:.75rem;border:1px solid var(--line);border-radius:1rem;overflow-wrap:anywhere}
+.firm-summary p:nth-child(2){font-weight:700;color:var(--accent)}
+#ui .detail-page .shortcuts button{min-width:0;overflow-wrap:anywhere}
+#ui .detail-page .activity-result{max-width:90%;position:fixed}

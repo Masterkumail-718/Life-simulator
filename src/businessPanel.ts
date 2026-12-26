@@ -1,3 +1,7 @@
+import {metrics,results} from './businessResults';
+import {tile} from './ui/icons';
+import {ac} from './data/accounts';
+import {restoreStage} from './businessGrowth';
 import {choices} from './firmStories';
 import {councilPanel} from './council';
 import {council} from './data/council';
@@ -18,8 +22,14 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
  let kind=0,place=0,budget=c.normal,funding=0;
  let view=initial?'types':'',id=0,tier=c.normal,name='',error='',f:Firm;
  const fmt=(n:number)=>format(s,n),pct=(n:number)=>Math.round(n*life.points)+'%';
- return (text:(v:string)=>void,add:(label:string,fn:()=>void)=>HTMLButtonElement)=>{
+ return (text:(v:string)=>void,make:(label:string,fn:()=>void)=>HTMLButtonElement)=>{
   if(yearsAt(s.ageMonths)<c.age)return false;
+  const add=(label:string,fn:()=>void)=>make(label,()=>{
+   const active=f&&s.firms.includes(f)?f:null;
+   const before=active?metrics(active,s.cash):null;
+   fn();
+   if(active&&before&&s.firms.includes(active))queueMicrotask(()=>results(panel,before,metrics(active,s.cash)));
+  });
   const row=(...args:(string|number)[])=>text(args.join(' · '));
   if(!view){
    row(b.title,b.founder);
@@ -44,6 +54,10 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
    }));return true;
   }
   const t=types[f.id],unit=wage(s)*f.size*c.tiers[f.tier];
+
+  const subhead=(title:string)=>{const h=document.createElement('h3');h.textContent=title;panel.append(h)};
+  if(view!=='open')subhead(view);
+  const marker=panel.lastElementChild;
   const local=unit/f.size,stage=stages[f.stage-1];
   f.stageProgress=progress(f,local);f.complexity=complexity(f);
   row(f.name,t.name,b.tiers[f.tier],b.level,f.stage===g.idea?0:f.size,b.hours,hours(f).toFixed(1));
@@ -62,13 +76,21 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   panel.append(info);
   row(b.money,fmt(f.cash),b.debt,fmt(f.bank.balance));
   if(f.wait)row(b.wait,f.wait);
-  if(view==='open')choices(s,f,unit,row,add);
-  if(f.stage===g.idea){
+
+  const summary=document.createElement('article');summary.className='summaryCard firm-summary';
+  if(view==='open'){
+   row(b.profit,fmt(f.profit),b.trend[f.trend+1],ac.worth,fmt(value(f)));
+   if(f.alerts.length)text(f.alerts.join(' · '));
+   while(marker?.nextElementSibling)summary.append(marker.nextElementSibling);
+   panel.append(summary);
+   if(import.meta.env.DEV&&f.stage<g.dynasty)add(x.dev,()=>{f.stage++;f.wait=0;f.planned=f.tested=true;restoreStage(f);syncPlannerSchedule(s)});
+  }
+  if(f.stage===g.idea){choices(s,f,unit,row,add);
    if(!f.planned)add(x.plan,()=>f.planned=true);
    else if(!f.tested)add(x.test,()=>f.tested=true);
    else if(!f.wait)add(x.launch,()=>{f.stage=g.startup;syncPlannerSchedule(s)});
    else text(x.ready);
-   add(b.sell,()=>sell(s,f));return true;
+   add(b.sell,()=>{sell(s,f);view=''});return true;
   }
   note(ex.systems,stages.slice(0,f.stage).map(v=>v[2]).join(' · '));
   if(view===ex.title){
@@ -88,7 +110,62 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
    }
    return true;
   }
-  if(f.changes.length)text(f.changes[0]);
+  const spend=(label:string,n:number,fn:()=>void)=>{add(label+' · '+fmt(n),()=>{f.cash-=n;fn();syncPlannerSchedule(s)}).disabled=f.cash<n};
+  if(view===council.title){councilPanel(s,f,row,add);return true}
+
+  if(view==='open'){
+   const grid=document.createElement('div');grid.className='shortcuts';
+   panel.append(grid);
+   for(const [key,icon,min] of [[op.products,'home',g.startup],[op.suppliers,'trips',g.small],[op.staff,'staff',g.startup],[op.equipment,'skills',g.established],[op.marketing,'fame',g.startup],[op.accounts,'budget',g.startup],[ex.title,'businesses',g.small],[op.compliance,'alert',g.established]] as const){
+    const action=add(key,()=>{view=key;panel.scrollTop=0});
+    action.prepend(tile(icon));action.disabled=f.stage<min;
+    if(action.disabled)action.append(' · '+x.stage+' '+min);
+    grid.append(action);
+   }
+  if(f.stage>=g.listed)add(council.title,()=>view=council.title);
+
+   choices(s,f,unit,row,add);
+   subhead(ex.changed);
+   for(const v of f.changes)text(v);
+   if(f.event)text(f.event);
+  row(b.sales,fmt(f.revenue),b.profit,fmt(f.profit),b.trend[f.trend+1]);
+  row(b.rent,fmt(f.rent),b.power,fmt(f.utilities),b.pay,fmt(f.pay),b.goods,fmt(f.goods),b.payment,fmt(f.payment));
+  if(f.marketingCost||f.restockCost)row('Last month',b.ads,fmt(f.marketingCost??0),'Auto restock',fmt(f.restockCost??0));
+  row(b.share,pct(f.stake),b.payout,fmt(f.payout),b.stock,pct(f.supply),b.rep,pct(f.rep),b.mood,pct(f.mood));
+  if(f.stage>=g.small&&f.systems<c.levels)spend(b.systems+' · '+f.systems,unit*c.system,()=>f.systems++);
+
+   return true;
+  }
+  if(view===op.accounts){
+   accounts(s,f,row,add,()=>view='');
+  if(!f.bank.balance)add(b.loan+' · '+fmt(unit),()=>error=financeFirm(s,f,unit)?'':b.denied);
+  if(f.invest||f.partner)add((f.invest?b.invest:b.partner)+' · '+pct(c.units)+' · '+fmt(unit),()=>{f.stake+=c.units;f.cash+=unit;f.invest=f.partner=false}).disabled=f.stake+c.units>=1;
+  add(b.inject+' · '+fmt(unit*c.units),()=>{s.cash-=unit*c.units;f.cash+=unit*c.units}).disabled=s.cash<unit*c.units;
+  spend(b.draw,unit*c.units,()=>s.cash+=unit*c.units);
+  add((f.offer?ac.offer:b.sell)+' · '+fmt(value(f)),()=>{
+   if(f.stake&&!f.offer&&f.average<=0){error=b.veto;return}
+   sell(s,f);view='';error='';
+  }).disabled=f.cash<f.bank.balance&&value(f)<=0;
+
+   return true;
+  }
+  operationsPanel(s,f,view,unit,row,add,spend);
+  if(view===op.products){
+  add(b.price+' · '+pct(c.price[f.price]),()=>f.price=(f.price+1)%c.price.length);
+
+  }
+  const marketing=specialist(f,'marketing'),stock=specialist(f,'stock');
+  if(view===op.marketing){
+  if(marketing)row(specialistNames.marketing,marketing.name,'Auto campaign '+fmt(unit*c.marketing)+'/month');
+  else if(!f.ads)add(b.ads+' · '+fmt(unit*c.marketing),()=>f.ads=true);
+
+  }
+  if(view===op.suppliers||view===op.products){
+  if(stock)row(specialistNames.stock,stock.name,'Auto refill to 100% before and after sales',f.supply<1?'Cost to fill '+fmt(restockCost(f,unit)):'Full stock');
+  else if(f.supply<1)spend(b.restock,restockCost(f,unit),()=>f.supply=1);
+
+  }
+  if(view!==op.staff)return true;
   if(f.staff[f.issue]){
    text(staffReport(f));
    for(const j of [1,0,2,4]){
@@ -98,36 +175,7 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
     }
    }
   }
-  if(f.event&&f.event!==f.problem)text(f.event);
-  const alerts=f.alerts.filter(v=>v!==b.staffIssue);if(alerts.length)text(alerts.join(' · '));
-  row(b.sales,fmt(f.revenue),b.profit,fmt(f.profit),b.trend[f.trend+1]);
-  row(b.rent,fmt(f.rent),b.power,fmt(f.utilities),b.pay,fmt(f.pay),b.goods,fmt(f.goods),b.payment,fmt(f.payment));
-  if(f.marketingCost||f.restockCost)row('Last month',b.ads,fmt(f.marketingCost??0),'Auto restock',fmt(f.restockCost??0));
-  row(b.share,pct(f.stake),b.payout,fmt(f.payout),b.stock,pct(f.supply),b.rep,pct(f.rep),b.mood,pct(f.mood));
-  const spend=(label:string,n:number,fn:()=>void)=>{add(label+' · '+fmt(n),()=>{f.cash-=n;fn();syncPlannerSchedule(s)}).disabled=f.cash<n};
-  if(view===council.title){councilPanel(s,f,row,add);return true}
-  if(f.stage>=g.listed)add(council.title,()=>view=council.title);
-  if(view===op.accounts){accounts(s,f,row,add,()=>view='');return true}
-  add(op.accounts,()=>view=op.accounts);
-  if(operationsPanel(s,f,view,unit,row,add,spend))return true;
-  for(const [key,min] of [[op.products,g.startup],[op.suppliers,g.small],[op.staff,g.startup],[op.equipment,g.established],[op.marketing,g.startup],[op.compliance,g.established]] as const)add(key,()=>view=key).disabled=f.stage<min;
-  add(b.price+' · '+pct(c.price[f.price]),()=>f.price=(f.price+1)%c.price.length);
   add(b.pay+' · '+pct(c.wages[f.wages]),()=>f.wages=(f.wages+1)%c.wages.length);
-  const marketing=specialist(f,'marketing'),stock=specialist(f,'stock');
-  if(marketing)row(specialistNames.marketing,marketing.name,'Auto campaign '+fmt(unit*c.marketing)+'/month');
-  else if(!f.ads)add(b.ads+' · '+fmt(unit*c.marketing),()=>f.ads=true);
-  if(stock)row(specialistNames.stock,stock.name,'Auto refill to 100% before and after sales',f.supply<1?'Cost to fill '+fmt(restockCost(f,unit)):'Full stock');
-  else if(f.supply<1)spend(b.restock,restockCost(f,unit),()=>f.supply=1);
-  add(ex.title,()=>view=ex.title);
-  if(f.stage>=g.small&&f.systems<c.levels)spend(b.systems+' · '+f.systems,unit*c.system,()=>f.systems++);
-  if(!f.bank.balance)add(b.loan+' · '+fmt(unit),()=>error=financeFirm(s,f,unit)?'':b.denied);
-  if(f.invest||f.partner)add((f.invest?b.invest:b.partner)+' · '+pct(c.units)+' · '+fmt(unit),()=>{f.stake+=c.units;f.cash+=unit;f.invest=f.partner=false}).disabled=f.stake+c.units>=1;
-  add(b.inject+' · '+fmt(unit*c.units),()=>{s.cash-=unit*c.units;f.cash+=unit*c.units}).disabled=s.cash<unit*c.units;
-  spend(b.draw,unit*c.units,()=>s.cash+=unit*c.units);
-  add(b.sell+' · '+fmt(value(f)),()=>{
-   if(f.stake&&!f.offer&&f.average<=0){error=b.veto;return}
-   sell(s,f);view='';error='';
-  }).disabled=f.cash<f.bank.balance&&value(f)<=0;
   const salary=fmt(wage(s)*c.worker*c.wages[f.wages])+'/month';
   text(marketing&&stock?op.staffing:op.staffing);
   const hr=specialist(f,'hr');
@@ -146,3 +194,4 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   });return true;
  };
 }
+

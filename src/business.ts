@@ -169,6 +169,7 @@ export function businessMonth(s:Save){
    if(f.cash>=rounded(f.restockCost+campaign)){f.marketingCost=campaign;f.ads=true}
    else skipped.push('Marketing skipped · Low business cash');
   }
+  f.pressure=clamp(f.pressure-expansion.recovery);
   const price=c.price[f.price],cycle=c.cycle[s.world.economies[residence(s).id]?.phase??'normal'];
   const demand=operation.demand*t.demand*(1+f.capacityBonus)*f.consistency*cycle*(1+(1-price)*c.elasticity)*Math.max(c.low,1-f.pressure-f.ignored*c.damage)*(c.base+f.rep);
   const organic=unit*demand*price*Math.min(1,quality)*Math.min(1,f.supply/t.supply)*(1+shock);
@@ -188,13 +189,16 @@ export function businessMonth(s:Save){
   const net=assess(s,f,operatingNet-f.restockCost,unit);
   f.ads=false;f.payout=Math.max(0,net*f.stake);f.trend=Math.sign(net-f.payout-f.profit);
   f.profit=rounded(net-f.payout);f.cash=rounded(f.cash+f.profit);f.average+=(f.profit-f.average)*c.smooth;
+  if(f.cash<0&&f.cash>=-unit*c.loss){
+   f.bank=loan('bank',rounded(f.bank.balance-f.cash));f.cash=0;
+  }
   closeBooks(f);
   f.mood=clamp(f.mood+c.training*(quality-price*c.base-f.ignored*c.damage-(f.supply?0:c.loss)));
   f.rep=clamp(f.rep+(f.mood-f.rep)*c.training);
   f.alerts=[f.issue>=0?b.staffIssue:'',f.cash<unit*c.low?b.poor:'',f.supply<c.low?b.empty:'',f.mood<c.low?b.angry:''].filter(Boolean);
   f.alerts.push(...skipped);
   const milestone=grow(f,unit/f.size);if(milestone)news(s,f,milestone+' · '+stages[f.stage-1][2]);
-  if(f.cash<-unit*c.loss){
+  if(f.cash<-unit*c.loss||f.bank.balance>unit*finance.limit.bank&&f.cash<=0){
    s.money.loans.bank=loan('bank',s.money.loans.bank.balance+f.bank.balance-f.cash);
    s.money.creditScore=Math.min(finance.scoreMax,s.money.creditScore+c.credit);
    s.stats.reputation=clamp(s.stats.reputation-c.penalty);s.work.notice=pick(s,b.fail);log(s,f,s.work.notice);

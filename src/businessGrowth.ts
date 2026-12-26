@@ -1,3 +1,4 @@
+import {profile} from './data/enterprise';
 import {storyState} from './firmStories';
 import {succession} from './council';
 import {books} from './accounts';
@@ -20,6 +21,10 @@ export function restoreStage(f:Firm){
   const stage=f.size>=g.startup?g.multi:f.systems?g.established:f.staff.length?g.small:g.startup;
   Object.assign(f,stageState(),{stage,planned:true,tested:true});
  }
+ const roles=profile(f.id).roles;
+ f.staff.forEach((w,i)=>w.role??=i%roles.length);
+ f.marketingCost??=0;f.restockCost??=0;
+ f.closing??=f.cash;
  f.complexity=complexity(f);
  return f;
 }

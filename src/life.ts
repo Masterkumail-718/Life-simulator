@@ -712,7 +712,7 @@ export function decodeSave(raw: unknown, invalid?:(reason:string)=>void): Save |
   let save = raw as Partial<Save> & { version?: number; age?: number; momentsLeft?: number; memories?: { id: string }[] };
   if (!Number.isSafeInteger(save.seed) || typeof save.settings?.sound !== 'boolean'
     || !Object.hasOwn(life.temperaments, save.temperament ?? '') || !Object.hasOwn(life.minds, save.mind ?? '')
-    || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, life.version].includes(save.version ?? -1)) return;
+    || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, life.version].includes(save.version ?? -1)) return;
 
   const isTask01 = save.version === 1;
   if (isTask01 && !Number.isSafeInteger(save.age)) return;

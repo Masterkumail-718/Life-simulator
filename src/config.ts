@@ -72,7 +72,7 @@ type Tuning = { minAge: number; energyCost: number; changes: Partial<Stats>; cha
 type SocialTuning = Tuning & { closeness: number };
 
 export const life = {
-  version: 11,
+  version: 12,
   storage: 'life.save',
   settingsStorage: 'life.settings',
   legacyMomentsPerYear: 8,
@@ -582,3 +582,5 @@ export const financeFirmRules={corporate:.15,sales:.012,payroll:.02,stage:.003,r
 export const familyFirmRules={training:.2,age:16,smooth:.6,rocky:.25,loss:.25,points:100,ceo:.8,fee:.2} as const;
 
 export const storyRules={chance:.18,window:6,task:.08,reward:.025,delay:.03,response:[.14,.05,0],time:[0,1,2],eventCount:16,path:.04} as const;
+
+export const enterpriseTest={count:100,years:40,capital:1600,small:6,practice:.85,siteGoal:25,heirAge:22,repeatWindow:6,staffRatio:.32,steps:2,high:2,progressAge:30,low:1,market:1,threshold:.65} as const;

@@ -596,6 +596,16 @@ export const professionRules={
 } as const;
 
 export const jobRules={
+ customs_officer:{hours:41,injury:0.006,stress:0.047,burnout:0.021,layoff:0.002,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ school_administrator:{hours:38,injury:0.001,stress:0.037,burnout:0.019,layoff:0.003,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ urban_planner:{hours:39,injury:0.002,stress:0.039,burnout:0.017,layoff:0.004,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ diplomat:{hours:44,injury:0.003,stress:0.051,burnout:0.024,layoff:0.002,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ tax_officer:{hours:38,injury:0.0003,stress:0.034,burnout:0.016,layoff:0.002,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ librarian:{hours:36,injury:0.002,stress:0.022,burnout:0.009,layoff:0.004,legal:0.002,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ social_worker:{hours:40,injury:0.005,stress:0.063,burnout:0.036,layoff:0.003,legal:0.007,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ civil_servant:{hours:37,injury:0.0003,stress:0.027,burnout:0.013,layoff:0.002,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ professor:{hours:44,injury:0.0004,stress:0.045,burnout:0.028,layoff:0.005,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ teacher:{hours:41,injury:0.002,stress:0.054,burnout:0.029,layoff:0.003,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  architect:{hours:43,injury:0.003,stress:0.05,burnout:0.023,layoff:0.008,legal:0.008,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
  video_editor:{hours:42,injury:0.001,stress:0.047,burnout:0.025,layoff:0.014,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  journalist:{hours:43,injury:0.004,stress:0.053,burnout:0.029,layoff:0.011,legal:0.009,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},

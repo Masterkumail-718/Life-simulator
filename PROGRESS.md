@@ -410,3 +410,14 @@ Batch 3 - Complete business finance and law profiles
 - [x] video_editor
 - [x] architect
 Batch 4 - Complete creative profiles
+- [x] teacher
+- [x] professor
+- [x] civil_servant
+- [x] social_worker
+- [x] librarian
+- [x] tax_officer
+- [x] diplomat
+- [x] urban_planner
+- [x] school_administrator
+- [x] customs_officer
+Batch 5 - Complete education and public service profiles

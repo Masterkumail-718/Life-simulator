@@ -596,6 +596,16 @@ export const professionRules={
 } as const;
 
 export const jobRules={
+ chaplain:{hours:38,injury:0.002,stress:0.047,burnout:0.033,layoff:0.003,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ place_of_worship_caretaker:{hours:36,injury:0.006,stress:0.026,burnout:0.012,layoff:0.004,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ fundraiser:{hours:39,injury:0.001,stress:0.045,burnout:0.021,layoff:0.008,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ aid_worker:{hours:44,injury:0.012,stress:0.062,burnout:0.038,layoff:0.008,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ youth_worker:{hours:37,injury:0.006,stress:0.051,burnout:0.029,layoff:0.004,legal:0.007,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ counsellor:{hours:34,injury:0.0003,stress:0.043,burnout:0.032,layoff:0.004,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ community_organiser:{hours:40,injury:0.003,stress:0.047,burnout:0.026,layoff:0.006,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ volunteer_coordinator:{hours:37,injury:0.001,stress:0.038,burnout:0.019,layoff:0.006,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ charity_worker:{hours:37,injury:0.003,stress:0.043,burnout:0.026,layoff:0.006,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ faith_leader:{hours:40,injury:0.001,stress:0.04,burnout:0.023,layoff:0.003,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  founder:{hours:49,injury:0.001,stress:0.069,burnout:0.038,layoff:0.022,legal:0.009,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
  photographer_for_hire:{hours:37,injury:0.003,stress:0.041,burnout:0.019,layoff:0.015,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  driver_for_apps:{hours:39,injury:0.008,stress:0.044,burnout:0.021,layoff:0.013,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},

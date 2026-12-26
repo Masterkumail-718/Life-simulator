@@ -476,3 +476,14 @@ Batch 9 - Complete sports and entertainment profiles
 - [x] photographer_for_hire
 - [x] founder
 Batch 10 - Complete independent and freelance profiles
+- [x] faith_leader
+- [x] charity_worker
+- [x] volunteer_coordinator
+- [x] community_organiser
+- [x] counsellor
+- [x] youth_worker
+- [x] aid_worker
+- [x] fundraiser
+- [x] place_of_worship_caretaker
+- [x] chaplain
+Batch 11 - Complete faith and community profiles

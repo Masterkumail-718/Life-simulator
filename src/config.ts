@@ -596,6 +596,16 @@ export const professionRules={
 } as const;
 
 export const jobRules={
+ presenter:{hours:39,injury:0.001,stress:0.046,burnout:0.022,layoff:0.012,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ model:{hours:34,injury:0.005,stress:0.042,burnout:0.022,layoff:0.019,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ dj:{hours:33,injury:0.005,stress:0.048,burnout:0.026,layoff:0.016,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ influencer:{hours:35,injury:0.001,stress:0.051,burnout:0.032,layoff:0.019,legal:0.009,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ streamer:{hours:38,injury:0.002,stress:0.057,burnout:0.037,layoff:0.016,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ comedian:{hours:32,injury:0.001,stress:0.047,burnout:0.027,layoff:0.019,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ actor:{hours:39,injury:0.005,stress:0.048,burnout:0.024,layoff:0.022,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ coach:{hours:40,injury:0.007,stress:0.049,burnout:0.025,layoff:0.015,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ athlete:{hours:30,injury:0.025,stress:0.048,burnout:0.023,layoff:0.014,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ footballer:{hours:32,injury:0.028,stress:0.047,burnout:0.02,layoff:0.018,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  ship_crew:{hours:46,injury:0.016,stress:0.051,burnout:0.027,layoff:0.005,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
  firefighter:{hours:42,injury:0.023,stress:0.069,burnout:0.035,layoff:0.002,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  police_officer:{hours:42,injury:0.014,stress:0.068,burnout:0.035,layoff:0.003,legal:0.01,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},

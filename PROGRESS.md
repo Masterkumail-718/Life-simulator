@@ -454,3 +454,14 @@ Batch 7 - Complete agriculture hospitality food and retail profiles
 - [x] firefighter
 - [x] ship_crew
 Batch 8 - Complete transport and public safety profiles
+- [x] footballer
+- [x] athlete
+- [x] coach
+- [x] actor
+- [x] comedian
+- [x] streamer
+- [x] influencer
+- [x] dj
+- [x] model
+- [x] presenter
+Batch 9 - Complete sports and entertainment profiles

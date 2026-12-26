@@ -388,3 +388,14 @@ Batch 1 - Complete technology engineering and science profiles
 - [x] lab_technician
 - [x] public_health_officer
 Batch 2 - Complete medicine health and care profiles
+- [x] accountant
+- [x] bank_clerk
+- [x] financial_analyst
+- [x] marketing_manager
+- [x] hr_officer
+- [x] sales_rep
+- [x] lawyer
+- [x] paralegal
+- [x] consultant
+- [x] insurance_agent
+Batch 3 - Complete business finance and law profiles

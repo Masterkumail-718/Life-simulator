@@ -278,3 +278,9 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 - Decision - Include a senior profile and compact browser output for coverage.
 - Build passed. One 390 x 844 run checked 49 titles, 10 menu cycles and one toggle with zero errors. Saved three screenshots without viewing.
 - Left - Full problem detail across other event categories and measured contrast remain incomplete. Titles do not verify content isolation on deeper shared pages.
+
+## Task 18
+### Decisions
+- Use planner pools from age 13 and energy before then, with pocket money before adulthood and personal cash after.
+- Keep existing skills and journal history. Show companion choices within each People category.
+- Engine build passed. Catalog batches pending.

@@ -11,6 +11,9 @@ export type Tab=keyof typeof tabs;
 export type Actions=Record<string,()=>void>;
 type Read=(s:Save)=>string;
 export type Row={key:string,tab:Tab,group:string,icon:string,category:string,title:string,description:Read,badge:Read,unlocked:(s:Save)=>boolean,open:(actions:Actions,s:Save)=>void};
+import {catalog,groups} from '../data/activities/catalog';
+import {available} from '../leisure';
+import {chips} from './leisure';
 export const rows:Row[]=[];
 const age=(s:Save)=>yearsAt(s.ageMonths),adult=(s:Save)=>age(s)>=life.finalAge,manual=(s:Save)=>age(s)>=childhood.autoAge;
 const student=(s:Save)=>!!s.child.school&&!adult(s),work=(s:Save)=>adult(s)&&s.university.mode==='work',money=(s:Save)=>age(s)>=finance.unlock;
@@ -38,11 +41,12 @@ add('people','children','relationships',s=>adult(s)||!!s.family.children.length)
 add('people','classmates_colleagues','classmates',s=>student(s)||!!s.work.job||s.university.mode==='study');
 add('people','family_tree','tree',manual);
 add('people','dating','partners',s=>age(s)>=relations.age&&!s.relations.partner);
+for(const e of catalog)add('activities',e.key,e.key,s=>available(s,e),s=>chips(s,e),groups[e.group][0],e.icon,e.title);
 add('activities','daily_plan','planner',s=>age(s)>=task05.planner.unlockAge);
 for(const [i,line] of ['play_toys play_games','study_focus practice','exercise diet doctor habits rest taste','social_hangout parents','','trips','pets'].entries()){
  for(const key of line.split(' ').filter(Boolean)){
   const icon=({rest:'energy',taste:'diet',parents:'family'} as Record<string,string>)[key]||key;
-  add('activities',key,key,s=>manual(s)&&(!['diet','exercise'].includes(key)||age(s)>=13)&&(key!=='habits'||adult(s))&&(key!=='pets'||!!s.extra.pet||age(s)>=finale.adopt),undefined,p.group[i],icon);
+  add('activities',key,key,s=>manual(s)&&(!['play_toys','play_games','study_focus','practice','taste','trips','parents'].includes(key)||age(s)<=12)&&(!['diet','exercise'].includes(key)||age(s)>=13)&&(key!=='habits'||adult(s))&&(key!=='pets'||!!s.extra.pet||age(s)>=finale.adopt),undefined,p.group[i],icon);
  }
  if(i===4)Object.keys(paths).filter(k=>k.startsWith('hobby_')).forEach((k,j)=>add('activities',k,'hobbies',s=>age(s)>=finale.practice,s=>extra.skills[j]+' · '+s.extra.levels[j]+'/'+life.points,p.group[i],k,extra.skills[j]));
 }

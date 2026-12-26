@@ -546,3 +546,9 @@ export const finale={
 };
 
 export const interfaceConfig={eventArtPerCategory:2,tabFade:150,rowSlide:200,eventRise:250};
+
+export const leisure={
+ limits:{hobby:120,nature:120,blocks:5,stuffed:5,car:6,rattle:3,book:6,peekaboo:3,crayons:8,window:5,crawl:3,garden:12,walk:12,taste:12,nap:120,quiet:120,daydream:120,words:5,songs:6},
+ ages:{baby:[0,3],toddler:[3,5],child:[6,12],little:[1,12],young:[13,29],date:[16,29],adult:[30,59],grown:[18,59],all:[0,120],shared:[6,120],out:[13,120]},
+ duration:2000,practice:2,threshold:10,bonus:1,bond:3,energy:-4,gain:4,rest:5,price:.003,wealth:[.6,.8,1,1.2,1.5],reward:.002,companions:8,
+} as const;

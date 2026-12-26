@@ -23,6 +23,7 @@ import {h,habits} from '../data/conditions';
 import {permitted,healthAction,healthCost,exercise,changeHabit} from '../health';
 import {interview,listings,title,act,locations} from '../work';
 import {ventures} from '../businessPanel';
+import {leisure} from './leisure';
 import {withdrawalPicker} from './withdraw';
 import {specialistOptions} from './specialist';
 import {paths} from './icons';
@@ -45,6 +46,7 @@ export function detail(ui:HTMLElement,s:Save,row:Row,actions:Actions,update:(s:S
   target=panel;panel.replaceChildren(button('← Back',()=>panel.close(),'quiet-button backRow'),element('h2','',row.title));
   if(m.notice&&row.tab==='money'){line(m.notice);add(labels.next,()=>m.notice='')}
   if(row.tab==='money')line(labels.cash+' · '+fmt(yearsAt(s.ageMonths)<finance.adult?s.teen.money:s.cash));
+  if(leisure(panel,s,k,update))return;
   switch(k){
    case 'budget':case 'taxes_pension':{
     const totals=summary(m.lines);if(k==='budget')line(labels.incoming+' '+fmt(totals.income)+' · '+labels.outgoing+' '+fmt(totals.out));

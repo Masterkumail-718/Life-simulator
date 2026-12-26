@@ -1,4 +1,4 @@
-import { clamp, life, type Mood, type Personality, type Stats } from './config';
+import { leisure, clamp, life, type Mood, type Personality, type Stats } from './config';
 import { activities, foods, type Activity } from './data/activities';
 import { events, feedText, type LifeEvent } from './data/events';
 import { canTarget, family, isCampus, isExtraSibling, isSibling, responses, type PersonId, type SiblingId, type SocialAction } from './data/family';
@@ -306,6 +306,7 @@ export function ageLock(minAge: number, save: Save) {
 export function activityLock(save: Save, activity: Activity) {
   const rule = life.activity[activity.id];
   const age = yearsAt(save.ageMonths);
+  if(age>leisure.limits[activity.id])return activity.label;
   return ageLock(rule.minAge, save)
     || (age >= task05.planner.unlockAge && save.actionPoints[activityPool(activity)] < task05.planner.actionPointCost ? 'More time needed' : '')
     || (age < task05.planner.unlockAge && save.child.sick && rule.energyCost >= childhood.illness.blockCost ? 'Rest first' : '')

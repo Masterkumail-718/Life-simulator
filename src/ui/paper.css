@@ -156,3 +156,11 @@ html[data-text-size=extra-large]{font-size:145%}
 #ui .detail-page .backRow{position:sticky;top:0;z-index:2}
 
 .actionChip{display:inline-block;margin-inline-start:.5em;padding:.15em .45em;border:1px solid currentColor;border-radius:1em;color:inherit}
+
+.activity-result{position:fixed;z-index:9999;bottom:calc(1rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,30rem);background:var(--surface);color:var(--ink);padding:1rem;border:1px solid var(--line);border-radius:1rem;box-shadow:0 5px 25px #0004;pointer-events:auto}
+.activity-result span{display:inline-flex;align-items:center;gap:.2rem;padding:.22rem;margin:.15rem;border-radius:.45rem;font-size:.8rem}
+.activity-result .tile{width:1.3rem;height:1.3rem}
+.activity-result .gain{background:#dff5df;color:#16472f}.activity-result .loss{background:#ffe2d3;color:#732813}
+html:not(.reduce-motion) .activity-result{animation:activity-up .2s ease-out}
+@keyframes activity-up{from{translate:0 100%}}
+.together{display:grid;gap:.3rem}.together button{width:100%}

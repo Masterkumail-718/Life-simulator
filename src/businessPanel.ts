@@ -1,6 +1,8 @@
 import {staffReport} from './ui/staffReport';
 import {type Save,yearsAt,syncPlannerSchedule} from './life';
-import {venture as c,life} from './config';
+import {stages,growthText as x} from './data/businessStages';
+import {progress,requirements,complexity} from './businessGrowth';
+import {growthRules as g,venture as c,life} from './config';
 import {b,businessTypes as types,groups} from './data/businessTypes';
 import {type Firm,quote,start,financeFirm,respond,hireStaff,hours,sell,value,specialistNames,specialist,regularCount,restockCost} from './business';
 import {wage,format} from './money';
@@ -12,7 +14,7 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   const row=(...args:(string|number)[])=>text(args.join(' · '));
   if(!view){
    row(b.title,b.founder);
-   for(const firm of s.firms)add([firm.name,types[firm.id].name,fmt(firm.profit),b.trend[firm.trend+1],b.alerts,firm.alerts.length,b.open].join(' · '),()=>{f=firm;view='open'});
+   for(const firm of s.firms)add([firm.name,stages[firm.stage-1][0],types[firm.id].name,fmt(firm.profit),b.trend[firm.trend+1],b.alerts,firm.alerts.length,b.open].join(' · '),()=>{f=firm;view='open'});
    add(b.start,()=>view='types').disabled=s.firms.length>=c.limit;return false;
   }
   add(b.back,()=>{view=view==='fund'?'types':'';error=''});
@@ -33,9 +35,31 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
    }));return true;
   }
   const t=types[f.id],unit=wage(s)*f.size*c.tiers[f.tier];
-  row(f.name,t.name,b.tiers[f.tier],b.level,f.size,b.hours,hours(f).toFixed(1));
+  const local=unit/f.size,stage=stages[f.stage-1];
+  f.stageProgress=progress(f,local);f.complexity=complexity(f);
+  row(f.name,t.name,b.tiers[f.tier],b.level,f.stage===g.idea?0:f.size,b.hours,hours(f).toFixed(1));
+  row(x.stage,f.stage,stage[0],x.progress,f.stageProgress+'%',x.complexity,f.complexity);
+  const info=document.createElement('details'),heading=document.createElement('summary');
+  heading.textContent=f.stage<g.dynasty?x.next+' · '+stages[f.stage][0]:stage[0];info.append(heading);
+  function note(label:string,value:string){const p=document.createElement('p');p.textContent=label+' · '+value;info.append(p)}
+  [x.entry,x.unlock,x.cost,x.risk,x.remove].forEach((label,i)=>note(label,stage[i+1]));
+  if(f.stage!==g.idea){
+   note(x.loss,String(f.lossRun));
+   for(const {label,value,goal} of requirements(f,local)){
+    const show=(n:number)=>label===x.requirements.at(-1)?fmt(n):goal<1?pct(n):String(n);
+    note(label,show(value)+' / '+show(goal));
+   }
+  }
+  panel.append(info);
   row(b.money,fmt(f.cash),b.debt,fmt(f.bank.balance));
   if(f.wait)row(b.wait,f.wait);
+  if(f.stage===g.idea){
+   if(!f.planned)add(x.plan,()=>f.planned=true);
+   else if(!f.tested)add(x.test,()=>f.tested=true);
+   else if(!f.wait)add(x.launch,()=>{f.stage=g.startup;syncPlannerSchedule(s)});
+   else text(x.ready);
+   add(b.sell,()=>sell(s,f));return true;
+  }
   if(f.staff[f.issue]){
    text(staffReport(f));
    for(const j of [1,0,2,4]){
@@ -59,8 +83,8 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   else if(!f.ads)add(b.ads+' · '+fmt(unit*c.marketing),()=>f.ads=true);
   if(stock)row(specialistNames.stock,stock.name,'Auto refill to 100% before and after sales',f.supply<1?'Cost to fill '+fmt(restockCost(f,unit)):'Full stock');
   else if(f.supply<1)spend(b.restock,restockCost(f,unit),()=>f.supply=1);
-  if(f.size<c.capacity)spend(b.expand,unit*c.expansion,()=>f.size++);
-  if(f.systems<c.levels)spend(b.systems+' · '+f.systems,unit*c.system,()=>f.systems++);
+  if(f.stage>=g.established&&f.size<g.thresholds[g.dynasty-1][0])spend(b.expand,unit*c.expansion,()=>f.size++);
+  if(f.stage>=g.small&&f.systems<c.levels)spend(b.systems+' · '+f.systems,unit*c.system,()=>f.systems++);
   if(!f.bank.balance)add(b.loan+' · '+fmt(unit),()=>error=financeFirm(s,f,unit)?'':b.denied);
   if(f.invest||f.partner)add((f.invest?b.invest:b.partner)+' · '+pct(c.units)+' · '+fmt(unit),()=>{f.stake+=c.units;f.cash+=unit;f.invest=f.partner=false}).disabled=f.stake+c.units>=1;
   add(b.inject+' · '+fmt(unit*c.units),()=>{s.cash-=unit*c.units;f.cash+=unit*c.units}).disabled=s.cash<unit*c.units;
@@ -82,7 +106,7 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   f.staff.forEach((w,i)=>{
    row(w.specialty?specialistNames[w.specialty]+' · '+w.name:w.name,w.trait,fmt(w.wage*c.wages[f.wages]*(w.manager?c.premium:1)),b.stats,pct(w.skill),pct(w.loyalty),pct(w.performance));
    
-   if(!w.specialty&&!w.manager&&w.skill>=c.manager)add(b.manager+' · '+pct(c.premium),()=>{for(const v of f.staff)v.manager=v===w;syncPlannerSchedule(s)});
+   if(f.stage>=g.small&&!w.specialty&&!w.manager&&w.skill>=c.manager)add(b.manager+' · '+pct(c.premium),()=>{for(const v of f.staff)v.manager=v===w;syncPlannerSchedule(s)});
    b.responses.forEach((v,j)=>{if(j===2&&f.issue!==i||j===3&&f.issue===i)add(v,()=>{respond(f,i,j);syncPlannerSchedule(s)})});
   });return true;
  };

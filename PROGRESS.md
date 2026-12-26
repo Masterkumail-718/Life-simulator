@@ -302,3 +302,13 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 | Shared | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 6 |
 - Final build passed. One mobile check failed on startup due to a missing outdoors icon. Replaced it with trips and verified all 172 unique catalog rows load with valid icons via Vite. No screenshots. Next run resume browser verification with scripts/activities-check.mjs.
 - Remaining polish includes person-specific detail pages beyond People category lists, richer individual outcomes, and deeper cultural and stage filters. Existing non-catalog care actions retain their own feedback.
+
+## Task 19
+### Decisions
+- Keep the location tier separate from maturity. Map older firms by site count, systems and staff while retaining cash and personnel.
+- Use sales volume in local wage units as a customer estimate until the operations engine supplies customer counts. Complexity increases overhead and event risk.
+- Keep existing manager automation. Sustained losses reduce maturity without deleting sites or staff.
+### Status
+- Part 1 committed locally. Ten stage definitions, thresholds, progress, complexity, planning and prototype actions, shrinkage and initial legacy defaults. Production build passed.
+- Resume at Part 2. Current site purchases are temporary. Wire international, listed and handedOver flags in Parts 2, 4 and 5. Later stage unlock descriptions are previews until their systems ship.
+- Parts 2–8, all five content batches, version migration and final checks pending. No simulation or browser check yet.

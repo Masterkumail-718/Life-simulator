@@ -552,3 +552,14 @@ export const leisure={
  ages:{baby:[0,3],toddler:[3,5],child:[6,12],little:[1,12],young:[13,29],date:[16,29],adult:[30,59],grown:[18,59],all:[0,120],shared:[6,120],out:[13,120]},
  relaxed:.25,duration:2000,practice:2,threshold:10,bonus:1,bond:3,energy:-4,gain:4,rest:5,price:.003,wealth:[.6,.8,1,1.2,1.5],reward:.002,companions:8,
 } as const;
+
+export const growthRules={
+ idea:1,startup:2,small:3,established:4,multi:5,regional:6,national:7,international:8,listed:9,dynasty:10,
+ losses:4,customerScale:100,stageWeight:6,siteWeight:2,staffWeight:.5,systemRelief:2,overhead:.001,risk:.003,
+ // Sites, profit streak, monthly customers, systems, team quality, brand, cash in local wage units
+ thresholds:[
+ [0,0,0,0,0,0,0],[1,0,0,0,0,0,0],[1,2,30,0,.2,.35,.15],[1,4,65,1,.35,.45,.3],
+ [2,5,120,1,.4,.5,.5],[6,6,360,2,.45,.55,1],[21,7,1200,2,.5,.6,2],
+ [22,8,1600,3,.55,.65,3],[24,10,2000,3,.6,.7,4],[25,12,2400,3,.65,.75,5]
+ ] as const
+} as const;

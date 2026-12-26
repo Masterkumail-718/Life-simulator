@@ -1,4 +1,5 @@
-import {venture as c,life,finance,clamp} from './config';
+import {stageState,complexity,progress,grow} from './businessGrowth';
+import {growthRules as g,venture as c,life,finance,clamp} from './config';
 import {b,businessTypes as types,businessEvents} from './data/businessTypes';
 import {type Save,record,roll,syncPlannerSchedule,yearsAt} from './life';
 import {wage,loan,approval,residence,rounded} from './money';
@@ -12,7 +13,7 @@ export function quote(s:Save,id:number,tier:number){
 }
 function create(s:Save,id:number,tier:number,name:string){
  const {cost,wait}=quote(s,id,tier);
- return {id,tier,name,wait,cash:cost*c.reserve,stake:0,bank:loan('bank'),price:c.normal,wages:c.normal,staff:[] as Worker[],systems:0,size:1,ads:false,pressure:0,
+ return {...stageState(),id,tier,name,wait,cash:cost*c.reserve,stake:0,bank:loan('bank'),price:c.normal,wages:c.normal,staff:[] as Worker[],systems:0,size:1,ads:false,pressure:0,
   supply:1,rep:c.base,mood:c.base,profit:0,average:0,trend:0,revenue:0,rent:0,utilities:0,pay:0,goods:0,payment:0,payout:0,rentFactor:1,
   marketingCost:0,restockCost:0,
   alerts:[] as string[],issue:-1,problem:'',ignored:0,seen:[] as number[],event:'',offer:false,invest:false,partner:false};
@@ -23,7 +24,7 @@ export const value=(f:Firm)=>rounded(Math.max(0,f.cash+Math.max(0,f.average)*c.m
 export const businessWorth=(s:Save)=>s.firms.reduce((n,f)=>n+value(f),0);
 const managed=(f:Firm)=>f.staff.some(w=>w.manager&&w.skill>=c.manager);
 const operatingHours=(f:Firm)=>Math.max(c.floor,c.hours-Number(managed(f))*c.relief-f.systems*c.auto);
-export const hours=(f:Firm)=>specialist(f,'marketing')&&specialist(f,'stock')?0:operatingHours(f);
+export const hours=(f:Firm)=>f.stage===g.idea?0:specialist(f,'marketing')&&specialist(f,'stock')?0:operatingHours(f);
 export function businessBlocks(s:Save){
  const total=s.firms.reduce((n,f)=>n+hours(f),0);
  return total>0&&yearsAt(s.ageMonths)>=c.age?[{id:'business',label:b.founder,hours:total,locked:true as const}]:[];
@@ -48,6 +49,7 @@ export const specialist=(f:Firm,role:Specialty)=>f.staff.find(w=>w.specialty===r
 export const regularCount=(f:Firm)=>f.staff.filter(w=>!w.specialty).length;
 export const restockCost=(f:Firm,unit:number)=>rounded(unit*c.units*(1-f.supply));
 export function hireStaff(s:Save,f:Firm,specialty?:Specialty){
+ if(f.stage===g.idea)return;
  if(specialty?specialist(f,specialty):regularCount(f)>=types[f.id].slots*f.size)return;
  const skill=roll(s);
  f.staff.push({name:pick(s,b.staff),trait:pick(s,b.traits),skill,wage:wage(s)*c.worker,performance:skill,loyalty:c.loyalty,manager:false,specialty});
@@ -115,7 +117,12 @@ function refill(f:Firm,unit:number,available:number){
 }
 export function businessMonth(s:Save){
  for(const f of [...s.firms]){
-  if(f.wait>0){f.wait--;continue}
+  if(f.wait>0)f.wait--;
+  if(f.stage===g.idea){
+   f.stageProgress=progress(f,wage(s));
+   if(!f.planned||!f.tested||f.wait)continue;
+   f.stage=g.startup;f.stageProgress=0;f.complexity=complexity(f);
+  }else if(f.wait)continue;
   const t=types[f.id],unit=wage(s)*c.tiers[f.tier]*f.size;
   const campaign=rounded(unit*c.marketing);
   f.marketingCost=f.ads?campaign:0;
@@ -133,7 +140,7 @@ export function businessMonth(s:Save){
   }
   f.ignored=f.alerts.length&&(f.issue>=0||f.cash<unit*c.low||f.supply<c.low||f.mood<c.low)?f.ignored+1:0;
   if(f.issue>=0&&f.ignored)f.cash-=unit*c.penalty*f.ignored;
-  const risk=t.risk*operatingHours(f)/c.hours;
+  const risk=(t.risk+f.complexity*g.risk)*operatingHours(f)/c.hours;
   const shock=roll(s)<risk?event(s,f):0;
   if(f.issue<0&&f.staff.length&&roll(s)<risk){
    f.issue=Math.floor(roll(s)*f.staff.length);f.problem=pick(s,b.issues.filter(v=>v!==f.problem));log(s,f,f.problem);
@@ -157,7 +164,7 @@ export function businessMonth(s:Save){
   const demand=t.demand*cycle*(1+(1-price)*c.elasticity)*Math.max(c.low,1-f.pressure-f.ignored*c.damage)*(c.base+f.rep);
   f.revenue=rounded(unit*demand*price*Math.min(1,quality)*(1+Number(f.ads)*c.boost)*Math.min(1,f.supply/t.supply)*(1+shock));
   f.supply=clamp(f.supply-t.supply*f.revenue/unit);
-  f.rent=unit*t.fixed*f.rentFactor;f.utilities=f.rent*c.utilities;f.goods=f.revenue*(1-t.margin);
+  f.rent=unit*t.fixed*f.rentFactor;f.utilities=f.rent*c.utilities+unit*f.complexity*g.overhead;f.goods=f.revenue*(1-t.margin);
   const due=f.bank.balance*(1+f.bank.rate/life.monthsPerYear);
   f.payment=Math.min(due,f.bank.minimum);f.bank.balance=rounded(due-f.payment);
   const operatingNet=f.revenue-f.rent-f.utilities-f.goods-f.pay-f.payment-f.marketingCost;
@@ -171,6 +178,7 @@ export function businessMonth(s:Save){
   f.rep=clamp(f.rep+(f.mood-f.rep)*c.training);
   f.alerts=[f.issue>=0?b.staffIssue:'',f.cash<unit*c.low?b.poor:'',f.supply<c.low?b.empty:'',f.mood<c.low?b.angry:''].filter(Boolean);
   f.alerts.push(...skipped);
+  const milestone=grow(f,unit/f.size);if(milestone)log(s,f,milestone);
   if(f.cash<-unit*c.loss){
    s.money.loans.bank=loan('bank',s.money.loans.bank.balance+f.bank.balance-f.cash);
    s.money.creditScore=Math.min(finance.scoreMax,s.money.creditScore+c.credit);

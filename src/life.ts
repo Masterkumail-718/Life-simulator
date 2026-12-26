@@ -76,6 +76,7 @@ import {clearShortfall} from './money';
 import {byKey as jobCatalog} from './data/careers';
 import {freshExtra,worldMonth,birthPet} from './worldLife';
 import {freshMarket,marketMonth} from './market';
+import {restoreStage} from './businessGrowth';
 import {type Firm,businessBlocks,businessMonth} from './business';
 import {freshLater,laterBlocks,laterMonth} from './later';
 export type Save = {
@@ -858,7 +859,7 @@ export function decodeSave(raw: unknown, invalid?:(reason:string)=>void): Save |
   if(save.wellness)base.wellness={...freshHealth(),...structuredClone(save.wellness)};
   base.extra=save.extra?structuredClone(save.extra):freshExtra();
   base.market=save.market?structuredClone(save.market):freshMarket();
-  base.firms=structuredClone(save.firms??[]);
+  base.firms=structuredClone(save.firms??[]).map(restoreStage);
   if(save.later)base.later={...freshLater(),...structuredClone(save.later)};
   else{
    base.later.worked=(base.work.job?.months??0)+base.work.history.reduce((n,v)=>n+v.to-v.from,0);

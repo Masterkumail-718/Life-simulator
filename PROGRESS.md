@@ -288,3 +288,5 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 - Batch A completed with 52 childhood activities plus six shared choices. Family outings for young children are covered by their caregivers.
 
 - Fixed the group-name collision in the row renderer.
+
+- Batch B added. Work activities start at 16 and the night walk starts at 18.

@@ -1,3 +1,4 @@
+import {assess,closeBooks} from './accounts';
 import {operate} from './operations';
 import {operations as ops} from './config';
 import {buildMonth,news} from './expansion';
@@ -25,7 +26,7 @@ function create(s:Save,id:number,tier:number,name:string){
 }
 export type Firm=ReturnType<typeof create>;
 const log=(s:Save,f:Firm,line:string)=>record(s,f.name+' · '+line,['business']);
-export const value=(f:Firm)=>rounded(Math.max(0,f.cash+Math.max(0,f.average)*c.multiple*(f.offer?c.offer:1)-f.bank.balance)*(1-f.stake));
+export const value=(f:Firm)=>rounded(Math.max(0,f.cash+f.fixed+Math.max(0,f.average)*c.multiple*(1+f.rep*c.units+f.capacityBonus)*(f.offer?c.offer:1)-f.bank.balance)*(1-f.stake));
 export const businessWorth=(s:Save)=>s.firms.reduce((n,f)=>n+value(f),0);
 const managed=(f:Firm)=>f.staff.some(w=>w.manager&&w.skill>=c.manager);
 const operatingHours=(f:Firm)=>Math.max(c.floor,c.hours+expansion.attention*(f.size-1)-Number(managed(f))*c.relief-f.systems*c.auto);
@@ -183,9 +184,10 @@ export function businessMonth(s:Save){
   refill(f,unit,f.cash+operatingNet-f.restockCost);
   if(specialist(f,'stock')&&f.supply<1)skipped.push('Refill limited by business cash');
   for(const item of f.items)item.stock=clamp(f.supply/Math.max(ops.base,item.popularity));
-  const net=operatingNet-f.restockCost;
+  const net=assess(s,f,operatingNet-f.restockCost,unit);
   f.ads=false;f.payout=Math.max(0,net*f.stake);f.trend=Math.sign(net-f.payout-f.profit);
   f.profit=rounded(net-f.payout);f.cash=rounded(f.cash+f.profit);f.average+=(f.profit-f.average)*c.smooth;
+  closeBooks(f);
   f.mood=clamp(f.mood+c.training*(quality-price*c.base-f.ignored*c.damage-(f.supply?0:c.loss)));
   f.rep=clamp(f.rep+(f.mood-f.rep)*c.training);
   f.alerts=[f.issue>=0?b.staffIssue:'',f.cash<unit*c.low?b.poor:'',f.supply<c.low?b.empty:'',f.mood<c.low?b.angry:''].filter(Boolean);
@@ -202,6 +204,8 @@ export function businessMonth(s:Save){
 }
 export function convertFirms(s:Save,fx:(v:number)=>number){
  for(const f of s.firms){
+  f.fixed=fx(f.fixed);if(f.closing!==null)f.closing=fx(f.closing);
+  for(const entry of f.ledger)for(const k of Object.keys(entry) as (keyof typeof entry)[])entry[k]=fx(entry[k]);
   f.marketingCost=fx(f.marketingCost??0);f.restockCost=fx(f.restockCost??0);
   for(const k of ['cash','profit','average','revenue','rent','utilities','goods','pay','payment','payout'] as const)f[k]=fx(f[k]);
   f.bank.balance=fx(f.bank.balance);f.bank.minimum=fx(f.bank.minimum);for(const w of f.staff)w.wage=fx(w.wage);

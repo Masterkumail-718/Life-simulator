@@ -576,3 +576,5 @@ export const operations={
  insurance:.024,permit:.08,shutdown:.18,premises:12,renovate:.7,capacity:.18,upgrade:.4,
  complaint:.08,refund:.06,training:.09,spoil:.02,hire:.1,delegation:.5
 } as const;
+
+export const financeFirmRules={corporate:.15,sales:.012,payroll:.02,stage:.003,royalty:.09,brand:.1,resale:.5,dividend:.1,buyback:.1,crisis:.1,insured:.25,shock:.04,ownerLimit:.49,publicShare:.2} as const;

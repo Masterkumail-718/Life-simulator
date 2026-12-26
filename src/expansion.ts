@@ -35,7 +35,7 @@ export function buildMonth(s:Save,f:Firm){
  f.project=null;
  if(roll(s)<c.risk*(1+f.pressure)/(c.budgets[p.budget]*(1+f.systems))){
  news(s,f,line+ex.failed+' '+ex.delays[p.kind]);return}
- f.size+=p.sites;f.consistency=clamp(f.consistency-c.dilution*Math.max(1,p.sites)/(1+f.systems));
+ f.fixed+=p.cost*c.budgets[0];f.size+=p.sites;f.consistency=clamp(f.consistency-c.dilution*Math.max(1,p.sites)/(1+f.systems));
  f.pressure=clamp(f.pressure+c.pressure);
  if(p.kind===4){f.territories.push(p.place);f.international=true}
  if(p.kind===7)f.franchises+=p.sites;

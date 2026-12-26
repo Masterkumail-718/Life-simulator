@@ -27,7 +27,7 @@ export function operationsPanel(s:Save,f:Firm,view:string,unit:number,row:(...v:
   row(p.tools.join(' · '),x.condition,pct(f.equipment),x.capacity,pct(1+c.capacity*(f.upgrades+f.renovations)));
   spend(x.repair,unit*c.repair,()=>f.equipment=1);
   spend(x.upgrade+' · '+f.upgrades,unit*c.upgrade,()=>f.upgrades++);
-  if(!f.owned)spend(x.buy,unit*c.premises,()=>f.owned=true);
+  if(!f.owned)spend(x.buy,unit*c.premises,()=>{f.owned=true;f.fixed+=unit*c.premises});
   spend(x.renovate,unit*c.renovate,()=>f.renovations++);break;
  case x.marketing:
   row(x.review,pct(f.review),x.lift,fmt(f.lift));

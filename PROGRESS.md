@@ -318,3 +318,4 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 Part 2 - Replace instant expansion with funded projects and milestone outcomes
 - Task 19 supersedes zero-hour delegation. Both managers keep operations automatic with a half-hour oversight floor.
 Part 3 - Connect operating decisions and staffing to business performance
+Part 4 - Add rolling accounts, taxes, group reporting and equity actions

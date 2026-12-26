@@ -1,3 +1,4 @@
+import {books} from './accounts';
 import {operationsState} from './operations';
 import {expansionState} from './expansion';
 import {growthRules as g,life,venture} from './config';
@@ -5,9 +6,10 @@ import {stages,growthText as x} from './data/businessStages';
 import type {Firm} from './business';
 
 export function stageState(){
- return {...operationsState(),...expansionState(),stage:g.idea as number,stageProgress:0,complexity:0,profitRun:0,lossRun:0,customers:0,planned:false,tested:false,international:false,listed:false,handedOver:false};
+ return {...books(),...operationsState(),...expansionState(),stage:g.idea as number,stageProgress:0,complexity:0,profitRun:0,lossRun:0,customers:0,planned:false,tested:false,international:false,listed:false,handedOver:false};
 }
 export function restoreStage(f:Firm){
+ if(!f.ledger)Object.assign(f,books());
  if(!f.items)Object.assign(f,operationsState());
  if(!f.changes)Object.assign(f,expansionState());
  if(!f.stage){

@@ -54,7 +54,7 @@ export function lock(s:Save,e:Entry){
  return s.stats.energy*life.points+e.stats.energy<0?x.tired:'';
 }
 export function play(s:Save,e:Entry,p?:Companion){
- if(!available(s,e)||lock(s,e)||(!p&&e.companion==='required')||(p&&!suitable(e,p)))return;
+ if(s.pending.length||!available(s,e)||lock(s,e)||(!p&&e.companion==='required')||(p&&!suitable(e,p)))return;
  const changes:{label:string,value:number,money:boolean}[]=[];
  function change(label:string,value:number,money=false){if(value)changes.push({label,value,money})}
  const cost=price(s,e),age=yearsAt(s.ageMonths),main=groups[e.group][2],notes:string[]=[];
@@ -79,7 +79,7 @@ export function play(s:Save,e:Entry,p?:Companion){
  change(x.bond+v.name,rounded((next-old)*life.points));
  }
  const variants=x.ends.map(end=>e.title+(p?x.with+p.who.name:'')+' '+end);
- const story=(chooseLine(s,variants,roll(s))||variants.find(v=>!s.feed[0]?.text.startsWith(v))!)+' '+notes.join(' ');
+ const story=(chooseLine(s,variants.filter(v=>!s.feed[0]?.text.startsWith(v)),roll(s))||variants.find(v=>!s.feed[0]?.text.startsWith(v))!)+' '+notes.join(' ');
  record(s,story,[e.key]);
  return {story,changes:changes.map(({label,value,money})=>({up:value>0,text:label+' '+(value>0?'+':'')+(money?format(s,value):value)}))};
 }

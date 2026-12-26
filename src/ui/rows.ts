@@ -11,6 +11,8 @@ export type Tab=keyof typeof tabs;
 export type Actions=Record<string,()=>void>;
 type Read=(s:Save)=>string;
 export type Row={key:string,tab:Tab,group:string,icon:string,category:string,title:string,description:Read,badge:Read,unlocked:(s:Save)=>boolean,open:(actions:Actions,s:Save)=>void};
+import '../data/activities/childhood';
+import '../data/activities/shared';
 import {catalog,groups} from '../data/activities/catalog';
 import {available} from '../leisure';
 import {chips} from './leisure';

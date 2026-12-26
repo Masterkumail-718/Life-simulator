@@ -1,3 +1,4 @@
+import {catalog,groups as activityGroups} from '../data/activities/catalog';
 import {type Save,yearsAt} from '../life';
 import {automaticChild} from '../childhood';
 import {finance,task05,life} from '../config';
@@ -68,6 +69,7 @@ export function shell(page:HTMLElement,parts:HTMLElement[],actions:Actions,age:(
    }
    const b=btn(row.title,()=>{seen.add(row.key);try{localStorage.setItem(id(row.key),'1')}catch{}render(s);row.open(actions,s)},'topic');
    const body=node('span','topic-body');body.append(node('strong','',row.title),node('small','',row.description(s)));
+   if(row.key.startsWith('act_'))body.insertBefore(node('small','',activityGroups[catalog.find(e=>e.key===row.key)!.group][3]),body.lastChild);
    b.append(tile(row.icon,row.category),body);
    const badge=fresh(row.key)?copy.fresh:row.badge(s);
    if(badge){

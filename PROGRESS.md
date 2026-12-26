@@ -284,3 +284,7 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 - Use planner pools from age 13 and energy before then, with pocket money before adulthood and personal cash after.
 - Keep existing skills and journal history. Show companion choices within each People category.
 - Engine build passed. Catalog batches pending.
+
+- Batch A completed with 52 childhood activities plus six shared choices. Family outings for young children are covered by their caregivers.
+
+- Fixed the group-name collision in the row renderer.

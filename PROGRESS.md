@@ -316,3 +316,5 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 ### Task 19 continuation decisions
 - Expansion reserves the whole budget on approval. Chain projects open regional clusters, and acquisitions and mergers use external businesses.
 Part 2 - Replace instant expansion with funded projects and milestone outcomes
+- Task 19 supersedes zero-hour delegation. Both managers keep operations automatic with a half-hour oversight floor.
+Part 3 - Connect operating decisions and staffing to business performance

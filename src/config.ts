@@ -569,3 +569,10 @@ export const expansionRules={
  stages:[4,3,3,4,7,5,5,5],budgets:[.8,1,1.4],risk:.15,penalty:.08,dilution:.06,recovery:.012,freight:.008,
  output:.08,pressure:.035,attention:.12,foreign:.02,scale:5,maxSites:60,history:12
 } as const;
+
+export const operations={
+ supplier:[[.86,.86,.84,5],[1,.96,.95,3],[1.12,.99,1,1]],bulk:.95,wear:.018,damage:.2,repair:.12,
+ shift:[.85,1,1.18],campaign:[1,1.14,1.24],season:.07,limit:4,unit:.01,base:.9,stockLoss:.05,shrink:.02,
+ insurance:.024,permit:.08,shutdown:.18,premises:12,renovate:.7,capacity:.18,upgrade:.4,
+ complaint:.08,refund:.06,training:.09,spoil:.02,hire:.1,delegation:.5
+} as const;

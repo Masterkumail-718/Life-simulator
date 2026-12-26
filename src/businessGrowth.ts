@@ -1,12 +1,14 @@
+import {operationsState} from './operations';
 import {expansionState} from './expansion';
 import {growthRules as g,life,venture} from './config';
 import {stages,growthText as x} from './data/businessStages';
 import type {Firm} from './business';
 
 export function stageState(){
- return {...expansionState(),stage:g.idea as number,stageProgress:0,complexity:0,profitRun:0,lossRun:0,customers:0,planned:false,tested:false,international:false,listed:false,handedOver:false};
+ return {...operationsState(),...expansionState(),stage:g.idea as number,stageProgress:0,complexity:0,profitRun:0,lossRun:0,customers:0,planned:false,tested:false,international:false,listed:false,handedOver:false};
 }
 export function restoreStage(f:Firm){
+ if(!f.items)Object.assign(f,operationsState());
  if(!f.changes)Object.assign(f,expansionState());
  if(!f.stage){
   const stage=f.size>=g.startup?g.multi:f.systems?g.established:f.staff.length?g.small:g.startup;

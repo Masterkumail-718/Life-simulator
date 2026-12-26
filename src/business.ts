@@ -1,3 +1,5 @@
+import {operate} from './operations';
+import {operations as ops} from './config';
 import {buildMonth,news} from './expansion';
 import {stages} from './data/businessStages';
 import {expansionRules as expansion} from './config';
@@ -8,7 +10,7 @@ import {type Save,record,roll,syncPlannerSchedule,yearsAt} from './life';
 import {wage,loan,approval,residence,rounded} from './money';
 export const specialistNames={marketing:'Marketing manager',stock:'Restocking manager',hr:'HR manager'} as const;
 type Specialty=keyof typeof specialistNames;
-type Worker={name:string,trait:string,skill:number,wage:number,loyalty:number,performance:number,manager:boolean,specialty?:Specialty};
+type Worker={role?:number,name:string,trait:string,skill:number,wage:number,loyalty:number,performance:number,manager:boolean,specialty?:Specialty};
 const pick=(s:Save,list:string[])=>list[Math.floor(roll(s)*list.length)];
 export function quote(s:Save,id:number,tier:number){
  const country=residence(s),cost=rounded(wage(s)*types[id].start*c.tiers[tier]*country.costOfLivingIndex);
@@ -27,7 +29,7 @@ export const value=(f:Firm)=>rounded(Math.max(0,f.cash+Math.max(0,f.average)*c.m
 export const businessWorth=(s:Save)=>s.firms.reduce((n,f)=>n+value(f),0);
 const managed=(f:Firm)=>f.staff.some(w=>w.manager&&w.skill>=c.manager);
 const operatingHours=(f:Firm)=>Math.max(c.floor,c.hours+expansion.attention*(f.size-1)-Number(managed(f))*c.relief-f.systems*c.auto);
-export const hours=(f:Firm)=>f.stage===g.idea?0:specialist(f,'marketing')&&specialist(f,'stock')?0:operatingHours(f);
+export const hours=(f:Firm)=>f.stage===g.idea?0:specialist(f,'marketing')&&specialist(f,'stock')?Math.max(c.floor,operatingHours(f)*ops.delegation-c.relief):operatingHours(f);
 export function businessBlocks(s:Save){
  const total=s.firms.reduce((n,f)=>n+hours(f),0);
  return total>0&&yearsAt(s.ageMonths)>=c.age?[{id:'business',label:b.founder,hours:total,locked:true as const}]:[];
@@ -55,7 +57,7 @@ export function hireStaff(s:Save,f:Firm,specialty?:Specialty){
  if(f.stage===g.idea)return;
  if(specialty?specialist(f,specialty):regularCount(f)>=types[f.id].slots*f.size)return;
  const skill=roll(s);
- f.staff.push({name:pick(s,b.staff),trait:pick(s,b.traits),skill,wage:wage(s)*c.worker,performance:skill,loyalty:c.loyalty,manager:false,specialty});
+ f.staff.push({role:f.role,name:pick(s,b.staff),trait:pick(s,b.traits),skill,wage:wage(s)*c.worker,performance:skill,loyalty:c.loyalty,manager:false,specialty});
  if(specialty==='hr')resolveStaffIssue(s,f);
  if(specialty)syncPlannerSchedule(s);
  return f.staff[f.staff.length-1];
@@ -157,6 +159,7 @@ export function businessMonth(s:Save){
    w.performance=clamp((w.performance+w.skill*w.loyalty)/2);
    quality+=c.staff*w.performance/f.size;
   }
+  const operation=operate(s,f,unit);
   // A supply shock can empty the shelves again before sales.
   refill(f,unit,f.cash-f.marketingCost-f.restockCost);
   const skipped:string[]=[];
@@ -165,18 +168,21 @@ export function businessMonth(s:Save){
    else skipped.push('Marketing skipped · Low business cash');
   }
   const price=c.price[f.price],cycle=c.cycle[s.world.economies[residence(s).id]?.phase??'normal'];
-  const demand=t.demand*(1+f.capacityBonus)*f.consistency*cycle*(1+(1-price)*c.elasticity)*Math.max(c.low,1-f.pressure-f.ignored*c.damage)*(c.base+f.rep);
-  f.revenue=rounded(unit*demand*price*Math.min(1,quality)*(1+Number(f.ads)*c.boost)*Math.min(1,f.supply/t.supply)*(1+shock));
+  const demand=operation.demand*t.demand*(1+f.capacityBonus)*f.consistency*cycle*(1+(1-price)*c.elasticity)*Math.max(c.low,1-f.pressure-f.ignored*c.damage)*(c.base+f.rep);
+  const organic=unit*demand*price*Math.min(1,quality)*Math.min(1,f.supply/t.supply)*(1+shock);
+  f.revenue=rounded(Math.min(operation.capacity,organic*(1+Number(f.ads)*c.boost*ops.campaign[f.channel])));
+  f.lift=rounded(Math.max(0,f.revenue-Math.min(operation.capacity,organic)));
   f.supply=clamp(f.supply-t.supply*f.revenue/unit);
-  f.rent=unit*t.fixed*f.rentFactor;f.utilities=f.rent*c.utilities+unit*f.complexity*g.overhead;f.goods=f.revenue*(1-t.margin);
+  f.rent=f.owned?0:unit*t.fixed*f.rentFactor;f.utilities=f.rent*c.utilities+unit*f.complexity*g.overhead;f.goods=f.revenue*(1-t.margin)*operation.cost;
   const due=f.bank.balance*(1+f.bank.rate/life.monthsPerYear);
   f.payment=Math.min(due,f.bank.minimum);f.bank.balance=rounded(due-f.payment);
   f.overhead=unit*(expansion.freight*(f.size-1)/f.size+(f.international?expansion.foreign:0));
   f.consistency=clamp(f.consistency+expansion.recovery*(f.systems+Number(managed(f))-f.ignored));
-  const operatingNet=f.revenue-f.overhead-f.rent-f.utilities-f.goods-f.pay-f.payment-f.marketingCost;
+  const operatingNet=f.revenue-f.expenses-f.overhead-f.rent-f.utilities-f.goods-f.pay-f.payment-f.marketingCost;
   // Replace only what sold, before payouts, morale and low-stock checks.
   refill(f,unit,f.cash+operatingNet-f.restockCost);
   if(specialist(f,'stock')&&f.supply<1)skipped.push('Refill limited by business cash');
+  for(const item of f.items)item.stock=clamp(f.supply/Math.max(ops.base,item.popularity));
   const net=operatingNet-f.restockCost;
   f.ads=false;f.payout=Math.max(0,net*f.stake);f.trend=Math.sign(net-f.payout-f.profit);
   f.profit=rounded(net-f.payout);f.cash=rounded(f.cash+f.profit);f.average+=(f.profit-f.average)*c.smooth;

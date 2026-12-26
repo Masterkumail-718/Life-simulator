@@ -1,3 +1,5 @@
+import {op} from './data/enterprise';
+import {operationsPanel} from './operationsPanel';
 import {ex} from './data/expansion';
 import {begin,plan} from './expansion';
 import {staffReport} from './ui/staffReport';
@@ -98,6 +100,8 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   if(f.marketingCost||f.restockCost)row('Last month',b.ads,fmt(f.marketingCost??0),'Auto restock',fmt(f.restockCost??0));
   row(b.share,pct(f.stake),b.payout,fmt(f.payout),b.stock,pct(f.supply),b.rep,pct(f.rep),b.mood,pct(f.mood));
   const spend=(label:string,n:number,fn:()=>void)=>{add(label+' · '+fmt(n),()=>{f.cash-=n;fn();syncPlannerSchedule(s)}).disabled=f.cash<n};
+  if(operationsPanel(s,f,view,unit,row,add,spend))return true;
+  for(const [key,min] of [[op.products,g.startup],[op.suppliers,g.small],[op.staff,g.startup],[op.equipment,g.established],[op.marketing,g.startup],[op.compliance,g.established]] as const)add(key,()=>view=key).disabled=f.stage<min;
   add(b.price+' · '+pct(c.price[f.price]),()=>f.price=(f.price+1)%c.price.length);
   add(b.pay+' · '+pct(c.wages[f.wages]),()=>f.wages=(f.wages+1)%c.wages.length);
   const marketing=specialist(f,'marketing'),stock=specialist(f,'stock');
@@ -116,7 +120,7 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
    sell(s,f);view='';error='';
   }).disabled=f.cash<f.bank.balance&&value(f)<=0;
   const salary=fmt(wage(s)*c.worker*c.wages[f.wages])+'/month';
-  text(marketing&&stock?'No founder hours required.':'Hire marketing and restocking managers to remove founder hours. Wages and task costs come from business cash.');
+  text(marketing&&stock?op.staffing:op.staffing);
   const hr=specialist(f,'hr');
   if(hr)row('HR manager',hr.name,'Automatically resolves staff issues and replaces employees who quit.');
   else add('Hire HR manager · '+salary,()=>hireStaff(s,f,'hr'));

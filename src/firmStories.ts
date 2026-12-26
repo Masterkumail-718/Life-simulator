@@ -11,7 +11,10 @@ export function storyMonth(s:Save,f:Firm){
  if(roll(s)>=c.chance)return;
  const pool=[...content(f.id).events,...shared].filter(v=>v.stage<=f.stage&&v.stage>=f.stage-1&&!f.recent.includes(v.text));
  if(!pool.length){f.recent=[];return}
- const v=pool[Math.floor(roll(s)*pool.length)],person=chooseName(residence(s).namePool,'neutral',roll(s));
+ const v=pool[Math.floor(roll(s)*pool.length)];
+ const role=Math.floor(roll(s)*x.roles.length);
+ const name=role===0&&f.staff.length?f.staff[Math.floor(roll(s)*f.staff.length)].name:chooseName(residence(s).namePool,'neutral',roll(s));
+ const person=x.roles[role]+' '+name;
  f.recent.unshift(v.text);f.recent.length=Math.min(f.recent.length,c.window);
  f.incident=person+' '+x.problem+' '+v.text+'. '+x.impact;news(s,f,f.incident);
 }
@@ -28,7 +31,7 @@ export function choices(s:Save,f:Firm,unit:number,row:(...v:(string|number)[])=>
   });
  }
  if(f.stage>=g.small){
-  if(f.path<0)paths.forEach((v,i)=>add(x.choose+' · '+v,()=>{f.path=i;f.capacityBonus+=c.path}));
+  if(f.path<0)paths.forEach((v,i)=>add(x.choose+' · '+v,()=>{f.path=i;if(i===0)f.capacityBonus+=c.path;else if(i===1)f.rep=clamp(f.rep+c.path);else if(i===2)f.consistency=clamp(f.consistency+c.path);else f.mood=clamp(f.mood+c.path)}));
   else row(x.path,paths[f.path]);
  }
  if(f.taskMonth!==s.ageMonths){

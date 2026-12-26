@@ -310,7 +310,7 @@ export const task04 = {
     neglect: 0.013, groupSize: 3, maxAlumni: 7, newStudentChance: 0.18,
   },
   text: {
-    recent: 40, used: 1536, feed: 300, eventGap: 18, recentEventWindow: 36, recentWeight: 0.48,
+    recent: 260, used: 1536, feed: 300, eventGap: 18, recentEventWindow: 36, recentWeight: 0.48,
     quietMinimum: 40, eventMinimum: 60, variantMinimum: 5, similarity: 0.89,
     chainDelay: 1, chainWeight: 1, defaultWeight: 1.65, schoolWeight: 5.25,
     effects: {
@@ -584,3 +584,5 @@ export const familyFirmRules={training:.2,age:16,smooth:.6,rocky:.25,loss:.25,po
 export const storyRules={chance:.18,window:6,task:.08,reward:.025,delay:.03,response:[.14,.05,0],time:[0,1,2],eventCount:16,path:.04} as const;
 
 export const enterpriseTest={count:100,years:40,capital:1600,small:6,practice:.85,siteGoal:25,heirAge:22,repeatWindow:6,staffRatio:.32,steps:2,high:2,progressAge:30,low:1,market:1,threshold:.65} as const;
+
+export const siteRules={wear:.025,attention:.04,manager:.06,remedy:.15,visit:.04,brand:.025,crisis:.015,freight:.012,cost:.05,storm:.08,roles:5,choices:3} as const;

@@ -16,6 +16,7 @@ export function restoreStage(f:Firm){
  if(!f.council)Object.assign(f,succession());
  if(!f.ledger)Object.assign(f,books());
  if(!f.items)Object.assign(f,operationsState());
+ f.sites??=[];
  if(!f.changes)Object.assign(f,expansionState());
  if(!f.stage){
   const stage=f.size>=g.startup?g.multi:f.systems?g.established:f.staff.length?g.small:g.startup;

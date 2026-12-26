@@ -14,6 +14,7 @@
     "test:e2e": "node scripts/lifetime.mjs",
     "test:all": "npm run test:fast && npm run test:sim && npm run test:e2e",
     "test": "vitest run --config vitest.config.mts",
+    "sim:business": "node scripts/sim-business.mjs",
     "check:business": "node --experimental-strip-types scripts/check-enterprise.mjs business",
     "check:market": "node --experimental-strip-types scripts/check-enterprise.mjs market",
     "check:conditions": "node --experimental-strip-types scripts/check-conditions.mjs",

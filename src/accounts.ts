@@ -1,4 +1,5 @@
 import {financeFirmRules as c,life,growthRules as g,venture} from './config';
+import {branch} from './data/expansion';
 import {ac as x} from './data/accounts';
 import {type Firm,value} from './business';
 import {news} from './expansion';
@@ -37,6 +38,7 @@ export function accounts(s:Save,f:Firm,row:(...v:(string|number)[])=>void,add:(l
  const assets=list.reduce((n,v)=>n+v.cash+v.fixed,0),debt=list.reduce((n,v)=>n+v.bank.balance,0);
  row(x.assets,fmt(assets),x.debt,fmt(debt),x.equity,fmt(assets-debt));
  }
+ if(f.listed)report(branch.quarter,[f],life.monthsPerYear/venture.split);
  report(x.month,[f],1);report(x.year,[f],life.monthsPerYear);
  if(f.stage>=g.multi){report(x.group+' · '+x.month,s.firms,1);report(x.group+' · '+x.year,s.firms,life.monthsPerYear)}
  row(x.loan,f.bank.term,x.units,x.interest,Math.round(f.bank.rate*life.points)+'%',x.share,Math.round(f.stake*life.points)+'%',x.worth,fmt(value(f)));
@@ -45,6 +47,7 @@ export function accounts(s:Save,f:Firm,row:(...v:(string|number)[])=>void,add:(l
  if(!f.listed&&f.stage>=g.international)issue(x.ipo,c.publicShare,()=>f.listed=true);
  if(f.listed)issue(x.sell,c.buyback,()=>{});
  if(f.stage>=g.established&&!f.partner)issue(x.joint,venture.units,()=>{f.capacityBonus+=c.brand});
+ if(f.listed&&!f.stake)add(x.private,()=>{f.listed=false;f.stage=g.international});
  if(f.stake){
  const share=Math.min(c.buyback,f.stake),cost=rounded(gross*share);
  add(x.buy+' · '+fmt(cost),()=>{f.stake=rounded(f.stake-share);f.cash-=cost}).disabled=f.cash<cost;

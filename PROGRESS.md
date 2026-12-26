@@ -328,3 +328,25 @@ Part 6 batch 5 - Generate 160 tasks, 256 sector incidents and 60 late-stage scen
 Part 7 - Add business dashboard, separate action screens and change chips
 - Sector events combine type-specific incidents and contexts. Corporate tax estimates use local brackets. Legacy firms retain their city and receive default operating records.
 Part 8 - Migrate v11 and legacy firms and account for overdrafts
+
+## Task 19 final checkpoint
+### Decisions
+- The no-repeat history now covers 260 journal entries. The existing 3% target remains unchanged.
+- Track standards and oversight per site, with consolidated staff, payroll, stock and supplier contracts. Local turnover is estimated from equal sales shares. Acquisitions and mergers represent outside sites, not transfers of another playable firm's full books.
+- Stage 9+ firms with a named living child successor bypass the generation limit. A professional CEO prepares the handover. Family role appointments currently cover children.
+- Content uses type-specific data plus shared templates. Each type has ten stage tasks, sixteen incident variants, four paths and five or six roles. Shared late-stage events use ten conflicts across six stages. Response actions share costs and effects.
+### Checks
+- Parts 1–8 and five content batches implemented. Production build, check:business and check:text passed (294 repeats / 10,037 journal lines, 2.93%). V11 migration checked with a simulated firm.
+- One Playwright run at 390 × 844 created a restaurant, advanced three stages, opened all eight actions and funded an expansion. Zero console errors. Ten screenshots saved without viewing. The per-site screen addition came after the browser run.
+- sim:business runs 100 owners over up to 480 months with scripted hiring, investment, maintenance, decisions and handover. Most have ample starting capital and max sector skill. The scenario invokes the handover function directly, not the complete end-of-life UI.
+
+| Types | Peak stages in order |
+|---|---|
+| Cafe, restaurant, grocery, clothing | 10, 10, 10, 10 |
+| Salon, repair, cleaning, tutoring | 10, 10, 10, 10 |
+| App, design, online shop, games | 10, 10, 10, 10 |
+| Factory, farm, real estate, import/export | 10, 8, 7, 7 |
+| Aggregate | 1–10 reached, 19 bankruptcies, 99% reached stage 5 |
+| Integrity | 0 invalid balances, 0 dangling references detected, 0 repeats in a six-line window across 14,068 emitted entries |
+
+Remaining depth: independent branch ledgers, detailed cross-border tax rules, negotiation with individual rival firms, full extended-family staffing and exhaustive result chips for nested actions. Hand-check a live older save and full estate succession before publishing.

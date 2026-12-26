@@ -1,4 +1,5 @@
 import {metrics,results} from './businessResults';
+import {sitePanel} from './sites';
 import {tile} from './ui/icons';
 import {ac} from './data/accounts';
 import {restoreStage} from './businessGrowth';
@@ -108,6 +109,7 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
     row(ex.stage,expansionRules.stages[kind]);
     add(ex.plan,()=>error=begin(s,f,p)?'':ex.blocked);
    }
+   sitePanel(s,f,unit,row,add);
    return true;
   }
   const spend=(label:string,n:number,fn:()=>void)=>{add(label+' · '+fmt(n),()=>{f.cash-=n;fn();syncPlannerSchedule(s)}).disabled=f.cash<n};
@@ -177,7 +179,7 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   }
   add(b.pay+' · '+pct(c.wages[f.wages]),()=>f.wages=(f.wages+1)%c.wages.length);
   const salary=fmt(wage(s)*c.worker*c.wages[f.wages])+'/month';
-  text(marketing&&stock?op.staffing:op.staffing);
+  text(op.staffing);
   const hr=specialist(f,'hr');
   if(hr)row('HR manager',hr.name,'Automatically resolves staff issues and replaces employees who quit.');
   else add('Hire HR manager · '+salary,()=>hireStaff(s,f,'hr'));

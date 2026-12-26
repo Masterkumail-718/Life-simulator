@@ -1,3 +1,4 @@
+import {network} from './sites';
 import {storyMonth} from './firmStories';
 import {assess,closeBooks} from './accounts';
 import {operate} from './operations';
@@ -30,7 +31,7 @@ const log=(s:Save,f:Firm,line:string)=>record(s,f.name+' · '+line,['business'])
 export const value=(f:Firm)=>rounded(Math.max(0,f.cash+f.fixed+Math.max(0,f.average)*c.multiple*(1+f.rep*c.units+f.capacityBonus)*(f.offer?c.offer:1)-f.bank.balance)*(1-f.stake));
 export const businessWorth=(s:Save)=>s.firms.reduce((n,f)=>n+value(f),0);
 const managed=(f:Firm)=>f.staff.some(w=>w.manager&&w.skill>=c.manager);
-const operatingHours=(f:Firm)=>Math.max(c.floor,c.hours+expansion.attention*(f.size-1)-Number(managed(f))*c.relief-f.systems*c.auto);
+const operatingHours=(f:Firm)=>Math.max(c.floor,c.hours+f.complexity*expansion.recovery+expansion.attention*(f.size-1)-Number(managed(f))*c.relief-f.systems*c.auto);
 export const hours=(f:Firm)=>f.stage===g.idea?0:specialist(f,'marketing')&&specialist(f,'stock')?Math.max(c.floor,operatingHours(f)*ops.delegation-c.relief):operatingHours(f);
 export function businessBlocks(s:Save){
  const total=s.firms.reduce((n,f)=>n+hours(f),0);
@@ -161,7 +162,7 @@ export function businessMonth(s:Save){
    w.performance=clamp((w.performance+w.skill*w.loyalty)/2);
    quality+=c.staff*w.performance/f.size;
   }
-  const operation=operate(s,f,unit);
+  const operation=operate(s,f,unit),branches=network(f,unit);
   // A supply shock can empty the shelves again before sales.
   refill(f,unit,f.cash-f.marketingCost-f.restockCost);
   const skipped:string[]=[];
@@ -171,7 +172,7 @@ export function businessMonth(s:Save){
   }
   f.pressure=clamp(f.pressure-expansion.recovery);
   const price=c.price[f.price],cycle=c.cycle[s.world.economies[residence(s).id]?.phase??'normal'];
-  const demand=operation.demand*t.demand*(1+f.capacityBonus)*f.consistency*cycle*(1+(1-price)*c.elasticity)*Math.max(c.low,1-f.pressure-f.ignored*c.damage)*(c.base+f.rep);
+  const demand=branches.quality*operation.demand*t.demand*(1+f.capacityBonus)*f.consistency*cycle*(1+(1-price)*c.elasticity)*Math.max(c.low,1-f.pressure-f.ignored*c.damage)*(c.base+f.rep);
   const organic=unit*demand*price*Math.min(1,quality)*Math.min(1,f.supply/t.supply)*(1+shock);
   f.revenue=rounded(Math.min(operation.capacity,organic*(1+Number(f.ads)*c.boost*ops.campaign[f.channel])));
   f.lift=rounded(Math.max(0,f.revenue-Math.min(operation.capacity,organic)));
@@ -179,7 +180,7 @@ export function businessMonth(s:Save){
   f.rent=f.owned?0:unit*t.fixed*f.rentFactor;f.utilities=f.rent*c.utilities+unit*f.complexity*g.overhead;f.goods=f.revenue*(1-t.margin)*operation.cost;
   const due=f.bank.balance*(1+f.bank.rate/life.monthsPerYear);
   f.payment=Math.min(due,f.bank.minimum);f.bank.balance=rounded(due-f.payment);
-  f.overhead=unit*(expansion.freight*(f.size-1)/f.size+(f.international?expansion.foreign:0));
+  f.overhead=branches.expense+unit*(expansion.freight*(f.size-1)/f.size+(f.international?expansion.foreign:0));
   f.consistency=clamp(f.consistency+expansion.recovery*(f.systems+Number(managed(f))-f.ignored));
   const operatingNet=f.revenue-f.expenses-f.overhead-f.rent-f.utilities-f.goods-f.pay-f.payment-f.marketingCost;
   // Replace only what sold, before payouts, morale and low-stock checks.
@@ -209,6 +210,7 @@ export function businessMonth(s:Save){
 }
 export function convertFirms(s:Save,fx:(v:number)=>number){
  for(const f of s.firms){
+  if(f.project)f.project.cost=fx(f.project.cost);
   f.fixed=fx(f.fixed);if(f.closing!==null)f.closing=fx(f.closing);
   for(const entry of f.ledger)for(const k of Object.keys(entry) as (keyof typeof entry)[])entry[k]=fx(entry[k]);
   f.marketingCost=fx(f.marketingCost??0);f.restockCost=fx(f.restockCost??0);

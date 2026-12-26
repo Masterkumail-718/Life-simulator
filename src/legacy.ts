@@ -65,7 +65,7 @@ export function closeLife(s:Save,cause:Cause,age:number){
  s.legacy.ending={...info,cause,age,event,review:!info.heirs.length,opening:select(z.openings),closing:s.later.closing||select(z.closings)};
  s.child.advanceRemaining=0;s.child.advanceAuto=false;record(s,event,['legacy']);
 }
-export const limited=(s:Save)=>!isPaid()&&s.legacy.generation>=freeHeirLimit();
+export const limited=(s:Save)=>!s.firms.some(f=>reserved(s,f))&&!isPaid()&&s.legacy.generation>=freeHeirLimit();
 function addRelative(s:Save,id:Person['id'],name:string,age:number,bond:number){
  s.people.push({id,name,ageAtArrival:age,arrivalMonth:s.ageMonths,closeness:bond,lastInteraction:s.ageMonths,actions:{},personality:'loving'});
 }

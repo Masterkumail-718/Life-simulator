@@ -399,3 +399,14 @@ Batch 2 - Complete medicine health and care profiles
 - [x] consultant
 - [x] insurance_agent
 Batch 3 - Complete business finance and law profiles
+- [x] graphic_designer
+- [x] illustrator
+- [x] animator
+- [x] musician
+- [x] game_designer
+- [x] photographer
+- [x] writer
+- [x] journalist
+- [x] video_editor
+- [x] architect
+Batch 4 - Complete creative profiles

@@ -596,6 +596,16 @@ export const professionRules={
 } as const;
 
 export const jobRules={
+ architect:{hours:43,injury:0.003,stress:0.05,burnout:0.023,layoff:0.008,legal:0.008,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ video_editor:{hours:42,injury:0.001,stress:0.047,burnout:0.025,layoff:0.014,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ journalist:{hours:43,injury:0.004,stress:0.053,burnout:0.029,layoff:0.011,legal:0.009,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ writer:{hours:36,injury:0.0005,stress:0.034,burnout:0.022,layoff:0.015,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ photographer:{hours:38,injury:0.003,stress:0.035,burnout:0.016,layoff:0.012,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ game_designer:{hours:41,injury:0.001,stress:0.044,burnout:0.026,layoff:0.014,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ musician:{hours:35,injury:0.004,stress:0.04,burnout:0.021,layoff:0.016,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ animator:{hours:43,injury:0.001,stress:0.051,burnout:0.029,layoff:0.015,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ illustrator:{hours:37,injury:0.001,stress:0.033,burnout:0.018,layoff:0.014,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ graphic_designer:{hours:38,injury:0.001,stress:0.036,burnout:0.02,layoff:0.012,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  insurance_agent:{hours:39,injury:0.001,stress:0.039,burnout:0.017,layoff:0.009,legal:0.007,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
  consultant:{hours:45,injury:0.001,stress:0.055,burnout:0.027,layoff:0.012,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  paralegal:{hours:39,injury:0.0003,stress:0.041,burnout:0.018,layoff:0.008,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},

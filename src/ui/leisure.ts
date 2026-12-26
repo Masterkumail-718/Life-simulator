@@ -40,7 +40,7 @@ export function leisure(panel:HTMLDialogElement,s:Save,key:string,update:(s:Save
  return false;
 }
 
-function present(result:NonNullable<ReturnType<typeof play>>,icon:string){
+export function present(result:NonNullable<ReturnType<typeof play>>,icon:string){
    document.querySelector('.activity-result')?.remove();
    const box=node('button','');box.append(node('div',result.story));box.className='activity-result';box.setAttribute('role','status');
    for(const v of result.changes){const chip=node('span',(v.up?'↑ ':'↓ ')+v.text);chip.prepend(tile(icon));chip.className=v.up?'gain':'loss';box.append(chip)}

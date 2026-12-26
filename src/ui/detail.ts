@@ -24,6 +24,7 @@ import {permitted,healthAction,healthCost,exercise,changeHabit} from '../health'
 import {interview,listings,title,act,locations} from '../work';
 import {ventures} from '../businessPanel';
 import {leisure} from './leisure';
+import {professionView} from './profession';
 import {guidePanel,near} from './guide';
 import {withdrawalPicker} from './withdraw';
 import {specialistOptions} from './specialist';
@@ -48,6 +49,7 @@ export function detail(ui:HTMLElement,s:Save,row:Row,actions:Actions,update:(s:S
   if(m.notice&&row.tab==='money'){line(m.notice);add(labels.next,()=>m.notice='')}
   if(row.tab==='money')line(labels.cash+' · '+fmt(yearsAt(s.ageMonths)<finance.adult?s.teen.money:s.cash));
   if(leisure(panel,s,k,update))return;
+  if(k.startsWith('job_')&&k!=='job_search'){professionView(s,k,line,add);return}
   switch(k){
    case 'budget':case 'taxes_pension':{
     const totals=summary(m.lines);if(k==='budget')line(labels.incoming+' '+fmt(totals.income)+' · '+labels.outgoing+' '+fmt(totals.out));

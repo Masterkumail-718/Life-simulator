@@ -357,3 +357,4 @@ Remaining depth: independent branch ledgers, detailed cross-border tax rules, ne
 Part 1 - Model alternative career entry and promotion gates
 Part 2 - Add education registry, career guide, route planner and study alongside employment
 Part 3 - Add career profile format, professional development, tasks and workplace decisions
+Batch 1 checkpoint - Software developer tasks, paths, workplace and events

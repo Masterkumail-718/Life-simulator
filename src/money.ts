@@ -11,6 +11,7 @@ import {labels as x} from './data/money';
 import {careCost} from './later';
 import {later} from './config';
 import {dependents} from './children';
+import {professions} from './data/professions';
 import {assetMonth} from './ownedAssets';
 import {a} from './data/assets';
 import {budget,travelCost} from './university';
@@ -42,7 +43,10 @@ export function format(s:Save,v:number){
  return new Intl.NumberFormat('en',{style:'currency',currency:residence(s).currency.code}).format(v);
 }
 export const wage=(s:Save)=>{const a=residence(s);return a.medianIncomeUSD*a.currency.perUSD/life.monthsPerYear*(1+(s.money.price-1)*c.wageShare)};
-export const pay=(s:Save,role:Career,rank=0,raise=0)=>Math.round(wage(s)*role.curve[rank]*(1+raise));
+export const pay=(s:Save,role:Career,rank=0,raise=0)=>{
+ const v=professions[role.key],j=s.work.job;
+ return Math.round(wage(s)*(v?role.basePay*v.rules.multipliers[rank]*v.rules.paths[j?.key===role.key?j.branch:0]:role.curve[rank])*(1+raise));
+};
 export function tax(s:Save,gross:number){
  const country=residence(s),unit=country.currency.perUSD/life.monthsPerYear;
  let floor=0,total=0;

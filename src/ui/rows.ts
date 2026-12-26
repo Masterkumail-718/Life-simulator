@@ -15,6 +15,7 @@ import '../data/activities/childhood';
 import '../data/activities/shared';
 import '../data/activities/young';
 import '../data/activities/adult';
+import {professions,jobCopy} from '../data/professions';
 import {guide} from '../data/programs';
 import {catalog,groups} from '../data/activities/catalog';
 import {available} from '../leisure';
@@ -31,6 +32,9 @@ for(const k of ['school','quiz'])add('career',k,'career',student);
 add('career','career_guide','career',()=>true,()=>guide.desc,'','skills',guide.title);
 add('career','university','career',adult);
 add('career','job','career',s=>!!s.work.job,s=>jobTitle(s)+' · '+p.rank+' '+((s.work.job?.rank??0)+1));
+for(const [key,name] of Object.entries({job_event:jobCopy.event,job_requirements:jobCopy.requirements,job_path:jobCopy.path,job_skills:jobCopy.skill,job_people:jobCopy.people,job_history:jobCopy.history})){
+ add('career',key,'career',s=>!!s.work.job&&!!professions[s.work.job.key]&&(key!=='job_event'||s.work.job.decision>=0),s=>professions[s.work.job!.key].workplace,'','job',name);
+}
 add('career','job_search','career',s=>work(s)&&!s.later.retired&&!s.work.prison);
 add('career','skills','skills',manual);
 add('career','businesses','career',work,s=>s.firms.map(f=>f.name).join(', ')||notes.businesses,'','businesses',titles.businesses,s=>s.firms.some(f=>f.alerts.length)?p.busy:'');

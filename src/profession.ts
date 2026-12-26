@@ -9,7 +9,7 @@ export function prepare(j:Job){
  const v=professions[j.key];if(!v)return;
  if(!j.expertise)Object.assign(j,workState());
  j.expertise=v.skills.map((_,i)=>j.expertise[i]??0);
- j.staff.forEach((w,i)=>w.trait=i===0?v.boss:v.peers[(i-1)%v.peers.length]);
+ j.staff?.forEach((w,i)=>w.trait=i===0?v.boss:v.peers[(i-1)%v.peers.length]);
 }
 export function rankTitle(j:Job){
  const v=professions[j.key];return v?.paths[j.branch]?.ranks[j.rank];

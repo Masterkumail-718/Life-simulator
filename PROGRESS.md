@@ -432,3 +432,14 @@ Batch 5 - Complete education and public service profiles
 - [x] tailor
 - [x] site_foreman
 Batch 6 - Complete trades and manufacturing profiles
+- [x] farmer
+- [x] fisher
+- [x] chef
+- [x] waiter
+- [x] hotel_staff
+- [x] barista
+- [x] shop_assistant
+- [x] store_manager
+- [x] baker
+- [x] grocer
+Batch 7 - Complete agriculture hospitality food and retail profiles

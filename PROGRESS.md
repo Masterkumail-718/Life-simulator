@@ -350,3 +350,8 @@ Part 8 - Migrate v11 and legacy firms and account for overdrafts
 | Integrity | 0 invalid balances, 0 dangling references detected, 0 repeats in a six-line window across 14,068 emitted entries |
 
 Remaining depth: independent branch ledgers, detailed cross-border tax rules, negotiation with individual rival firms, full extended-family staffing and exhaustive result chips for nested actions. Hand-check a live older save and full estate succession before publishing.
+
+## Task 20
+### Decisions
+- Retain legacy career metadata for pay and interview matching. Use structured gates for entry and promotion. Country work-age restrictions remain in force.
+Part 1 - Model alternative career entry and promotion gates

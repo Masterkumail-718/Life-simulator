@@ -21,7 +21,7 @@ const paths:Record<string,string>={
  doctor:'medicine',nurse:'nursing',dentist:'dentistry',pharmacist:'pharmacy',physiotherapist:'biology nursing',psychologist:'psychology',public_health_officer:'public_health',
  accountant:'accounting',financial_analyst:'Business',marketing_manager:'Business',lawyer:'law',consultant:'Business',architect:'architecture',teacher:'education',urban_planner:'architecture civil',counsellor:'psychology'
 };
-const advanced:Record<string,string>={doctor:'medicine',lawyer:'law',professor:'phd',research_scientist:'phd',pilot:'master'};
+const advanced:Record<string,string>={doctor:'medicine',lawyer:'law',professor:'phd',research_scientist:'phd'};
 export const famous=['streamer','influencer','actor','athlete','musician'];
 export const careers=rows.flatMap(([field,skill,list],group)=>list.split('|').map((name,index)=>{
  const key=name.toLowerCase().replaceAll(/[- ]/g,'_'),track=advanced[key],majors=paths[key]?.split(' ')??[];

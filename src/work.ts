@@ -1,6 +1,7 @@
 import {life,clamp,work as c,task05} from './config';
 import {byKey,careers,cities,labels as x,titles,type Career} from './data/careers';
 import {w} from './data/workStories';
+import {routes,earned,rankGates,studyRecord} from './data/requirements';
 import {majors} from './data/majors';
 import {impact,fields} from './worldLife';
 import {finale,venture} from './config';
@@ -15,7 +16,7 @@ export type Action=keyof typeof x.actions;
 export type Staff={name:string,trait:string,bond:number,age:number,last:number};
 export type Job={key:string,rank:number,months:number,rankMonths:number,raise:number,performance:number,trend:number,staff:Staff[],city:string,started:number};
 export function freshWork(){
- return {job:null as Job|null,city:0,marketMonth:-1,list:[] as string[],tried:[] as string[],offer:'',notice:'',action:'' as Action|'',acted:-1,
+ return {training:studyRecord(),job:null as Job|null,city:0,marketMonth:-1,list:[] as string[],tried:[] as string[],offer:'',notice:'',action:'' as Action|'',acted:-1,
   history:[] as {key:string,rank:number,from:number,to:number,city:string,reason:string}[],contacts:0,
   story:-1,seen:[] as number[],abroad:0,prison:0,criminalRecord:0,heat:0,fame:0,media:0,gig:0,peak:0,statement:{gross:0,net:0,withheld:0,living:0,repayment:0,delta:0}};
 }
@@ -36,10 +37,7 @@ export function eligible(s:Save,r:Career){
  const req=r.requirements;
  if(r.key==='founder')return !s.work.prison&&yearsAt(s.ageMonths)>=venture.age&&s.firms.length<venture.limit;
  if(s.later.retired||s.work.prison||yearsAt(s.ageMonths)<Math.max(s.country.legal.workAge,req.minAge))return false;
- if(r.talent)return s.skills[r.skill]>=req.minSkill||s.degrees.some(d=>majors.find(v=>v.key===d.major)?.field==='Arts and design');
- if(s.skills[r.skill]<req.minSkill)return false;
- if(req.education==='school')return (!s.teen.dropped&&s.teen.score>=0)||!!s.degree;
- return req.education==='none'||match(s,r);
+ return routes(r).some(path=>path.every(step=>earned(s,step)));
 }
 export function listings(s:Save){
  const t=s.work;
@@ -57,7 +55,7 @@ export function listings(s:Save){
    t.list.push(pool.splice(n%pool.length,1)[0].key);
   }
  }
- return t.list.map(k=>byKey[k]);
+ return t.list.map(k=>byKey[k]).filter(r=>r&&eligible(s,r));
 }
 export function odds(s:Save,r:Career,answer:number){
  return clamp(impact(s,"jobs")+(fields.some((k,i)=>k===r.skill&&s.extra.levels[i]>=finale.milestone)?finale.job:0)+modifies(m.base+s.skills[r.skill]/life.points*m.ability+s.gpa/life.points*m.gpa+
@@ -119,7 +117,7 @@ export function promote(s:Save,luck:number){
  const bond=team.reduce((a,v)=>a+v.bond,0)/Math.max(1,team.length);
  const chance=p.promotion+j.performance*p.quality+s.skills[role.skill]/life.points*p.ability+
  (boss?.bond??0)*p.boss+bond*p.team+j.rankMonths*p.tenure-j.rank*p.rankPenalty;
- if(luck>=chance)return false;
+ if(luck>=chance||!rankGates(role,j.rank+1).every(g=>earned(s,g)))return false;
  j.rank++;j.rankMonths=0;s.work.peak=Math.max(s.work.peak,j.rank+1);
  logWork(s,[x.promoted,titles[role.ranks[j.rank]]+' '+role.name,x.pay+' '+format(s,pay(s,role,j.rank,j.raise)),boss?.name].filter(Boolean).join(' · '),'promotion');return true;
 }

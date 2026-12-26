@@ -586,3 +586,5 @@ export const storyRules={chance:.18,window:6,task:.08,reward:.025,delay:.03,resp
 export const enterpriseTest={count:100,years:40,capital:1600,small:6,practice:.85,siteGoal:25,heirAge:22,repeatWindow:6,staffRatio:.32,steps:2,high:2,progressAge:30,low:1,market:1,threshold:.65} as const;
 
 export const siteRules={wear:.025,attention:.04,manager:.06,remedy:.15,visit:.04,brand:.025,crisis:.015,freight:.012,cost:.05,storm:.08,roles:5,choices:3} as const;
+
+export const qualificationRules={minimum:16,fit:.6,health:.55,portfolio:4,audience:100,advanced:25,experience:2,senior:5,flight:250,rank:2,rankMonths:12,near:4,practice:2,following:30,studyHours:1,fullHours:3,term:6,entry:.55,ability:.3,training:.15,tuition:.12,exam:.2,short:.06,special:.18,apprentice:.25,renew:3,licence:5,year:12,program:2,apprenticeship:4,shortMonths:3,examMonths:1,specialYears:3,flightMonth:12,graduate:2,doctorate:4,undergraduate:4,professional:3} as const;

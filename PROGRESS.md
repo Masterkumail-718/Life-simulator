@@ -377,3 +377,14 @@ Show task details on touch screens and apply monthly workplace risks
 - [x] it_technician
 - [x] research_scientist
 Batch 1 - Complete technology engineering and science profiles
+- [x] doctor
+- [x] nurse
+- [x] dentist
+- [x] pharmacist
+- [x] paramedic
+- [x] physiotherapist
+- [x] psychologist
+- [x] care_worker
+- [x] lab_technician
+- [x] public_health_officer
+Batch 2 - Complete medicine health and care profiles

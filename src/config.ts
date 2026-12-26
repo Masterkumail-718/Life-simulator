@@ -596,6 +596,16 @@ export const professionRules={
 } as const;
 
 export const jobRules={
+ public_health_officer:{hours:40,injury:0.004,stress:0.04,burnout:0.018,layoff:0.003,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ lab_technician:{hours:38,injury:0.007,stress:0.036,burnout:0.019,layoff:0.005,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ care_worker:{hours:36,injury:0.012,stress:0.05,burnout:0.034,layoff:0.005,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ psychologist:{hours:36,injury:0.0004,stress:0.048,burnout:0.031,layoff:0.004,legal:0.006,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ physiotherapist:{hours:38,injury:0.006,stress:0.031,burnout:0.017,layoff:0.004,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ paramedic:{hours:42,injury:0.016,stress:0.072,burnout:0.038,layoff:0.002,legal:0.007,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
+ pharmacist:{hours:40,injury:0.002,stress:0.044,burnout:0.019,layoff:0.004,legal:0.008,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},
+ dentist:{hours:36,injury:0.005,stress:0.035,burnout:0.018,layoff:0.005,legal:0.009,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8],gates:[0,4,10,18,25,33,41]},
+ nurse:{hours:37,injury:0.009,stress:0.058,burnout:0.032,layoff:0.002,legal:0.005,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
+ doctor:{hours:48,injury:0.004,stress:0.065,burnout:0.036,layoff:0.001,legal:0.009,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  research_scientist:{hours:43,injury:0.002,stress:0.043,burnout:0.022,layoff:0.015,legal:0.003,multipliers:[1,1.18,1.45,1.78,2.1,2.45],gates:[0,4,10,18,25,33]},
  it_technician:{hours:40,injury:0.002,stress:0.032,burnout:0.014,layoff:0.009,legal:0.002,multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25]},
  environmental_scientist:{hours:40,injury:0.007,stress:0.034,burnout:0.016,layoff:0.009,legal:0.004,multipliers:[1,1.18,1.45,1.78,2.1,2.45,2.8,3.2],gates:[0,4,10,18,25,33,41,50]},

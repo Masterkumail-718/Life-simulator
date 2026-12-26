@@ -9,3 +9,9 @@ export const op={
 };
 
 for(let i=0;i<16;i++)profiles.push('Standard|Premium;Local|Wholesale;Tools;Permit;Associate|Supervisor;Growth;Delay');
+
+profiles.splice(0,4,
+"Espresso|Cold brew|Pastry;Coffee beans|Milk;Roaster|Grinder;Food safety|Allergens;Barista|Baker|Roaster|Cashier|Buyer;Specialty roastery|Coffee carts|Study cafés|Subscription beans;the espresso tastes burnt|milk arrived warm|a grinder jammed|the morning queue blocks the door",
+"Set lunch|Tasting menu|Catering;Produce|Meat;Oven|Cold room;Kitchen hygiene|Food storage;Chef|Server|Porter|Host|Dishwasher|Driver;Fine dining|Fast casual|Catering empire|Franchise;the lunch service ran late|produce spoiled|the oven failed|a wedding order was missed",
+"Fresh fruit|Pantry staples|Meal kits;Farm crates|Dry goods;Chiller|Scales;Weights|Expiry checks;Cashier|Stocker|Butcher|Buyer|Packer;Organic markets|Neighbourhood stores|Wholesale|Delivery;fruit arrived bruised|a shelf label is wrong|the chiller stopped|a batch passed its expiry date",
+"Jackets|Basics|Tailoring;Cotton|Trims;Sewing machine|Press;Fibre labels|Returns;Tailor|Stylist|Buyer|Cutter|Clerk;Boutique|Streetwear|Uniform supply|Resale;a seam split|sizes were mislabeled|the press damaged fabric|a seasonal collection is late");

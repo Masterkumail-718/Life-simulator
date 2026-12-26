@@ -1,3 +1,4 @@
+import {workState,prepare} from './profession';
 import {legacy as c,life} from './config';
 import {type Person,type Save,createLife,yearsAt,personAge,record,roll,syncPlannerSchedule} from './life';
 import {isSibling} from './data/family';
@@ -107,8 +108,8 @@ function adultChild(next:Save,old:Save,kid:Child){
   if(kid.job){
    const role=careers.find(v=>v.field===kid.job&&v.key!=='founder'&&!v.requirements.track&&v.requirements.education!=='degree');
    if(role){
-    next.university.mode='work';next.work.job={key:role.key,rank:0,months:0,rankMonths:0,raise:0,performance:c.initial,trend:0,staff:team(next),city:locations(next)[0],started:next.ageMonths};
-    next.work.peak=1;
+    next.university.mode='work';next.work.job={...workState(),key:role.key,rank:0,months:0,rankMonths:0,raise:0,performance:c.initial,trend:0,staff:team(next),city:locations(next)[0],started:next.ageMonths};
+    prepare(next.work.job);next.work.peak=1;
    }
   }
  }

@@ -1,3 +1,4 @@
+import {workState,prepare,tick,ready} from './profession';
 import {life,clamp,work as c,task05} from './config';
 import {byKey,careers,cities,labels as x,titles,type Career} from './data/careers';
 import {w} from './data/workStories';
@@ -14,7 +15,7 @@ import {settle,format,pay} from './money';
 const p=c.performance,m=c.market;
 export type Action=keyof typeof x.actions;
 export type Staff={name:string,trait:string,bond:number,age:number,last:number};
-export type Job={key:string,rank:number,months:number,rankMonths:number,raise:number,performance:number,trend:number,staff:Staff[],city:string,started:number};
+export type Job=ReturnType<typeof workState>&{key:string,rank:number,months:number,rankMonths:number,raise:number,performance:number,trend:number,staff:Staff[],city:string,started:number};
 export function freshWork(){
  return {training:studyRecord(),job:null as Job|null,city:0,marketMonth:-1,list:[] as string[],tried:[] as string[],offer:'',notice:'',action:'' as Action|'',acted:-1,
   history:[] as {key:string,rank:number,from:number,to:number,city:string,reason:string}[],contacts:0,
@@ -75,7 +76,8 @@ export function hire(s:Save,r:Career){
  if(!eligible(s,r))return false;
  const t=s.work;if(t.job)endJob(s,x.quit);
  s.university.mode='work';
- t.job={key:r.key,rank:0,months:0,rankMonths:0,performance:p.inertia,raise:0,trend:0,staff:team(s),city:locations(s)[t.city],started:s.ageMonths};
+ t.job={...workState(),key:r.key,rank:0,months:0,rankMonths:0,performance:p.inertia,raise:0,trend:0,staff:team(s),city:locations(s)[t.city],started:s.ageMonths};
+ prepare(t.job);
  t.peak=Math.max(t.peak,1);t.offer='';t.marketMonth=-1;
  const returning=t.history.some(previous=>previous.key===r.key);
  logWork(s,[(returning?w.returnJob:x.hired)+' '+title(s,r),t.job.city,w.reportsTo+' '+t.job.staff[0].name].join(' · '),'job');schedule(s);return true;
@@ -117,7 +119,7 @@ export function promote(s:Save,luck:number){
  const bond=team.reduce((a,v)=>a+v.bond,0)/Math.max(1,team.length);
  const chance=p.promotion+j.performance*p.quality+s.skills[role.skill]/life.points*p.ability+
  (boss?.bond??0)*p.boss+bond*p.team+j.rankMonths*p.tenure-j.rank*p.rankPenalty;
- if(luck>=chance||!rankGates(role,j.rank+1).every(g=>earned(s,g)))return false;
+ if(!ready(j,j.rank+1)||luck>=chance||!rankGates(role,j.rank+1).every(g=>earned(s,g)))return false;
  j.rank++;j.rankMonths=0;s.work.peak=Math.max(s.work.peak,j.rank+1);
  logWork(s,[x.promoted,titles[role.ranks[j.rank]]+' '+role.name,x.pay+' '+format(s,pay(s,role,j.rank,j.raise)),boss?.name].filter(Boolean).join(' · '),'promotion');return true;
 }
@@ -139,7 +141,7 @@ export function workMonth(s:Save){
   if(effort>0)a.energy=clamp(a.energy-p.energyCost);
   s.skills[r.skill]=skillGain(s.skills[r.skill],p.training*(action==='project'?p.projectTraining:1));
   j.months++;j.rankMonths++;
-  promote(s,roll(s));
+  tick(s,j);promote(s,roll(s));
  }
  extras(s);settle(s);
  if(j&&roll(s)<layoffOdds(s,byKey[j.key])){endJob(s,x.layoff);t.notice=x.layoff}

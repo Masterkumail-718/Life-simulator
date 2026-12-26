@@ -588,3 +588,9 @@ export const enterpriseTest={count:100,years:40,capital:1600,small:6,practice:.8
 export const siteRules={wear:.025,attention:.04,manager:.06,remedy:.15,visit:.04,brand:.025,crisis:.015,freight:.012,cost:.05,storm:.08,roles:5,choices:3} as const;
 
 export const qualificationRules={minimum:16,fit:.6,health:.55,portfolio:4,audience:100,advanced:25,experience:2,senior:5,flight:250,rank:2,rankMonths:12,near:4,practice:2,following:30,studyHours:1,fullHours:3,term:6,entry:.55,ability:.3,training:.15,tuition:.12,exam:.2,short:.06,special:.18,apprentice:.25,renew:3,licence:5,year:12,program:2,apprenticeship:4,shortMonths:3,examMonths:1,specialYears:3,flightMonth:12,graduate:2,doctorate:4,undergraduate:4,professional:3} as const;
+
+export const professionRules={
+ base:.54,aptitude:.22,skill:.24,growth:4,monthly:.6,performance:.04,loss:.03,bond:.03,delta:.025,fee:.025,ap:.5,interval:4,window:4,switchMonths:6,
+ software:{rank:[0,0,1,1,2,2,3,4],skill:[0,1,2,3,0,1,2,3],need:[0,0,3,4,8,9,12,14],risk:[.02,.03,.04,.06,.08,.05,.09,.08],hours:40,
+ multipliers:[1,1.18,1.45,1.78,2.1],gates:[0,4,10,18,25],events:[0,0,0,1,1,1,2,2,2,3,3,4],paths:[1,1.07,1.12],injury:.001,stress:.03,burnout:.018,layoff:.011,legal:.002}
+} as const;

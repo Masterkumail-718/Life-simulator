@@ -1,3 +1,4 @@
+import {prepare} from './profession';
 import {trainingMonth} from './training';
 import { leisure, clamp, life, type Mood, type Personality, type Stats } from './config';
 import { activities, foods, type Activity } from './data/activities';
@@ -787,6 +788,7 @@ export function decodeSave(raw: unknown, invalid?:(reason:string)=>void): Save |
   base.planner = save.planner && validPlanner(save.planner) ? structuredClone(save.planner) : createPlanner(yearsAt(ageMonths));
   if(save.work){
     const work=base.work={...freshWork(),...structuredClone(save.work)};
+    if(work.job)prepare(work.job);
     if(work.job&&!Object.hasOwn(jobCatalog,work.job.key)){
       work.job=null;
       work.action='';

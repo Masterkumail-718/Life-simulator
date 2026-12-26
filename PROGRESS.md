@@ -312,3 +312,7 @@ Added the five-tab paper shell, summary cards, grouped rows, floating controls, 
 - Part 1 committed locally. Ten stage definitions, thresholds, progress, complexity, planning and prototype actions, shrinkage and initial legacy defaults. Production build passed.
 - Resume at Part 2. Current site purchases are temporary. Wire international, listed and handedOver flags in Parts 2, 4 and 5. Later stage unlock descriptions are previews until their systems ship.
 - Parts 2–8, all five content batches, version migration and final checks pending. No simulation or browser check yet.
+
+### Task 19 continuation decisions
+- Expansion reserves the whole budget on approval. Chain projects open regional clusters, and acquisitions and mergers use external businesses.
+Part 2 - Replace instant expansion with funded projects and milestone outcomes

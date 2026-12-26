@@ -1,12 +1,15 @@
+import {ex} from './data/expansion';
+import {begin,plan} from './expansion';
 import {staffReport} from './ui/staffReport';
 import {type Save,yearsAt,syncPlannerSchedule} from './life';
 import {stages,growthText as x} from './data/businessStages';
 import {progress,requirements,complexity} from './businessGrowth';
-import {growthRules as g,venture as c,life} from './config';
+import {expansionRules,growthRules as g,venture as c,life} from './config';
 import {b,businessTypes as types,groups} from './data/businessTypes';
 import {type Firm,quote,start,financeFirm,respond,hireStaff,hours,sell,value,specialistNames,specialist,regularCount,restockCost} from './business';
 import {wage,format} from './money';
 export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
+ let kind=0,place=0,budget=c.normal,funding=0;
  let view=initial?'types':'',id=0,tier=c.normal,name='',error='',f:Firm;
  const fmt=(n:number)=>format(s,n),pct=(n:number)=>Math.round(n*life.points)+'%';
  return (text:(v:string)=>void,add:(label:string,fn:()=>void)=>HTMLButtonElement)=>{
@@ -17,7 +20,7 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
    for(const firm of s.firms)add([firm.name,stages[firm.stage-1][0],types[firm.id].name,fmt(firm.profit),b.trend[firm.trend+1],b.alerts,firm.alerts.length,b.open].join(' · '),()=>{f=firm;view='open'});
    add(b.start,()=>view='types').disabled=s.firms.length>=c.limit;return false;
   }
-  add(b.back,()=>{view=view==='fund'?'types':'';error=''});
+  add(b.back,()=>{view=view==='fund'?'types':view==='open'||view==='types'?'':'open';error=''});
   row(b.money,fmt(s.cash));if(error)text(error);
   if(view==='types'){
    groups.forEach((g,i)=>{text(g);types.forEach((v,j)=>{if(v.group===i)add(v.name+' · '+fmt(quote(s,j,tier).cost),()=>{id=j;view='fund';name=''})})});
@@ -60,6 +63,25 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
    else text(x.ready);
    add(b.sell,()=>sell(s,f));return true;
   }
+  note(ex.systems,stages.slice(0,f.stage).map(v=>v[2]).join(' · '));
+  if(view===ex.title){
+   text(ex.title);
+   const p=f.project??plan(s,f,kind,place,budget,funding);
+   row(ex.before,f.size,'→',f.size+p.sites,ex.consistency,pct(f.consistency),ex.rival,pct(f.pressure));
+   if(f.stage<g.dynasty)row(ex.after,stages[f.stage][2]);
+   row(ex.types[p.kind],p.place,ex.budget,fmt(p.cost),ex.fund[p.funding],ex.month,p.elapsed+'/'+p.months);
+   ex.milestones.forEach((v,i)=>row(v,Math.ceil((i+1)*p.months/ex.milestones.length)));
+   if(!f.project){
+    add(ex.types[kind],()=>kind=(kind+1)%ex.types.length);
+    add(kind===4?ex.countries[place]:ex.places[place],()=>place=(place+1)%ex.places.length);
+    add(ex.budget+' · '+fmt(p.cost),()=>budget=(budget+1)%c.tiers.length);
+    add(ex.fund[funding],()=>funding=(funding+1)%ex.fund.length);
+    row(ex.stage,expansionRules.stages[kind]);
+    add(ex.plan,()=>error=begin(s,f,p)?'':ex.blocked);
+   }
+   return true;
+  }
+  if(f.changes.length)text(f.changes[0]);
   if(f.staff[f.issue]){
    text(staffReport(f));
    for(const j of [1,0,2,4]){
@@ -83,7 +105,7 @@ export function ventures(s:Save,panel:HTMLDialogElement,initial:boolean){
   else if(!f.ads)add(b.ads+' · '+fmt(unit*c.marketing),()=>f.ads=true);
   if(stock)row(specialistNames.stock,stock.name,'Auto refill to 100% before and after sales',f.supply<1?'Cost to fill '+fmt(restockCost(f,unit)):'Full stock');
   else if(f.supply<1)spend(b.restock,restockCost(f,unit),()=>f.supply=1);
-  if(f.stage>=g.established&&f.size<g.thresholds[g.dynasty-1][0])spend(b.expand,unit*c.expansion,()=>f.size++);
+  add(ex.title,()=>view=ex.title);
   if(f.stage>=g.small&&f.systems<c.levels)spend(b.systems+' · '+f.systems,unit*c.system,()=>f.systems++);
   if(!f.bank.balance)add(b.loan+' · '+fmt(unit),()=>error=financeFirm(s,f,unit)?'':b.denied);
   if(f.invest||f.partner)add((f.invest?b.invest:b.partner)+' · '+pct(c.units)+' · '+fmt(unit),()=>{f.stake+=c.units;f.cash+=unit;f.invest=f.partner=false}).disabled=f.stake+c.units>=1;

@@ -563,3 +563,9 @@ export const growthRules={
  [22,8,1600,3,.55,.65,3],[24,10,2000,3,.6,.7,4],[25,12,2400,3,.65,.75,5]
  ] as const
 } as const;
+
+export const expansionRules={
+ months:[3,4,3,4,6,5,6,4],prices:[2,1.5,.8,1.4,4,4,3,1],sites:[1,0,0,1,1,2,3,1],
+ stages:[4,3,3,4,7,5,5,5],budgets:[.8,1,1.4],risk:.15,penalty:.08,dilution:.06,recovery:.012,freight:.008,
+ output:.08,pressure:.035,attention:.12,foreign:.02,scale:5,maxSites:60,history:12
+} as const;

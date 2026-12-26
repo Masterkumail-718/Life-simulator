@@ -125,7 +125,7 @@ export function promote(s:Save,luck:number){
  logWork(s,[x.promoted,titles[role.ranks[j.rank]]+' '+role.name,x.pay+' '+format(s,pay(s,role,j.rank,j.raise)),boss?.name].filter(Boolean).join(' · '),'promotion');return true;
 }
 export function layoffOdds(s:Save,r:Career){
- return Math.max(0,-impact(s,"jobs")*finale.job+p.layoffs[s.world.economies[s.country.id]?.phase??'normal']*r.risk.layoff);
+ return Math.max(0,-impact(s,"jobs")*finale.job+p.layoffs[s.world.economies[s.country.id]?.phase??'normal']*r.risk.layoff+(professions[r.key]?.rules.layoff??0));
 }
 export function workMonth(s:Save){
  const t=s.work,j=t.job,action=t.action;t.action='';t.gig=0;t.media=0;

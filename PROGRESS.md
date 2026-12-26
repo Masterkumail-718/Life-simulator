@@ -358,3 +358,10 @@ Part 1 - Model alternative career entry and promotion gates
 Part 2 - Add education registry, career guide, route planner and study alongside employment
 Part 3 - Add career profile format, professional development, tasks and workplace decisions
 Batch 1 checkpoint - Software developer tasks, paths, workplace and events
+
+### Task 20 resume
+- [x] software_developer
+- Technology batch 1 in progress. Next mechanical_engineer. 119 profiles remain across 12 fields.
+- Existing catalog check passed. Part 5 validation, migration review, simulation and Playwright remain pending.
+- Legal exposure affects reputation. Workplace risk rolls run monthly.
+Show task details on touch screens and apply monthly workplace risks
